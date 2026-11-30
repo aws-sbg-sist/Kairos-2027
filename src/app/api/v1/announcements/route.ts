@@ -28,7 +28,7 @@ const OFFICIAL_ANNOUNCEMENTS: Announcement[] = [
     category: 'EVALUATION',
     urgency: 'MEDIUM',
     date: '2027-01-10T12:00:00+05:30',
-    summary: 'Jury panel evaluation of Online Round submissions will conclude. Qualified teams advance to the 48-Hour On-Campus Grand Finale at Sathyabama.',
+    summary: 'Jury panel evaluation of Online Round submissions will conclude. Qualified teams advance to the Offline 48hr Hackathon at Sathyabama.',
     actionUrl: '/tracks',
     actionLabel: 'Review Evaluation Rubric'
   },
@@ -44,7 +44,7 @@ const OFFICIAL_ANNOUNCEMENTS: Announcement[] = [
   },
   {
     id: 'ann-04',
-    title: 'Grand Finale Check-in: Jan 22, 2027 at Sathyabama Indoor Auditorium',
+    title: 'Offline 48hr Hackathon Check-in: Jan 22, 2027 at Sathyabama Indoor Auditorium',
     category: 'LOGISTICS',
     urgency: 'HIGH',
     date: '2027-01-22T08:00:00+05:30',

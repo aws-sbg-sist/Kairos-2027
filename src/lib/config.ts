@@ -580,16 +580,16 @@ export const FAQS = [
     a: 'Open to all undergraduate and postgraduate engineering and technology students across India. Teams must comprise 3 to 6 builders. Cross-college, cross-department, and cross-year teams are fully permitted.'
   },
   {
-    q: 'How does the Online Round selection process work?',
-    a: 'Teams of 3 to 6 builders register online, select one of 15 enterprise problem statements, and submit their project abstract, cloud architecture blueprint, and working GitHub repository proof-of-concept. Evaluators review submissions to select the Top 100 finalist teams for the On-Campus Grand Finale.'
+    q: 'How does the registration and selection process work?',
+    a: 'Teams register online with their Meetup RSVP and AWS Builder Center profile, choose one of 15 enterprise problem statements, and submit their project abstract, cloud architecture blueprint, and working GitHub POC during the Online Round. Evaluators review submissions to select the Top 100 squads for the Offline 48hr Hackathon.'
   },
   {
-    q: 'What is required for the Online Round deliverables?',
-    a: 'Registered squads submit a working GitHub repository with clear commit telemetry, architecture blueprints, and prototype documentation. Evaluators assess architectural clarity, service boundaries, and prototype functionality to decide grand finale qualification.'
+    q: 'What deliverables are required in the Online Round?',
+    a: 'Registered squads submit a working GitHub repository with clear commit telemetry, architecture blueprints, and a brief walkthrough demo. Evaluators assess architectural clarity, service boundaries, and prototype functionality to decide qualification for the Offline 48hr Hackathon.'
   },
   {
-    q: 'What are the grand finale dates and venue?',
-    a: 'The on-campus grand finale runs from Friday, January 22 to Sunday, January 24, 2027 (48 continuous non-stop hours) at Sathyabama Institute of Science and Technology, Chennai (Indoor Stadium / Indoor Auditorium).'
+    q: 'What are the dates and venue for the Offline 48hr Hackathon?',
+    a: 'The Offline 48hr Hackathon runs from Friday, January 22 to Sunday, January 24, 2027 (48 continuous non-stop hours) at Sathyabama Institute of Science and Technology, Chennai (Indoor Stadium / Indoor Auditorium).'
   },
   {
     q: 'Who owns the intellectual property (IP)?',

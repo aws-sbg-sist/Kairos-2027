@@ -173,11 +173,15 @@ For all official queries, permissions, team updates, and event questions, please
     keywords: ['faq', 'faqs', 'questions', 'frequently asked', 'team change', 'replace member', 'inter college', 'different college', 'alone', 'hardware', 'laptop', 'certificate', 'attendance', 'venue'],
     content: `Frequently Asked Questions & Special Policies:
 - Where is the venue? Indoor Auditorium, Sathyabama Institute of Science and Technology, Chennai.
+- What are the dates and venue for the Offline 48hr Hackathon? Friday, January 22 to Sunday, January 24, 2027 (48 continuous non-stop hours) at Sathyabama Institute of Science and Technology, Chennai.
+- How does the registration and selection process work? Teams of 3 to 6 builders register online, choose an enterprise problem statement, and submit their project abstract, architecture blueprint, and working GitHub POC for the Online Round. Evaluators review submissions on merit to select the Top 100 squads for the Offline 48hr Hackathon.
+- What deliverables are required in the Online Round? A working GitHub repository with clear commit history, cloud architecture blueprints, and a brief video demonstration.
 - Can members be from different colleges? YES. Cross-college and cross-department teams are fully welcome!
 - Can I participate alone / solo? The competition requires teams of 3 to 6 builders. However, you can register as an individual or 2-person duo and assemble teammates before the Online Round submission deadline.
 - Can team members be changed after registration? Any modifications to team rosters must be officially requested via email to sistawscc@gmail.com before the Online Round registration deadline (Jan 04, 2027), subject to organizer approval.
 - What should we bring? Every participant must bring their own laptop, charger, extension surge board, valid college ID card, government photo ID, printed On-Duty letter if required, and warm outerwear for air-conditioned halls.
 - Are attendance OD letters or pitch templates provided? YES. Download the Official Pitch PPTX Template (/assets/downloads/KAIROS_2027_Pitch_Template.pptx) directly from the site, and email sistawscc@gmail.com for OD verification.
+- Who owns the intellectual property (IP)? You own 100% of your code, blueprints, and intellectual property. Zero equity or IP claims are made by the organizers, university, or sponsors.
 - Venue Google Maps Link: https://maps.google.com/?q=Sathyabama+Institute+of+Science+and+Technology+Chennai`
   }
 ];
@@ -492,7 +496,7 @@ KAIROS 2027 features 5 core technical tracks:
 
 • **Online Round Submissions Close:** January 04, 2027 at 06:00 PM IST (Abstract, architecture blueprint & working GitHub prototype)
 • **Finalist Announcement (Top 100 Teams):** January 08, 2027
-• **On-Campus Grand Finale:** January 22–24, 2027 at **Indoor Auditorium, Sathyabama, Chennai**
+• **Offline 48hr Hackathon:** January 22–24, 2027 at **Indoor Auditorium, Sathyabama, Chennai**
 • **Hackathon Clock Starts:** Friday, Jan 22, 2027 at 12:15 PM IST
 • **Hard Code Freeze:** Sunday, Jan 24, 2027 at 12:15 PM IST (Exactly 48.0 Hours)
 • **Grand Demos & Valedictory:** Sunday, Jan 24, 2027 (01:15 PM – 05:00 PM IST)`;
@@ -504,7 +508,7 @@ KAIROS 2027 features 5 core technical tracks:
 
 KAIROS 2027 operates strictly on **merit-based technical evaluation**. Teams of 3 to 6 builders are evaluated purely on technical architecture, problem-solving, and functional prototypes.
 
-Every qualified finalist team advancing to the On-Campus Grand Finale receives:
+Every qualified finalist team advancing to the Offline 48hr Hackathon receives:
 • Full campus access for 48 hours of continuous building at the Indoor Auditorium, Sathyabama IST
 • 7 complimentary hot buffet meals, 24/7 filter coffee & midnight snack drops
 • Smart NFC builder badges & exclusive swag kits

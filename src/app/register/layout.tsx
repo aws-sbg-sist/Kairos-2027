@@ -58,8 +58,8 @@ export default function RegisterLayout({ children }: { children: React.ReactNode
       {
         '@type': 'HowToStep',
         'position': 4,
-        'name': 'Advance to On-Campus Grand Finale',
-        'text': 'Shortlisted finalist squads assemble at Sathyabama Indoor Auditorium, Chennai for the 48-hour Grand Finale.',
+        'name': 'Advance to Offline 48hr Hackathon',
+        'text': 'Shortlisted finalist squads assemble at Sathyabama Indoor Auditorium, Chennai for the 48-hour offline hackathon.',
         'url': 'https://www.kairos2027.in/schedule',
       },
     ],
