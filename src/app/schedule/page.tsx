@@ -21,11 +21,11 @@ export default function SchedulePage() {
               <span className="text-purple-400 font-mono">48-Hour Schedule</span>
             </div>
             <Link
-              href="/on-campus"
+              href="/tracks"
               className="hidden sm:inline-flex items-center gap-1.5 text-purple-300 hover:text-white font-mono transition-colors"
             >
               <Calendar className="w-3.5 h-3.5" />
-              <span>View Venue &amp; Bus Fleet</span>
+              <span>Explore 5 Technical Tracks</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

@@ -91,8 +91,8 @@ export const ScheduleSection: React.FC = () => {
                   setSelectedDayIdx(idx);
                 }}
                 className={`p-4 sm:p-5 rounded-2xl text-left transition-colors duration-200 relative select-none ${isActive
-                    ? 'bg-aws-squidInk border-2 border-purple-500 shadow-xl shadow-purple-900/30 scale-[1.02]'
-                    : 'bg-aws-card/80 border border-slate-700/60 hover:border-purple-500/40 hover:bg-slate-900/80'
+                  ? 'bg-aws-squidInk border-2 border-purple-500 shadow-xl shadow-purple-900/30 scale-[1.02]'
+                  : 'bg-aws-card/80 border border-slate-700/60 hover:border-purple-500/40 hover:bg-slate-900/80'
                   }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
@@ -154,10 +154,10 @@ export const ScheduleSection: React.FC = () => {
                       spotlightColor="rgba(238, 5, 242, 0.15)"
                       borderColor={isFreeze ? 'rgba(238, 5, 242, 0.5)' : isCheckpoint ? 'rgba(118, 48, 217, 0.4)' : 'rgba(255, 255, 255, 0.1)'}
                       className={`w-[290px] sm:w-[320px] p-5 rounded-2xl border transition-colors flex flex-col justify-between shrink-0 ${isFreeze
-                          ? 'bg-gradient-to-b from-purple-950/60 to-slate-950 border-purple-500/50 shadow-lg shadow-purple-900/30'
-                          : isCheckpoint
-                            ? 'bg-aws-card/90 border-purple-500/30'
-                            : 'bg-aws-card/70 border-slate-700/60'
+                        ? 'bg-gradient-to-b from-purple-950/60 to-slate-950 border-purple-500/50 shadow-lg shadow-purple-900/30'
+                        : isCheckpoint
+                          ? 'bg-aws-card/90 border-purple-500/30'
+                          : 'bg-aws-card/70 border-slate-700/60'
                         }`}
                     >
                       <div className="space-y-3">
@@ -251,10 +251,10 @@ export const ScheduleSection: React.FC = () => {
               </h3>
             </div>
             <Link
-              href="/resources"
+              href="/tracks"
               className="text-xs font-mono font-semibold text-purple-300 hover:text-white inline-flex items-center gap-1.5 shrink-0"
             >
-              <span>Full AWS Learning Library</span>
+              <span>Explore 5 Technical Tracks</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

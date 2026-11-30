@@ -236,13 +236,6 @@ export default function RulesPage() {
                       <Download className="w-3.5 h-3.5" />
                       <span>Brochure / OD (PDF)</span>
                     </a>
-                    <Link
-                      href="/radar"
-                      className="px-3 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-600 text-white font-mono font-semibold inline-flex items-center gap-1 transition-colors"
-                    >
-                      <span>Builder Radar</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </Link>
                   </div>
                 </div>
 

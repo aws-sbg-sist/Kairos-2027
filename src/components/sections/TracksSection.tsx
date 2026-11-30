@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TECHNICAL_TRACKS } from '@/lib/config';
 import { PROBLEM_STATEMENTS } from '@/lib/problem-statements';
-import { Cpu, Server, ShieldCheck, Leaf, ArrowRight, Layers, Radio, Terminal } from 'lucide-react';
+import { Cpu, Server, ShieldCheck, Leaf, ArrowRight, Layers, Terminal } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
@@ -100,18 +100,6 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
                 <span>Browse All 15 Challenges</span>
                 <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
               </Link>
-              <Link
-                href="/radar"
-                data-cursor-label="RADAR"
-                onClick={() => {
-                  sound?.playClick();
-                  haptics?.light();
-                }}
-                className="min-h-[44px] max-w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 hover:border-purple-500/45 inline-flex items-center justify-center gap-1.5 text-center transition-colors active:scale-[0.96] shine-hover"
-              >
-                <Radio className="w-3.5 h-3.5 text-purple-400" />
-                <span>Need Teammates?</span>
-              </Link>
             </div>
           </div>
         </ScrollReveal>
@@ -151,11 +139,10 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
 
                   <div className="relative z-10 flex items-center gap-3.5 min-w-0">
                     <div
-                      className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border transition-all duration-200 ${
-                        isSelected
+                      className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border transition-all duration-200 ${isSelected
                           ? 'bg-white text-slate-950 border-white shadow-md shadow-purple-500/25 scale-105'
                           : 'bg-[#0f0f15] text-slate-400 border-white/10 group-hover:text-white group-hover:border-purple-500/35'
-                      }`}
+                        }`}
                     >
                       <Icon className="w-4 h-4" />
                     </div>

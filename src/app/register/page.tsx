@@ -297,10 +297,10 @@ export default function RegisterPage() {
                       Form a team of 3 to 6 builders covering Frontend, Backend / Cloud, AI Systems, and UI/UX engineering.
                     </p>
                     <Link
-                      href="/radar"
+                      href="/tracks"
                       className="text-xs font-mono text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center gap-1.5 underline pt-1"
                     >
-                      <span>Open Builder Radar →</span>
+                      <span>Explore Tracks →</span>
                     </Link>
                   </div>
 
@@ -360,8 +360,8 @@ export default function RegisterPage() {
                     <span className="font-bold text-white block">Free Round 0 &amp; Round 1 Screening · Squads of 3 to 6 Builders</span>
                     <span className="text-slate-300 block">Nominal confirmation fee applies only if shortlisted among the Top 100 finalists for Round 2 on campus.</span>
                     <div className="flex flex-wrap items-center gap-3 pt-0.5 font-mono">
-                      <Link href="/radar" className="text-purple-300 hover:text-white underline">
-                        Need teammates? Open Builder Radar →
+                      <Link href="/tracks" className="text-purple-300 hover:text-white underline">
+                        Explore 5 Technical Tracks →
                       </Link>
                       <a
                         href={EVENT_CONFIG.downloads.pitchTemplatePptx}
@@ -386,8 +386,8 @@ export default function RegisterPage() {
               {sessionEmail && (
                 <div className="mb-6 p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs flex flex-wrap items-center justify-between gap-2">
                   <span>Signed in as <strong className="text-white font-mono">{sessionEmail}</strong></span>
-                  <Link href="/dashboard" className="font-mono underline hover:text-white">
-                    Open Dashboard →
+                  <Link href="/" className="font-mono underline hover:text-white">
+                    Return to Home →
                   </Link>
                 </div>
               )}
@@ -780,10 +780,10 @@ export default function RegisterPage() {
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <Link
-                  href="/dashboard"
+                  href="/"
                   className="px-5 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold transition-colors"
                 >
-                  Open Builder Dashboard &amp; Pass →
+                  Return to Homepage →
                 </Link>
                 <a
                   href={EVENT_CONFIG.downloads.pitchTemplatePptx}

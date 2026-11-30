@@ -33,8 +33,8 @@ export default function StudentLoginPage() {
         throw new Error(data.error || 'Authentication failed. Please check your credentials.');
       }
 
-      // Successful login - redirect to canonical builder dashboard
-      router.push('/dashboard');
+      // Successful login - redirect to homepage
+      router.push('/');
     } catch (err: any) {
       setErrorMessage(err.message || 'Login failed.');
     } finally {
@@ -56,7 +56,7 @@ export default function StudentLoginPage() {
       </div>
 
       <div className="w-full max-w-md z-10">
-        
+
         {/* Brand Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-mono uppercase tracking-wider mb-4">
@@ -76,7 +76,7 @@ export default function StudentLoginPage() {
               Sign In to <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-amber-300">KAIROS</span>
             </h1>
           </div>
-          
+
           <p className="text-xs text-slate-400 max-w-xs mx-auto">
             Access your Digital Builder Pass, manage your squad roster, and track your evaluation progress.
           </p>
@@ -84,7 +84,7 @@ export default function StudentLoginPage() {
 
         {/* Login Card */}
         <div className="bg-slate-900/80 border border-purple-500/20 rounded-2xl p-6 md:p-8 backdrop-blur-xl shadow-2xl relative">
-          
+
           {errorMessage && (
             <div className="mb-6 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />

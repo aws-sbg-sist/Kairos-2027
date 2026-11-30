@@ -141,13 +141,13 @@ export async function POST(req: NextRequest) {
     }
 
     const body = parsed.data;
-    const { 
-      teamName, 
-      trackId, 
-      abstractTitle, 
-      abstractText, 
-      cloudArchitectureBlueprint, 
-      lead 
+    const {
+      teamName,
+      trackId,
+      abstractTitle,
+      abstractText,
+      cloudArchitectureBlueprint,
+      lead
     } = body;
 
     // Derive leader email from verified student session (unless superadmin/organizer is creating on behalf)
@@ -170,9 +170,9 @@ export async function POST(req: NextRequest) {
     const github = lead?.githubUrl || body.githubUrl || '';
 
     if (!teamName || !trackId || !title || !text || !leadName || !leadEmail) {
-      return NextResponse.json({ 
-        success: false, 
-        error: 'Missing required fields: teamName, trackId, problemTitle, problemAbstract, leaderName, leaderEmail are mandatory.' 
+      return NextResponse.json({
+        success: false,
+        error: 'Missing required fields: teamName, trackId, problemTitle, problemAbstract, leaderName, leaderEmail are mandatory.'
       }, { status: 400 });
     }
 
@@ -330,9 +330,9 @@ export async function PUT(req: NextRequest) {
       : (member?.email || '');
 
     if (!teamCode || (!member?.fullName && !member?.name && !studentSession?.fullName) || !derivedEmail) {
-      return NextResponse.json({ 
-        success: false, 
-        error: 'Missing required fields: teamCode and member profile are mandatory.' 
+      return NextResponse.json({
+        success: false,
+        error: 'Missing required fields: teamCode and member profile are mandatory.'
       }, { status: 400 });
     }
 
@@ -378,7 +378,7 @@ export async function PUT(req: NextRequest) {
       }, { status: 409 });
     }
 
-    const roleMapping: 'Frontend' | 'Backend' | 'AI / Cloud' | 'UI/UX' = 
+    const roleMapping: 'Frontend' | 'Backend' | 'AI / Cloud' | 'UI/UX' =
       member.role === 'Frontend' || member.role === 'Backend' || member.role === 'AI / Cloud' || member.role === 'UI/UX'
         ? member.role
         : 'Backend';

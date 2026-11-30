@@ -486,10 +486,10 @@ function CreateTeamContent() {
 
               <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
-                  href="/dashboard"
+                  href="/"
                   className="px-6 py-3 rounded-xl font-bold text-xs bg-gradient-to-r from-purple-700 to-purple-900 text-white hover:brightness-110 transition-colors shadow-md"
                 >
-                  Enter Hacker Dashboard
+                  Return to Homepage
                 </Link>
                 <Link
                   href={`/team/join?code=${createdTeam.teamCode}`}

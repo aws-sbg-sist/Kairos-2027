@@ -123,11 +123,11 @@ export default function ParticipantPassPage() {
       {/* Navigation & Controls */}
       <div className="w-full max-w-md flex items-center justify-between mb-6 z-10">
         <Link
-          href="/dashboard"
+          href="/"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 border border-purple-500/20 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Dashboard</span>
+          <span>Back to Homepage</span>
         </Link>
 
         <button

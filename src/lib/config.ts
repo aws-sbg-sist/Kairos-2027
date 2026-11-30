@@ -629,8 +629,8 @@ export const PRE_HACK_CLINICS = [
     title: 'Amazon Bedrock, Lambda & Hybrid RAG Lab',
     host: 'AWS SBGL Cloud Leads & Mentors',
     summary: 'Turnkey foundation model starter kits, AWS Cloud Quest tournaments, and serverless prototyping patterns before Round 1 coding begins.',
-    ctaLabel: 'Explore Learning Hub',
-    ctaHref: '/resources',
+    ctaLabel: 'Explore 5 Technical Tracks',
+    ctaHref: '/tracks',
     isDownload: false
   },
   {

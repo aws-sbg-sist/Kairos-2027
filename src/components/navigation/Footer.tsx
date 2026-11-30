@@ -122,10 +122,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li><Link href="/tracks" className="hover:text-white transition-colors link-underline-sweep inline-block">5 Enterprise Tracks</Link></li>
               <li><Link href="/schedule" className="hover:text-white transition-colors link-underline-sweep inline-block">48-Hour Agenda</Link></li>
-              <li><Link href="/radar" className="hover:text-white transition-colors link-underline-sweep inline-block">Builder Radar</Link></li>
               <li><Link href="/online-qualifier" className="hover:text-white transition-colors link-underline-sweep inline-block">Round 1 Online Qualifier</Link></li>
-              <li><Link href="/on-campus" className="hover:text-white transition-colors link-underline-sweep inline-block">Round 2 On-Campus Guide</Link></li>
-              <li><Link href="/leaderboard" className="hover:text-white transition-colors link-underline-sweep inline-block">Live Leaderboard &amp; Z-Score</Link></li>
               <li><Link href="/stage" className="hover:text-white transition-colors link-underline-sweep inline-block">Auditorium Stage Screen</Link></li>
             </ul>
           </div>
@@ -136,7 +133,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               Resources &amp; Partnerships
             </h4>
             <ul className="space-y-2.5 text-sm text-slate-300">
-              <li><Link href="/resources" className="hover:text-white transition-colors text-sky-400 link-underline-sweep inline-block">AWS SBG Learning Library</Link></li>
               <li><Link href="/sponsors" className="hover:text-white transition-colors link-underline-sweep inline-block">Sponsorship Prospectus</Link></li>
               <li><Link href="/rules" className="hover:text-white transition-colors link-underline-sweep inline-block">100% Student IP &amp; Rules</Link></li>
               <li>

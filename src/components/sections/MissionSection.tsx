@@ -184,10 +184,10 @@ export const MissionSection: React.FC = () => {
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-1 text-xs font-mono">
               <Link
-                href="/on-campus"
+                href="/schedule"
                 className="min-h-[44px] px-1 text-slate-200 hover:text-white inline-flex items-center gap-1.5 font-semibold group link-underline-sweep"
               >
-                <span>Venue Map, Bus Fleet &amp; OD Checklist</span>
+                <span>48-Hour Event Schedule</span>
                 <ArrowRight className="w-3.5 h-3.5 text-purple-400 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link

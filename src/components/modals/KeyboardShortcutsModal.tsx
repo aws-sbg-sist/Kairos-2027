@@ -71,9 +71,6 @@ export const KeyboardShortcutsModal: React.FC = () => {
         } else if (e.key.toLowerCase() === 'k') {
           e.preventDefault();
           router.push('/tracks');
-        } else if (e.key.toLowerCase() === 'l') {
-          e.preventDefault();
-          router.push('/leaderboard');
         }
       }
     };
@@ -91,7 +88,6 @@ export const KeyboardShortcutsModal: React.FC = () => {
     { key: 'R', label: 'Quick Jump: Registration', icon: ArrowRight },
     { key: 'K', label: 'Quick Jump: 5 Technical Tracks', icon: Layers },
     { key: 'S', label: 'Quick Jump: 48-Hour Event Schedule', icon: Calendar },
-    { key: 'L', label: 'Quick Jump: Live Leaderboard & Z-Score', icon: Trophy },
     { key: 'Esc', label: 'Dismiss Active Dialog / Modal', icon: X },
   ];
 

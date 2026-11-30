@@ -38,8 +38,8 @@ const OFFICIAL_ANNOUNCEMENTS: Announcement[] = [
     category: 'INFRASTRUCTURE',
     urgency: 'INFO',
     date: '2027-01-12T10:00:00+05:30',
-    summary: 'Cloud architecture blueprints and starter kits are available in the builder dashboard for Amazon Bedrock and serverless deployment.',
-    actionUrl: '/dashboard',
+    summary: 'Cloud architecture blueprints and starter kits are available in the 5 technical tracks for Amazon Bedrock and serverless deployment.',
+    actionUrl: '/tracks',
     actionLabel: 'Inspect Blueprints'
   },
   {
@@ -49,8 +49,8 @@ const OFFICIAL_ANNOUNCEMENTS: Announcement[] = [
     urgency: 'HIGH',
     date: '2027-01-22T08:00:00+05:30',
     summary: 'Campus entry starts at 08:00 AM IST. Mandatory items: Digital Participant Pass with QR code, Physical College ID, and laptop.',
-    actionUrl: '/on-campus',
-    actionLabel: 'Venue Map & Bus Fleet'
+    actionUrl: '/schedule',
+    actionLabel: 'Event Schedule'
   }
 ];
 

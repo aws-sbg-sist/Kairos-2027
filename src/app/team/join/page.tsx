@@ -450,16 +450,16 @@ function JoinTeamContent() {
 
               <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
-                  href="/dashboard"
-                  className="px-6 py-3 rounded-xl font-bold text-xs bg-gradient-to-r from-purple-700 to-purple-900 text-slate-950 hover:bg-purple-600 transition-colors shadow-md"
+                  href="/"
+                  className="px-6 py-3 rounded-xl font-bold text-xs bg-gradient-to-r from-purple-700 to-purple-900 text-white hover:bg-purple-600 transition-colors shadow-md"
                 >
-                  Go to Hacker Dashboard
+                  Return to Homepage
                 </Link>
                 <Link
-                  href="/resources"
+                  href="/tracks"
                   className="px-6 py-3 rounded-xl font-semibold text-xs bg-white/5 hover:bg-white/10 text-white border border-white/10 transition-colors"
                 >
-                  Explore AWS Learning Library
+                  Explore 5 Technical Tracks
                 </Link>
               </div>
             </div>

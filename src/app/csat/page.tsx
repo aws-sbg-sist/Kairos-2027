@@ -2,14 +2,14 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { 
-  Heart, 
-  Star, 
-  CheckCircle2, 
-  Send, 
-  Download, 
-  Award, 
-  Cloud, 
+import {
+  Heart,
+  Star,
+  CheckCircle2,
+  Send,
+  Download,
+  Award,
+  Cloud,
   MessageSquare,
   TrendingUp,
   FileSpreadsheet
@@ -196,10 +196,10 @@ export default function CSATPage() {
                   Return to Homepage
                 </Link>
                 <Link
-                  href="/resources"
+                  href="/tracks"
                   className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-700 to-purple-900 text-white text-xs font-bold hover:from-purple-600 hover:to-purple-800 transition"
                 >
-                  Explore AWS Cloud Quests
+                  Explore 5 Technical Tracks
                 </Link>
               </div>
             </div>
@@ -222,11 +222,10 @@ export default function CSATPage() {
                       key={star}
                       type="button"
                       onClick={() => setSatisfaction(star)}
-                      className={`p-3 rounded-2xl border transition flex items-center gap-1.5 ${
-                        satisfaction >= star
+                      className={`p-3 rounded-2xl border transition flex items-center gap-1.5 ${satisfaction >= star
                           ? 'bg-purple-950/80 border-purple-500 text-purple-400'
                           : 'bg-slate-950 border-slate-800 text-slate-600 hover:border-slate-700'
-                      }`}
+                        }`}
                     >
                       <Star className={`w-6 h-6 ${satisfaction >= star ? 'fill-purple-400 text-purple-400' : ''}`} />
                       <span className="text-xs font-mono font-bold">{star}</span>
@@ -253,13 +252,12 @@ export default function CSATPage() {
                       key={num}
                       type="button"
                       onClick={() => setNpsScore(num)}
-                      className={`py-3 rounded-xl font-mono text-xs font-bold border transition ${
-                        npsScore === num
+                      className={`py-3 rounded-xl font-mono text-xs font-bold border transition ${npsScore === num
                           ? num >= 9 ? 'bg-emerald-500 border-emerald-400 text-slate-950 scale-105' :
                             num >= 7 ? 'bg-purple-600 border-purple-400 text-white scale-105' :
-                            'bg-rose-500 border-rose-400 text-white scale-105'
+                              'bg-rose-500 border-rose-400 text-white scale-105'
                           : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
-                      }`}
+                        }`}
                     >
                       {num}
                     </button>
@@ -285,11 +283,10 @@ export default function CSATPage() {
                         key={service}
                         type="button"
                         onClick={() => toggleService(service)}
-                        className={`p-3 rounded-xl border text-left text-xs font-mono flex items-center justify-between transition ${
-                          isChecked
+                        className={`p-3 rounded-xl border text-left text-xs font-mono flex items-center justify-between transition ${isChecked
                             ? 'bg-sky-600/20 border-sky-500 text-blue-200'
                             : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
-                        }`}
+                          }`}
                       >
                         <span>{service}</span>
                         {isChecked && <CheckCircle2 className="w-4 h-4 text-sky-400" />}
@@ -314,11 +311,10 @@ export default function CSATPage() {
                       key={opt.val}
                       type="button"
                       onClick={() => setCertificationIntent(opt.val as any)}
-                      className={`p-3 rounded-xl border text-xs font-mono font-semibold transition ${
-                        certificationIntent === opt.val
+                      className={`p-3 rounded-xl border text-xs font-mono font-semibold transition ${certificationIntent === opt.val
                           ? 'bg-purple-950/80 border-purple-500 text-purple-400'
                           : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
-                      }`}
+                        }`}
                     >
                       {opt.label}
                     </button>

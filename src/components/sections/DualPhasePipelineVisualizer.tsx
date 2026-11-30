@@ -69,11 +69,10 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                     setActiveStep(idx);
                   }}
                   aria-label={`Select ${stage.step}`}
-                  className={`w-3 h-3 rounded-full border-2 transition-all duration-300 ${
-                    activeStep === idx
+                  className={`w-3 h-3 rounded-full border-2 transition-all duration-300 ${activeStep === idx
                       ? 'bg-cyber-magenta border-white scale-125 shadow-[0_0_12px_#ee05f2]'
                       : 'bg-[#09090d] border-purple-500/50 hover:border-purple-300'
-                  }`}
+                    }`}
                 />
               </div>
             ))}
@@ -101,11 +100,10 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                     haptics?.light();
                     setActiveStep(idx);
                   }}
-                  className={`p-6 border cursor-pointer flex flex-col justify-between h-full group select-none transition-colors duration-300 ${
-                    isSelected
+                  className={`p-6 border cursor-pointer flex flex-col justify-between h-full group select-none transition-colors duration-300 ${isSelected
                       ? 'bg-[#141221] border-purple-500/55 shadow-2xl shadow-purple-950/50'
                       : 'bg-[#0d0d13] border-white/10 hover:bg-[#101017]'
-                  }`}
+                    }`}
                 >
                   {isSelected && (
                     <motion.div
@@ -119,11 +117,10 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <div
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-all duration-300 ${
-                            isSelected
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-all duration-300 ${isSelected
                               ? 'bg-gradient-to-br from-white to-purple-100 text-slate-950 border-white shadow-md shadow-purple-500/30'
                               : 'bg-white/[0.04] text-slate-300 border-white/10 group-hover:text-white group-hover:border-purple-500/40'
-                          }`}
+                            }`}
                         >
                           <Icon className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
                         </div>
@@ -182,15 +179,15 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                     )}
                     {idx === 2 && (
                       <Link
-                        href="/on-campus"
-                        data-cursor-label="GUIDE"
+                        href="/schedule"
+                        data-cursor-label="SCHEDULE"
                         onClick={(e) => {
                           e.stopPropagation();
                           sound?.playClick();
                         }}
                         className="min-h-[44px] px-2 shrink-0 whitespace-nowrap text-slate-200 font-semibold hover:text-white inline-flex items-center gap-1 group/btn link-underline-sweep"
                       >
-                        <span>Venue Guide</span>
+                        <span>Schedule &amp; Agenda</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
                       </Link>
                     )}

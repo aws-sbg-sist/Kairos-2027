@@ -332,12 +332,6 @@ export default function JudgingPortalPage() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <Link
-                    href="/leaderboard"
-                    className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-white transition-colors"
-                  >
-                    Live Leaderboard ↗
-                  </Link>
                   <button
                     onClick={handleLockTerminal}
                     className="px-3.5 py-2 rounded-xl text-xs font-mono font-bold text-rose-300 bg-rose-950/40 border border-rose-500/30 hover:bg-rose-900/50 transition-colors"
@@ -379,12 +373,6 @@ export default function JudgingPortalPage() {
                     >
                       Evaluate Next Team →
                     </button>
-                    <Link
-                      href="/leaderboard"
-                      className="px-6 py-3 rounded-xl font-semibold text-xs bg-white/10 hover:bg-white/15 text-white transition-colors"
-                    >
-                      View Live Standings
-                    </Link>
                   </div>
                 </div>
               ) : (

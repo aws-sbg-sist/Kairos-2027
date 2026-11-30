@@ -232,10 +232,10 @@ export default function OnlineQualifierPage() {
                   </p>
                   <div className="pt-2">
                     <Link
-                      href="/dashboard"
+                      href="/"
                       className="px-4 py-2 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 transition-colors inline-block"
                     >
-                      Back to Dashboard
+                      Back to Homepage
                     </Link>
                   </div>
                 </div>

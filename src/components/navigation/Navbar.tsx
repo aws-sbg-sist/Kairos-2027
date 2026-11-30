@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from 'framer-motion';
-import { Menu, X, ArrowUpRight, ChevronDown, Lock } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Lock } from 'lucide-react';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
 
@@ -22,7 +22,6 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
@@ -54,22 +53,13 @@ export const Navbar: React.FC<NavbarProps> = () => {
     };
   }, [mobileMenuOpen]);
 
-  const primaryNavLinks: NavLinkItem[] = [
+  const navLinks: NavLinkItem[] = [
     { label: 'Tracks', href: '/tracks' },
     { label: 'Schedule', href: '/schedule' },
     { label: 'Qualifier', href: '/online-qualifier' },
     { label: 'Sponsors', href: '/sponsors' },
     { label: 'Rules', href: '/rules' },
   ];
-
-  const secondaryNavLinks: NavLinkItem[] = [
-    { label: 'Builder Radar', href: '/radar' },
-    { label: 'On-Campus R2', href: '/on-campus' },
-    { label: 'Resources', href: '/resources' },
-    { label: 'Leaderboard', href: '/leaderboard' },
-  ];
-
-  const allNavLinks: NavLinkItem[] = [...primaryNavLinks, ...secondaryNavLinks];
 
   return (
     <header
@@ -120,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
             onMouseLeave={() => setHoveredHref(null)}
             className="hidden lg:flex items-center gap-1 xl:gap-1.5 text-sm font-medium text-slate-200 p-1 rounded-xl bg-white/[0.02] border border-white/[0.06]"
           >
-            {primaryNavLinks.map((link) => {
+            {navLinks.map((link) => {
               const isActive = pathname === link.href || pathname?.startsWith(`${link.href}/`);
               const isHovered = hoveredHref === link.href;
               return (
@@ -156,74 +146,10 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 </Link>
               );
             })}
-
-            {/* Streamlined "More" Dropdown */}
-            <div className="relative" onMouseLeave={() => setMoreMenuOpen(false)}>
-              <button
-                onClick={() => {
-                  sound?.playHover();
-                  setMoreMenuOpen(true);
-                }}
-                onMouseEnter={() => {
-                  setHoveredHref('more');
-                  setMoreMenuOpen(true);
-                }}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/[0.06] text-slate-300 transition-colors"
-                aria-expanded={moreMenuOpen}
-              >
-                <span>More</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${moreMenuOpen ? 'rotate-180 text-purple-400' : ''}`} />
-              </button>
-
-              <AnimatePresence>
-                {moreMenuOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -6, scale: 0.97 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -6, scale: 0.97 }}
-                    transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-                    className="absolute top-full right-0 w-52 pt-2 z-50 origin-top-right"
-                  >
-                    <div className="py-2 rounded-2xl bg-slate-950/95 border border-purple-500/25 shadow-2xl shadow-black/90 backdrop-blur-xl overflow-hidden">
-                      {secondaryNavLinks.map((subLink) => {
-                        const subActive = pathname === subLink.href;
-                        return (
-                          <Link
-                            key={subLink.label}
-                            href={subLink.href}
-                            onClick={() => {
-                              sound?.playClick();
-                              haptics?.light();
-                              setMoreMenuOpen(false);
-                            }}
-                            className={`flex items-center justify-between px-4 py-2.5 text-sm font-medium transition-colors group/sub ${subActive
-                                ? 'text-white bg-purple-950/60 border-l-2 border-purple-400'
-                                : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'
-                              }`}
-                          >
-                            <span>{subLink.label}</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-slate-500 group-hover/sub:text-purple-400 group-hover/sub:translate-x-0.5 group-hover/sub:-translate-y-0.5 transition-transform" />
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
           </nav>
 
           {/* Desktop Primary Action Buttons */}
           <div className="hidden lg:flex items-center gap-2.5 flex-shrink-0">
-            <Link
-              href="/dashboard"
-              data-cursor-label="PORTAL"
-              onClick={() => sound?.playClick()}
-              className="text-xs font-semibold text-slate-200 hover:text-white px-3.5 py-2 rounded-lg border border-white/15 hover:border-purple-500/45 hover:bg-white/5 transition-colors shine-hover"
-            >
-              Dashboard
-            </Link>
-
             <Link
               href="/register"
               data-cursor-label="LOCKED"
@@ -288,7 +214,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 className="lg:hidden mt-3 p-4 rounded-2xl glass-panel border border-purple-500/35 space-y-3 bg-aws-squidInk/98 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain shadow-2xl shadow-black"
               >
                 <div className="grid grid-cols-2 gap-2 pb-3 border-b border-white/10">
-                  {allNavLinks.map((link, idx) => {
+                  {navLinks.map((link, idx) => {
                     const isActive = pathname === link.href || pathname?.startsWith(`${link.href}/`);
                     return (
                       <motion.div
@@ -317,18 +243,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                   })}
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs pt-1">
-                  <Link
-                    href="/dashboard"
-                    onClick={() => {
-                      sound?.playClick();
-                      haptics?.light();
-                      setMobileMenuOpen(false);
-                    }}
-                    className="min-h-[46px] flex items-center justify-center py-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-200 font-semibold hover:text-white hover:border-purple-500/35 active:scale-[0.96] transition"
-                  >
-                    Dashboard
-                  </Link>
+                <div className="pt-1">
                   <Link
                     href="/register"
                     onClick={() => {
@@ -336,7 +251,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                       haptics?.medium();
                       setMobileMenuOpen(false);
                     }}
-                    className="min-h-[46px] flex items-center justify-center gap-1.5 py-2.5 rounded-xl font-bold btn-primary-themed text-white active:scale-[0.96] transition shadow-md shadow-purple-900/35 shine-hover"
+                    className="w-full min-h-[46px] flex items-center justify-center gap-1.5 py-2.5 rounded-xl font-bold btn-primary-themed text-white active:scale-[0.96] transition shadow-md shadow-purple-900/35 shine-hover text-xs sm:text-sm"
                   >
                     <Lock className="w-3.5 h-3.5 text-purple-200" />
                     <span>Register Squad</span>
