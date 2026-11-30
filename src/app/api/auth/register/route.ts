@@ -4,6 +4,7 @@ import { checkRateLimit, createRateLimitResponse } from '@/lib/ratelimit';
 import { sendTransactionalEmail, buildEmailVerificationEmail } from '@/lib/email';
 import { createStudentToken, STUDENT_COOKIE_NAME } from '@/lib/student_auth';
 import { safeParseJson } from '@/lib/http';
+import { syncRegistrationToGoogleSheets } from '@/lib/google_sheets';
 
 export async function POST(req: NextRequest) {
   // Rate limit: 5 registration requests per minute per IP
@@ -80,6 +81,23 @@ export async function POST(req: NextRequest) {
       })).catch(emailErr => console.warn('[Register Email Warning]:', emailErr));
     } catch (emailErr) {
       console.warn('[Register Email Warning]:', emailErr);
+    }
+
+    // Non-blocking sync to organizer's personal Google Drive / Google Sheets Webhook
+    try {
+      syncRegistrationToGoogleSheets({
+        registrationId: account.id,
+        fullName: fullName.trim(),
+        email: email.trim().toLowerCase(),
+        phone: phone ? String(phone).trim() : '',
+        institution: institution || 'Sathyabama Institute of Science and Technology',
+        department: department || '',
+        yearOfStudy: yearOfStudy || '',
+        tShirtSize: tshirtSize || '',
+        status: 'account_created'
+      }).catch(sheetErr => console.warn('[Google Sheets Sync Warning]:', sheetErr));
+    } catch (e) {
+      console.warn('[Google Sheets Sync Warning]:', e);
     }
 
     const exposeDevTokens =

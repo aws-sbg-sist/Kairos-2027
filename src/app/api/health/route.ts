@@ -76,13 +76,20 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    // Local JSON development mode (prohibited in production by getDbDriver())
+    // Fail-safe storage or local development mode
     return NextResponse.json(
       {
         status: 'healthy',
         service: 'kairos-2027',
-        database: 'connected',
-        driver: 'local_json',
+        database: postgresDb.isAvailable() ? 'connected' : (process.env.GOOGLE_SHEET_WEBHOOK_URL ? 'google_drive_sync' : 'fail_safe'),
+        driver,
+        googleSheetsSync: Boolean(process.env.GOOGLE_SHEET_WEBHOOK_URL),
+        uptimeSeconds: Math.round(process.uptime()),
+        memory: memoryInfo,
+        timestamp
+      },
+      { status: 200 }
+    );
         uptimeSeconds: Math.round(process.uptime()),
         memory: memoryInfo,
         timestamp

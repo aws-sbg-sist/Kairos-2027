@@ -38,4 +38,6 @@ services:
         sync: false
       - key: SUPABASE_SERVICE_ROLE_KEY
         sync: false
+      - key: GOOGLE_SHEET_WEBHOOK_URL
+        sync: false
 

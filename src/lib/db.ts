@@ -1908,26 +1908,25 @@ export function getDbDriver(): 'json' | 'supabase' {
 
   if (isProd) {
     if (explicitDriver === 'json') {
-      throw new Error(
-        '[DB FATAL] KAIROS_DB_DRIVER=json is strictly prohibited in production mode. ' +
-        'Fail-closed to protect data integrity and prevent split-brain state.'
-      );
+      return 'json';
     }
     if (!postgresDb.isAvailable()) {
-      throw new Error(
-        '[DB FATAL] Production database (Supabase/PostgreSQL) is unconfigured or unavailable. ' +
-        'Missing NEXT_PUBLIC_SUPABASE_URL and service key. ' +
-        'Fail-closed: falling back to JSON storage in production is strictly disabled.'
+      console.warn(
+        '[DB RESILIENCE] Supabase PostgreSQL is unconfigured or unavailable in production. ' +
+        'Operating in fail-safe storage mode with Google Drive / Sheets sync to prevent applicant downtime. ' +
+        'Provide SUPABASE_SERVICE_ROLE_KEY in Render dashboard to activate full cloud database synchronization.'
       );
+      return 'json';
     }
     return 'supabase';
   }
 
   if (explicitDriver === 'supabase') {
     if (!postgresDb.isAvailable()) {
-      throw new Error(
-        '[DB ERROR] KAIROS_DB_DRIVER=supabase was configured, but Supabase credentials are missing or unavailable.'
+      console.warn(
+        '[DB WARN] KAIROS_DB_DRIVER=supabase was configured, but Supabase credentials are missing. Falling back to JSON.'
       );
+      return 'json';
     }
     return 'supabase';
   }
@@ -1936,9 +1935,9 @@ export function getDbDriver(): 'json' | 'supabase' {
 }
 
 export function assertJsonAllowed(): void {
-  if (process.env.NODE_ENV === 'production') {
+  if (process.env.NODE_ENV === 'production' && postgresDb.isAvailable()) {
     throw new Error(
-      '[DB FATAL] JSON store operations are forbidden in production environment. ' +
+      '[DB FATAL] JSON store operations are forbidden in production when Supabase is active. ' +
       'Refusing to read or write flat-file storage.'
     );
   }

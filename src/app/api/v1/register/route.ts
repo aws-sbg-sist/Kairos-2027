@@ -3,6 +3,7 @@ import { db } from '@/lib/db';
 import { checkRateLimit, createRateLimitResponse } from '@/lib/ratelimit';
 import { sendTransactionalEmail, buildRegistrationConfirmationEmail } from '@/lib/email';
 import { isValidHttpUrl, safeParseJson } from '@/lib/http';
+import { syncRegistrationToGoogleSheets } from '@/lib/google_sheets';
 
 export async function POST(req: NextRequest) {
   // Rate limit: 10 registrations per minute per IP
@@ -161,6 +162,33 @@ export async function POST(req: NextRequest) {
       })).catch(err => console.warn('[Register Notification Warning]:', err));
     } catch (e) {
       console.warn('[Register Notification Warning]:', e);
+    }
+
+    // Non-blocking sync to organizer's personal Google Drive / Google Sheets Webhook
+    try {
+      syncRegistrationToGoogleSheets({
+        registrationId: result.entry?.id,
+        fullName: fullName.trim(),
+        email: normEmail,
+        phone: phone ? String(phone).trim() : '',
+        institution: instName,
+        collegeRegNo: collegeRegNo ? String(collegeRegNo).trim() : undefined,
+        department: (typeof department === 'string' && department.trim()) || 'Computer Science & Engineering',
+        yearOfStudy: (typeof yearOfStudy === 'string' && yearOfStudy.trim()) || '3rd Year',
+        city: (typeof body.city === 'string' && body.city.trim()) || '',
+        state: (typeof body.state === 'string' && body.state.trim()) || '',
+        preferredTrack: (typeof preferredTrack === 'string' && preferredTrack.trim()) || 'Agentic AI & Generative Intelligence',
+        tShirtSize: (typeof tShirtSize === 'string' && tShirtSize.trim()) || 'L',
+        githubUrl: resolvedGithubUrl,
+        meetupProfileUrl: meetupProfileUrl ? String(meetupProfileUrl).trim() : '',
+        meetupVerified: Boolean(meetupVerified ?? Boolean(meetupProfileUrl)),
+        awsBuilderCenterUrl: awsBuilderCenterUrl ? String(awsBuilderCenterUrl).trim() : '',
+        teamCode: teamCode ? String(teamCode).trim().toUpperCase() : undefined,
+        teamStatus: (typeof teamStatus === 'string' && teamStatus.trim()) || 'looking_for_team',
+        status: 'pending'
+      }).catch(sheetErr => console.warn('[Google Sheets Sync Warning]:', sheetErr));
+    } catch (e) {
+      console.warn('[Google Sheets Sync Warning]:', e);
     }
 
     return NextResponse.json({

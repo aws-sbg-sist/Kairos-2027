@@ -1,7 +1,7 @@
 /*
 ================================================================================
    KAIROS 2027 — CONSOLIDATED STAGING POSTGRESQL MIGRATION BUNDLE
-   Generated on: 2026-11-27T08:54:38.454Z
+   Generated on: 2026-11-29T18:55:32.263Z
    Target: Supabase PostgreSQL (Staging / Production)
    Execution Mode: Single Atomic Transaction (BEGIN ... COMMIT)
 ================================================================================

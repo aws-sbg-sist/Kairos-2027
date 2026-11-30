@@ -302,6 +302,7 @@ export default function RegisterPage() {
                       <input
                         type="text"
                         required
+                        autoComplete="name"
                         value={formData.fullName}
                         onChange={e => setFormData({ ...formData, fullName: e.target.value })}
                         placeholder="e.g. Aarav Sharma"
@@ -314,6 +315,7 @@ export default function RegisterPage() {
                       <input
                         type="email"
                         required
+                        autoComplete="email"
                         disabled={Boolean(sessionEmail)}
                         value={formData.email}
                         onChange={e => setFormData({ ...formData, email: e.target.value })}
@@ -333,6 +335,7 @@ export default function RegisterPage() {
                             type="password"
                             required
                             minLength={8}
+                            autoComplete="new-password"
                             value={formData.password}
                             onChange={e => setFormData({ ...formData, password: e.target.value })}
                             placeholder="Minimum 8 characters"
@@ -349,6 +352,7 @@ export default function RegisterPage() {
                             type="password"
                             required
                             minLength={8}
+                            autoComplete="new-password"
                             value={formData.confirmPassword}
                             onChange={e => setFormData({ ...formData, confirmPassword: e.target.value })}
                             placeholder="Re-enter password"
@@ -363,6 +367,7 @@ export default function RegisterPage() {
                       <input
                         type="tel"
                         required
+                        autoComplete="tel"
                         value={formData.phone}
                         onChange={e => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+91 98765 43210"
@@ -375,6 +380,7 @@ export default function RegisterPage() {
                       <input
                         type="text"
                         required
+                        autoComplete="off"
                         value={formData.collegeRegNo}
                         onChange={e => setFormData({ ...formData, collegeRegNo: e.target.value })}
                         placeholder="e.g. 44110855"
@@ -387,6 +393,7 @@ export default function RegisterPage() {
                       <input
                         type="text"
                         required
+                        autoComplete="organization"
                         value={formData.institution}
                         onChange={e => setFormData({ ...formData, institution: e.target.value })}
                         placeholder="e.g. Sathyabama Institute of Science and Technology"
@@ -426,6 +433,7 @@ export default function RegisterPage() {
                       <input
                         type="text"
                         required
+                        autoComplete="address-level2"
                         value={formData.city}
                         onChange={e => setFormData({ ...formData, city: e.target.value })}
                         placeholder="e.g. Chennai"
@@ -438,6 +446,7 @@ export default function RegisterPage() {
                       <input
                         type="text"
                         required
+                        autoComplete="address-level1"
                         value={formData.state}
                         onChange={e => setFormData({ ...formData, state: e.target.value })}
                         placeholder="e.g. Tamil Nadu"
