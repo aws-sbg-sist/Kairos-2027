@@ -659,11 +659,6 @@ export const ECOSYSTEM_LOCKUPS = [
     name: 'School of Computing (CSE)',
     sub: 'NBA · NIRF · ABET Accredited Faculty',
     type: 'Academic Convenor'
-  },
-  {
-    name: "Institution's Innovation Council",
-    sub: 'Ministry of Education IIC · Sathyabama',
-    type: 'Innovation Cell'
   }
 ];
 
