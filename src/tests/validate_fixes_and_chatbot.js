@@ -36,7 +36,7 @@ assert(Array.isArray(KAIROS_KNOWLEDGE_BASE) && KAIROS_KNOWLEDGE_BASE.length >= 8
 const prizeChunks = retrieveKairosKnowledge('What is the total cash prize pool?');
 assert(prizeChunks.length > 0, 'Should retrieve knowledge chunks for prize query');
 const prizeAnswer = synthesizeLocalAnswer('What is the total cash prize pool?', prizeChunks);
-assert(prizeAnswer.includes('₹1,75,000'), 'Prize answer must contain total prize pool amount');
+assert(prizeAnswer.toLowerCase().includes('no monetary cash prize') || prizeAnswer.includes('Awards & Accolades'), 'Prize answer must clarify no monetary cash prize pool policy');
 console.log('✓ TEST 2 PASSED: RAG retrieval & answer synthesis for Prizes verified.');
 
 // Test Tracks Query
@@ -48,8 +48,8 @@ console.log('✓ TEST 3 PASSED: RAG retrieval & answer synthesis for Tracks veri
 // Test Referral Query
 const referralChunks = retrieveKairosKnowledge('How can I earn referral money from sponsors?');
 const referralAnswer = synthesizeLocalAnswer('How can I earn referral money from sponsors?', referralChunks);
-assert(referralAnswer.includes('10%') && referralAnswer.includes('Rainmaker'), 'Referral answer must detail Rainmaker 10-15% commission');
-console.log('✓ TEST 4 PASSED: RAG retrieval & answer synthesis for Rainmaker program verified.');
+assert(referralAnswer.toLowerCase().includes('does not offer referral') || referralAnswer.toLowerCase().includes('no referral') || referralAnswer.toLowerCase().includes('partnerships'), 'Referral answer must state policy on sponsor commissions');
+console.log('✓ TEST 4 PASSED: RAG retrieval & answer synthesis for sponsorship policy verified.');
 
 // 3. Test Team Data Sanitization (Invite code must not leak to unauthenticated users)
 const mockRawTeams = [

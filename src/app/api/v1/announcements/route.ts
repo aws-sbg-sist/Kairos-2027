@@ -34,13 +34,13 @@ const OFFICIAL_ANNOUNCEMENTS: Announcement[] = [
   },
   {
     id: 'ann-03',
-    title: 'AWS Cloud Promotional Credits Dispatched for Shortlisted Squads',
+    title: 'AWS Cloud Architecture Guidelines Released for Shortlisted Squads',
     category: 'INFRASTRUCTURE',
     urgency: 'INFO',
     date: '2027-01-12T10:00:00+05:30',
-    summary: 'Complimentary AWS promotional vouchers will be delivered directly to the builder dashboard for Amazon Bedrock and serverless deployment.',
+    summary: 'Cloud architecture blueprints and starter kits are available in the builder dashboard for Amazon Bedrock and serverless deployment.',
     actionUrl: '/dashboard',
-    actionLabel: 'Inspect Sandbox'
+    actionLabel: 'Inspect Blueprints'
   },
   {
     id: 'ann-04',

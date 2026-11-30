@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Register Team | KAIROS 2027 AWS Cloud Hackathon',
-  description: 'Register your 3 to 6 member engineering squad free for Round 0 & Round 1 of KAIROS 2027. ₹1,75,000 cash prizes and $50,000+ AWS credits.',
+  description: 'Register your 3 to 6 member engineering squad free for Round 0 & Round 1 of KAIROS 2027. Compete for national trophies, citations of merit, and industry mentorship.',
   alternates: { canonical: '/register' },
   openGraph: {
     title: 'Register Team | KAIROS 2027 AWS Cloud Hackathon',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Register Team | KAIROS 2027 AWS Cloud Hackathon',
-    description: 'Free registration for Indian engineering students. ₹1,75,000 cash pool + $50,000 AWS credits.',
+    description: 'Free registration for Indian engineering students. National trophies, citations of merit, and industry mentorship.',
     images: ['/assets/og-image.png'],
   },
 };

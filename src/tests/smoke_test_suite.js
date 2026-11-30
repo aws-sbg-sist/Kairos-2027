@@ -310,7 +310,7 @@ async function runSmokeTests() {
   // Test 3: Chatbot API POST (Simulating Chatbot prompt button click)
   try {
     const chatPayload = JSON.stringify({
-      message: 'What is the cash prize pool for KAIROS 2027?',
+      message: 'What awards and prizes are offered for KAIROS 2027?',
     });
 
     const res = await fetchUrl('/api/chatbot', {
@@ -321,8 +321,8 @@ async function runSmokeTests() {
     assert(res.statusCode === 200, 'API POST /api/chatbot returns HTTP 200');
     const data = JSON.parse(res.body);
     assert(
-      data.success === true && (data.reply.includes('1,75,000') || data.reply.includes('1.75')),
-      'API POST /api/chatbot returns accurate RAG response for prize pool'
+      data.success === true && (data.reply.toLowerCase().includes('troph') || data.reply.toLowerCase().includes('no monetary') || data.reply.toLowerCase().includes('accolades')),
+      'API POST /api/chatbot returns accurate RAG response for awards and trophies'
     );
   } catch (err) {
     assert(false, 'API POST /api/chatbot', err.message);

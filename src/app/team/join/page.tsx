@@ -5,13 +5,13 @@ import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
-import { 
-  Users, 
-  CheckCircle2, 
-  ArrowRight, 
-  ShieldCheck, 
-  AlertCircle, 
-  Search, 
+import {
+  Users,
+  CheckCircle2,
+  ArrowRight,
+  ShieldCheck,
+  AlertCircle,
+  Search,
   Shirt,
   Lock
 } from 'lucide-react';
@@ -64,7 +64,7 @@ function JoinTeamContent() {
           }));
         }
       })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setAuthLoading(false));
   }, []);
 
@@ -141,7 +141,7 @@ function JoinTeamContent() {
 
       <main className="flex-grow pt-32 pb-24">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           {/* Header */}
           <div className="text-center space-y-3 mb-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono text-purple-300 bg-aws-squidInk border border-purple-500/30">
@@ -186,7 +186,7 @@ function JoinTeamContent() {
             </div>
           ) : !joinedSuccess ? (
             <div className="p-4 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl bg-aws-card border border-slate-700/60 shadow-xl space-y-8">
-              
+
               {/* Step A: Team Code Lookup */}
               <div className="space-y-3">
                 <label className="text-xs font-mono  text-purple-300 font-bold block">
@@ -402,7 +402,7 @@ function JoinTeamContent() {
                   You are on Team {targetTeam?.teamName}!
                 </h2>
                 <p className="text-sm text-slate-300 max-w-md mx-auto">
-                  Your profile and Meetup RSVP have been recorded. You can now access the Hacker Dashboard to view checkpoint schedules and claim your AWS sandbox credits.
+                  Your profile and Meetup RSVP have been recorded. You can now access the Hacker Dashboard to view checkpoint schedules and submission milestones.
                 </p>
               </div>
 

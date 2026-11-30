@@ -12,22 +12,22 @@ import {
 import { WaitlistEntry, SponsorInquiry, FeatureFlags, AuditLog, ParticipantTeam, Judge } from '@/types';
 import { TECHNICAL_TRACKS } from '@/lib/config';
 
-type AdminTab = 
-  | 'analytics' 
-  | 'teams' 
-  | 'abstracts' 
-  | 'submissions' 
-  | 'judges' 
-  | 'checkin' 
-  | 'waitlist' 
-  | 'sponsors' 
-  | 'flags' 
+type AdminTab =
+  | 'analytics'
+  | 'teams'
+  | 'abstracts'
+  | 'submissions'
+  | 'judges'
+  | 'checkin'
+  | 'waitlist'
+  | 'sponsors'
+  | 'flags'
   | 'audit';
 
 export default function AdminDashboardPage() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTab>('analytics');
-  
+
   // Cadre Identity State (RBAC)
   const [currentOrganizer, setCurrentOrganizer] = useState<{
     name: string;
@@ -249,8 +249,8 @@ export default function AdminDashboardPage() {
 
     try {
       const isToken = checkinInput.includes('::') || checkinInput.length > 30;
-      const payload = isToken 
-        ? { token: checkinInput.trim() } 
+      const payload = isToken
+        ? { token: checkinInput.trim() }
         : { teamCode: checkinInput.trim() };
 
       const res = await fetch('/api/admin/checkin', {
@@ -430,7 +430,7 @@ export default function AdminDashboardPage() {
   // Team Filtering
   const filteredTeams = teams.filter(team => {
     const q = searchQuery.toLowerCase();
-    const matchesSearch = 
+    const matchesSearch =
       !q ||
       (team.teamCode && team.teamCode.toLowerCase().includes(q)) ||
       team.teamName.toLowerCase().includes(q) ||
@@ -459,7 +459,7 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
-      
+
       {/* Top Admin Header */}
       <header className="border-b border-purple-500/20 bg-slate-950/90 px-6 py-4 sticky top-0 z-30 backdrop-blur-md">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -506,7 +506,7 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
             )}
-            
+
             {/* Export Center Dropdown (Super Admin Only) */}
             {currentOrganizer?.isSuperadmin && (
               <div className="relative">
@@ -573,7 +573,7 @@ export default function AdminDashboardPage() {
 
       {/* Main Content Area */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow space-y-6">
-        
+
         {/* Status Toast */}
         {statusMessage && (
           <div className="p-3.5 rounded-xl bg-purple-950/90 border border-purple-500/40 text-purple-200 text-xs flex items-center justify-between shadow-lg">
@@ -657,13 +657,12 @@ export default function AdminDashboardPage() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as AdminTab)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 ${
-                  isActive
+                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 ${isActive
                     ? 'bg-purple-900/60 text-white border border-purple-500/40 shadow-sm'
                     : isPermitted
-                    ? 'text-slate-300 hover:text-white hover:bg-white/5'
-                    : 'text-slate-500 hover:text-slate-400 bg-black/20 opacity-60'
-                }`}
+                      ? 'text-slate-300 hover:text-white hover:bg-white/5'
+                      : 'text-slate-500 hover:text-slate-400 bg-black/20 opacity-60'
+                  }`}
                 title={isPermitted ? undefined : 'Restricted pipeline module'}
               >
                 <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-purple-300' : isPermitted ? 'text-slate-400' : 'text-slate-600'}`} />
@@ -704,7 +703,7 @@ export default function AdminDashboardPage() {
                 <Activity className="w-4 h-4 text-purple-400" />
                 TRACK DISTRIBUTION & ADMISSIONS FUNNEL
               </h3>
-              
+
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 {TECHNICAL_TRACKS.map(t => {
                   const trackTeams = teams.filter(team => team.trackId?.toLowerCase() === t.id.toLowerCase());
@@ -894,9 +893,8 @@ export default function AdminDashboardPage() {
                             {team.institutionName || 'SIST'}
                           </td>
                           <td className="p-3 font-mono">
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                              (team.members?.length || 0) >= 4 ? 'text-emerald-300 bg-emerald-950/40' : 'text-yellow-300 bg-yellow-950/40'
-                            }`}>
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${(team.members?.length || 0) >= 4 ? 'text-emerald-300 bg-emerald-950/40' : 'text-yellow-300 bg-yellow-950/40'
+                              }`}>
                               {team.members?.length || 0} / 6
                             </span>
                           </td>
@@ -953,11 +951,10 @@ export default function AdminDashboardPage() {
                           <td className="p-3">
                             <button
                               onClick={() => handleUpdateTeam(team.teamCode || team.id, { checkedIn: !team.checkedIn })}
-                              className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                                team.checkedIn
+                              className={`px-2 py-0.5 rounded text-[10px] font-bold ${team.checkedIn
                                   ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/30'
                                   : 'bg-slate-950 text-slate-400 border border-slate-700'
-                              }`}
+                                }`}
                             >
                               {team.checkedIn ? '✓ Checked In' : 'Pending'}
                             </button>
@@ -1019,15 +1016,14 @@ export default function AdminDashboardPage() {
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className={`px-2.5 py-0.5 rounded text-[11px] font-mono font-bold ${
-                        team.selectionStage === 'ON_CAMPUS_QUALIFIED'
+                      <span className={`px-2.5 py-0.5 rounded text-[11px] font-mono font-bold ${team.selectionStage === 'ON_CAMPUS_QUALIFIED'
                           ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/30'
                           : team.selectionStage === 'ONLINE_SEMI_FINALIST'
-                          ? 'bg-sky-950/60 text-sky-300 border border-sky-500/30'
-                          : team.selectionStage === 'DISQUALIFIED'
-                          ? 'bg-red-950/60 text-red-300 border border-red-500/30'
-                          : 'bg-yellow-950/60 text-yellow-300 border border-yellow-500/30'
-                      }`}>
+                            ? 'bg-sky-950/60 text-sky-300 border border-sky-500/30'
+                            : team.selectionStage === 'DISQUALIFIED'
+                              ? 'bg-red-950/60 text-red-300 border border-red-500/30'
+                              : 'bg-yellow-950/60 text-yellow-300 border border-yellow-500/30'
+                        }`}>
                         {team.selectionStage || 'ROUND_0_APPLICANT'}
                       </span>
                     </div>
@@ -1231,11 +1227,10 @@ export default function AdminDashboardPage() {
                             )}
                           </td>
                           <td className="p-3">
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                              isComplete 
-                                ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/30' 
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${isComplete
+                                ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/30'
                                 : 'bg-red-950/60 text-red-300 border border-red-500/30'
-                            }`}>
+                              }`}>
                               {isComplete ? '✓ Complete' : 'Incomplete'}
                             </span>
                           </td>
@@ -1292,11 +1287,10 @@ export default function AdminDashboardPage() {
                         <span className="text-xs text-purple-300 block">{judge.designation}</span>
                         <span className="text-xs text-slate-400 block">{judge.organization}</span>
                       </div>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                        judge.isActive
+                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${judge.isActive
                           ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/30'
                           : 'bg-slate-800 text-slate-400'
-                      }`}>
+                        }`}>
                         {judge.isActive ? 'Active' : 'Disabled'}
                       </span>
                     </div>
@@ -1314,7 +1308,7 @@ export default function AdminDashboardPage() {
                         <span className="text-slate-400">Access PIN:</span>
                         <div className="flex items-center gap-1.5">
                           <span className="font-bold text-purple-200">
-                            {judge.accessPin 
+                            {judge.accessPin
                               ? (isPinVisible ? judge.accessPin : '••••••')
                               : (judge.hasPinConfigured ? (isPinVisible ? 'Configured (PBKDF2)' : '••••••') : 'Not Configured')}
                           </span>
@@ -1359,7 +1353,7 @@ export default function AdminDashboardPage() {
         {/* ========================================================================= */}
         {activeTab === 'checkin' && (
           <div className="max-w-3xl mx-auto space-y-6">
-            
+
             {/* Live Scanner / Fast Input Card */}
             <div className="p-6 rounded-2xl bg-slate-900/70 border border-purple-500/30 space-y-4">
               <div className="border-b border-purple-500/20 pb-3">
@@ -1394,13 +1388,12 @@ export default function AdminDashboardPage() {
 
               {/* Check-In Live Feedback Box */}
               {checkinResult && (
-                <div className={`p-4 rounded-xl text-xs space-y-2 animate-fadeIn ${
-                  checkinResult.success
+                <div className={`p-4 rounded-xl text-xs space-y-2 animate-fadeIn ${checkinResult.success
                     ? 'bg-emerald-950/80 border border-emerald-500/40 text-emerald-200'
                     : checkinResult.alreadyCheckedIn
-                    ? 'bg-yellow-950/80 border border-yellow-500/40 text-yellow-200'
-                    : 'bg-red-950/80 border border-red-500/40 text-red-200'
-                }`}>
+                      ? 'bg-yellow-950/80 border border-yellow-500/40 text-yellow-200'
+                      : 'bg-red-950/80 border border-red-500/40 text-red-200'
+                  }`}>
                   <div className="flex items-center gap-2 font-bold text-sm">
                     {checkinResult.success ? <CheckCircle className="w-4 h-4 text-emerald-400" /> : <AlertCircle className="w-4 h-4 text-yellow-400" />}
                     <span>{checkinResult.message}</span>
@@ -1498,10 +1491,10 @@ export default function AdminDashboardPage() {
                   </thead>
                   <tbody className="divide-y divide-purple-500/10">
                     {waitlist
-                      .filter(item => 
-                        !searchQuery || 
-                        item.fullName.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                        item.email.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                      .filter(item =>
+                        !searchQuery ||
+                        item.fullName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                        item.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
                         (item.institution || item.college || '').toLowerCase().includes(searchQuery.toLowerCase())
                       )
                       .map((item) => (
@@ -1649,28 +1642,26 @@ export default function AdminDashboardPage() {
                 <button
                   onClick={() => handleUpdateFlags({ registrationOpen: !flags.registrationOpen })}
                   disabled={savingFlags}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
-                    flags.registrationOpen ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 text-slate-300'
-                  }`}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${flags.registrationOpen ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 text-slate-300'
+                    }`}
                 >
                   {flags.registrationOpen ? 'ENABLED (OPEN)' : 'DISABLED (GATED)'}
                 </button>
               </div>
 
-              {/* Prize Pool Flag */}
+              {/* Grand Finale Awards Flag */}
               <div className="flex items-center justify-between p-4 rounded-xl bg-slate-950/50 border border-purple-500/20">
                 <div className="space-y-1 pr-4">
-                  <span className="text-sm font-bold text-white block">Publish Confirmed Cash Prize Pool</span>
+                  <span className="text-sm font-bold text-white block">Publish Confirmed Grand Finale Awards</span>
                   <span className="text-xs text-slate-400 block">Compliant publication rule toggle.</span>
                 </div>
                 <button
                   onClick={() => handleUpdateFlags({ prizePoolConfirmed: !flags.prizePoolConfirmed })}
                   disabled={savingFlags}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
-                    flags.prizePoolConfirmed ? 'bg-purple-700 hover:bg-purple-600 text-white' : 'bg-slate-800 text-slate-300'
-                  }`}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${flags.prizePoolConfirmed ? 'bg-purple-700 hover:bg-purple-600 text-white' : 'bg-slate-800 text-slate-300'
+                    }`}
                 >
-                  {flags.prizePoolConfirmed ? 'PUBLISHED (₹1,75,000)' : 'UNPUBLISHED (DRAFT)'}
+                  {flags.prizePoolConfirmed ? 'PUBLISHED (AWARDS & HONORS)' : 'UNPUBLISHED (DRAFT)'}
                 </button>
               </div>
 
@@ -1683,9 +1674,8 @@ export default function AdminDashboardPage() {
                 <button
                   onClick={() => handleUpdateFlags({ demoSandboxMode: !flags.demoSandboxMode })}
                   disabled={savingFlags}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
-                    flags.demoSandboxMode ? 'bg-amber-600 hover:bg-amber-500 text-white' : 'bg-slate-800 text-slate-300'
-                  }`}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${flags.demoSandboxMode ? 'bg-amber-600 hover:bg-amber-500 text-white' : 'bg-slate-800 text-slate-300'
+                    }`}
                 >
                   {flags.demoSandboxMode ? 'SANDBOX ON' : 'PRODUCTION CLEAN'}
                 </button>
@@ -1700,9 +1690,8 @@ export default function AdminDashboardPage() {
                 <button
                   onClick={() => handleUpdateFlags({ leaderboardPublished: flags.leaderboardPublished === false })}
                   disabled={savingFlags}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
-                    flags.leaderboardPublished !== false ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 text-slate-300'
-                  }`}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${flags.leaderboardPublished !== false ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 text-slate-300'
+                    }`}
                 >
                   {flags.leaderboardPublished !== false ? 'PUBLISHED LIVE' : 'FROZEN (DELIBERATION)'}
                 </button>

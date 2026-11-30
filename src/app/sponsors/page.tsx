@@ -190,10 +190,10 @@ export default function SponsorsPage() {
                 <div
                   key={tier.id}
                   className={`rounded-2xl p-7 transition flex flex-col justify-between border relative cyber-edge-card ${tier.id === 'title'
-                      ? 'bg-gradient-to-b from-purple-950/30 via-slate-900 to-slate-950 border-purple-500 shadow-xl shadow-purple-900/30'
-                      : tier.id === 'powered'
-                        ? 'bg-slate-900/90 border-sky-500/50 shadow-xl shadow-sky-950'
-                        : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'
+                    ? 'bg-gradient-to-b from-purple-950/30 via-slate-900 to-slate-950 border-purple-500 shadow-xl shadow-purple-900/30'
+                    : tier.id === 'powered'
+                      ? 'bg-slate-900/90 border-sky-500/50 shadow-xl shadow-sky-950'
+                      : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'
                     }`}
                 >
                   {tier.id === 'title' && (
@@ -241,10 +241,10 @@ export default function SponsorsPage() {
                       data-cursor-label="SELECT"
                       onClick={() => handleTierSelect(tier.name, tier.amount)}
                       className={`w-full min-h-[46px] py-3 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 shine-hover active:scale-[0.96] group ${tier.id === 'title'
-                          ? 'btn-primary-themed text-white'
-                          : tier.id === 'powered'
-                            ? 'bg-sky-500 text-white hover:bg-blue-600'
-                            : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                        ? 'btn-primary-themed text-white'
+                        : tier.id === 'powered'
+                          ? 'bg-sky-500 text-white hover:bg-blue-600'
+                          : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
                         }`}
                     >
                       <span>Select {tier.name.split(' ')[0]}</span>
@@ -302,7 +302,7 @@ export default function SponsorsPage() {
                   <td className="px-5 py-4 text-slate-300">Top 100 Finalists</td>
                 </tr>
                 <tr className="hover:bg-purple-950/20 transition-colors">
-                  <th scope="row" className="px-5 py-4 font-bold text-white">Track &amp; Bounty Partner</th>
+                  <th scope="row" className="px-5 py-4 font-bold text-white">Technical Track Partner</th>
                   <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹25,000</td>
                   <td className="px-5 py-4 text-slate-300">Track Inaugural Briefing</td>
                   <td className="px-5 py-4 text-slate-300">Track Banner Branding</td>
@@ -310,8 +310,8 @@ export default function SponsorsPage() {
                   <td className="px-5 py-4 text-slate-300">Domain Track Finalists</td>
                 </tr>
                 <tr className="hover:bg-purple-950/20 transition-colors">
-                  <th scope="row" className="px-5 py-4 font-bold text-white">In-Kind / Cloud / F&amp;B Partner</th>
-                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">Credits / Fuel</td>
+                  <th scope="row" className="px-5 py-4 font-bold text-white">In-Kind / Swag / F&amp;B Partner</th>
+                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">Swag / Fuel</td>
                   <td className="px-5 py-4 text-slate-300">Product Sampling / Welcome</td>
                   <td className="px-5 py-4 text-slate-300">Activation Zone</td>
                   <td className="px-5 py-4 text-slate-300">—</td>
@@ -428,7 +428,7 @@ export default function SponsorsPage() {
                     <option value="Co-Powered By Partner (₹1,00,000)">Co-Powered By Partner (₹1,00,000)</option>
                     <option value="Associate / Gold Partner (₹50,000)">Associate / Gold Partner (₹50,000)</option>
                     <option value="Technical Track Partner (₹25,000)">Technical Track Partner (₹25,000)</option>
-                    <option value="In-Kind Fuel / Refreshments / Cloud Credits">In-Kind Fuel / Refreshments / Cloud Credits</option>
+                    <option value="In-Kind Fuel / Refreshments / Swag">In-Kind Fuel / Refreshments / Swag</option>
                     <option value="Custom Bespoke Partnership">Custom Bespoke Partnership</option>
                   </select>
                 </div>

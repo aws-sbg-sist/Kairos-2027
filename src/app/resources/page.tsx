@@ -174,7 +174,7 @@ export async function askKairosAgent(prompt: string) {
 }`}</pre>
             </div>
             <p className="text-xs text-slate-400">
-              Use your assigned AWS promotional credits voucher from the <Link href="/dashboard" className="text-purple-300 underline">Hacker Dashboard</Link> to run this starter code with zero infrastructure costs.
+              Deploy this starter architecture using standard AWS Free Tier eligible services or local emulators with zero upfront infrastructure cost.
             </p>
           </section>
 

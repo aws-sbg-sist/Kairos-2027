@@ -309,7 +309,7 @@ const DEFAULT_STORE: StoreSchema = {
     registrationOpen: true,
     prizePoolConfirmed: true,
     demoSandboxMode: true,
-    announcementBanner: '★ NATIONAL APPLICATIONS OPEN NOW • ₹1,75,000 TOTAL PRIZE POOL • SATHYABAMA CHENNAI',
+    announcementBanner: '★ NATIONAL APPLICATIONS OPEN NOW • 48-HOUR IN-PERSON CLOUD HACKATHON • SATHYABAMA CHENNAI',
     registrationDeadline: '2026-12-28T23:59:59+05:30'
   },
   auditLogs: [
@@ -2275,7 +2275,7 @@ export const db = {
         registrationOpen: true,
         prizePoolConfirmed: true,
         demoSandboxMode: true,
-        announcementBanner: 'NATIONAL APPLICATIONS OPEN NOW • ₹1,75,000 TOTAL PRIZE POOL • SATHYABAMA CHENNAI',
+        announcementBanner: 'NATIONAL APPLICATIONS OPEN NOW • 48-HOUR IN-PERSON CLOUD HACKATHON • SATHYABAMA CHENNAI',
         registrationDeadline: '2027-01-06T23:59:59+05:30',
         leaderboardPublished: true
       };

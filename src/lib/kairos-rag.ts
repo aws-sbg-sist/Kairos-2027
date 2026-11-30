@@ -33,7 +33,7 @@ export const KAIROS_KNOWLEDGE_BASE: KnowledgeChunk[] = [
 Tagline: "National 48-Hour Cloud Hackathon on AWS."
 Scale: 100 elite national finalist teams (300–600 builders), selected from 2,000+ national applications across two competitive technical tiers.
 Cost: Registration is 100% free (₹0) for Round 0 abstract screening and Round 1 Online Technical Qualifier; only shortlisted Round 2 teams pay a nominal on-campus confirmation fee.
-Prize Pool: ₹1,75,000 Total Cash Prize Pool + $50,000+ in AWS Cloud Promotional Credits. (The individual prize split-ups are kept as a top secret and mystery to be revealed during the grand finale).
+Prize Pool: KAIROS 2027 focuses on technical merit and accolades; there is no monetary cash prize pool or cloud promotional credits. Awards include National Championship Trophies, Medals, Citations of Merit, VC Incubation Fast-Tracking, and official Certificates of Excellence.
 Dates: January 22–24, 2027 (48 hours non-stop hacking).
 Venue: Indoor Stadium (Indoor Auditorium), Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu, India.`
   },
@@ -60,14 +60,18 @@ Venue: Indoor Stadium (Indoor Auditorium), Sathyabama Institute of Science and T
 Venue: Indoor Auditorium, Sathyabama Institute of Science and Technology, Chennai.`
   },
   {
-    id: 'prizes-and-bounties',
-    category: 'Prizes',
-    title: '₹1,75,000 Total Cash Prize Pool & AWS Promotional Credits (Secret Split-Ups)',
-    keywords: ['prize', 'cash', 'money', 'award', 'bounty', 'pool', 'credits', 'champion', 'winner', 'runner up', 'first place', 'stipend', 'reward', 'split', 'breakdown', 'first', 'second'],
-    content: `Total Prize Pool: ₹1,75,000 Total Cash Prize Pool + $50,000+ AWS Cloud Promotional Credits.
-Prize Split-up & Distribution Policy:
-The exact split-ups, category allocations, and track prize payouts are kept as an exciting SECRET and MYSTERY by the organizing committee. The exact cash split-ups will not be disclosed in advance and will be revealed exclusively on stage during the Grand Valedictory ceremony at the Indoor Auditorium!
-All national finalists also receive custom cyber streetwear swag kits, smart NFC builder badges, and verified certificates.`
+    id: 'awards-and-honors',
+    category: 'Awards',
+    title: 'National Championship Trophies, Medals & Accolades',
+    keywords: ['prize', 'cash', 'money', 'award', 'bounty', 'pool', 'credits', 'champion', 'winner', 'runner up', 'first place', 'stipend', 'reward', 'trophy', 'honors', 'accolades'],
+    content: `Awards & Accolades Policy:
+KAIROS 2027 focuses on technical excellence, skill demonstration, and institutional recognition. There is NO monetary cash prize pool and NO cloud promotional credits.
+Awards include:
+- Overall Grand National Champion: Gold Monolith Trophy, Gold Medals, Champion Citation of Merit, and VC/Angel Incubation Fast-Track Pitching.
+- 1st Runner-Up: Silver Monolith Trophy, Silver Medals, and Enterprise Sponsor Mentorship.
+- 2nd Runner-Up: Bronze Monolith Trophy, Bronze Medals, and Cloud Portfolio Feature.
+- 5 Technical Track Champions: Track Innovation Excellence Trophies and Category Citations.
+- All National Finalists: Official physical Certificates of Excellence, custom NFC smart builder badges, and entry to exclusive industry mentor roundtables.`
   },
   {
     id: 'technical-tracks',
@@ -231,8 +235,8 @@ export function expandQueryWithHistory(currentQuery: string, history?: ChatMessa
   if (recentTexts.includes('team') || recentTexts.includes('member') || recentTexts.includes('size')) {
     contextTopics.push('team size rules eligibility');
   }
-  if (recentTexts.includes('prize') || recentTexts.includes('cash') || recentTexts.includes('bounty')) {
-    contextTopics.push('prize pool cash breakdown mystery secret');
+  if (recentTexts.includes('prize') || recentTexts.includes('cash') || recentTexts.includes('bounty') || recentTexts.includes('award')) {
+    contextTopics.push('awards trophies honors medals citations recognition');
   }
   if (recentTexts.includes('food') || recentTexts.includes('meal') || recentTexts.includes('stay') || recentTexts.includes('hostel')) {
     contextTopics.push('meals food accommodation logistics');
@@ -442,13 +446,17 @@ Team roster modifications after initial submission are not automatically approve
 Please email **sistawscc@gmail.com** with your Team Code and registration details to request organizer approval.`;
   }
 
-  // 1. Cash Prize Pool & Secret Split-Ups
-  if (q.includes('prize') || q.includes('cash') || q.includes('bounty') || q.includes('money') || q.includes('pool') || q.includes('champion') || q.includes('stipend') || q.includes('first place') || q.includes('second place') || q.includes('split') || q.includes('moolah')) {
-    return `### KAIROS 2027 Prize Pool: ₹1,75,000 Cash + $50,000+ AWS Credits
+  // 1. Awards & Honors (No Cash / No Cloud Credits)
+  if (q.includes('prize') || q.includes('cash') || q.includes('bounty') || q.includes('money') || q.includes('pool') || q.includes('champion') || q.includes('stipend') || q.includes('first place') || q.includes('second place') || q.includes('split') || q.includes('moolah') || q.includes('award') || q.includes('credit')) {
+    return `### KAIROS 2027 Awards & Accolades
 
-• **Total Cash Prize Pool:** **₹1,75,000** in direct cash prizes + **$50,000+** in AWS Cloud Promotional Credits!
-• **Prize Split-up & Distribution:** The exact split-ups and category distributions are kept as an exciting **secret and mystery** by the organizers! We won't disclose individual amounts—they will be revealed live on stage during the grand finale.
-• **All Finalists:** Receive custom cyber streetwear swag kits, smart NFC builder badges, and verified credentials.`;
+• **Awards Policy:** KAIROS 2027 focuses on technical excellence, institutional recognition, and career mentorship. There is **no monetary cash prize pool** and **no cloud promotional credits**.
+• **Podium Accolades:**
+  - **Grand Champion (1st Place):** Gold Monolith Championship Trophy, Gold Medals, Winner Citation, and VC/Angel Incubation Fast-Track.
+  - **1st Runner-Up (2nd Place):** Silver Monolith Trophy, Silver Medals, and Enterprise Sponsor Mentorship.
+  - **2nd Runner-Up (3rd Place):** Bronze Monolith Trophy, Bronze Medals, and Cloud Architecture Portfolio Feature.
+  - **5 Track Champions:** Domain Excellence Trophies and Innovation Citations across the 5 technical tracks.
+• **All Finalists:** Receive official physical Certificates of Excellence, smart NFC builder badges, and dedicated mentorship.`;
   }
 
   // 2. Venue Inquiry

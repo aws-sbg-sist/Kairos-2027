@@ -5,16 +5,16 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
-import { 
-  ShieldCheck, 
-  CheckCircle2, 
-  ArrowRight, 
-  Users, 
-  Cloud, 
-  ExternalLink, 
-  Calendar, 
-  MapPin, 
-  Clock, 
+import {
+  ShieldCheck,
+  CheckCircle2,
+  ArrowRight,
+  Users,
+  Cloud,
+  ExternalLink,
+  Calendar,
+  MapPin,
+  Clock,
   Award,
   Video,
   FileCode,
@@ -403,7 +403,7 @@ export default function DashboardPage() {
 
       <main className="flex-grow pt-32 pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          
+
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
@@ -573,10 +573,10 @@ export default function DashboardPage() {
 
           {/* 3 Column Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            
+
             {/* Left Column (8 cols): Roster & Checkpoints */}
             <div className="lg:col-span-8 space-y-8">
-              
+
               {/* Team Roster Card */}
               {team ? (
                 <div className="p-6 rounded-3xl bg-aws-card border border-slate-700/60 space-y-5">
@@ -612,11 +612,10 @@ export default function DashboardPage() {
                   </div>
 
                   {actionMsg && (
-                    <div className={`p-3 rounded-xl text-xs border ${
-                      actionMsg.type === 'ok'
+                    <div className={`p-3 rounded-xl text-xs border ${actionMsg.type === 'ok'
                         ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-300'
                         : 'bg-rose-950/50 border-rose-500/40 text-rose-300'
-                    }`}>
+                      }`}>
                       {actionMsg.text}
                     </div>
                   )}
@@ -1011,41 +1010,30 @@ export default function DashboardPage() {
 
             {/* Right Column (4 cols): AWS Sandbox & Resources */}
             <div className="lg:col-span-4 space-y-6">
-              
-              {/* AWS Sandbox Credits Card */}
+
+              {/* AWS Builder Architecture Card */}
               <div className="p-6 rounded-3xl bg-aws-squidInk border border-purple-500/40 space-y-4">
                 <div className="flex items-center gap-2">
                   <Cloud className="w-5 h-5 text-purple-400" />
                   <h3 className="text-base font-bold text-white font-display">
-                    AWS Cloud Sandbox
+                    AWS Builder Architecture
                   </h3>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Complimentary promotional credit voucher allocated for deploying Bedrock models, serverless functions, and database instances.
+                  Recommended architecture blueprints using AWS Free Tier eligible services, serverless execution, and container patterns for cost-effective deployment.
                 </p>
 
                 <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                  <span className="text-[10px] font-mono text-slate-400 block">Promotional Voucher</span>
+                  <span className="text-[10px] font-mono text-slate-400 block">Infrastructure Mode</span>
                   <div className="flex items-center justify-between font-mono font-bold text-sm text-purple-400">
-                    <span>
-                      {team?.awsCreditVoucher || (team?.selectionStage === 'ON_CAMPUS_QUALIFIED' ? 'AWS-KAIROS-GRANTED' : 'DISPATCHED ON STAGE 1')}
-                    </span>
-                    {team?.awsCreditVoucher && (
-                      <button
-                        onClick={() => copyVoucher(team.awsCreditVoucher || '')}
-                        className="text-slate-400 hover:text-white"
-                        title="Copy Voucher Code"
-                      >
-                        {copiedVoucher ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-                      </button>
-                    )}
+                    <span>AWS FREE TIER / LOCALSTACK READY</span>
                   </div>
                 </div>
 
                 <div className="text-[11px] text-slate-400 space-y-1">
-                  <p>• Access to Amazon Bedrock (Claude 3.5 Sonnet, Titan)</p>
-                  <p>• OpenSearch Serverless Vector Store</p>
-                  <p>• Amazon Aurora Serverless v2</p>
+                  <p>• AWS Lambda &amp; Amazon API Gateway (Free Tier)</p>
+                  <p>• Amazon DynamoDB NoSQL (25 GB Free Storage)</p>
+                  <p>• Amazon S3 Cloud Storage &amp; CloudFront CDN</p>
                 </div>
               </div>
 

@@ -60,13 +60,13 @@ def run_tests():
             chat_trigger.click()
             page.wait_for_selector('input[aria-label="Ask a question about KAIROS 2027"]')
             chat_input = page.locator('input[aria-label="Ask a question about KAIROS 2027"]')
-            chat_input.fill("What is the prize pool?")
+            chat_input.fill("What awards and trophies are offered?")
             send_btn = page.locator('button[aria-label="Send message to Kairos Assistant"]')
             send_btn.click()
             time.sleep(1.0)
             chat_content = page.locator('div[role="dialog"]').inner_text()
-            assert "1,75,000" in chat_content or "prize" in chat_content.lower()
-            print("  ✓ Desktop: Chatbot responded accurately to prize pool query")
+            assert "troph" in chat_content.lower() or "award" in chat_content.lower() or "accolades" in chat_content.lower()
+            print("  ✓ Desktop: Chatbot responded accurately to awards and trophies query")
             close_chat = page.locator('button[aria-label="Close chat window"]')
             close_chat.click()
             time.sleep(0.3)
@@ -144,11 +144,11 @@ def run_tests():
         print("  ✓ Mobile: Chatbot dialog opened cleanly within viewport")
         
         # Test Quick prompt chip
-        chip = m_page.locator('button:has-text("Cash prizes breakdown")').first
+        chip = m_page.locator('button:has-text("Awards & trophies?")').first
         chip.click()
         time.sleep(1.0)
         m_chat_text = m_dialog.inner_text()
-        assert "1,75,000" in m_chat_text or "prize" in m_chat_text.lower()
+        assert "troph" in m_chat_text.lower() or "award" in m_chat_text.lower() or "accolades" in m_chat_text.lower()
         print("  ✓ Mobile: Quick chip triggered instant answer")
         
         m_page.locator('button[aria-label="Close chat window"]').click()

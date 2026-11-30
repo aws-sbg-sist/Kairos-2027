@@ -5,7 +5,7 @@ export const EVENT_CONFIG = {
   edition: 'Grand Edition',
   tagline: 'National 48-Hour Cloud Hackathon on AWS.',
   subtitle: '48 Hours of Non-Stop Cloud Engineering, Real-Time Architecture Reviews, and Prestigious Cloud Honors.',
-  notificationBar: 'NATIONAL APPLICATIONS OPEN NOW • ₹1,75,000 TOTAL PRIZE POOL • 48-HOUR CLOUD HACKATHON',
+  notificationBar: 'NATIONAL APPLICATIONS OPEN NOW • 48-HOUR IN-PERSON CLOUD HACKATHON • SATHYABAMA CHENNAI',
   organizer: {
     name: 'AWS Student Builder Group (AWS SBG)',
     chapter: 'AWS Student Builder Group — SIST Chapter',
@@ -53,8 +53,8 @@ export const EVENT_CONFIG = {
     onCampusFinalists: '100 Elite On-Campus Teams',
     organizingCadre: '106 Student Organizers, Leads & Volunteers',
     registrationFee: 'Free for Round 0 & Round 1 · Nominal fee only if shortlisted for Round 2',
-    cashPrizePool: '₹1,75,000 Total Prize Pool',
-    totalPrizesWithCredits: '₹1,75,000 Total Prize Pool + $50,000+ AWS Cloud Promotional Credits',
+    cashPrizePool: 'National Trophies & Honors',
+    totalPrizesWithCredits: 'National Championship Trophies, Medals & Citations of Merit',
     mealsProvided: '100% Complimentary Meals, Midnight Sustenance, Swag & Campus Stay',
     travelSupport: 'Chartered Sathyabama Bus Fleet across Chennai Hubs + Campus EV Buggies',
   },
@@ -170,36 +170,36 @@ export const TECHNICAL_TRACKS = [
 export const PRIZE_POOL_CARDS = [
   {
     position: '1st Place — Overall Grand Champion',
-    cashPrize: 'Total Prize Pool & Honors',
+    cashPrize: 'National Grand Champion Trophy',
     perks: [
       'Grand Kairos Acrylic & Brass Champion Trophy',
       'VC Angel Incubation Fast-Track Pitching',
-      '$5,000 in AWS Cloud Promotional Credits',
       'Direct Tier-1 Tech Interview Fast-Track',
-      'Streetwear Swag Kit & Gold Certificates'
+      'Official Winner Citations & Gold Medals',
+      'Signature Streetwear Swag Kit & Winner Certificates'
     ],
     highlight: true,
     badge: 'National Grand Champion'
   },
   {
     position: '2nd Place — First Runner-Up',
-    cashPrize: 'Total Prize Pool & Honors',
+    cashPrize: 'First Runner-Up Trophy & Honors',
     perks: [
       '1st Runner-Up Acrylic Trophy',
-      '$2,500 in AWS Cloud Promotional Credits',
       'Priority Interview Opportunities with Enterprise Sponsors',
-      'Streetwear Swag Kit & Silver Certificates'
+      'Official Citations of Merit & Silver Medals',
+      'Streetwear Swag Kit & Runner-Up Certificates'
     ],
     highlight: false,
     badge: 'First Runner-Up'
   },
   {
     position: '3rd Place — Second Runner-Up',
-    cashPrize: 'Total Prize Pool & Honors',
+    cashPrize: 'Second Runner-Up Trophy & Honors',
     perks: [
       '2nd Runner-Up Acrylic Trophy',
-      '$1,000 in AWS Cloud Promotional Credits',
-      'Streetwear Swag Kit & Bronze Certificates'
+      'Official Citations of Merit & Bronze Medals',
+      'Streetwear Swag Kit & Honors Certificates'
     ],
     highlight: false,
     badge: 'Second Runner-Up'
@@ -257,7 +257,7 @@ export const DUAL_PHASE_PIPELINE = [
     title: 'On-Campus 48-Hour Grand Finale',
     dates: '22 – 24 Jan 2027',
     scale: 'Top 100 Elite National Teams',
-    description: 'The Top 100 teams assemble at Sathyabama Indoor Auditorium, Chennai for 48 hours of continuous hacking, 3 evaluation checkpoints, and ₹1,75,000 total prize pool.',
+    description: 'The Top 100 teams assemble at Sathyabama Indoor Auditorium, Chennai for 48 hours of continuous hacking, 3 evaluation checkpoints, and national podium honors.',
     badge: 'Top 100 Physical Stage',
     status: 'UPCOMING'
   }
@@ -427,7 +427,7 @@ export const EVENT_SCHEDULE = [
       {
         time: '04:00 PM – 05:00 PM',
         title: 'Grand Valedictory, Award Ceremony & National Honors',
-        desc: 'Addresses by University Leadership & Industry Dignitaries. Presentation of Track Bounties (₹25,000 each) and Grand Champion Trophy (₹50,000 + $50K AWS Credits).',
+        desc: 'Addresses by University Leadership & Industry Dignitaries. Presentation of Track Honors, Category Citations, and Grand Champion Trophies.',
         category: 'CEREMONY',
         highlight: true
       },
@@ -471,7 +471,7 @@ export const PROPOSED_SPONSOR_TIERS = [
       'Dedicated 6x6 ft booth in innovation foyer',
       '1 Grand Jury seat for final stage evaluation',
       'Prominent branding on stage backdrop & lanyards',
-      'Co-branded technical track or dedicated bounty challenge',
+      'Co-branded technical track or dedicated innovation challenge',
       'Access to opt-in resumes of Top 250 semi-finalist builders'
     ],
     recommendedFor: 'Developer tool, platform, and infrastructure companies targeting rapid builder adoption.'
@@ -484,7 +484,7 @@ export const PROPOSED_SPONSOR_TIERS = [
     description: 'Strong presence and recruitment access at a highly accessible investment level.',
     highlights: [
       '5-minute address to contestants during briefing',
-      'Dedicated company bounty track with customized criteria',
+      'Dedicated company track with customized evaluation criteria',
       'Physical standee placement across venue corridor & entrance',
       '1 Track evaluator slot during Saturday checkpoints',
       'Logo feature on stage backdrop and website sponsor strip',
@@ -494,7 +494,7 @@ export const PROPOSED_SPONSOR_TIERS = [
   },
   {
     id: 'track',
-    name: 'Track & Bounty Partner',
+    name: 'Technical Track Partner',
     amount: '₹25,000',
     statusBadge: 'Track Sponsor',
     description: 'Associate your brand directly with one of our five core engineering tracks.',
@@ -509,18 +509,18 @@ export const PROPOSED_SPONSOR_TIERS = [
   },
   {
     id: 'in_kind',
-    name: 'In-Kind F&B / Fuel Partner',
-    amount: 'Energy Drinks / Snacks / Cloud Credits',
+    name: 'In-Kind F&B / Swag Partner',
+    amount: 'Energy Drinks / Snacks / Swag',
     statusBadge: 'Fuel Partner',
-    description: 'Provide developer cloud credits, software licenses, snacks, or energy beverages.',
+    description: 'Provide developer software tools, snacks, merchandise, or energy beverages.',
     highlights: [
-      'Official Tool, Cloud, or Refreshment Partner designation',
-      'Distribution of free trial credits or developer tools to all builders',
+      'Official Tool, Merchandise, or Refreshment Partner designation',
+      'Distribution of developer tools, merchandise, or trial licenses to builders',
       'Logo placement on website partners grid and event digital screens',
       'Collaborative social media welcome post',
       'Product sampling or activation opportunity on-ground'
     ],
-    recommendedFor: 'SaaS tools, cloud providers, hardware labs, and beverage/energy brands.'
+    recommendedFor: 'SaaS tools, developer platforms, hardware labs, and beverage/energy brands.'
   }
 ];
 

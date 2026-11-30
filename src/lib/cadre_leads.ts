@@ -51,7 +51,7 @@ export const ADMIN_LEADS: AdminLead[] = [
     role: 'Chief Technology & Infrastructure Officer (CTO)',
     department: 'Department of Computer Science & Engineering, SIST',
     pipelineName: 'Technical Architecture, Git Telemetry & Code Freeze',
-    pipelineDescription: 'Round 0 problem abstracts, Round 1 code repositories, Loom screencasts, and AWS credit vouchers.',
+    pipelineDescription: 'Round 0 problem abstracts, Round 1 code repositories, Loom screencasts, and architecture blueprints.',
     allowedTabs: ['teams', 'abstracts', 'submissions', 'analytics', 'flags', 'audit'],
     envVarName: 'LEAD_PASSKEY_SHANMUGA',
     badgeColor: 'border-purple-500/40 text-purple-300 bg-purple-950/40'

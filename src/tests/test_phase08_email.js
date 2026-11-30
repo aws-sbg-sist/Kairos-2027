@@ -364,20 +364,20 @@ async function runTests() {
       data: {
         to: 'all.participants@kairos.internal',
         recipientName: 'Valued Kairos Builder',
-        title: 'Cloud Sandbox Credits Allocated for Amazon Bedrock',
-        summary: 'All qualified squads have been credited $500 in AWS promotional credits. Log into your dashboard to redeem.',
+        title: 'Cloud Architecture Blueprints Released for Amazon Bedrock',
+        summary: 'All qualified squads can now access official AWS serverless blueprints. Log into your dashboard to view.',
         urgency: 'CRITICAL',
         actionUrl: 'http://localhost:8000/dashboard',
-        actionLabel: 'Claim Credits'
+        actionLabel: 'View Blueprints'
       }
     }
   });
   const p10 = t10Res.data?.payload;
   assert('T10: Template 9 - Event announcement rendered with urgent badge & CTA',
     t10Res.statusCode === 200 &&
-    p10?.subject?.includes('🚨 URGENT: KAIROS 2027 — Cloud Sandbox Credits') &&
+    p10?.subject?.includes('🚨 URGENT: KAIROS 2027 — Cloud Architecture') &&
     p10?.html?.includes('CRITICAL BULLETIN') &&
-    p10?.html?.includes('Claim Credits →') &&
+    p10?.html?.includes('View Blueprints →') &&
     p10?.html?.includes('Valued Kairos Builder')
   );
 

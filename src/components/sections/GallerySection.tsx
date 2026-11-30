@@ -41,7 +41,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'podium-honors',
     title: 'Grand Champion & National Honors',
-    caption: '₹1,75,000 total prize pool, institutional trophies, and VC pitch fast-tracking.',
+    caption: 'National championship trophies, institutional honors, and prototype showcase.',
     category: 'Awards',
     src: '/assets/visuals/trophy-pass.jpg',
   },
@@ -149,8 +149,8 @@ export const GallerySection: React.FC = () => {
                         setSelectedCategory(cat);
                       }}
                       className={`px-3.5 py-1.5 rounded-xl text-xs font-mono transition-colors ${isActive
-                          ? 'bg-gradient-to-r from-purple-700 to-purple-900 text-white font-bold shadow-md shadow-purple-900/30 scale-105'
-                          : 'bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 border border-white/10'
+                        ? 'bg-gradient-to-r from-purple-700 to-purple-900 text-white font-bold shadow-md shadow-purple-900/30 scale-105'
+                        : 'bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 border border-white/10'
                         }`}
                     >
                       {cat}
@@ -167,8 +167,8 @@ export const GallerySection: React.FC = () => {
                     setViewMode('masonry');
                   }}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors ${viewMode === 'masonry'
-                      ? 'bg-purple-950 text-purple-200 border border-purple-500/40 font-bold'
-                      : 'text-slate-400 hover:text-white'
+                    ? 'bg-purple-950 text-purple-200 border border-purple-500/40 font-bold'
+                    : 'text-slate-400 hover:text-white'
                     }`}
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
@@ -181,8 +181,8 @@ export const GallerySection: React.FC = () => {
                     setViewMode('carousel');
                   }}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors ${viewMode === 'carousel'
-                      ? 'bg-purple-950 text-purple-200 border border-purple-500/40 font-bold'
-                      : 'text-slate-400 hover:text-white'
+                    ? 'bg-purple-950 text-purple-200 border border-purple-500/40 font-bold'
+                    : 'text-slate-400 hover:text-white'
                     }`}
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -313,8 +313,8 @@ export const GallerySection: React.FC = () => {
                         }
                       }}
                       className={`w-[82vw] max-w-[340px] sm:w-[370px] p-5 rounded-2xl transition-colors duration-300 flex flex-col justify-between shrink-0 cursor-pointer ${isActive
-                          ? 'bg-aws-card/95 border-2 border-purple-500 shadow-2xl shadow-purple-900/40'
-                          : 'bg-aws-card/70 border border-slate-700/60 hover:border-purple-500/40 hover:bg-slate-900/90'
+                        ? 'bg-aws-card/95 border-2 border-purple-500 shadow-2xl shadow-purple-900/40'
+                        : 'bg-aws-card/70 border border-slate-700/60 hover:border-purple-500/40 hover:bg-slate-900/90'
                         }`}
                     >
                       <div className="space-y-4">
@@ -372,8 +372,8 @@ export const GallerySection: React.FC = () => {
                     setCarouselIndex(idx);
                   }}
                   className={`h-2 rounded-full transition-[width,background-color] cursor-pointer ${idx === carouselIndex
-                      ? 'w-8 bg-gradient-to-r from-purple-500 to-aws-orange shadow-md shadow-purple-900/50'
-                      : 'w-2 bg-slate-800 hover:bg-slate-700'
+                    ? 'w-8 bg-gradient-to-r from-purple-500 to-aws-orange shadow-md shadow-purple-900/50'
+                    : 'w-2 bg-slate-800 hover:bg-slate-700'
                     }`}
                   aria-label={`Go to slide ${idx + 1}`}
                 />

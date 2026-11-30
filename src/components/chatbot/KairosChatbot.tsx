@@ -19,7 +19,7 @@ const INITIAL_MESSAGES: Message[] = [
     content: `**Welcome to KAIROS 2027!**
 
 I am the official AWS Student Builder Group AI Assistant. Ask me anything about:
-• **₹1,75,000** Total Cash Prize Pool & AWS Promotional Credits (Secret Split-Ups!)
+• **National Championship Trophies, Medals & Citations of Merit**
 • **5 Technical Tracks** (Agentic AI, Cloud-Native, IoT, FinTech, Open Enterprise)
 • **Dual-Phase Selection** & Nationwide Registration
 • **Complimentary Meals & Transit Bus Fleet**
@@ -31,7 +31,7 @@ What would you like to know?`,
 ];
 
 const SUGGESTED_PROMPTS = [
-  'Cash prize pool?',
+  'Awards & trophies?',
   'What are the 5 tracks?',
   'How does team registration work?',
   'Full 48-hour schedule?',
@@ -201,11 +201,10 @@ export const KairosChatbot: React.FC = () => {
       className={
         isOpen
           ? 'fixed inset-x-2 sm:inset-x-auto sm:right-5 bottom-[max(0.5rem,env(safe-area-inset-bottom))] sm:bottom-5 z-[65] select-none font-ai flex justify-center sm:justify-end'
-          : `fixed ${
-              mobileDockActive && !dockDismissed
-                ? 'bottom-[max(5.5rem,calc(4.85rem+env(safe-area-inset-bottom)))]'
-                : 'bottom-[max(0.85rem,env(safe-area-inset-bottom))]'
-            } md:bottom-5 right-3 sm:right-5 z-[55] select-none font-ai transition-[bottom] duration-300 ease-out`
+          : `fixed ${mobileDockActive && !dockDismissed
+            ? 'bottom-[max(5.5rem,calc(4.85rem+env(safe-area-inset-bottom)))]'
+            : 'bottom-[max(0.85rem,env(safe-area-inset-bottom))]'
+          } md:bottom-5 right-3 sm:right-5 z-[55] select-none font-ai transition-[bottom] duration-300 ease-out`
       }
     >
       {/* Floating Trigger Button: Compact circular FAB cleanly cleared above mobile dock */}
@@ -303,8 +302,8 @@ export const KairosChatbot: React.FC = () => {
 
                 <div
                   className={`max-w-[88%] rounded-2xl p-4 leading-relaxed font-ai text-[15px] sm:text-base ${msg.role === 'user'
-                      ? 'bg-gradient-to-r from-purple-900/60 to-purple-950/70 border border-purple-500/50 text-white font-medium shadow-md'
-                      : 'bg-aws-card/95 border border-purple-500/25 text-slate-100 shadow-md'
+                    ? 'bg-gradient-to-r from-purple-900/60 to-purple-950/70 border border-purple-500/50 text-white font-medium shadow-md'
+                    : 'bg-aws-card/95 border border-purple-500/25 text-slate-100 shadow-md'
                     }`}
                 >
                   <div className="leading-relaxed select-text font-ai">
@@ -369,7 +368,7 @@ export const KairosChatbot: React.FC = () => {
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Ask about prizes, tracks, schedule..."
+              placeholder="Ask about awards, tracks, schedule..."
               disabled={isLoading}
               maxLength={1000}
               className="flex-1 bg-aws-card border border-purple-500/30 focus:border-purple-400 rounded-xl px-4 py-3 text-base font-ai text-white placeholder-slate-400 outline-none focus:ring-1 focus:ring-purple-400 transition-colors"

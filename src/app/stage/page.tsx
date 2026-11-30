@@ -186,19 +186,19 @@ export default function StageScreenMode() {
           </div>
         </div>
 
-        {/* Active Bounties Strip */}
+        {/* Active Honors Strip */}
         <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono pt-4">
           <div className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800">
             <span className="text-slate-400">Grand National Champion: </span>
-            <span className="text-purple-400 font-bold">Grand National Champion</span>
+            <span className="text-purple-400 font-bold">Gold Monolith Trophy &amp; Honors</span>
           </div>
           <div className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800">
-            <span className="text-slate-400">5 Track Winners: </span>
-            <span className="text-emerald-400 font-bold">5 × ₹7,000 Cash</span>
+            <span className="text-slate-400">5 Track Champions: </span>
+            <span className="text-emerald-400 font-bold">Domain Excellence Citations</span>
           </div>
           <div className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800">
-            <span className="text-slate-400">Total Prize Pool: </span>
-            <span className="text-purple-400 font-bold">₹1,75,000 Cash</span>
+            <span className="text-slate-400">Podium Honors: </span>
+            <span className="text-purple-400 font-bold">National Accolades &amp; Trophies</span>
           </div>
         </div>
 

@@ -25,16 +25,16 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="space-y-2.5 max-w-2xl">
               <span className="text-xs font-mono uppercase tracking-widest text-amber-300/90 block">
-                ₹1,75,000 Cash Pool + $50,000+ AWS Cloud Credits
+                National Podium Honors &amp; Institutional Accolades
               </span>
               <KineticText
-                text="Awards, Honors & Incentives"
-                highlightWords={['Incentives']}
+                text="Awards, Honors &amp; Accolades"
+                highlightWords={['Accolades']}
                 highlightClassName="text-amber-300"
                 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight"
               />
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Direct awards to winning student builders, monolithic Kairos trophies, smart NFC arena credentials, and VC Demo Day fast-tracking.
+                National championship trophies, domain excellence citations, smart NFC arena credentials, and incubation mentorship for winning student builder squads.
               </p>
             </div>
 
@@ -79,21 +79,21 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               <div className="p-5 bg-[#0d0d13] border-t border-white/10 grid grid-cols-3 gap-3 text-center">
                 <div>
                   <span className="font-display font-bold text-base sm:text-lg text-amber-300 block tabular-nums">
-                    <AnimatedCounter value={175000} prefix="₹" duration={1.4} />
+                    <AnimatedCounter value={5} suffix=" Tracks" duration={1.4} />
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">Cash Pool</span>
+                  <span className="text-[11px] font-mono text-slate-400">Track Honors</span>
                 </div>
                 <div className="border-x border-white/10">
                   <span className="font-display font-bold text-base sm:text-lg text-white block tabular-nums">
-                    <AnimatedCounter value={50} prefix="$" suffix="K+" duration={1.6} />
+                    <AnimatedCounter value={100} suffix=" Teams" duration={1.6} />
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">AWS Credits</span>
+                  <span className="text-[11px] font-mono text-slate-400">National Finalists</span>
                 </div>
                 <div>
                   <span className="font-display font-bold text-base sm:text-lg text-emerald-400 block tabular-nums">
-                    <AnimatedCounter value={20} prefix="Top " duration={1.8} />
+                    <AnimatedCounter value={3} prefix="Top " suffix=" Trophies" duration={1.8} />
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">Stage Pitch</span>
+                  <span className="text-[11px] font-mono text-slate-400">Podium Finishes</span>
                 </div>
               </div>
             </SpotlightCard>
@@ -107,20 +107,18 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                 return (
                   <div
                     key={item.position}
-                    className={`py-5 px-4 rounded-xl transition-all duration-300 group/podium ${
-                      isFirst
+                    className={`py-5 px-4 rounded-xl transition-all duration-300 group/podium ${isFirst
                         ? 'bg-gradient-to-r from-amber-500/[0.09] via-amber-500/[0.04] to-transparent border border-amber-400/35 hover:border-amber-300/60 shadow-lg shadow-amber-950/30 my-1.5 cyber-edge-card'
                         : 'hover:bg-white/[0.03] border border-transparent hover:border-white/10'
-                    }`}
+                      }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <div className="flex items-center gap-2.5">
                         <span
-                          className={`w-7 h-7 rounded-lg flex items-center justify-center font-mono text-xs font-bold transition-transform duration-200 group-hover/podium:scale-110 ${
-                            isFirst
+                          className={`w-7 h-7 rounded-lg flex items-center justify-center font-mono text-xs font-bold transition-transform duration-200 group-hover/podium:scale-110 ${isFirst
                               ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-400/35'
                               : 'bg-white/10 text-white'
-                          }`}
+                            }`}
                         >
                           0{idx + 1}
                         </span>
@@ -129,11 +127,10 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                         </h3>
                       </div>
                       <span
-                        className={`text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full border ${
-                          isFirst
+                        className={`text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full border ${isFirst
                             ? 'border-amber-400/50 bg-amber-400/15 text-amber-300 shadow-sm shadow-amber-400/20'
                             : 'border-white/15 bg-white/5 text-slate-300'
-                        }`}
+                          }`}
                       >
                         {item.badge}
                       </span>
@@ -152,16 +149,16 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               })}
             </div>
 
-            {/* Semantic Prize Distribution Table */}
+            {/* Semantic Honors Distribution Table */}
             <div className="overflow-x-auto pt-2 pb-2">
               <table className="w-full text-left border-collapse border border-white/10 rounded-xl overflow-hidden text-xs">
-                <caption className="sr-only">KAIROS 2027 Podium Honors and Prize Distribution</caption>
+                <caption className="sr-only">KAIROS 2027 Podium Honors and Accolades</caption>
                 <thead>
                   <tr className="bg-slate-950/80 border-b border-white/10 text-[11px] font-mono text-amber-300 uppercase tracking-wider">
-                    <th scope="col" className="px-4 py-3">Podium Rank</th>
-                    <th scope="col" className="px-4 py-3">Direct Cash Award</th>
-                    <th scope="col" className="px-4 py-3">AWS Promotional Credits</th>
-                    <th scope="col" className="px-4 py-3">Trophy &amp; Honors</th>
+                    <th scope="col" className="px-4 py-3">Podium Honor</th>
+                    <th scope="col" className="px-4 py-3">Trophy &amp; Medals</th>
+                    <th scope="col" className="px-4 py-3">Institutional Accolades</th>
+                    <th scope="col" className="px-4 py-3">Ecosystem &amp; Mentorship</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5 bg-slate-900/40">
@@ -170,36 +167,36 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                       <span className="w-2 h-2 rounded-full bg-amber-400" />
                       Grand Champion (1st Place)
                     </th>
-                    <td className="px-4 py-3 font-mono font-bold text-amber-300">₹50,000</td>
-                    <td className="px-4 py-3 font-mono text-slate-200">$5,000 Credits</td>
-                    <td className="px-4 py-3 text-slate-300">Gold Monolith Trophy &amp; Direct VC Introductions</td>
+                    <td className="px-4 py-3 font-mono font-bold text-amber-300">Gold Monolith Trophy &amp; Medals</td>
+                    <td className="px-4 py-3 text-slate-200">National Champion Citation of Excellence</td>
+                    <td className="px-4 py-3 text-slate-300">Direct VC &amp; Angel Incubation Fast-Track</td>
                   </tr>
                   <tr className="hover:bg-purple-950/20 transition-colors">
                     <th scope="row" className="px-4 py-3 font-bold text-white flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-slate-300" />
                       1st Runner-Up (2nd Place)
                     </th>
-                    <td className="px-4 py-3 font-mono font-bold text-slate-200">Podium Honors</td>
-                    <td className="px-4 py-3 font-mono text-slate-200">$2,500 Credits</td>
-                    <td className="px-4 py-3 text-slate-300">Silver Monolith Trophy &amp; Enterprise Interview Slots</td>
+                    <td className="px-4 py-3 font-mono font-bold text-slate-200">Silver Monolith Trophy &amp; Medals</td>
+                    <td className="px-4 py-3 text-slate-200">First Runner-Up Citation of Merit</td>
+                    <td className="px-4 py-3 text-slate-300">Priority Enterprise Sponsor Mentorship</td>
                   </tr>
                   <tr className="hover:bg-purple-950/20 transition-colors">
                     <th scope="row" className="px-4 py-3 font-bold text-white flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-amber-600" />
                       2nd Runner-Up (3rd Place)
                     </th>
-                    <td className="px-4 py-3 font-mono font-bold text-slate-200">Podium Honors</td>
-                    <td className="px-4 py-3 font-mono text-slate-200">$1,000 Credits</td>
-                    <td className="px-4 py-3 text-slate-300">Bronze Monolith Trophy &amp; Cloud Quest Badges</td>
+                    <td className="px-4 py-3 font-mono font-bold text-slate-200">Bronze Monolith Trophy &amp; Medals</td>
+                    <td className="px-4 py-3 text-slate-200">Second Runner-Up Citation of Merit</td>
+                    <td className="px-4 py-3 text-slate-300">Cloud Architecture Portfolio Showcase</td>
                   </tr>
                   <tr className="hover:bg-purple-950/20 transition-colors">
                     <th scope="row" className="px-4 py-3 font-bold text-white flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-purple-400" />
                       5 Technical Track Champions
                     </th>
-                    <td className="px-4 py-3 font-mono font-bold text-purple-300">₹25,000 × 5 = ₹1,25,000</td>
-                    <td className="px-4 py-3 font-mono text-slate-200">Track AWS Credits</td>
-                    <td className="px-4 py-3 text-slate-300">Domain Excellence Trophies across 5 Tracks</td>
+                    <td className="px-4 py-3 font-mono font-bold text-purple-300">5 Domain Excellence Trophies</td>
+                    <td className="px-4 py-3 text-slate-200">Track Innovation Winner Citations</td>
+                    <td className="px-4 py-3 text-slate-300">Domain Excellence Honors across 5 AWS Tracks</td>
                   </tr>
                 </tbody>
               </table>
@@ -222,7 +219,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               <div className="p-4 rounded-xl bg-[#0d0d13] border border-white/10 hover:bg-[#0c131a] cyber-edge-card space-y-1 group">
                 <span className="font-mono text-sky-400 font-bold block group-hover:text-sky-300 transition-colors">All 100 Finalist Squads</span>
                 <p className="text-slate-400 leading-relaxed">
-                  $500–$5,000 in AWS Cloud Promotional Credits distributed to run Bedrock &amp; clusters.
+                  Official physical Certificates of Excellence, custom NFC builder credentials, and mentor roundtables.
                 </p>
               </div>
             </div>

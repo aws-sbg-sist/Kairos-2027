@@ -56,7 +56,7 @@ if (!factsCode.includes('divide-x divide-white/5 border-x border-white/5')) {
   console.error('FAIL: FactsStrip does not have monolithic architectural divider grid');
   process.exit(1);
 }
-if (!factsCode.includes("tag: 'DURATION'") || !factsCode.includes("tag: 'BOUNTIES'")) {
+if (!factsCode.includes("tag: 'DURATION'") || (!factsCode.includes("tag: 'HONORS'") && !factsCode.includes("tag: 'BOUNTIES'"))) {
   console.error('FAIL: FactsStrip missing technical telemetry indexing');
   process.exit(1);
 }

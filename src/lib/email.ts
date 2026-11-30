@@ -400,7 +400,7 @@ export function buildRegistrationConfirmationEmail(data: {
     bodyHtml: `
       <p>Hello <strong>${data.fullName}</strong>,</p>
       <p>Welcome to <strong>KAIROS 2027</strong>. Your early-interest builder registration has been officially recorded in the national tournament database.</p>
-      <p>KAIROS 2027 brings together 100 elite squads, 450+ builders, and ₹1,75,000 in cash bounties for 48 hours of intense cloud engineering at the Sathyabama Indoor Auditorium (22–24 January 2027).</p>
+      <p>KAIROS 2027 brings together 100 elite squads, 450+ builders, and national championship honors for 48 hours of intense cloud engineering at the Sathyabama Indoor Auditorium (22–24 January 2027).</p>
     `,
     secondaryInfoBox: `
       <div style="font-size: 13px; color: #94a3b8; font-family: monospace;">REGISTRATION REFERENCE: <strong style="color: #ffffff;">${regId}</strong></div>
@@ -583,7 +583,7 @@ export function buildTeamInvitationEmail(data: {
     bodyHtml: `
       <p>Hello${invitee ? ` <strong>${invitee}</strong>` : ''},</p>
       <p><strong>${leader}</strong> has invited you to join squad <strong>${data.teamName}</strong> for the KAIROS 2027 48-Hour National Hackathon.</p>
-      <p>Together, you will compete against 100 elite squads for ₹1,75,000 in cash bounties across cloud architecture, AI swarms, and high-throughput systems.</p>
+      <p>Together, you will compete against 100 elite squads for national championship trophies, medals, and prestigious citations of merit across cloud architecture, AI swarms, and high-throughput systems.</p>
     `,
     secondaryInfoBox: `
       <div style="font-size: 13px; color: #94a3b8;">INVITING TEAM: <strong style="color: #ffffff;">${data.teamName} (${data.teamCode})</strong></div>
@@ -849,7 +849,6 @@ export function buildCheckinConfirmationEmail(data: {
       <div style="font-size: 13px; color: #94a3b8; font-family: monospace;">ALLOCATED DESK BAY: <strong style="color: #38bdf8; font-size: 15px;">${desk}</strong></div>
       <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">SQUAD: <strong style="color: #ffffff;">${data.teamName} (${data.teamCode})</strong></div>
       <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">CHECK-IN TIME: <strong style="color: #ffffff;">${checkInTime}</strong></div>
-      ${data.awsCreditVoucher ? `<div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">AWS PROMOTIONAL VOUCHER: <strong style="color: #10b981;">${data.awsCreditVoucher}</strong></div>` : ''}
       <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">AUDITORIUM WI-FI SSID: <strong style="color: #c084fc;">KAIROS-ARENA-5G</strong></div>
     `,
     actionUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000'}/stage`,

@@ -14,7 +14,7 @@ assert(Array.isArray(KAIROS_KNOWLEDGE_BASE), 'KAIROS_KNOWLEDGE_BASE must be an a
 assert(KAIROS_KNOWLEDGE_BASE.length >= 10, 'Must have at least 10 comprehensive knowledge chunks');
 
 const requiredCategories = [
-  'Overview', 'Timeline', 'Prizes', 'Tracks', 'Process',
+  'Overview', 'Timeline', 'Awards', 'Tracks', 'Process',
   'Rules', 'Logistics', 'Judging', 'Contact', 'FAQ'
 ];
 
@@ -35,7 +35,7 @@ console.log(`✓ TEST 1 PASSED: Knowledge Base integrity validated (${KAIROS_KNO
 // TEST 2: Retrieval Engine Precision
 // ---------------------------------------------------------------------
 const queryTests = [
-  { query: 'How much is the total prize pool?', expectedCategory: 'Prizes' },
+  { query: 'How much is the total prize pool?', expectedCategory: 'Awards' },
   { query: 'When is the hard code freeze and hackathon schedule?', expectedCategory: 'Timeline' },
   { query: 'Tell me about the Agentic AI and Cloud tracks', expectedCategory: 'Tracks' },
   { query: 'Is there free food, meals, and hostel stay?', expectedCategory: 'Logistics' },
@@ -60,8 +60,7 @@ console.log(`✓ TEST 2 PASSED: Semantic token retrieval precision verified acro
 // ---------------------------------------------------------------------
 const prizeChunks = retrieveKairosKnowledge('What is the total cash prize pool?');
 const prizeSynthesis = synthesizeLocalAnswer('What is the total cash prize pool?', prizeChunks);
-assert(prizeSynthesis.includes('₹1,75,000'), 'Prize synthesis must include ₹1,75,000 total');
-assert(prizeSynthesis.toLowerCase().includes('secret') || prizeSynthesis.toLowerCase().includes('mystery'), 'Prize split-ups must be kept as a secret and mystery');
+assert(prizeSynthesis.toLowerCase().includes('no monetary cash prize') || prizeSynthesis.includes('Awards & Accolades'), 'Prize synthesis must clarify no cash prize pool policy');
 
 const dateChunks = retrieveKairosKnowledge('What are the dates of the hackathon?');
 const dateSynthesis = synthesizeLocalAnswer('What are the dates of the hackathon?', dateChunks);
@@ -71,7 +70,7 @@ const venueChunks = retrieveKairosKnowledge('Where is the hackathon venue locate
 const venueSynthesis = synthesizeLocalAnswer('Where is the hackathon venue located?', venueChunks);
 assert(venueSynthesis.includes('Indoor Auditorium'), 'Venue synthesis must specify Indoor Auditorium');
 
-console.log('✓ TEST 3 PASSED: Deterministic Local RAG Fallback accurately synthesizes structured answers with secret prize split-ups and Indoor Auditorium.');
+console.log('✓ TEST 3 PASSED: Deterministic Local RAG Fallback accurately synthesizes structured answers with awards policy and Indoor Auditorium.');
 
 // ---------------------------------------------------------------------
 // TEST 4: Live Gemini LLM Grounding & RAG Generation
@@ -94,7 +93,7 @@ async function testLiveGeminiRAG() {
   const retrieved = retrieveKairosKnowledge(testPrompt, 3);
   const context = retrieved.map((c, i) => `[Source ${i + 1}: ${c.title}]\n${c.content}`).join('\n\n');
 
-  const systemInstruction = `You are the official AI Assistant for KAIROS 2027 at the Indoor Auditorium, Sathyabama. The total prize pool is ₹1,75,000 and split-ups are a secret and mystery. Do not show organizer names.
+  const systemInstruction = `You are the official AI Assistant for KAIROS 2027 at the Indoor Auditorium, Sathyabama. There is no cash prize pool; the event awards prestigious national trophies and citations. Do not show organizer names.
 Format your answer using markdown with clear bullet points.
 
 AUTHORITATIVE KAIROS CONTEXT:
@@ -135,7 +134,7 @@ ${context}`;
   }
 
   assert(liveSuccess, 'At least one candidate Gemini model must respond successfully with the provided API key');
-  assert(responseText.includes('1,75,000') || responseText.includes('Indoor Auditorium'), 'Generated answer must reflect context figures and venue');
+  assert(responseText.toLowerCase().includes('troph') || responseText.includes('Indoor Auditorium') || responseText.includes('accolades'), 'Generated answer must reflect context figures and venue');
   console.log(`✓ TEST 4 PASSED: Live Gemini RAG generation successful via [${successfulModel}].`);
   console.log(`  Sample Response: "${responseText.substring(0, 85).replace(/\n/g, ' ')}..."`);
 }

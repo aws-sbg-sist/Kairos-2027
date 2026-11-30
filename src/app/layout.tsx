@@ -45,7 +45,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: 'KAIROS 2027 — 48-Hour AWS Cloud Hackathon | Sathyabama IST',
-  description: '48-hour national AWS Cloud hackathon at Sathyabama IST, Chennai. Teams of 3–6, free Round 0/R1, ₹1,75,000 prize pool & $50,000+ AWS credits.',
+  description: '48-hour national AWS Cloud hackathon at Sathyabama IST, Chennai. Teams of 3–6, free Round 0/R1, 5 innovation tracks, national trophies & institutional accolades.',
   keywords: [
     'KAIROS 2027',
     'KAIROS Hackathon',
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'KAIROS 2027 | Architect and Deploy Live on AWS Cloud',
-    description: '48 Hours Non-Stop · ₹1,75,000 Total Prize Pool · 100 Elite Teams · Sathyabama Indoor Stadium, Chennai.',
+    description: '48 Hours Non-Stop · National Championship Trophies · 100 Elite Teams · Sathyabama Indoor Stadium, Chennai.',
     url: '/',
     siteName: 'KAIROS 2027 Hackathon',
     locale: 'en_IN',
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'KAIROS 2027 | Architect and Deploy Live on AWS Cloud',
-    description: '48 Hours Non-Stop · ₹1,75,000 Total Prize Pool · 100 Elite Teams · Sathyabama Indoor Stadium, Chennai.',
+    description: '48 Hours Non-Stop · National Championship Trophies · 100 Elite Teams · Sathyabama Indoor Stadium, Chennai.',
     images: ['/opengraph-image'],
   },
   icons: {

@@ -3,17 +3,17 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { 
-  ShieldCheck, 
-  GitCommit, 
-  Users, 
-  Lock, 
-  Scale, 
-  AlertTriangle, 
-  HeartHandshake, 
-  FileCode, 
-  Clock, 
-  CheckCircle2, 
+import {
+  ShieldCheck,
+  GitCommit,
+  Users,
+  Lock,
+  Scale,
+  AlertTriangle,
+  HeartHandshake,
+  FileCode,
+  Clock,
+  CheckCircle2,
   FileText,
   Building,
   Download,
@@ -69,345 +69,345 @@ export default function RulesPage() {
       />
       <Navbar />
       <div className="pt-28 pb-24 flex-1">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-        {/* Breadcrumb */}
-        <div className="flex items-center gap-2 mb-6 text-xs text-slate-400">
-          <Link href="/" className="hover:text-slate-200">Home</Link>
-          <span>/</span>
-          <span className="text-purple-400 font-mono">Rules & Governance</span>
-        </div>
-
-        {/* Header */}
-        <div className="max-w-4xl mb-16">
-          <div role="status" className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-purple-950/60 border border-purple-500/30 text-purple-400 text-xs font-mono font-medium mb-5 shadow-md">
-            <div className="relative w-4 h-4 rounded overflow-hidden">
-              <Image
-                src="/assets/rules.png"
-                alt="Governance Rules"
-                fill
-                className="object-contain"
-              />
-            </div>
-            <span>Official Governance & Participant Charter</span>
+          {/* Breadcrumb */}
+          <div className="flex items-center gap-2 mb-6 text-xs text-slate-400">
+            <Link href="/" className="hover:text-slate-200">Home</Link>
+            <span>/</span>
+            <span className="text-purple-400 font-mono">Rules & Governance</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white mb-6">
-            Hackathon Rules, Code Integrity & <br />
-            <span className="gradient-text-kairos bg-clip-text text-transparent">
-              100% Student IP Ownership
-            </span>
-          </h1>
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-            KAIROS 2027 operates on uncompromising standards of technical merit, hacker safety, and absolute student ownership. Review our full governance framework below.
-          </p>
-        </div>
 
-        {/* 100% IP Ownership Highlight Callout */}
-        <div className="mb-16 p-8 rounded-3xl bg-gradient-to-r from-purple-950/40 via-slate-900 to-purple-950/30 border-2 border-purple-500/40 shadow-2xl backdrop-blur-md">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="flex items-start gap-5">
-              <div className="p-3 rounded-2xl bg-purple-950/80 text-purple-400 border border-purple-500/40 shrink-0 relative w-16 h-16 flex items-center justify-center">
+          {/* Header */}
+          <div className="max-w-4xl mb-16">
+            <div role="status" className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-purple-950/60 border border-purple-500/30 text-purple-400 text-xs font-mono font-medium mb-5 shadow-md">
+              <div className="relative w-4 h-4 rounded overflow-hidden">
                 <Image
                   src="/assets/rules.png"
-                  alt="Student IP Protection Charter"
+                  alt="Governance Rules"
                   fill
-                  className="object-contain p-2"
+                  className="object-contain"
                 />
               </div>
-              <div>
-                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-purple-950/80 text-purple-400 ">
-                  Universal IP Guarantee
-                </span>
-                <h3 className="text-2xl font-black text-white mt-2 mb-2">
-                  You Own 100% of Your Code, Blueprints & Inventions
-                </h3>
-                <p className="text-sm text-slate-300 leading-relaxed max-w-3xl">
-                  {EVENT_CONFIG.disclaimer.ip} Neither AWS Student Builder Group SIST, Sathyabama Institute of Science and Technology, nor any corporate sponsor holds any equity claim, licensing stake, or intellectual property rights over code developed during the hackathon.
+              <span>Official Governance & Participant Charter</span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white mb-6">
+              Hackathon Rules, Code Integrity & <br />
+              <span className="gradient-text-kairos bg-clip-text text-transparent">
+                100% Student IP Ownership
+              </span>
+            </h1>
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+              KAIROS 2027 operates on uncompromising standards of technical merit, hacker safety, and absolute student ownership. Review our full governance framework below.
+            </p>
+          </div>
+
+          {/* 100% IP Ownership Highlight Callout */}
+          <div className="mb-16 p-8 rounded-3xl bg-gradient-to-r from-purple-950/40 via-slate-900 to-purple-950/30 border-2 border-purple-500/40 shadow-2xl backdrop-blur-md">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div className="flex items-start gap-5">
+                <div className="p-3 rounded-2xl bg-purple-950/80 text-purple-400 border border-purple-500/40 shrink-0 relative w-16 h-16 flex items-center justify-center">
+                  <Image
+                    src="/assets/rules.png"
+                    alt="Student IP Protection Charter"
+                    fill
+                    className="object-contain p-2"
+                  />
+                </div>
+                <div>
+                  <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-purple-950/80 text-purple-400 ">
+                    Universal IP Guarantee
+                  </span>
+                  <h3 className="text-2xl font-black text-white mt-2 mb-2">
+                    You Own 100% of Your Code, Blueprints & Inventions
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed max-w-3xl">
+                    {EVENT_CONFIG.disclaimer.ip} Neither AWS Student Builder Group SIST, Sathyabama Institute of Science and Technology, nor any corporate sponsor holds any equity claim, licensing stake, or intellectual property rights over code developed during the hackathon.
+                  </p>
+                </div>
+              </div>
+              <div className="shrink-0 p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-center font-mono">
+                <div className="text-3xl font-black text-emerald-400">0%</div>
+                <div className="text-xs text-slate-400">Equity Claimed</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Comprehensive Rules Sections */}
+          <div className="space-y-12 mb-20">
+
+            {/* Rule 1: Fresh Code & Commit Telemetry */}
+            <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="p-3 rounded-xl bg-sky-500/15 text-sky-400">
+                  <GitCommit className="w-6 h-6" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-white">1. Fresh Code Standard & Real-Time Commit Telemetry</h2>
+                  <p className="text-xs text-slate-400">Enforcing original engineering inside the 48-hour clock</p>
+                </div>
+              </div>
+
+              <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
+                <p>
+                  <strong>Hacking Window:</strong> The official 48-hour sprint commences at <strong>12:15 PM IST on Friday, January 22, 2027</strong> and terminates strictly at <strong>12:15 PM IST on Sunday, January 24, 2027 (Hard Code Freeze — 48.0 Hours)</strong>.
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                  <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/30 text-xs space-y-2">
+                    <div className="font-bold text-emerald-400 font-mono flex items-center gap-1.5">
+                      <CheckCircle2 className="w-4 h-4" /> Permitted & Encouraged
+                    </div>
+                    <ul className="list-disc list-inside space-y-1 text-slate-300">
+                      <li>Public open-source libraries, frameworks (React, Next.js, PyTorch)</li>
+                      <li>Official AWS SDKs and foundation models via Amazon Bedrock</li>
+                      <li>Pre-trained open weights (Llama 3, Mistral, Whisper)</li>
+                      <li>Public boilerplate generators initialized after the starting bell</li>
+                    </ul>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-rose-950/20 border border-rose-500/30 text-xs space-y-2">
+                    <div className="font-bold text-rose-400 font-mono flex items-center gap-1.5">
+                      <AlertTriangle className="w-4 h-4" /> Strictly Prohibited & Disqualifying
+                    </div>
+                    <ul className="list-disc list-inside space-y-1 text-slate-300">
+                      <li>Pre-written proprietary business logic authored before the event</li>
+                      <li>Finished applications with cosmetic frontend changes</li>
+                      <li>Commits pushed after the 12:15 PM IST Sunday hard freeze</li>
+                      <li>Plagiarized codebases or clone wrappers with zero novel logic</li>
+                    </ul>
+                  </div>
+                </div>
+                <p className="text-xs text-slate-400 font-mono">
+                  * Note: All finalist repositories are registered with the Kairos Webhook Telemetry Engine. Diffs, commit frequency, and author signatures are monitored by our technical audit committee.
                 </p>
               </div>
             </div>
-            <div className="shrink-0 p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-center font-mono">
-              <div className="text-3xl font-black text-emerald-400">0%</div>
-              <div className="text-xs text-slate-400">Equity Claimed</div>
-            </div>
-          </div>
-        </div>
 
-        {/* Comprehensive Rules Sections */}
-        <div className="space-y-12 mb-20">
-
-          {/* Rule 1: Fresh Code & Commit Telemetry */}
-          <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 rounded-xl bg-sky-500/15 text-sky-400">
-                <GitCommit className="w-6 h-6" />
+            {/* Rule 2: Eligibility & Dual Registration */}
+            <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="p-3 rounded-xl bg-purple-950/60 text-purple-400">
+                  <Users className="w-6 h-6" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-white">2. Team Formation & Dual Registration</h2>
+                  <p className="text-xs text-slate-400">Merit-based admission with mandatory AWS SBGL community compliance</p>
+                </div>
               </div>
-              <div>
-                <h2 className="text-xl font-bold text-white">1. Fresh Code Standard & Real-Time Commit Telemetry</h2>
-                <p className="text-xs text-slate-400">Enforcing original engineering inside the 48-hour clock</p>
-              </div>
-            </div>
 
-            <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
-              <p>
-                <strong>Hacking Window:</strong> The official 48-hour sprint commences at <strong>12:15 PM IST on Friday, January 22, 2027</strong> and terminates strictly at <strong>12:15 PM IST on Sunday, January 24, 2027 (Hard Code Freeze — 48.0 Hours)</strong>.
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-                <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/30 text-xs space-y-2">
-                  <div className="font-bold text-emerald-400 font-mono flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4" /> Permitted & Encouraged
+              <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                  <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                    <div className="text-xs text-slate-400 font-mono">Roster Size</div>
+                    <div className="text-lg font-bold text-white">3 to 6 Builders</div>
+                    <div className="text-[11px] text-slate-400 mt-1">Cross-institutional teams permitted</div>
                   </div>
-                  <ul className="list-disc list-inside space-y-1 text-slate-300">
-                    <li>Public open-source libraries, frameworks (React, Next.js, PyTorch)</li>
-                    <li>Official AWS SDKs and foundation models via Amazon Bedrock</li>
-                    <li>Pre-trained open weights (Llama 3, Mistral, Whisper)</li>
-                    <li>Public boilerplate generators initialized after the starting bell</li>
-                  </ul>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-rose-950/20 border border-rose-500/30 text-xs space-y-2">
-                  <div className="font-bold text-rose-400 font-mono flex items-center gap-1.5">
-                    <AlertTriangle className="w-4 h-4" /> Strictly Prohibited & Disqualifying
+                  <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                    <div className="text-xs text-slate-400 font-mono">Entry &amp; Fee Policy</div>
+                    <div className="text-lg font-bold text-emerald-400">Free R0 &amp; R1</div>
+                    <div className="text-[11px] text-slate-400 mt-1">Nominal fee only for R2 Finalists</div>
                   </div>
-                  <ul className="list-disc list-inside space-y-1 text-slate-300">
-                    <li>Pre-written proprietary business logic authored before the event</li>
-                    <li>Finished applications with cosmetic frontend changes</li>
-                    <li>Commits pushed after the 12:15 PM IST Sunday hard freeze</li>
-                    <li>Plagiarized codebases or clone wrappers with zero novel logic</li>
-                  </ul>
+                  <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                    <div className="text-xs text-slate-400 font-mono">AWS Verification</div>
+                    <div className="text-lg font-bold text-purple-400">Meetup RSVP</div>
+                    <div className="text-[11px] text-slate-400 mt-1">SIST chapter verification mandatory</div>
+                  </div>
                 </div>
-              </div>
-              <p className="text-xs text-slate-400 font-mono">
-                * Note: All finalist repositories are registered with the Kairos Webhook Telemetry Engine. Diffs, commit frequency, and author signatures are monitored by our technical audit committee.
-              </p>
-            </div>
-          </div>
 
-          {/* Rule 2: Eligibility & Dual Registration */}
-          <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 rounded-xl bg-purple-950/60 text-purple-400">
-                <Users className="w-6 h-6" />
-              </div>
-              <div>
-                <h2 className="text-xl font-bold text-white">2. Team Formation & Dual Registration</h2>
-                <p className="text-xs text-slate-400">Merit-based admission with mandatory AWS SBGL community compliance</p>
-              </div>
-            </div>
-
-            <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-                  <div className="text-xs text-slate-400 font-mono">Roster Size</div>
-                  <div className="text-lg font-bold text-white">3 to 6 Builders</div>
-                  <div className="text-[11px] text-slate-400 mt-1">Cross-institutional teams permitted</div>
-                </div>
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-                  <div className="text-xs text-slate-400 font-mono">Entry &amp; Fee Policy</div>
-                  <div className="text-lg font-bold text-emerald-400">Free R0 &amp; R1</div>
-                  <div className="text-[11px] text-slate-400 mt-1">Nominal fee only for R2 Finalists</div>
-                </div>
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-                  <div className="text-xs text-slate-400 font-mono">AWS Verification</div>
-                  <div className="text-lg font-bold text-purple-400">Meetup RSVP</div>
-                  <div className="text-[11px] text-slate-400 mt-1">SIST chapter verification mandatory</div>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-purple-950/25 border border-purple-500/30 flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div className="space-y-0.5">
-                  <span className="font-bold text-white block">Starter Templates, Brochure &amp; Solo/Duo Pairing</span>
-                  <span className="text-slate-300">Download the Round 0 pitch template or find your 3rd teammate on Builder Radar.</span>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <a
-                    href={EVENT_CONFIG.downloads.pitchTemplatePptx}
-                    download="KAIROS_2027_Round0_Pitch_Template.pptx"
-                    className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white text-white hover:text-slate-950 font-mono font-semibold inline-flex items-center gap-1.5 transition-colors"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Round 0 PPT (.pptx)</span>
-                  </a>
-                  <a
-                    href={EVENT_CONFIG.downloads.brochurePdf}
-                    download="KAIROS_2027_Official_Brochure.pdf"
-                    className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white text-white hover:text-slate-950 font-mono font-semibold inline-flex items-center gap-1.5 transition-colors"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Brochure / OD (PDF)</span>
-                  </a>
-                  <Link
-                    href="/radar"
-                    className="px-3 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-600 text-white font-mono font-semibold inline-flex items-center gap-1 transition-colors"
-                  >
-                    <span>Builder Radar</span>
-                    <ArrowRight className="w-3 h-3" />
-                  </Link>
-                </div>
-              </div>
-
-              <p>
-                <strong>College Identification:</strong> Every team member must present a valid physical college ID card issued by their accredited institution during red-carpet check-in on Friday, January 22, 2027.
-              </p>
-              <p>
-                <strong>Dual Registration Protocol:</strong> Every team leader and member must RSVP on the official <Link href="https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/" target="_blank" className="text-purple-400 underline font-semibold">AWS Student Builder Group SIST Meetup</Link> page. This ensures compliance with global AWS Student Builder Group community tracking standards.
-              </p>
-            </div>
-          </div>
-
-          {/* Rule 3: Night Lock-in, Safety & Medical Welfare */}
-          <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 rounded-xl bg-purple-500/15 text-purple-400">
-                <Lock className="w-6 h-6" />
-              </div>
-              <div>
-                <h2 className="text-xl font-bold text-white">3. Campus Night Lock-In & Welfare Protocol</h2>
-                <p className="text-xs text-slate-400">Comprehensive safety and security standards during the 48-hour stay</p>
-              </div>
-            </div>
-
-            <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
-              <p>
-                <strong>10:00 PM Night Lock-In:</strong> To guarantee absolute security, all campus perimeter access gates are secured at 10:00 PM each night. No unauthorized entry or exit is permitted between 10:00 PM and 06:00 AM without express authorization from President Thenappan T and Institutional Security.
-              </p>
-              <p>
-                <strong>Rest Facilities:</strong> Dedicated, segregated air-conditioned resting bays for male and female participants are maintained with continuous student volunteer marshals and 24/7 security escorts.
-              </p>
-              <p>
-                <strong>Medical Emergency:</strong> Sathyabama Hospital and on-campus 24/7 medical ambulances are stationed on site with paramedics and doctor supervision throughout the 48-hour event.
-              </p>
-            </div>
-          </div>
-
-          {/* Rule 4: Judging Ethics & Recusal */}
-          <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 rounded-xl bg-emerald-500/15 text-emerald-400">
-                <Scale className="w-6 h-6" />
-              </div>
-              <div>
-                <h2 className="text-xl font-bold text-white">4. Objective Evaluation & Mathematical Z-Score Normalization</h2>
-                <p className="text-xs text-slate-400">Eliminating judge bias, favoritism, and subjective variances</p>
-              </div>
-            </div>
-
-            <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
-              <p>
-                <strong>Multi-Checkpoint Evaluation:</strong> Table-side evaluations are conducted across 3 gates on campus:
-              </p>
-              <ul className="list-disc list-inside space-y-1 text-slate-300 text-xs">
-                <li>Checkpoint 1: Architecture &amp; Cloud Feasibility Gate (Friday 04:00 PM – 06:30 PM IST)</li>
-                <li>Checkpoint 2: Code Velocity &amp; API Integration Gate (Saturday 02:00 PM – 05:30 PM IST)</li>
-                <li>Checkpoint 3: Grand Finale Live Demos &amp; Defense (Sunday 01:15 PM – 03:30 PM IST)</li>
-              </ul>
-
-              <div className="pt-2">
-                <div className="text-xs font-mono font-bold text-purple-300 mb-3">
-                  Official Evaluation Matrix (100 Marks Total)
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                  {EVALUATION_CRITERIA.map((item) => (
-                    <div
-                      key={item.label}
-                      className="flex items-center justify-between gap-3 rounded-xl bg-slate-950/80 border border-slate-800 px-4 py-2.5 text-xs"
+                <div className="p-4 rounded-2xl bg-purple-950/25 border border-purple-500/30 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div className="space-y-0.5">
+                    <span className="font-bold text-white block">Starter Templates, Brochure &amp; Solo/Duo Pairing</span>
+                    <span className="text-slate-300">Download the Round 0 pitch template or find your 3rd teammate on Builder Radar.</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={EVENT_CONFIG.downloads.pitchTemplatePptx}
+                      download="KAIROS_2027_Round0_Pitch_Template.pptx"
+                      className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white text-white hover:text-slate-950 font-mono font-semibold inline-flex items-center gap-1.5 transition-colors"
                     >
-                      <span className="text-slate-200">{item.label}</span>
-                      <strong className="text-purple-300 font-mono">{item.points} pts</strong>
-                    </div>
-                  ))}
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Round 0 PPT (.pptx)</span>
+                    </a>
+                    <a
+                      href={EVENT_CONFIG.downloads.brochurePdf}
+                      download="KAIROS_2027_Official_Brochure.pdf"
+                      className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white text-white hover:text-slate-950 font-mono font-semibold inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Brochure / OD (PDF)</span>
+                    </a>
+                    <Link
+                      href="/radar"
+                      className="px-3 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-600 text-white font-mono font-semibold inline-flex items-center gap-1 transition-colors"
+                    >
+                      <span>Builder Radar</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </Link>
+                  </div>
                 </div>
 
-                <div className="overflow-x-auto mt-4">
-                  <table className="w-full text-left border-collapse border border-slate-800 rounded-xl overflow-hidden text-xs">
-                    <caption className="sr-only">KAIROS 2027 Evaluation Rubric Breakdown</caption>
-                    <thead>
-                      <tr className="bg-slate-950 border-b border-slate-800 text-[11px] font-mono text-purple-300 uppercase tracking-wider">
-                        <th scope="col" className="px-3.5 py-2.5">Evaluation Pillar</th>
-                        <th scope="col" className="px-3.5 py-2.5 text-right">Max Marks</th>
-                        <th scope="col" className="px-3.5 py-2.5 text-right">Scoring Weight</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-800/80">
-                      {EVALUATION_CRITERIA.map((item) => (
-                        <tr key={item.label} className="hover:bg-purple-950/20 transition-colors">
-                          <td className="px-3.5 py-2 text-slate-200">{item.label}</td>
-                          <td className="px-3.5 py-2 text-right font-mono text-purple-300 font-semibold">{item.points} pts</td>
-                          <td className="px-3.5 py-2 text-right font-mono text-slate-400">{item.points}%</td>
+                <p>
+                  <strong>College Identification:</strong> Every team member must present a valid physical college ID card issued by their accredited institution during red-carpet check-in on Friday, January 22, 2027.
+                </p>
+                <p>
+                  <strong>Dual Registration Protocol:</strong> Every team leader and member must RSVP on the official <Link href="https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/" target="_blank" className="text-purple-400 underline font-semibold">AWS Student Builder Group SIST Meetup</Link> page. This ensures compliance with global AWS Student Builder Group community tracking standards.
+                </p>
+              </div>
+            </div>
+
+            {/* Rule 3: Night Lock-in, Safety & Medical Welfare */}
+            <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="p-3 rounded-xl bg-purple-500/15 text-purple-400">
+                  <Lock className="w-6 h-6" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-white">3. Campus Night Lock-In & Welfare Protocol</h2>
+                  <p className="text-xs text-slate-400">Comprehensive safety and security standards during the 48-hour stay</p>
+                </div>
+              </div>
+
+              <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
+                <p>
+                  <strong>10:00 PM Night Lock-In:</strong> To guarantee absolute security, all campus perimeter access gates are secured at 10:00 PM each night. No unauthorized entry or exit is permitted between 10:00 PM and 06:00 AM without express authorization from President Thenappan T and Institutional Security.
+                </p>
+                <p>
+                  <strong>Rest Facilities:</strong> Dedicated, segregated air-conditioned resting bays for male and female participants are maintained with continuous student volunteer marshals and 24/7 security escorts.
+                </p>
+                <p>
+                  <strong>Medical Emergency:</strong> Sathyabama Hospital and on-campus 24/7 medical ambulances are stationed on site with paramedics and doctor supervision throughout the 48-hour event.
+                </p>
+              </div>
+            </div>
+
+            {/* Rule 4: Judging Ethics & Recusal */}
+            <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="p-3 rounded-xl bg-emerald-500/15 text-emerald-400">
+                  <Scale className="w-6 h-6" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-white">4. Objective Evaluation & Mathematical Z-Score Normalization</h2>
+                  <p className="text-xs text-slate-400">Eliminating judge bias, favoritism, and subjective variances</p>
+                </div>
+              </div>
+
+              <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
+                <p>
+                  <strong>Multi-Checkpoint Evaluation:</strong> Table-side evaluations are conducted across 3 gates on campus:
+                </p>
+                <ul className="list-disc list-inside space-y-1 text-slate-300 text-xs">
+                  <li>Checkpoint 1: Architecture &amp; Cloud Feasibility Gate (Friday 04:00 PM – 06:30 PM IST)</li>
+                  <li>Checkpoint 2: Code Velocity &amp; API Integration Gate (Saturday 02:00 PM – 05:30 PM IST)</li>
+                  <li>Checkpoint 3: Grand Finale Live Demos &amp; Defense (Sunday 01:15 PM – 03:30 PM IST)</li>
+                </ul>
+
+                <div className="pt-2">
+                  <div className="text-xs font-mono font-bold text-purple-300 mb-3">
+                    Official Evaluation Matrix (100 Marks Total)
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {EVALUATION_CRITERIA.map((item) => (
+                      <div
+                        key={item.label}
+                        className="flex items-center justify-between gap-3 rounded-xl bg-slate-950/80 border border-slate-800 px-4 py-2.5 text-xs"
+                      >
+                        <span className="text-slate-200">{item.label}</span>
+                        <strong className="text-purple-300 font-mono">{item.points} pts</strong>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="overflow-x-auto mt-4">
+                    <table className="w-full text-left border-collapse border border-slate-800 rounded-xl overflow-hidden text-xs">
+                      <caption className="sr-only">KAIROS 2027 Evaluation Rubric Breakdown</caption>
+                      <thead>
+                        <tr className="bg-slate-950 border-b border-slate-800 text-[11px] font-mono text-purple-300 uppercase tracking-wider">
+                          <th scope="col" className="px-3.5 py-2.5">Evaluation Pillar</th>
+                          <th scope="col" className="px-3.5 py-2.5 text-right">Max Marks</th>
+                          <th scope="col" className="px-3.5 py-2.5 text-right">Scoring Weight</th>
                         </tr>
-                      ))}
-                      <tr className="bg-purple-950/30 font-bold text-white border-t border-purple-500/40">
-                        <td className="px-3.5 py-2">Total Maximum Score</td>
-                        <td className="px-3.5 py-2 text-right font-mono text-purple-200">100 pts</td>
-                        <td className="px-3.5 py-2 text-right font-mono text-purple-200">100%</td>
-                      </tr>
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800/80">
+                        {EVALUATION_CRITERIA.map((item) => (
+                          <tr key={item.label} className="hover:bg-purple-950/20 transition-colors">
+                            <td className="px-3.5 py-2 text-slate-200">{item.label}</td>
+                            <td className="px-3.5 py-2 text-right font-mono text-purple-300 font-semibold">{item.points} pts</td>
+                            <td className="px-3.5 py-2 text-right font-mono text-slate-400">{item.points}%</td>
+                          </tr>
+                        ))}
+                        <tr className="bg-purple-950/30 font-bold text-white border-t border-purple-500/40">
+                          <td className="px-3.5 py-2">Total Maximum Score</td>
+                          <td className="px-3.5 py-2 text-right font-mono text-purple-200">100 pts</td>
+                          <td className="px-3.5 py-2 text-right font-mono text-purple-200">100%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <p>
+                  <strong>Gaussian Normalization:</strong> Scores across all 25+ industry evaluators are normalized using standard Gaussian Z-scores (<span className="font-mono text-white">Z = (X - μ) / σ</span>) to eliminate deviations between lenient and strict judges.
+                </p>
+                <p>
+                  <strong>Conflict of Interest Recusal:</strong> Any judge who shares an institutional affiliation, mentor relationship, or personal connection with a team is required to declare a recusal, whereupon an independent evaluator evaluates that team.
+                </p>
+              </div>
+            </div>
+
+            {/* Rule 5: Code of Conduct & Anti-Harassment */}
+            <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="p-3 rounded-xl bg-rose-500/15 text-rose-400">
+                  <HeartHandshake className="w-6 h-6" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-white">5. Anti-Harassment & Professional Code of Conduct</h2>
+                  <p className="text-xs text-slate-400">Fostering a welcoming, inclusive, and high-performance environment</p>
                 </div>
               </div>
-              <p>
-                <strong>Gaussian Normalization:</strong> Scores across all 25+ industry evaluators are normalized using standard Gaussian Z-scores (<span className="font-mono text-white">Z = (X - μ) / σ</span>) to eliminate deviations between lenient and strict judges.
-              </p>
-              <p>
-                <strong>Conflict of Interest Recusal:</strong> Any judge who shares an institutional affiliation, mentor relationship, or personal connection with a team is required to declare a recusal, whereupon an independent evaluator evaluates that team.
-              </p>
-            </div>
-          </div>
 
-          {/* Rule 5: Code of Conduct & Anti-Harassment */}
-          <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 rounded-xl bg-rose-500/15 text-rose-400">
-                <HeartHandshake className="w-6 h-6" />
-              </div>
-              <div>
-                <h2 className="text-xl font-bold text-white">5. Anti-Harassment & Professional Code of Conduct</h2>
-                <p className="text-xs text-slate-400">Fostering a welcoming, inclusive, and high-performance environment</p>
+              <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
+                <p>
+                  KAIROS 2027 is dedicated to providing a harassment-free experience for everyone, regardless of gender, sexual orientation, disability, physical appearance, body size, race, or religion.
+                </p>
+                <p>
+                  Harassment includes offensive verbal comments, deliberate intimidation, stalking, following, harassing photography or recording, sustained disruption of talks or checkpoint reviews, inappropriate physical contact, and unwelcome sexual attention.
+                </p>
+                <p className="text-xs text-slate-400">
+                  Participants asked to stop any harassing behavior are expected to comply immediately. Violators are subject to immediate expulsion from the hackathon and disqualification of their entire team, with zero eligibility for awards, honors, refunds, or certificates.
+                </p>
               </div>
             </div>
 
-            <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
-              <p>
-                KAIROS 2027 is dedicated to providing a harassment-free experience for everyone, regardless of gender, sexual orientation, disability, physical appearance, body size, race, or religion.
-              </p>
-              <p>
-                Harassment includes offensive verbal comments, deliberate intimidation, stalking, following, harassing photography or recording, sustained disruption of talks or checkpoint reviews, inappropriate physical contact, and unwelcome sexual attention.
-              </p>
-              <p className="text-xs text-slate-400">
-                Participants asked to stop any harassing behavior are expected to comply immediately. Violators are subject to immediate expulsion from the hackathon and disqualification of their entire team, with zero eligibility for prizes, refunds, or certificates.
-              </p>
+            {/* Complete Frequently Asked Questions Reference */}
+            <div id="faq" className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
+              <div className="mb-6">
+                <h2 className="text-xl font-bold text-white">6. Complete Participant FAQ</h2>
+                <p className="text-xs text-slate-400 mt-1">Full answers on team composition, qualifier deliverables, venue welfare, and registration</p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {FAQS.map((item, idx) => (
+                  <div key={idx} className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                    <h3 className="text-sm font-bold text-white">{item.q}</h3>
+                    <p className="text-xs text-slate-300 leading-relaxed">{item.a}</p>
+                  </div>
+                ))}
+              </div>
             </div>
+
           </div>
 
-          {/* Complete Frequently Asked Questions Reference */}
-          <div id="faq" className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
-            <div className="mb-6">
-              <h2 className="text-xl font-bold text-white">6. Complete Participant FAQ</h2>
-              <p className="text-xs text-slate-400 mt-1">Full answers on team composition, qualifier deliverables, venue welfare, and registration</p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {FAQS.map((item, idx) => (
-                <div key={idx} className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
-                  <h3 className="text-sm font-bold text-white">{item.q}</h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">{item.a}</p>
-                </div>
-              ))}
+          {/* Committee Contact Note */}
+          <div className="p-6 rounded-2xl bg-slate-950 border border-slate-800 text-center max-w-3xl mx-auto">
+            <p className="text-xs text-slate-400 leading-relaxed mb-2">
+              Have questions regarding rule interpretations or accommodations? Contact Lead Organizer <strong>Thenappan T</strong> at <a href="mailto:sistawscc@gmail.com" className="text-purple-400 underline">sistawscc@gmail.com</a> or phone +91 6381801640.
+            </p>
+            <div className="text-[11px] text-slate-400">
+              {EVENT_CONFIG.disclaimer.aws}
             </div>
           </div>
 
         </div>
-
-        {/* Committee Contact Note */}
-        <div className="p-6 rounded-2xl bg-slate-950 border border-slate-800 text-center max-w-3xl mx-auto">
-          <p className="text-xs text-slate-400 leading-relaxed mb-2">
-            Have questions regarding rule interpretations or accommodations? Contact Lead Organizer <strong>Thenappan T</strong> at <a href="mailto:sistawscc@gmail.com" className="text-purple-400 underline">sistawscc@gmail.com</a> or phone +91 6381801640.
-          </p>
-          <div className="text-[11px] text-slate-400">
-            {EVENT_CONFIG.disclaimer.aws}
-          </div>
-        </div>
-
-      </div>
       </div>
       <Footer />
     </div>

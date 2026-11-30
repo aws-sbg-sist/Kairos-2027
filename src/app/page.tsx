@@ -27,7 +27,7 @@ export default function HomePage() {
     registrationOpen: true,
     prizePoolConfirmed: true,
     demoSandboxMode: true,
-    announcementBanner: 'NATIONAL APPLICATIONS OPEN NOW • ₹1,75,000 TOTAL PRIZE POOL • SATHYABAMA CHENNAI',
+    announcementBanner: 'NATIONAL APPLICATIONS OPEN NOW • 48-HOUR IN-PERSON CLOUD HACKATHON • SATHYABAMA CHENNAI',
   });
 
   useEffect(() => {
@@ -74,7 +74,7 @@ export default function HomePage() {
           <Marquee speed={30} pauseOnHover={true}>
             {[
               { tag: 'ROUND 0 OPEN', val: 'Submit Blueprint Free', dot: 'bg-emerald-400' },
-              { tag: 'PRIZE POOL', val: '₹1,75,000 Cash + $50K AWS Credits', dot: 'bg-amber-400' },
+              { tag: 'HONORS', val: 'National Trophies & Citations of Merit', dot: 'bg-amber-400' },
               { tag: 'BUILD CLOCK', val: '48 Hours Non-Stop On-Campus', dot: 'bg-cyber-magenta' },
               { tag: 'TRACKS', val: '5 Enterprise Domains · 15 Challenges', dot: 'bg-sky-400' },
               { tag: 'SQUAD SIZE', val: '3–6 Builders per National Team', dot: 'bg-purple-400' },
