@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: 'KAIROS 2027 | Architect and Deploy Live on AWS Cloud',
+    title: 'KAIROS 2027 | Build your next big idea. Live on AWS.',
     description: '48 Hours Non-Stop · National Championship Trophies · 100 Elite Teams · Sathyabama Indoor Stadium, Chennai.',
     url: '/',
     siteName: 'KAIROS 2027 Hackathon',
@@ -78,18 +78,24 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/opengraph-image',
+        url: '/assets/kairos-hero-banner.png?v=2027',
         width: 1200,
         height: 630,
-        alt: 'KAIROS 2027 | Grand Edition: 48-Hour National AWS Cloud Hackathon',
+        alt: 'KAIROS 2027 — Build your next big idea. Live on AWS.',
+      },
+      {
+        url: '/opengraph-image.png?v=2027',
+        width: 1200,
+        height: 630,
+        alt: 'KAIROS 2027 — Build your next big idea. Live on AWS.',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'KAIROS 2027 | Architect and Deploy Live on AWS Cloud',
+    title: 'KAIROS 2027 | Build your next big idea. Live on AWS.',
     description: '48 Hours Non-Stop · National Championship Trophies · 100 Elite Teams · Sathyabama Indoor Stadium, Chennai.',
-    images: ['/opengraph-image'],
+    images: ['/assets/kairos-hero-banner.png?v=2027'],
   },
   icons: {
     icon: [
@@ -114,7 +120,7 @@ const hackathonJsonLd = {
   endDate: '2027-01-24T17:00:00+05:30',
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  image: `${siteUrl}/opengraph-image`,
+  image: `${siteUrl}/assets/kairos-hero-banner.png?v=2027`,
   location: {
     '@type': 'Place',
     name: 'Indoor Stadium, Sathyabama Institute of Science and Technology',
