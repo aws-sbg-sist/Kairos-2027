@@ -6,13 +6,13 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
 import { TECHNICAL_TRACKS, EVENT_CONFIG } from '@/lib/config';
-import { 
-  Users, 
-  ArrowRight, 
-  CheckCircle2, 
-  Copy, 
-  FileText, 
-  Check, 
+import {
+  Users,
+  ArrowRight,
+  CheckCircle2,
+  Copy,
+  FileText,
+  Check,
   AlertCircle,
   Lock
 } from 'lucide-react';
@@ -68,7 +68,7 @@ function CreateTeamContent() {
           }));
         }
       })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setAuthLoading(false));
   }, []);
 
@@ -118,7 +118,7 @@ function CreateTeamContent() {
 
       <main className="flex-grow pt-32 pb-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           {/* Header */}
           <div className="text-center space-y-3 mb-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono text-purple-300 bg-aws-squidInk border border-purple-500/30">
@@ -184,7 +184,7 @@ function CreateTeamContent() {
               )}
 
               <form onSubmit={handleSubmit} className="space-y-6">
-                
+
                 {/* Team Details */}
                 <div className="space-y-4">
                   <h3 className="text-xs font-mono  text-purple-300 font-bold border-b border-white/10 pb-2">

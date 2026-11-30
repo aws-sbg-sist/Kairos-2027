@@ -162,8 +162,8 @@ export default function RegisterPage() {
       const cleanGithub = formData.githubUsername.trim();
       const githubUrl = cleanGithub
         ? (cleanGithub.startsWith('http://') || cleanGithub.startsWith('https://')
-            ? cleanGithub
-            : `https://github.com/${cleanGithub.replace(/^@/, '')}`)
+          ? cleanGithub
+          : `https://github.com/${cleanGithub.replace(/^@/, '')}`)
         : '';
 
       const regRes = await fetch('/api/v1/register', {

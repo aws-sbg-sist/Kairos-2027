@@ -646,40 +646,8 @@ export const PRE_HACK_CLINICS = [
 ];
 
 export const JURY_AND_MENTORS_SHOWCASE = {
-  facultyMentors: [
-    {
-      name: 'Distributed Cloud Systems & Compute',
-      role: 'Academic Oversight',
-      focus: 'High-density campus lab computing infrastructure, academic oversight, and institutional resources.'
-    },
-    {
-      name: 'Intelligent Computing & AI Systems',
-      role: 'Research & Ethics',
-      focus: 'Evaluation rubrics, algorithmic integrity, AI benchmarking standards, and research incubation.'
-    },
-    {
-      name: 'Software Engineering & System Architecture',
-      role: 'Technical Review',
-      focus: 'System design standards, code scalability verification, and prototype architecture reviews.'
-    }
-  ],
-  chapterMentors: [
-    {
-      name: 'AWS Cloud Architecture & Tradeoffs',
-      role: 'Architecture Clinic',
-      focus: 'Well-Architected design framework, serverless patterns, multi-region resilience, and cost optimization.'
-    },
-    {
-      name: 'Arena Operations & Bay Prototyping',
-      role: 'Hands-On Support',
-      focus: '1Gbps wired networking, high-density power grids, local-to-cloud testing, and table-side debugging.'
-    },
-    {
-      name: 'Git Commit Telemetry & CI/CD Scaling',
-      role: 'Telemetry Clinic',
-      focus: 'Live commit telemetry ingestion, event-driven pipelines, automated verification, and cloud observability.'
-    }
-  ],
+  facultyMentors: [],
+  chapterMentors: [],
   externalPanelNote: {
     status: 'RELEASING DEC 2026',
     title: 'External Industry Jury & AWS Solutions Architects',
