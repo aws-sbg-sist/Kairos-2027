@@ -152,18 +152,18 @@ export const TECHNICAL_TRACKS = [
   {
     id: 'open-enterprise',
     number: '05',
-    title: 'Open Enterprise & Campus Life Innovation',
-    shortTitle: 'Open Enterprise & Campus',
-    shortDescription: 'Improve campus resource booking, personalized student career guidance, or issue reporting and resolution.',
-    longDescription: 'Engineer high-impact institutional and social systems. Transform enterprise workflows, automate campus student experiences, modernize medical diagnostics triage, and build accessible tools for underserved demographics.',
+    title: 'Open Innovation',
+    shortTitle: 'Open Innovation',
+    shortDescription: 'Tackle open-ended high-impact challenges, civic tech, or breakthrough innovations. More PS dropping on Dec 31st.',
+    longDescription: 'Engineer high-impact open solutions, civic technologies, campus innovation, or self-directed architectural breakthroughs. Build scalable software, AI systems, or automated platforms that solve pressing modern challenges.',
     themes: [
+      'Open-ended high-impact problem solving & civic innovation',
       'Institutional document automation & intelligent OCR pipelines',
-      'Automated healthcare triage & clinical report synthesis',
       'Intelligent student lifecycle & university logistics automation',
       'Accessible multilingual civic tech platforms'
     ],
     recommendedStacks: ['Amazon S3', 'Amazon Textract', 'Amazon SageMaker', 'API Gateway', 'Next.js', 'PyTorch'],
-    iconName: 'Layers'
+    iconName: 'Sparkles'
   }
 ];
 

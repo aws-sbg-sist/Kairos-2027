@@ -43,7 +43,8 @@ KAIROS 2027 is a dual-phase national engineering hackathon uniting 2,000+ applic
 - [PS11: Transparent Supply Chain Tracking and Provenance Verification System](https://www.kairos2027.in/tracks/ps11): Immutable tamper-evident provenance ledger for pharmaceuticals and manufacturing.
 - [PS12: Tamper-Proof Academic and Professional Certificate Verification Platform](https://www.kairos2027.in/tracks/ps12): Cryptographically verifiable academic credential registry with instant QR verification.
 
-### Track 5: Open Enterprise & Smart Infrastructure
+### Track 5: Open Innovation
+> *Note:* Additional Problem Statements will be introduced on December 31st carrying special evaluation value.
 - [PS13: Smart Campus Resource Allocation and Infrastructure Management](https://www.kairos2027.in/tracks/ps13): Real-time IoT-enabled scheduling and resource allocation for campus facilities.
 - [PS14: AI-Powered Student Skill Mapping and Career Opportunity Recommendation](https://www.kairos2027.in/tracks/ps14): Competency gap analyzer matching student portfolios to industry roles.
 - [PS15: Smart Campus Issue Reporting and Resolution Management Platform](https://www.kairos2027.in/tracks/ps15): Computer-vision ticketing system with automated municipal department routing.

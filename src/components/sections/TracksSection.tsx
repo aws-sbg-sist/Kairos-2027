@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TECHNICAL_TRACKS } from '@/lib/config';
 import { PROBLEM_STATEMENTS } from '@/lib/problem-statements';
-import { Cpu, Server, ShieldCheck, Leaf, ArrowRight, Layers, Terminal } from 'lucide-react';
+import { Cpu, Server, ShieldCheck, Leaf, ArrowRight, Layers, Terminal, Sparkles } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
@@ -58,6 +58,7 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
       case 'Server': return Server;
       case 'ShieldCheck': return ShieldCheck;
       case 'Leaf': return Leaf;
+      case 'Sparkles': return Sparkles;
       case 'Layers': return Layers;
       default: return Layers;
     }
@@ -237,6 +238,19 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
                   </div>
                 </div>
 
+                {/* Sleek Special PS Announcement for Open Innovation */}
+                {activeTrack.id === 'open-enterprise' && (
+                  <div className="p-3 sm:p-3.5 rounded-xl bg-gradient-to-r from-amber-500/15 via-purple-500/10 to-transparent border border-amber-500/35 text-xs flex items-center gap-3 backdrop-blur-md shadow-md shadow-amber-950/20">
+                    <div className="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
+                      <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-pulse" />
+                    </div>
+                    <div className="leading-snug text-slate-200">
+                      <span className="font-mono font-bold text-amber-300 mr-1.5 uppercase text-[11px] tracking-wider">Special Notice:</span>
+                      <span>More Problem Statements will be introduced on <strong>December 31st</strong> — carrying special evaluation value.</span>
+                    </div>
+                  </div>
+                )}
+
                 {/* Clickable List of Official Problem Statements for this Track */}
                 <div className="space-y-2">
                   <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider block">
@@ -278,9 +292,15 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
         {/* Crawlable Full Challenge Index (All 15 Problem Statements) */}
         <div className="mt-10 pt-8 border-t border-white/10">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-purple-300">
-              All 15 Official Challenge Statements (PS01 – PS15)
-            </span>
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-purple-300">
+                All 15 Official Challenge Statements (PS01 – PS15)
+              </span>
+              <span className="text-[11px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full hidden sm:inline-flex items-center gap-1.5">
+                <Sparkles className="w-3 h-3 text-amber-400" />
+                <span>More PS coming Dec 31st (Special Value)</span>
+              </span>
+            </div>
             <Link
               href="/tracks"
               className="text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1 transition-colors link-underline-sweep"

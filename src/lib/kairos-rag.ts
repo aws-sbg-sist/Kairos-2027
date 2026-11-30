@@ -94,8 +94,8 @@ Track 04: FinTech, Trust & Cryptographic Security
 - Focus: Algorithmic fraud recognition, double-entry ledger consistency, privacy-preserving KYC with ZK proofs & DID, digital settlement rails.
 - Recommended Stacks: AWS KMS, Amazon Cognito, AWS GuardDuty, Amazon Aurora Serverless, Python/Polars, Redis.
 
-Track 05: Open Enterprise & Campus Life Innovation
-- Focus: Intelligent document automation OCR, clinical report triage, automated student lifecycle logistics, multilingual civic platforms.
+Track 05: Open Innovation
+- Focus: Open-ended high-impact challenges, civic technology, institutional automation, and self-directed architectural breakthroughs. Additional Problem Statements will be introduced on December 31st with special evaluation value.
 - Recommended Stacks: Amazon S3, Amazon Textract, Amazon SageMaker, API Gateway, Next.js, PyTorch.`
   },
   {
@@ -485,8 +485,8 @@ KAIROS 2027 features 5 core technical tracks:
 4. **Track 04: FinTech, Trust & Cryptographic Security**
    • Focus: Algorithmic fraud recognition, double-entry ledgers, privacy-preserving KYC with ZK proofs & DID.
    • Stack: AWS KMS, Amazon Cognito, AWS GuardDuty, Aurora Serverless.
-5. **Track 05: Open Enterprise & Campus Life Innovation**
-   • Focus: Document OCR pipelines, clinical triage, automated student lifecycle logistics.
+5. **Track 05: Open Innovation**
+   • Focus: Open-ended high-impact challenges, civic technology, and campus innovation. (Note: More problem statements will be introduced on December 31st carrying special evaluation value).
    • Stack: Amazon S3, Amazon Textract, Amazon SageMaker, Next.js.`;
   }
 

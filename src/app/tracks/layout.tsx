@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/tracks' },
   openGraph: {
     title: '15 Official Problem Statements | KAIROS 2027',
-    description: 'Explore 15 official 48-hour hackathon problem statements across 5 tracks: Agentic AI, Cloud-Native, GenAI, Web3, and Open Enterprise.',
+    description: 'Explore official 48-hour hackathon problem statements across 5 tracks: Agentic AI, Cloud-Native, Edge IoT, FinTech, and Open Innovation. More problem statements releasing on Dec 31st with special evaluation value.',
     url: '/tracks',
     type: 'website',
     images: [

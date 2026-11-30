@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
 import { KineticText } from '@/components/animation/KineticText';
@@ -113,6 +113,18 @@ export default function TracksPage() {
                     <p className="text-xs font-mono text-purple-300">TRACK {t.number} / 05</p>
                     <h3 className="text-2xl sm:text-3xl font-display font-bold text-white mt-2">{t.title}</h3>
                     <p className="mt-3 max-w-3xl text-slate-300">{t.shortDescription}</p>
+
+                    {t.id === 'open-enterprise' && (
+                      <div className="mt-5 p-3.5 rounded-xl bg-gradient-to-r from-amber-500/15 via-purple-500/10 to-transparent border border-amber-500/35 text-xs flex items-center gap-3 text-slate-200 max-w-2xl backdrop-blur-md shadow-md shadow-amber-950/20">
+                        <div className="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
+                          <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                        </div>
+                        <div className="leading-snug">
+                          <span className="font-mono font-bold text-amber-300 mr-1.5 uppercase text-[11px] tracking-wider">Special Notice:</span>
+                          <span>More Problem Statements will be introduced on <strong>December 31st</strong> — carrying special evaluation value.</span>
+                        </div>
+                      </div>
+                    )}
 
                     <div className="grid md:grid-cols-3 gap-4 mt-8">
                       {trackStatements.map((statement) => (

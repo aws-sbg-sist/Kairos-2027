@@ -20,7 +20,7 @@ const INITIAL_MESSAGES: Message[] = [
 
 I am the official AWS Student Builder Group AI Assistant. Ask me anything about:
 • **National Championship Trophies, Medals & Citations of Merit**
-• **5 Technical Tracks** (Agentic AI, Cloud-Native, IoT, FinTech, Open Enterprise)
+• **5 Technical Tracks** (Agentic AI, Cloud-Native, IoT, FinTech, Open Innovation)
 • **Dual-Phase Selection** & Nationwide Registration
 • **Complimentary Meals & Transit Bus Fleet**
 • **Venue:** Indoor Auditorium, Sathyabama, Chennai
