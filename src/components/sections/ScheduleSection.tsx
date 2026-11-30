@@ -2,10 +2,9 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { EVENT_SCHEDULE, PRE_HACK_CLINICS } from '@/lib/config';
-import { Calendar, Clock, Download, CheckCircle, AlertCircle, Shield, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
+import { EVENT_SCHEDULE } from '@/lib/config';
+import { Calendar, Clock, Download, CheckCircle, AlertCircle, Shield, ChevronLeft, ChevronRight } from 'lucide-react';
 import { sound } from '@/lib/audio';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
@@ -260,67 +259,6 @@ export const ScheduleSection: React.FC = () => {
               )}
             </tbody>
           </table>
-        </div>
-
-        {/* Pre-Hackathon Enablement & AWS Clinics */}
-        <div id="clinics" className="mt-16 pt-12 border-t border-white/10 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <span className="text-xs font-mono uppercase tracking-widest text-purple-300 block">
-                Pre-Event Workshops &amp; Architecture Readiness
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-display font-black text-white">
-                Pre-Hackathon AWS Clinics (Dec 2026 – Jan 2027)
-              </h3>
-            </div>
-            <Link
-              href="/tracks"
-              className="text-xs font-mono font-semibold text-purple-300 hover:text-white inline-flex items-center gap-1.5 shrink-0"
-            >
-              <span>Explore 5 Technical Tracks</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {PRE_HACK_CLINICS.map((clinic) => (
-              <SpotlightCard
-                key={clinic.id}
-                enableTilt={true}
-                maxTilt={4}
-                spotlightColor="rgba(56, 189, 248, 0.14)"
-                borderColor="rgba(56, 189, 248, 0.38)"
-                className="p-6 bg-[#0d0d13] border border-white/10 flex flex-col justify-between space-y-4 group"
-              >
-                <div className="space-y-2.5">
-                  <span className="text-[11px] font-mono text-sky-300 block">{clinic.timing}</span>
-                  <h4 className="text-base font-bold text-white leading-snug group-hover:text-sky-200 transition-colors">{clinic.title}</h4>
-                  <p className="text-xs text-slate-400 font-mono">{clinic.host}</p>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{clinic.summary}</p>
-                </div>
-                <div className="pt-3 border-t border-white/10">
-                  {clinic.isDownload ? (
-                    <a
-                      href={clinic.ctaHref}
-                      download="KAIROS_2027_Pitch_Template.pptx"
-                      className="min-h-[44px] text-xs font-mono font-semibold text-purple-300 hover:text-white inline-flex items-center gap-1.5 link-underline-sweep"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>{clinic.ctaLabel}</span>
-                    </a>
-                  ) : (
-                    <Link
-                      href={clinic.ctaHref}
-                      className="min-h-[44px] text-xs font-mono font-semibold text-purple-300 hover:text-white inline-flex items-center gap-1.5 group/cta link-underline-sweep"
-                    >
-                      <span>{clinic.ctaLabel}</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover/cta:translate-x-1 transition-transform" />
-                    </Link>
-                  )}
-                </div>
-              </SpotlightCard>
-            ))}
-          </div>
         </div>
       </div>
     </section>
