@@ -4,7 +4,7 @@ import { checkRateLimit, createRateLimitResponse } from '@/lib/ratelimit';
 import { getCurrentAdminSession } from '@/lib/auth';
 import { getCurrentStudentSession } from '@/lib/student_auth';
 import { verifyTeamLeader } from '@/lib/rbac';
-import { TECHNICAL_TRACKS } from '@/lib/config';
+import { TECHNICAL_TRACKS, EVENT_CONFIG } from '@/lib/config';
 import { sendTransactionalEmail, buildTeamCreationEmail, buildTeamJoiningConfirmationEmail } from '@/lib/email';
 import { isValidHttpUrl, safeParseJson } from '@/lib/http';
 
@@ -107,10 +107,10 @@ export async function POST(req: NextRequest) {
 
   // 1. Enforce Registration Open / Deadline Feature Flags
   const flags = await db.getFeatureFlags();
-  if (!flags.registrationOpen) {
+  if (!EVENT_CONFIG.registrationsOpen || !flags.registrationOpen) {
     return NextResponse.json({
       success: false,
-      error: 'Team registration is currently closed by the organizing committee.',
+      error: 'Team registration is currently locked by the organizing committee. Official registrations will open soon.',
       code: 'REGISTRATION_CLOSED'
     }, { status: 403 });
   }
@@ -289,10 +289,10 @@ export async function PUT(req: NextRequest) {
 
   // Enforce Registration Open / Deadline Feature Flags
   const flags = await db.getFeatureFlags();
-  if (!flags.registrationOpen) {
+  if (!EVENT_CONFIG.registrationsOpen || !flags.registrationOpen) {
     return NextResponse.json({
       success: false,
-      error: 'Team registration is currently closed by the organizing committee.',
+      error: 'Team registration is currently locked by the organizing committee. Official registrations will open soon.',
       code: 'REGISTRATION_CLOSED'
     }, { status: 403 });
   }

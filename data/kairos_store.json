@@ -3,7 +3,7 @@
   "sponsors": [],
   "referrals": [],
   "featureFlags": {
-    "registrationOpen": true,
+    "registrationOpen": false,
     "prizePoolConfirmed": false,
     "demoSandboxMode": true,
     "announcementBanner": "KAIROS 2027 Early-Interest Waitlist is now live! Reserve your team priority.",

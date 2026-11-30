@@ -5,8 +5,16 @@ import { sendTransactionalEmail, buildEmailVerificationEmail } from '@/lib/email
 import { createStudentToken, STUDENT_COOKIE_NAME } from '@/lib/student_auth';
 import { safeParseJson } from '@/lib/http';
 import { syncRegistrationToGoogleSheets } from '@/lib/google_sheets';
+import { EVENT_CONFIG } from '@/lib/config';
 
 export async function POST(req: NextRequest) {
+  // Enforce global registration lock
+  if (!EVENT_CONFIG.registrationsOpen) {
+    return NextResponse.json(
+      { success: false, error: 'Registration is currently locked. Official registration portal will open soon.', code: 'REGISTRATIONS_LOCKED' },
+      { status: 403 }
+    );
+  }
   // Rate limit: 5 registration requests per minute per IP
   const rateLimit = checkRateLimit(req, { limit: 5, windowMs: 60_000 });
   if (!rateLimit.allowed) {

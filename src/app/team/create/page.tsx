@@ -14,7 +14,8 @@ import {
   FileText,
   Check,
   AlertCircle,
-  Lock
+  Lock,
+  Download
 } from 'lucide-react';
 import { DeckUploader } from '@/components/forms/DeckUploader';
 
@@ -133,7 +134,47 @@ function CreateTeamContent() {
             </p>
           </div>
 
-          {authLoading ? (
+          {!EVENT_CONFIG.registrationsOpen ? (
+            <div className="p-8 sm:p-12 rounded-3xl bg-aws-card border-2 border-amber-500/40 shadow-2xl space-y-8 animate-fadeIn text-center">
+              <div className="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-300 mx-auto flex items-center justify-center font-bold shadow-lg shadow-amber-900/20">
+                <Lock className="w-8 h-8 text-amber-400" />
+              </div>
+              <div className="space-y-3 max-w-lg mx-auto">
+                <span className="text-xs font-mono text-amber-400 font-bold tracking-wider uppercase block">
+                  Team Creation Portal • Access Locked
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-display font-black text-white">
+                  Official Team Registrations Opening Soon
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Squad creation and leader registration are temporarily locked for all participants while event timelines are finalized. You can prepare by assembling your 3–6 builders and downloading the Round 0 pitch template.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a
+                  href={EVENT_CONFIG.downloads.pitchTemplatePptx}
+                  download="KAIROS_2027_Round0_Pitch_Template.pptx"
+                  className="px-5 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download Pitch Template (.pptx)</span>
+                </a>
+                <Link
+                  href="/tracks"
+                  className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition-colors"
+                >
+                  Explore 5 Tracks
+                </Link>
+                <Link
+                  href="/"
+                  className="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold transition-colors"
+                >
+                  Return Home
+                </Link>
+              </div>
+            </div>
+          ) : authLoading ? (
             <div className="p-10 rounded-3xl bg-aws-card border border-slate-700/60 text-center text-xs font-mono text-slate-400">
               Checking verified builder session...
             </div>

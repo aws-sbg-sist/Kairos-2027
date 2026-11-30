@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
+import { EVENT_CONFIG } from '@/lib/config';
 import {
   Users,
   CheckCircle2,
@@ -13,7 +14,8 @@ import {
   AlertCircle,
   Search,
   Shirt,
-  Lock
+  Lock,
+  Download
 } from 'lucide-react';
 
 function JoinTeamContent() {
@@ -156,18 +158,47 @@ function JoinTeamContent() {
             </p>
           </div>
 
-          {/* Locked Notice Banner */}
-          <div className="mb-8 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3">
-            <Lock className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-            <div className="space-y-1">
-              <h3 className="text-sm font-bold text-amber-300">Official Registrations Opening Soon</h3>
-              <p className="text-xs text-amber-200/80 leading-relaxed">
-                Official team roster additions are currently locked while event timelines are finalized. You can prepare by downloading the Round 0 pitch template or RSVPing for AWS workshops on the official Meetup page.
-              </p>
-            </div>
-          </div>
+          {!EVENT_CONFIG.registrationsOpen ? (
+            <div className="p-8 sm:p-12 rounded-3xl bg-aws-card border-2 border-amber-500/40 shadow-2xl space-y-8 animate-fadeIn text-center">
+              <div className="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-300 mx-auto flex items-center justify-center font-bold shadow-lg shadow-amber-900/20">
+                <Lock className="w-8 h-8 text-amber-400" />
+              </div>
+              <div className="space-y-3 max-w-lg mx-auto">
+                <span className="text-xs font-mono text-amber-400 font-bold tracking-wider uppercase block">
+                  Roster Join Portal • Access Locked
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-display font-black text-white">
+                  Official Team Roster Submissions Opening Soon
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Joining existing squad rosters via team codes is temporarily locked for all participants while event timelines are finalized. Once registrations open, you can submit your details and join your squad.
+                </p>
+              </div>
 
-          {authLoading ? (
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a
+                  href={EVENT_CONFIG.downloads.pitchTemplatePptx}
+                  download="KAIROS_2027_Round0_Pitch_Template.pptx"
+                  className="px-5 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download Pitch Template (.pptx)</span>
+                </a>
+                <Link
+                  href="/tracks"
+                  className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition-colors"
+                >
+                  Explore 5 Tracks
+                </Link>
+                <Link
+                  href="/"
+                  className="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold transition-colors"
+                >
+                  Return Home
+                </Link>
+              </div>
+            </div>
+          ) : authLoading ? (
             <div className="p-10 rounded-3xl bg-aws-card border border-slate-700/60 text-center text-xs font-mono text-slate-400">
               Checking verified builder session...
             </div>

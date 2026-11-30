@@ -225,76 +225,161 @@ export default function RegisterPage() {
             </p>
           </div>
 
-          {/* Official Registrations Locked Alert */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-amber-950/40 border border-amber-500/40 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-start sm:items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold shrink-0">
-                <Lock className="w-5 h-5 text-amber-400" />
-              </div>
-              <div className="text-xs space-y-1">
-                <span className="font-bold text-amber-200 text-sm block">Official Registrations Opening Soon</span>
-                <span className="text-slate-300 block leading-relaxed">
-                  Registrations have not yet officially opened. Assemble your squad (3–6 builders), verify your AWS Student Builder Group SIST Meetup RSVP, and download the Round 0 pitch deck. The registration portal will unlock once the official announcement goes live.
-                </span>
-                <div className="flex flex-wrap items-center gap-3 pt-0.5 font-mono">
-                  <a
-                    href={EVENT_CONFIG.organizer.meetupUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-amber-300 hover:text-white underline inline-flex items-center gap-1"
-                  >
-                    <span>RSVP on AWS SBG Meetup</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                  <a
-                    href={EVENT_CONFIG.downloads.pitchTemplatePptx}
-                    download="KAIROS_2027_Round0_Pitch_Template.pptx"
-                    className="text-sky-300 hover:text-white inline-flex items-center gap-1 underline"
-                  >
-                    <Download className="w-3 h-3" />
-                    Round 0 Pitch Template (.pptx)
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div className="text-right flex-shrink-0">
-              <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 inline-flex items-center gap-1">
-                <Lock className="w-3 h-3" />
-                PORTAL LOCKED
-              </span>
-            </div>
-          </div>
+          {!EVENT_CONFIG.registrationsOpen ? (
+            /* Dedicated Locked Portal View */
+            <div className="space-y-6 animate-fadeIn">
+              <div className="p-8 sm:p-12 rounded-3xl bg-aws-card border-2 border-amber-500/40 shadow-2xl space-y-8 text-center relative overflow-hidden">
+                <div className="absolute top-0 right-0 transform translate-x-12 -translate-y-12 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+                <div className="absolute bottom-0 left-0 transform -translate-x-12 translate-y-12 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
 
-          {/* Registration Fee & Resources Clarity Card */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-aws-squidInk border border-purple-500/30 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-start sm:items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold shrink-0">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <div className="text-xs space-y-1">
-                <span className="font-bold text-white block">Free Round 0 &amp; Round 1 Screening · Squads of 3 to 6 Builders</span>
-                <span className="text-slate-300 block">Nominal confirmation fee applies only if shortlisted among the Top 100 finalists for Round 2 on campus.</span>
-                <div className="flex flex-wrap items-center gap-3 pt-0.5 font-mono">
-                  <Link href="/radar" className="text-purple-300 hover:text-white underline">
-                    Need teammates? Open Builder Radar →
-                  </Link>
-                  <a
-                    href={EVENT_CONFIG.downloads.pitchTemplatePptx}
-                    download="KAIROS_2027_Round0_Pitch_Template.pptx"
-                    className="text-sky-300 hover:text-white inline-flex items-center gap-1 underline"
+                <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-500/20 to-amber-700/10 border border-amber-500/40 text-amber-300 mx-auto flex items-center justify-center font-bold shadow-xl shadow-amber-950/40 relative z-10">
+                  <Lock className="w-10 h-10 text-amber-400" />
+                </div>
+
+                <div className="space-y-3 max-w-xl mx-auto relative z-10">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                    <span>PORTAL STATUS: LOCKED • OPENING SOON</span>
+                  </div>
+                  <h2 className="text-3xl sm:text-4xl font-display font-black text-white">
+                    Official Registrations Are Currently Locked
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    National registration and team admissions have not yet officially opened. The registration system is temporarily locked for all participants while qualifier infrastructure and tournament milestones are finalized.
+                  </p>
+                </div>
+
+                {/* 4 Steps to Prepare */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left max-w-2xl mx-auto relative z-10">
+                  <div className="p-5 rounded-2xl bg-aws-squidInk border border-white/10 space-y-2.5 hover:border-amber-500/40 transition-colors">
+                    <div className="flex items-center gap-2 text-xs font-mono font-bold text-amber-300">
+                      <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center text-[11px]">1</span>
+                      <span>Download Pitch Deck</span>
+                    </div>
+                    <p className="text-xs text-slate-400 leading-relaxed">
+                      Download the official Round 0 PowerPoint template to start structuring your cloud architecture and impact proposal.
+                    </p>
+                    <a
+                      href={EVENT_CONFIG.downloads.pitchTemplatePptx}
+                      download="KAIROS_2027_Round0_Pitch_Template.pptx"
+                      className="text-xs font-mono text-sky-400 hover:text-sky-300 font-semibold inline-flex items-center gap-1.5 underline pt-1"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Round 0 Pitch Template (.pptx)</span>
+                    </a>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-aws-squidInk border border-white/10 space-y-2.5 hover:border-purple-500/40 transition-colors">
+                    <div className="flex items-center gap-2 text-xs font-mono font-bold text-purple-300">
+                      <span className="w-5 h-5 rounded-full bg-purple-500/20 text-purple-300 flex items-center justify-center text-[11px]">2</span>
+                      <span>RSVP on AWS SBG Meetup</span>
+                    </div>
+                    <p className="text-xs text-slate-400 leading-relaxed">
+                      Verify your participation profile on Meetup.com with the AWS Student Builder Group SIST Chapter community.
+                    </p>
+                    <a
+                      href={EVENT_CONFIG.organizer.meetupUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-mono text-purple-300 hover:text-white font-semibold inline-flex items-center gap-1.5 underline pt-1"
+                    >
+                      <span>RSVP on AWS SBG Meetup</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-aws-squidInk border border-white/10 space-y-2.5 hover:border-emerald-500/40 transition-colors">
+                    <div className="flex items-center gap-2 text-xs font-mono font-bold text-emerald-300">
+                      <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[11px]">3</span>
+                      <span>Assemble Your Squad</span>
+                    </div>
+                    <p className="text-xs text-slate-400 leading-relaxed">
+                      Form a team of 3 to 6 builders covering Frontend, Backend / Cloud, AI Systems, and UI/UX engineering.
+                    </p>
+                    <Link
+                      href="/radar"
+                      className="text-xs font-mono text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center gap-1.5 underline pt-1"
+                    >
+                      <span>Open Builder Radar →</span>
+                    </Link>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-aws-squidInk border border-white/10 space-y-2.5 hover:border-sky-500/40 transition-colors">
+                    <div className="flex items-center gap-2 text-xs font-mono font-bold text-sky-300">
+                      <span className="w-5 h-5 rounded-full bg-sky-500/20 text-sky-300 flex items-center justify-center text-[11px]">4</span>
+                      <span>Explore 5 Technical Tracks</span>
+                    </div>
+                    <p className="text-xs text-slate-400 leading-relaxed">
+                      Deep dive into Enterprise Generative AI, Cloud-Native Fintech, Cyber Resilience, Intelligent IoT, and Next-Gen SaaS.
+                    </p>
+                    <Link
+                      href="/tracks"
+                      className="text-xs font-mono text-sky-400 hover:text-sky-300 font-semibold inline-flex items-center gap-1.5 underline pt-1"
+                    >
+                      <span>Explore Tracks →</span>
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Return and Navigation Actions */}
+                <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-3 relative z-10">
+                  <Link
+                    href="/"
+                    className="px-6 py-3 rounded-xl font-bold text-xs bg-white/10 hover:bg-white/20 text-white transition-colors"
                   >
-                    <Download className="w-3 h-3" />
-                    Round 0 Pitch Template (.pptx)
-                  </a>
+                    Return to Homepage
+                  </Link>
+                  <Link
+                    href="/rules"
+                    className="px-6 py-3 rounded-xl font-semibold text-xs bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors"
+                  >
+                    Competition Rules
+                  </Link>
+                  <Link
+                    href="/login"
+                    className="px-6 py-3 rounded-xl font-semibold text-xs bg-purple-900/40 hover:bg-purple-900/60 text-purple-200 border border-purple-500/30 transition-colors"
+                  >
+                    Sign In to Existing Account →
+                  </Link>
+                </div>
+
+                <div className="pt-2 text-[11px] font-mono text-slate-500 relative z-10">
+                  Organizing Committee • AWS Student Builder Group SIST • Sathyabama Chennai
                 </div>
               </div>
             </div>
-            <div className="text-right flex-shrink-0">
-              <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                R0 &amp; R1: FREE (₹0)
-              </span>
-            </div>
-          </div>
+          ) : (
+            <>
+              {/* Registration Fee & Resources Clarity Card */}
+              <div className="p-4 sm:p-5 rounded-2xl bg-aws-squidInk border border-purple-500/30 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="flex items-start sm:items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold shrink-0">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <div className="text-xs space-y-1">
+                    <span className="font-bold text-white block">Free Round 0 &amp; Round 1 Screening · Squads of 3 to 6 Builders</span>
+                    <span className="text-slate-300 block">Nominal confirmation fee applies only if shortlisted among the Top 100 finalists for Round 2 on campus.</span>
+                    <div className="flex flex-wrap items-center gap-3 pt-0.5 font-mono">
+                      <Link href="/radar" className="text-purple-300 hover:text-white underline">
+                        Need teammates? Open Builder Radar →
+                      </Link>
+                      <a
+                        href={EVENT_CONFIG.downloads.pitchTemplatePptx}
+                        download="KAIROS_2027_Round0_Pitch_Template.pptx"
+                        className="text-sky-300 hover:text-white inline-flex items-center gap-1 underline"
+                      >
+                        <Download className="w-3 h-3" />
+                        Round 0 Pitch Template (.pptx)
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div className="text-right flex-shrink-0">
+                  <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    R0 &amp; R1: FREE (₹0)
+                  </span>
+                </div>
+              </div>
 
           {!submitted ? (
             <div className="p-4 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl bg-aws-card border border-slate-700/60 shadow-xl">
@@ -720,6 +805,8 @@ export default function RegisterPage() {
               </div>
             </div>
           )}
+        </>
+      )}
 
         </div>
       </main>

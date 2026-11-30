@@ -4,6 +4,7 @@ import { checkRateLimit, createRateLimitResponse } from '@/lib/ratelimit';
 import { sendTransactionalEmail, buildRegistrationConfirmationEmail } from '@/lib/email';
 import { isValidHttpUrl, safeParseJson } from '@/lib/http';
 import { syncRegistrationToGoogleSheets } from '@/lib/google_sheets';
+import { EVENT_CONFIG } from '@/lib/config';
 
 export async function POST(req: NextRequest) {
   // Rate limit: 10 registrations per minute per IP
@@ -14,11 +15,11 @@ export async function POST(req: NextRequest) {
 
   // 1. Enforce Registration Open / Closed & Deadline Feature Flags
   const flags = await db.getFeatureFlags();
-  if (!flags.registrationOpen) {
+  if (!EVENT_CONFIG.registrationsOpen || !flags.registrationOpen) {
     return NextResponse.json({
       success: false,
-      error: 'Registration is currently closed by the organizing committee.',
-      code: 'REGISTRATION_CLOSED'
+      error: 'Registration is currently locked by the organizing committee. Official registration portal will open soon.',
+      code: 'REGISTRATIONS_LOCKED'
     }, { status: 403 });
   }
 
