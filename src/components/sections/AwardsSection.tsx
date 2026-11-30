@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PRIZE_POOL_CARDS } from '@/lib/config';
-import { CheckCircle2, ArrowRight, Trophy } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Trophy, Lock } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
@@ -40,16 +40,15 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
 
             <Link
               href="/register"
-              data-cursor-label="COMPETE"
+              data-cursor-label="LOCKED"
               onClick={() => {
                 sound?.playClick();
                 haptics?.medium();
               }}
               className="min-h-[44px] text-xs font-mono font-semibold text-white hover:text-amber-200 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-amber-500/10 border border-white/15 hover:border-amber-400/50 transition-colors self-start md:self-auto shrink-0 active:scale-[0.96] shine-hover group"
             >
-              <Trophy className="w-3.5 h-3.5 text-amber-300" />
-              <span>Compete for Podium</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              <Lock className="w-3.5 h-3.5 text-amber-300" />
+              <span>Registrations Opening Soon</span>
             </Link>
           </div>
         </ScrollReveal>

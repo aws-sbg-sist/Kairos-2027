@@ -5,7 +5,8 @@ export const EVENT_CONFIG = {
   edition: 'Grand Edition',
   tagline: 'National 48-Hour Cloud Hackathon on AWS.',
   subtitle: '48 Hours of Non-Stop Cloud Engineering, Real-Time Architecture Reviews, and Prestigious Cloud Honors.',
-  notificationBar: 'NATIONAL APPLICATIONS OPEN NOW • 48-HOUR IN-PERSON CLOUD HACKATHON • SATHYABAMA CHENNAI',
+  notificationBar: 'OFFICIAL REGISTRATIONS OPENING SOON • 48-HOUR IN-PERSON CLOUD HACKATHON • SATHYABAMA CHENNAI',
+  registrationsOpen: false,
   organizer: {
     name: 'AWS Student Builder Group (AWS SBG)',
     chapter: 'AWS Student Builder Group — SIST Chapter',

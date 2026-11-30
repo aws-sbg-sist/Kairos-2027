@@ -213,16 +213,9 @@ export default function RegisterPage() {
 
           {/* Header */}
           <div className="text-center space-y-3 mb-10">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 shadow-md">
-              <div className="relative w-4 h-4 rounded overflow-hidden">
-                <Image
-                  src="/assets/register.png"
-                  alt="Registration"
-                  fill
-                  className="object-contain"
-                />
-              </div>
-              <span>Phase 0 National Screening • Round 0 Live</span>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono text-amber-300 bg-amber-950/40 border border-amber-500/30 shadow-md">
+              <Lock className="w-3.5 h-3.5 text-amber-400" />
+              <span>Registrations Locked • Opening Soon</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
               National Developer <span className="gradient-text-kairos">Registration</span>
@@ -230,6 +223,46 @@ export default function RegisterPage() {
             <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
               Create your unified Builder Account, verify your AWS Student Builder Group Meetup RSVP, and form your 3–6 member squad.
             </p>
+          </div>
+
+          {/* Official Registrations Locked Alert */}
+          <div className="p-4 sm:p-5 rounded-2xl bg-amber-950/40 border border-amber-500/40 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-start sm:items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold shrink-0">
+                <Lock className="w-5 h-5 text-amber-400" />
+              </div>
+              <div className="text-xs space-y-1">
+                <span className="font-bold text-amber-200 text-sm block">Official Registrations Opening Soon</span>
+                <span className="text-slate-300 block leading-relaxed">
+                  Registrations have not yet officially opened. Assemble your squad (3–6 builders), verify your AWS Student Builder Group SIST Meetup RSVP, and download the Round 0 pitch deck. The registration portal will unlock once the official announcement goes live.
+                </span>
+                <div className="flex flex-wrap items-center gap-3 pt-0.5 font-mono">
+                  <a
+                    href={EVENT_CONFIG.organizer.meetupUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-amber-300 hover:text-white underline inline-flex items-center gap-1"
+                  >
+                    <span>RSVP on AWS SBG Meetup</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                  <a
+                    href={EVENT_CONFIG.downloads.pitchTemplatePptx}
+                    download="KAIROS_2027_Round0_Pitch_Template.pptx"
+                    className="text-sky-300 hover:text-white inline-flex items-center gap-1 underline"
+                  >
+                    <Download className="w-3 h-3" />
+                    Round 0 Pitch Template (.pptx)
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div className="text-right flex-shrink-0">
+              <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 inline-flex items-center gap-1">
+                <Lock className="w-3 h-3" />
+                PORTAL LOCKED
+              </span>
+            </div>
           </div>
 
           {/* Registration Fee & Resources Clarity Card */}
@@ -580,17 +613,15 @@ export default function RegisterPage() {
                 <div className="pt-4 border-t border-white/10 space-y-3">
                   <button
                     type="submit"
-                    disabled={loading || !meetupVerified}
-                    className="w-full py-4 rounded-xl font-bold text-sm text-white btn-primary-themed shadow-lg shadow-purple-900/40 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    disabled={true}
+                    className="w-full py-4 rounded-xl font-bold text-sm text-slate-300 bg-white/10 border border-amber-500/30 shadow-lg flex items-center justify-center gap-2 cursor-not-allowed opacity-80"
                   >
-                    <span>{loading ? 'Creating Builder Account & Saving Profile...' : 'Register & Proceed to Team Formation'}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <Lock className="w-4 h-4 text-amber-300" />
+                    <span>Registrations Opening Soon (Portal Locked)</span>
                   </button>
-                  {!meetupVerified && (
-                    <p className="text-[11px] font-mono text-center text-slate-400">
-                      * Click &ldquo;Verify Meetup RSVP&rdquo; above to enable registration.
-                    </p>
-                  )}
+                  <p className="text-[11px] font-mono text-center text-amber-300/90">
+                    * Official registrations have not yet opened. Follow AWS SBG SIST announcements for portal unlock timing.
+                  </p>
                   {!sessionEmail && (
                     <p className="text-xs text-center text-slate-400">
                       Already have an account?{' '}

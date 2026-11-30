@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { DUAL_PHASE_PIPELINE } from '@/lib/config';
-import { ArrowRight, Laptop, Video, Users, Calendar } from 'lucide-react';
+import { ArrowRight, Laptop, Video, Users, Calendar, Lock } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
@@ -155,15 +155,15 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                     {idx === 0 && (
                       <Link
                         href="/register"
-                        data-cursor-label="APPLY"
+                        data-cursor-label="LOCKED"
                         onClick={(e) => {
                           e.stopPropagation();
                           sound?.playClick();
                         }}
-                        className="min-h-[44px] px-2 shrink-0 whitespace-nowrap text-white font-semibold hover:text-purple-300 inline-flex items-center gap-1 group/btn link-underline-sweep"
+                        className="min-h-[44px] px-2 shrink-0 whitespace-nowrap text-purple-300 font-semibold hover:text-white inline-flex items-center gap-1.5 group/btn"
                       >
-                        <span>Apply Now</span>
-                        <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                        <Lock className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                        <span>Opening Soon</span>
                       </Link>
                     )}
                     {idx === 1 && (

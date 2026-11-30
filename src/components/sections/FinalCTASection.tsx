@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Calendar, MapPin, ShieldCheck, Trophy } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, ShieldCheck, Trophy, Lock } from 'lucide-react';
 import { MagneticButton } from '@/components/animation/MagneticButton';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
@@ -71,15 +71,15 @@ export const FinalCTASection: React.FC = () => {
           <MagneticButton pullStrength={8}>
             <Link
               href="/register"
-              data-cursor-label="APPLY"
+              data-cursor-label="LOCKED"
               onClick={() => {
                 sound?.playClick();
                 haptics?.heavy();
               }}
               className="min-h-[48px] px-8 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-white btn-primary-themed shadow-2xl shadow-purple-900/45 flex items-center gap-2 group active:scale-[0.96] shine-hover"
             >
-              <span>Submit Round 0 Abstract</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+              <Lock className="w-4 h-4 text-purple-200 shrink-0" />
+              <span>Register Team (Opening Soon)</span>
             </Link>
           </MagneticButton>
 

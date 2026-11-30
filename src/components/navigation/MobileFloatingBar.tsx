@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Layers, X } from 'lucide-react';
+import { ArrowRight, Layers, X, Lock } from 'lucide-react';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
 
@@ -70,8 +70,8 @@ export const MobileFloatingBar: React.FC = () => {
               }}
               className="min-h-[44px] flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl btn-primary-themed text-white font-bold text-xs shadow-md shadow-purple-900/40 active:scale-[0.96] transition shine-hover"
             >
-              <span>Register Squad</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <Lock className="w-3.5 h-3.5 text-purple-200 shrink-0" />
+              <span>Register Squad (Locked)</span>
             </Link>
 
             {/* Right: Dismiss button */}

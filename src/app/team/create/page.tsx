@@ -163,6 +163,19 @@ function CreateTeamContent() {
             </div>
           ) : !createdTeam ? (
             <div className="p-4 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl bg-aws-card border border-slate-700/60 shadow-xl">
+              {/* Official Registrations Locked Alert */}
+              <div className="p-4 sm:p-5 rounded-2xl bg-amber-950/40 border border-amber-500/40 mb-6 flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center justify-center font-bold shrink-0">
+                  <Lock className="w-5 h-5 text-amber-400" />
+                </div>
+                <div className="text-xs space-y-1">
+                  <span className="font-bold text-amber-200 text-sm block">Team Registrations Opening Soon</span>
+                  <span className="text-slate-300 block leading-relaxed">
+                    Official squad registration and team creation have not yet officially opened. Please finalize your team roster (3–6 members), Meetup RSVP, and project blueprint. Creation will unlock with the official launch.
+                  </span>
+                </div>
+              </div>
+
               {error && (
                 <div className="p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs flex items-center gap-2 mb-6">
                   <AlertCircle className="w-4 h-4 flex-shrink-0" />
@@ -372,11 +385,11 @@ function CreateTeamContent() {
                 <div className="pt-4 border-t border-white/10">
                   <button
                     type="submit"
-                    disabled={loading}
-                    className="w-full py-4 rounded-xl font-bold text-sm text-white btn-primary-themed shadow-lg shadow-purple-900/40 transition-colors flex items-center justify-center gap-2"
+                    disabled={true}
+                    className="w-full py-4 rounded-xl font-bold text-sm text-slate-300 bg-amber-500/10 border border-amber-500/40 cursor-not-allowed shadow-lg transition-colors flex items-center justify-center gap-2"
                   >
-                    <span>{loading ? 'Creating Team...' : 'Create Team & Generate Invite Code'}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <Lock className="w-4 h-4 text-amber-300" />
+                    <span>Team Registrations Locked (Official Portal Opening Soon)</span>
                   </button>
                 </div>
 

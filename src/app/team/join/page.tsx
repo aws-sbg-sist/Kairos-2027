@@ -145,8 +145,8 @@ function JoinTeamContent() {
           {/* Header */}
           <div className="text-center space-y-3 mb-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono text-purple-300 bg-aws-squidInk border border-purple-500/30">
-              <Users className="w-3.5 h-3.5 text-purple-400" />
-              <span>Teammate Verification & Roster Confirmation</span>
+              <Lock className="w-3.5 h-3.5 text-amber-400" />
+              <span>Registrations Locked • Opening Soon</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
               Join an Existing <span className="gradient-text-kairos">Squad</span>
@@ -154,6 +154,17 @@ function JoinTeamContent() {
             <p className="text-sm sm:text-base text-slate-300 max-w-lg mx-auto">
               Enter your squad's unique Team Code, submit your profile, and claim your place on the official roster.
             </p>
+          </div>
+
+          {/* Locked Notice Banner */}
+          <div className="mb-8 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3">
+            <Lock className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <h3 className="text-sm font-bold text-amber-300">Official Registrations Opening Soon</h3>
+              <p className="text-xs text-amber-200/80 leading-relaxed">
+                Official team roster additions are currently locked while event timelines are finalized. You can prepare by downloading the Round 0 pitch template or RSVPing for AWS workshops on the official Meetup page.
+              </p>
+            </div>
           </div>
 
           {authLoading ? (
@@ -377,11 +388,11 @@ function JoinTeamContent() {
 
                   <button
                     type="submit"
-                    disabled={joining}
-                    className="w-full py-4 rounded-xl font-bold text-sm text-white btn-primary-themed shadow-lg shadow-purple-900/40 transition-colors flex items-center justify-center gap-2"
+                    disabled={true}
+                    className="w-full py-4 rounded-xl font-bold text-sm text-slate-300 bg-amber-500/10 border border-amber-500/40 cursor-not-allowed shadow-lg transition-colors flex items-center justify-center gap-2"
                   >
-                    <span>{joining ? 'Joining Team Roster...' : `Join ${targetTeam.teamName} Roster`}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <Lock className="w-4 h-4 text-amber-300" />
+                    <span>Roster Submissions Locked (Official Portal Opening Soon)</span>
                   </button>
                 </form>
               )}

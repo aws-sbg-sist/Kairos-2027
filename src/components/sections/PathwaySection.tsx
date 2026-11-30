@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { CheckCircle2, ArrowRight, ShieldCheck, Send, User, Mail, School, BookOpen, Layers, ExternalLink } from 'lucide-react';
+import { CheckCircle2, ArrowRight, ShieldCheck, Send, User, Mail, School, BookOpen, Layers, ExternalLink, Lock } from 'lucide-react';
 import { TECHNICAL_TRACKS } from '@/lib/config';
 import { sound } from '@/lib/audio';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
@@ -154,8 +154,8 @@ export const PathwaySection: React.FC<PathwaySectionProps> = ({ initialTrack, re
                   onClick={() => sound?.playClick()}
                   className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold btn-primary-themed text-white flex items-center gap-2 shadow-lg shadow-purple-900/30"
                 >
-                  <span>Go to Full Portal Application</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <Lock className="w-4 h-4 text-purple-200" />
+                  <span>Registration Opening Soon</span>
                 </Link>
               </div>
 

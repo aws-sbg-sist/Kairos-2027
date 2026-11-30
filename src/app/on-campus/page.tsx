@@ -413,9 +413,10 @@ export default function OnCampusGuidePage() {
             </div>
             <Link
               href="/register"
-              className="px-6 py-3 rounded-xl font-bold text-xs bg-gradient-to-r from-purple-700 to-purple-900 text-white hover:brightness-110 transition-colors shadow-md flex-shrink-0"
+              className="px-6 py-3 rounded-xl font-bold text-xs bg-gradient-to-r from-purple-700 to-purple-900 text-white hover:brightness-110 transition-colors shadow-md flex-shrink-0 flex items-center gap-1.5"
             >
-              Verify Your Tee Size in Registration
+              <Lock className="w-3.5 h-3.5 text-purple-200" />
+              <span>Registrations Locked (Opening Soon)</span>
             </Link>
           </div>
 
