@@ -10,7 +10,7 @@ KAIROS 2027 is a dual-phase national engineering hackathon uniting 2,000+ applic
 - **Geo Coordinates:** Latitude 12.8715, Longitude 80.2205
 - **Eligibility:** Undergraduate and postgraduate engineering and technology students across India. Teams of 3 to 6 members. Cross-college and cross-year squads are permitted.
 - **Entry Fee:** ₹0 (100% Free) for Round 0 Abstract Screening & Round 1 Online Technical Qualifier.
-- **Prizes:** ₹1,75,000 total cash pool (₹50,000 Grand Champion + 5 × ₹25,000 Track Bounties) + $50,000+ AWS Cloud Promotional Credits.
+- **Honors:** National Championship Trophies, Medals & Citations of Merit.
 - **Intellectual Property:** 100% student IP ownership. Organizers, university, and sponsors claim zero equity or IP.
 
 ## Dual-Phase Competition Pipeline
@@ -74,12 +74,10 @@ KAIROS 2027 is a dual-phase national engineering hackathon uniting 2,000+ applic
 - [Corporate Sponsorship](https://www.kairos2027.in/sponsors): Partnership prospectus and sponsor inquiry portal.
 - [On-Campus Logistics](https://www.kairos2027.in/on-campus): Sathyabama campus maps, shuttle schedules, meals, and safety.
 - [Resources & Starter Kits](https://www.kairos2027.in/resources): AWS Bedrock SDK boilerplates, Cloud Quest tournaments, and prompt engineering kits.
-- [Organizing Committee](https://www.kairos2027.in/members): Student Builder Group leaders and departmental mentors.
-- [Lead Organizer Profile](https://www.kairos2027.in/members/thenappan-t): Thenappan T, President & SBGL.
 
 ## Organizer & Verification Contact
 
-- **Lead Organizer:** Thenappan T, President & Student Builder Group Leader (Register No: 44110855)
+- **Organizing Body:** AWS Student Builder Group · SIST Chapter
 - **Institution:** Department of Computer Science & Engineering, Sathyabama Institute of Science and Technology, Chennai
 - **Official Inquiries & OD Verification:** sistawscc@gmail.com
 - **Phone:** +91 6381801640

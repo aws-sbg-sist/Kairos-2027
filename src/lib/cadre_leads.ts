@@ -25,8 +25,8 @@ export interface AdminLead {
 export const ADMIN_LEADS: AdminLead[] = [
   {
     id: 'org-thenappan',
-    name: 'Thenappan T',
-    role: 'President & Student Builder Group Leader (SBGL)',
+    name: 'Apex Directorate (Executive Lead)',
+    role: 'Tournament Governance & Executive Directorate',
     department: 'Department of Computer Science & Engineering, SIST',
     pipelineName: 'Apex Directorate & Macro Governance',
     pipelineDescription: 'Complete administrative oversight across all tournament pipelines, evaluations, and infrastructure.',
@@ -36,8 +36,8 @@ export const ADMIN_LEADS: AdminLead[] = [
   },
   {
     id: 'org-nikki',
-    name: 'Nangaiyar M (Nikki)',
-    role: 'Chief Partnership & Finance Officer (CPFO)',
+    name: 'Partnerships & Finance Desk',
+    role: 'Corporate Relations & Sponsor Allocations',
     department: 'Department of Computer Science & Engineering, SIST',
     pipelineName: 'Corporate Sponsorships, Finance & Partner Grants',
     pipelineDescription: 'Enterprise partner intake, tier commitments, sponsorship deliverables, and corporate communication.',
@@ -47,8 +47,8 @@ export const ADMIN_LEADS: AdminLead[] = [
   },
   {
     id: 'org-shanmuga',
-    name: 'Shanmugapriyan',
-    role: 'Chief Technology & Infrastructure Officer (CTO)',
+    name: 'Technical & Infrastructure Desk',
+    role: 'Cloud Systems, Telemetry & Evaluation Pipelines',
     department: 'Department of Computer Science & Engineering, SIST',
     pipelineName: 'Technical Architecture, Git Telemetry & Code Freeze',
     pipelineDescription: 'Round 0 problem abstracts, Round 1 code repositories, Loom screencasts, and architecture blueprints.',
@@ -58,8 +58,8 @@ export const ADMIN_LEADS: AdminLead[] = [
   },
   {
     id: 'org-viswa',
-    name: 'Viswanathan Ashok',
-    role: 'Chief Operating Officer (COO)',
+    name: 'Ground Operations & Logistics Desk',
+    role: 'Arena Operations, Bay Setup & Venue Logistics',
     department: 'Department of Computer Science & Engineering, SIST',
     pipelineName: 'Arena Logistics, Bay Allocation & On-Campus Check-In',
     pipelineDescription: 'Physical desk bay allocation across 100 bays, live QR/barcode check-in scanner, and venue transit.',
@@ -69,8 +69,8 @@ export const ADMIN_LEADS: AdminLead[] = [
   },
   {
     id: 'org-hemavarshine',
-    name: 'Hemavarshine S',
-    role: 'Chief Experience Officer (CXO)',
+    name: 'Builder Experience Desk',
+    role: 'Builder Hospitality, Rosters & CSAT Analytics',
     department: 'Department of Computer Science & Engineering, SIST',
     pipelineName: 'Builder Experience, Squad Rosters & CSAT Analytics',
     pipelineDescription: 'Team roster verification, builder kit sizing, dietary requirements, and post-hackathon feedback.',
@@ -80,8 +80,8 @@ export const ADMIN_LEADS: AdminLead[] = [
   },
   {
     id: 'org-rikish',
-    name: 'Rikish B & Caroline Mary',
-    role: 'Chief Creative & Media Officers (CCMO)',
+    name: 'Media & Broadcast Desk',
+    role: 'Media Production, Stage Broadcast & Public Relations',
     department: 'Department of Computer Science & Engineering, SIST',
     pipelineName: 'Media Broadcast, Auditorium Telemetry & Announcements',
     pipelineDescription: 'Live stage screen announcements, broadcast alerts, leaderboard displays, and social media coverage.',
@@ -91,8 +91,8 @@ export const ADMIN_LEADS: AdminLead[] = [
   },
   {
     id: 'org-faculty',
-    name: 'Faculty Advisory (Dr. K. Ashok Kumar & Dr. Balapriya S)',
-    role: 'Faculty Coordinator & Institutional Governance',
+    name: 'Faculty Advisory Desk',
+    role: 'Institutional Compliance & Academic Advisory',
     department: 'Department of Computer Science & Engineering, SIST',
     pipelineName: 'Institutional Compliance, Academic Sanction & Audit',
     pipelineDescription: 'Official institutional review, compliance logging, department reporting, and university administrative filings.',

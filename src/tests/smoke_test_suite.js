@@ -79,8 +79,6 @@ async function runSmokeTests() {
     { path: '/team/create', name: 'Create Squad' },
     { path: '/team/join', name: 'Join Squad' },
     { path: '/register', name: 'Registration Portal' },
-    { path: '/members', name: 'Organizing Committee Members' },
-    { path: '/members/leadership', name: 'Student Leadership Team' },
     { path: '/leaderboard', name: 'Live Leaderboard' },
     { path: '/judging', name: 'Judging Console' },
     { path: '/csat', name: 'CSAT Feedback' },
@@ -131,7 +129,6 @@ async function runSmokeTests() {
   const secondaryButtons = [
     { label: 'Resources', href: '/resources' },
     { label: 'Leaderboard', href: '/leaderboard' },
-    { label: 'Leadership', href: '/members/leadership' },
     { label: 'On-Campus R2', href: '/on-campus' },
   ];
 
@@ -291,7 +288,7 @@ async function runSmokeTests() {
 
     const res = await fetchUrl('/api/radar', {
       method: 'POST',
-      headers: { 
+      headers: {
         'Content-Type': 'application/json',
         'x-forwarded-for': `192.168.1.${Math.floor(10 + Math.random() * 200)}`
       },
@@ -355,7 +352,7 @@ async function runSmokeTests() {
 
     const res = await fetchUrl('/api/v1/refer-sponsor', {
       method: 'POST',
-      headers: { 
+      headers: {
         'Content-Type': 'application/json',
         'x-forwarded-for': `192.168.2.${Math.floor(10 + Math.random() * 200)}`
       },
@@ -408,7 +405,7 @@ async function runSmokeTests() {
   // FINAL REPORT
   // -------------------------------------------------------------------------
   console.log('\n================================================================');
-  console.log(`SMOKE SCREEN TESTING COMPLETE: ${passedTests}/${totalTests} TESTS PASSED (${((passedTests/totalTests)*100).toFixed(1)}%)`);
+  console.log(`SMOKE SCREEN TESTING COMPLETE: ${passedTests}/${totalTests} TESTS PASSED (${((passedTests / totalTests) * 100).toFixed(1)}%)`);
   if (failedTests === 0) {
     console.log('STATUS: [ALL BUTTONS, ROUTES & APIS VERIFIED 100% OPERATIONAL]');
   } else {

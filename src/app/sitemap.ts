@@ -23,9 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/on-campus', priority: 0.8, changeFrequency: 'weekly' as const },
     { path: '/online-qualifier', priority: 0.85, changeFrequency: 'daily' as const },
     { path: '/register', priority: 0.95, changeFrequency: 'daily' as const },
-    { path: '/members', priority: 0.7, changeFrequency: 'monthly' as const },
-    { path: '/members/leadership', priority: 0.75, changeFrequency: 'monthly' as const },
-    { path: '/members/thenappan-t', priority: 0.75, changeFrequency: 'monthly' as const },
     { path: '/stage', priority: 0.7, changeFrequency: 'daily' as const },
   ];
 

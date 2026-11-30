@@ -195,22 +195,22 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
                 </span>
               </div>
               <p className="text-xs text-slate-400 leading-snug">
-                President Thenappan T - Executive Leadership - Faculty Patrons
+                Sathyabama Institute of Science and Technology · Department of Computer Science &amp; Engineering
               </p>
               <div className="pt-1 flex flex-col gap-2">
                 <Link
-                  href="/members/leadership"
+                  href="/tracks"
                   className="min-h-[40px] inline-flex items-center gap-1.5 text-xs text-purple-300 hover:text-white px-3 py-2 rounded bg-purple-950/50 border border-purple-500/30 transition-colors"
                 >
                   <Award className="w-3.5 h-3.5" />
-                  <span>2026 to 27 Leadership Gallery</span>
+                  <span>5 Technical Tracks &amp; Problem Statements</span>
                 </Link>
                 <Link
-                  href="/members"
+                  href="/rules"
                   className="min-h-[40px] inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white px-3 py-2 rounded bg-white/5 border border-white/10 transition-colors"
                 >
                   <Users className="w-3.5 h-3.5" />
-                  <span>106-Member Recognition Wall</span>
+                  <span>Competition Rules &amp; Code of Conduct</span>
                 </Link>
               </div>
             </div>

@@ -67,18 +67,16 @@ export const Navbar: React.FC<NavbarProps> = () => {
     { label: 'On-Campus R2', href: '/on-campus' },
     { label: 'Resources', href: '/resources' },
     { label: 'Leaderboard', href: '/leaderboard' },
-    { label: 'Leadership', href: '/members/leadership' },
   ];
 
   const allNavLinks: NavLinkItem[] = [...primaryNavLinks, ...secondaryNavLinks];
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-[70] pointer-events-auto transition-colors duration-300 pt-[env(safe-area-inset-top,0px)] ${
-        scrolled
+      className={`fixed top-0 left-0 right-0 z-[70] pointer-events-auto transition-colors duration-300 pt-[env(safe-area-inset-top,0px)] ${scrolled
           ? 'bg-[#09090d]/95 backdrop-blur-md border-b border-white/10 py-2.5 sm:py-3 shadow-xl shadow-black/70'
           : 'bg-[#09090d]/85 backdrop-blur-sm border-b border-white/5 py-3 sm:py-3.5'
-      }`}
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
@@ -137,9 +135,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
                     sound?.playClick();
                     haptics?.light();
                   }}
-                  className={`px-3 py-1.5 rounded-lg transition-colors relative whitespace-nowrap flex-shrink-0 ${
-                    isActive ? 'text-white font-semibold' : 'text-slate-300 hover:text-white'
-                  }`}
+                  className={`px-3 py-1.5 rounded-lg transition-colors relative whitespace-nowrap flex-shrink-0 ${isActive ? 'text-white font-semibold' : 'text-slate-300 hover:text-white'
+                    }`}
                 >
                   {isActive && (
                     <motion.span
@@ -199,11 +196,10 @@ export const Navbar: React.FC<NavbarProps> = () => {
                               haptics?.light();
                               setMoreMenuOpen(false);
                             }}
-                            className={`flex items-center justify-between px-4 py-2.5 text-sm font-medium transition-colors group/sub ${
-                              subActive
+                            className={`flex items-center justify-between px-4 py-2.5 text-sm font-medium transition-colors group/sub ${subActive
                                 ? 'text-white bg-purple-950/60 border-l-2 border-purple-400'
                                 : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'
-                            }`}
+                              }`}
                           >
                             <span>{subLink.label}</span>
                             <ArrowUpRight className="w-3.5 h-3.5 text-slate-500 group-hover/sub:text-purple-400 group-hover/sub:translate-x-0.5 group-hover/sub:-translate-y-0.5 transition-transform" />
@@ -307,11 +303,10 @@ export const Navbar: React.FC<NavbarProps> = () => {
                             haptics?.light();
                             setMobileMenuOpen(false);
                           }}
-                          className={`min-h-[44px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-between transition-colors active:scale-[0.96] ${
-                            isActive
+                          className={`min-h-[44px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-between transition-colors active:scale-[0.96] ${isActive
                               ? 'bg-purple-950/75 text-white font-semibold border border-purple-500/50 shadow-sm shadow-purple-900/40'
                               : 'text-slate-200 bg-white/[0.03] border border-white/5 hover:text-white hover:bg-white/[0.07]'
-                          }`}
+                            }`}
                         >
                           <span>{link.label}</span>
                           <ArrowUpRight className={`w-3.5 h-3.5 ${isActive ? 'text-purple-400' : 'text-slate-500'}`} />

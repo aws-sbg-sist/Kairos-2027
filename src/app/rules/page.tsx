@@ -269,7 +269,7 @@ export default function RulesPage() {
 
               <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
                 <p>
-                  <strong>10:00 PM Night Lock-In:</strong> To guarantee absolute security, all campus perimeter access gates are secured at 10:00 PM each night. No unauthorized entry or exit is permitted between 10:00 PM and 06:00 AM without express authorization from President Thenappan T and Institutional Security.
+                  <strong>10:00 PM Night Lock-In:</strong> To guarantee absolute security, all campus perimeter access gates are secured at 10:00 PM each night. No unauthorized entry or exit is permitted between 10:00 PM and 06:00 AM without express authorization from the Organizing Directorate and Institutional Security.
                 </p>
                 <p>
                   <strong>Rest Facilities:</strong> Dedicated, segregated air-conditioned resting bays for male and female participants are maintained with continuous student volunteer marshals and 24/7 security escorts.
@@ -400,7 +400,7 @@ export default function RulesPage() {
           {/* Committee Contact Note */}
           <div className="p-6 rounded-2xl bg-slate-950 border border-slate-800 text-center max-w-3xl mx-auto">
             <p className="text-xs text-slate-400 leading-relaxed mb-2">
-              Have questions regarding rule interpretations or accommodations? Contact Lead Organizer <strong>Thenappan T</strong> at <a href="mailto:sistawscc@gmail.com" className="text-purple-400 underline">sistawscc@gmail.com</a> or phone +91 6381801640.
+              Have questions regarding rule interpretations or accommodations? Contact the Organizing Committee at <a href="mailto:sistawscc@gmail.com" className="text-purple-400 underline">sistawscc@gmail.com</a> or phone +91 6381801640.
             </p>
             <div className="text-[11px] text-slate-400">
               {EVENT_CONFIG.disclaimer.aws}

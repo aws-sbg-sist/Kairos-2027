@@ -54,10 +54,29 @@ export function verifyLeadAuthentication(
     }
   }
 
-  // 2. Match selected lead
+  // 2. Match selected lead (supports new anonymous desk titles as well as legacy IDs/aliases)
+  const LEGACY_ALIASES: Record<string, string> = {
+    'thenappan': 'org-thenappan',
+    'thenappan t': 'org-thenappan',
+    'nangaiyar': 'org-nikki',
+    'nikki': 'org-nikki',
+    'shanmugapriyan': 'org-shanmuga',
+    'viswa': 'org-viswa',
+    'viswanathan': 'org-viswa',
+    'viswanathan ashok': 'org-viswa',
+    'hema': 'org-hemavarshine',
+    'hemavarshine': 'org-hemavarshine',
+    'hemavarshine s': 'org-hemavarshine',
+    'rikish': 'org-rikish',
+    'faculty': 'org-faculty',
+  };
+
+  const matchedId = LEGACY_ALIASES[cleanName];
+
   const lead = ADMIN_LEADS.find(l => 
-    l.name.toLowerCase() === cleanName || 
+    (matchedId && l.id === matchedId) ||
     l.id.toLowerCase() === cleanName ||
+    l.name.toLowerCase() === cleanName || 
     l.name.toLowerCase().includes(cleanName) ||
     cleanName.includes(l.name.toLowerCase().split(' ')[0])
   );

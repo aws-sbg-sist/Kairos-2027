@@ -19,11 +19,11 @@ export const MentorsAndPartnersSection: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2.5 max-w-2xl">
               <span className="text-xs font-mono uppercase tracking-widest text-purple-300/90 block">
-                Jury, Cloud Mentors &amp; Institutional Ecosystem
+                Technical Guidance &amp; Institutional Ecosystem
               </span>
               <KineticText
-                text="Mentored by Faculty & Cloud Builders"
-                highlightWords={['Cloud', 'Builders']}
+                text="Technical Architecture & Evaluation Ecosystem"
+                highlightWords={['Architecture', 'Ecosystem']}
                 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight"
               />
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -44,18 +44,6 @@ export const MentorsAndPartnersSection: React.FC = () => {
                 <span>Pre-Hack Clinics</span>
                 <ArrowRight className="w-3.5 h-3.5 text-purple-400 group-hover:translate-x-0.5 transition-transform" />
               </Link>
-              <Link
-                href="/members/leadership"
-                data-cursor-label="CADRE"
-                onClick={() => {
-                  sound?.playClick();
-                  haptics?.light();
-                }}
-                className="min-h-[44px] text-xs font-mono font-semibold text-purple-200 hover:text-white inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-950/40 hover:bg-purple-900/60 border border-purple-500/35 hover:border-purple-400/60 transition-colors active:scale-[0.96] shine-hover group"
-              >
-                <span>Full Committee</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-              </Link>
             </div>
           </div>
         </ScrollReveal>
@@ -75,12 +63,12 @@ export const MentorsAndPartnersSection: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <GraduationCap className="w-4 h-4 text-purple-400" />
                   <span className="text-xs font-mono font-semibold text-slate-200 uppercase tracking-wider">
-                    Faculty Coordinators · CSE
+                    Academic Governance · CSE
                   </span>
                 </div>
-                <span className="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-beacon" />
-                  CONFIRMED
+                <span className="text-[10px] font-mono text-purple-300 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
+                  INSTITUTIONAL
                 </span>
               </div>
 
@@ -114,12 +102,12 @@ export const MentorsAndPartnersSection: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <Cloud className="w-4 h-4 text-sky-400" />
                   <span className="text-xs font-mono font-semibold text-slate-200 uppercase tracking-wider">
-                    AWS SBG Technical Mentors
+                    AWS Technical Clinics
                   </span>
                 </div>
                 <span className="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-beacon" />
-                  CONFIRMED
+                  ACTIVE
                 </span>
               </div>
 

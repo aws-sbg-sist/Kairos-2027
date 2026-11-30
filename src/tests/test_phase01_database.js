@@ -280,10 +280,6 @@ async function runPhase01DatabaseTests() {
   assert(radarRes.status === 200, 'GET /api/radar returns HTTP 200 OK');
   assert(Array.isArray(radarRes.data?.signals), 'GET /api/radar returns signals array');
 
-  const membersRes = await request('/api/v1/members');
-  assert(membersRes.status === 200, 'GET /api/v1/members returns HTTP 200 OK');
-  assert(Array.isArray(membersRes.data?.members), 'GET /api/v1/members returns members array');
-
   // Summary
   console.log('\n================================================================');
   console.log(`  PHASE 01 DATABASE TEST RESULTS: ${passedTests}/${totalTests} PASSED`);

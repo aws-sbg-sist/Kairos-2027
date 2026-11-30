@@ -177,6 +177,8 @@ export async function resolveAuthContext(): Promise<AuthContext> {
     const isSuperAdmin = 
       admin.isSuperadmin ||
       admin.organizerRole?.toLowerCase().includes('president') ||
+      admin.organizerRole?.toLowerCase().includes('apex') ||
+      admin.organizerName?.toLowerCase().includes('apex') ||
       admin.organizerName?.toLowerCase().includes('thenappan') ||
       admin.organizerRole?.toLowerCase().includes('super_admin');
 

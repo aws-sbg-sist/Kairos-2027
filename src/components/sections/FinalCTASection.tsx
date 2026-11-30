@@ -96,15 +96,15 @@ export const FinalCTASection: React.FC = () => {
           </Link>
 
           <Link
-            href="/members/leadership"
-            data-cursor-label="CADRE"
+            href="/rules"
+            data-cursor-label="RULES"
             onClick={() => {
               sound?.playClick();
               haptics?.light();
             }}
             className="min-h-[48px] px-5 py-3.5 rounded-2xl text-sm font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-purple-500/45 transition-colors backdrop-blur-md active:scale-[0.96] flex items-center justify-center shine-hover"
           >
-            Organizing Leadership
+            Competition Rules &amp; Conduct
           </Link>
         </div>
       </div>

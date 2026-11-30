@@ -23,8 +23,6 @@ const routes = [
   { path: '/online-qualifier', name: 'Online Qualifier Info' },
   { path: '/stage', name: 'Live Stage Stream' },
   { path: '/csat', name: 'CSAT Feedback' },
-  { path: '/members', name: 'Organizing Committee' },
-  { path: '/members/leadership', name: 'Leadership Hierarchy' },
 
   // Authentication Pages
   { path: '/login', name: 'Student Login' },

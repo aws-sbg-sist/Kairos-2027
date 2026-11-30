@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
-import { EVENT_CONFIG, SPONSOR_TIERS, HIGHER_MANAGEMENT } from '@/lib/config';
+import { EVENT_CONFIG, SPONSOR_TIERS } from '@/lib/config';
 
 export default function SponsorsPage() {
   const [selectedTier, setSelectedTier] = useState<string>('powered');
@@ -330,7 +330,7 @@ export default function SponsorsPage() {
               <div>
                 <h2 className="text-2xl font-bold text-white">Direct Corporate Partnership Inquiry</h2>
                 <p className="text-xs text-slate-400">
-                  Connect directly with President Thenappan T and CPFO Nangaiyar M
+                  Connect directly with the KAIROS Sponsorship Desk &amp; Institutional Directorate
                 </p>
               </div>
             </div>
@@ -343,7 +343,7 @@ export default function SponsorsPage() {
                   Thank you for your interest in supporting KAIROS 2027. Our sponsorship team will review your requirements and reach out within 12 business hours.
                 </p>
                 <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 inline-block text-left">
-                  <div><strong>Direct Contact:</strong> Thenappan T (President & SBGL)</div>
+                  <div><strong>Direct Desk:</strong> KAIROS Corporate Partnerships Desk</div>
                   <div><strong>Email:</strong> sistawscc@gmail.com</div>
                   <div><strong>Mobile:</strong> +91 6381801640</div>
                 </div>

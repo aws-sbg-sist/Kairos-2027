@@ -13,7 +13,7 @@ export const EVENT_CONFIG = {
     institution: 'Sathyabama Institute of Science and Technology',
     location: 'OMR, Chennai, Tamil Nadu, India',
     contactEmail: 'sistawscc@gmail.com',
-    leadOrganizer: 'Thenappan T, President & Student Builder Group Leader (SBGL)',
+    leadOrganizer: 'AWS Student Builder Group Directorate, SIST',
     meetupUrl: 'https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/',
     assetGeneratorUrl: 'https://aws-version-3--assets-generator.netlify.app/',
     targetDomain: process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://www.kairos2027.in',
@@ -526,167 +526,11 @@ export const PROPOSED_SPONSOR_TIERS = [
 
 export const SPONSOR_TIERS = PROPOSED_SPONSOR_TIERS;
 
-export const ORGANIZING_ROSTER: OrganizerAccount[] = [
-  {
-    id: 'org-thenappan',
-    name: 'Thenappan T',
-    role: 'President & Student Builder Group Leader (SBGL)',
-    department: 'Department of Computer Science & Engineering, SIST',
-    registerNo: '44110855',
-    email: 'sistawscc@gmail.com'
-  },
-  {
-    id: 'org-nikki',
-    name: 'Nangaiyar M (Nikki)',
-    role: 'Chief Partnership & Finance Officer (CPFO)',
-    department: 'Department of Computer Science & Engineering, SIST',
-    registerNo: '44612059',
-    email: 'sistawscc@gmail.com'
-  },
-  {
-    id: 'org-shanmuga',
-    name: 'Shanmugapriyan',
-    role: 'Chief Technology & Infrastructure Officer (CTO)',
-    department: 'Department of Computer Science & Engineering, SIST',
-    registerNo: '44111257',
-    email: 'sistawscc@gmail.com'
-  },
-  {
-    id: 'org-viswa',
-    name: 'Viswanathan Ashok',
-    role: 'Chief Operating Officer (COO)',
-    department: 'Department of Computer Science & Engineering, SIST',
-    registerNo: '44110907',
-    email: 'sistawscc@gmail.com'
-  },
-  {
-    id: 'org-hemavarshine',
-    name: 'Hemavarshine S',
-    role: 'Chief Experience Officer (CXO)',
-    department: 'Department of Computer Science & Engineering, SIST',
-    registerNo: '44110263',
-    email: 'sistawscc@gmail.com'
-  },
-  {
-    id: 'org-rikish',
-    name: 'Rikish B & Caroline Mary',
-    role: 'Chief Creative & Media Officers (CCMO)',
-    department: 'Department of Computer Science & Engineering, SIST',
-    registerNo: '44110664 / 44110124',
-    email: 'sistawscc@gmail.com'
-  }
-];
+export const ORGANIZING_ROSTER: OrganizerAccount[] = [];
 
 export const SPONSOR_REFERRAL_TIERS: any[] = [];
 
-export const HIGHER_MANAGEMENT = {
-  batch: '2026-2027',
-  batchTitle: 'Batch of 2026–2027 (The Grand Edition)',
-  apexLeader: {
-    name: 'Thenappan T',
-    registerNo: '44110855',
-    role: 'President & Student Builder Group Leader (SBGL)',
-    chapter: 'AWS Student Builder Group — SIST Chapter',
-    photo: '/assets/members/thenappan_t.webp',
-    mandate: 'Directing macro-systems, institutional administration, and external partnerships for India\'s flagship 48-hour merit cloud hackathon.',
-    quote: 'When financial barriers are dropped to zero, authentic engineering brilliance takes the stage.',
-    credentials: [
-      'AWS Certified Solutions Architect – Associate',
-      'AWS Student Builder Group Leader'
-    ],
-    contact: {
-      email: 'sistawscc@gmail.com',
-      phone: '+91 6381801640',
-      linkedin: 'https://linkedin.com/in/thenappan-t',
-      instagram: 'https://www.instagram.com/aws_sbg_sist'
-    }
-  },
-  facultyCoordinators: [
-    {
-      name: 'Dr. K. Ashok Kumar',
-      role: 'Faculty Coordinator · Professor',
-      department: 'Department of Computer Science & Engineering, SIST'
-    },
-    {
-      name: 'Dr. S. Balapriya',
-      role: 'Faculty Coordinator · Assistant Professor',
-      department: 'Department of Computer Science & Engineering, SIST'
-    },
-    {
-      name: 'Ms. U. A. Ranjini',
-      role: 'Faculty Coordinator · Assistant Professor',
-      department: 'Department of Computer Science & Engineering, SIST'
-    }
-  ],
-  chiefPatrons: [
-    { name: 'Dr. Mariazeena Johnson', title: 'Chancellor' },
-    { name: 'Dr. Marie Johnson', title: 'President' },
-    { name: 'Ms. Maria Catherine Johnson', title: 'Vice President' }
-  ],
-  patron: {
-    name: 'Dr. B. Sheela Rani',
-    title: 'Vice Chancellor'
-  },
-  convenors: [
-    { name: 'Dr. L. Lakshmanan', title: 'Dean — School of Computing' },
-    { name: 'Dr. P. Ajitha', title: 'HOD, CSE (AI, BCT, CS, IOT, AIDS, CSBS)' },
-    { name: 'Dr. Senduru Srinivasulu', title: 'HOD, CSE (AIML, AIR, DS)' }
-  ],
-  institutionalDeans: {
-    deanComputing: 'Dr. L. Lakshmanan, Dean — School of Computing',
-    viceChancellor: 'Dr. B. Sheela Rani, Vice Chancellor'
-  },
-  superHeads: [
-    {
-      code: 'SUPER_HEAD_1',
-      title: 'Chief Partnership & Finance Officer (CPFO)',
-      leadName: 'Nangaiyar M (Nikki)',
-      registerNo: '44612059',
-      division: 'Division 1: Capital, Sponsorships & Corporate Relations',
-      mandate: 'Leading corporate outreach, ₹3.5L capital management, sponsor closing, and corporate relations execution.'
-    },
-    {
-      code: 'SUPER_HEAD_2',
-      title: 'Chief Technology & Infrastructure Officer (CTO)',
-      leadName: 'Shanmugapriyan',
-      registerNo: '44111257',
-      division: 'Division 2: Cloud Systems & Technical Infrastructure',
-      mandate: 'Architecting the portal, 1Gbps high-density arena Wi-Fi mesh, GitHub commit webhook telemetry, and automated Z-score scoring pipeline.'
-    },
-    {
-      code: 'SUPER_HEAD_3',
-      title: 'Chief Operating Officer (COO)',
-      leadName: 'Viswanathan Ashok',
-      registerNo: '44110907',
-      division: 'Division 3: Ground Operations, Venue & Transit Logistics',
-      mandate: 'Overseeing venue allocations in Indoor Auditorium, 100-team bay setups, and Sathyabama transit bus fleet operations.'
-    },
-    {
-      code: 'SUPER_HEAD_4',
-      title: 'Chief Experience Officer (CXO)',
-      leadName: 'Hemavarshine S',
-      registerNo: '44110263',
-      division: 'Division 4: Builder Experience, Hospitality & Dining',
-      mandate: 'Directing 7 complimentary meal services, midnight energy booster drops, and builder welfare throughout 48 hours.'
-    },
-    {
-      code: 'SUPER_HEAD_5',
-      title: 'Chief Creative & Media Officer (CCMO)',
-      leadName: 'Rikish B, Caroline Mary McPherson & Harshith Raj S',
-      registerNo: '44110664 / 44110124',
-      division: 'Division 5: Creative Direction, Branding & Media Relations',
-      mandate: 'Official AWS SBGL brand compliance, 20x10ft 4K LED stage visuals, video production, and social broadcasting.'
-    },
-    {
-      code: 'SUPER_HEAD_6',
-      title: 'Chief Safety & Governance Officer (CSO)',
-      leadName: 'Student Governance Cadre',
-      registerNo: '44110855-SEC',
-      division: 'Division 6: Safety, Medical Response & Institutional Compliance',
-      mandate: 'Enforcing 10 PM night lock-in protocols, segregated rest zones, 24/7 on-campus medical supervision, and 100% student IP protection.'
-    }
-  ]
-};
+export const HIGHER_MANAGEMENT: any = {};
 
 export const AWS_RESOURCE_LIBRARY = [
   {
@@ -803,36 +647,36 @@ export const PRE_HACK_CLINICS = [
 export const JURY_AND_MENTORS_SHOWCASE = {
   facultyMentors: [
     {
-      name: 'Dr. K. Ashok Kumar',
-      role: 'Professor · CSE',
-      focus: 'Distributed Cloud Systems & Academic Oversight'
+      name: 'Distributed Cloud Systems & Compute',
+      role: 'Academic Oversight',
+      focus: 'High-density campus lab computing infrastructure, academic oversight, and institutional resources.'
     },
     {
-      name: 'Dr. S. Balapriya',
-      role: 'Assistant Professor · CSE',
-      focus: 'Intelligent Computing, AI Systems & Evaluation'
+      name: 'Intelligent Computing & AI Systems',
+      role: 'Research & Ethics',
+      focus: 'Evaluation rubrics, algorithmic integrity, AI benchmarking standards, and research incubation.'
     },
     {
-      name: 'Ms. U. A. Ranjini',
-      role: 'Assistant Professor · CSE',
-      focus: 'Software Engineering, Ideation & Builder Mentoring'
+      name: 'Software Engineering & System Architecture',
+      role: 'Technical Review',
+      focus: 'System design standards, code scalability verification, and prototype architecture reviews.'
     }
   ],
   chapterMentors: [
     {
-      name: 'Thenappan T',
-      role: 'AWS Certified SA – Associate · SBGL',
-      focus: 'AWS Cloud Architecture & Tradeoff Clinic'
+      name: 'AWS Cloud Architecture & Tradeoffs',
+      role: 'Architecture Clinic',
+      focus: 'Well-Architected design framework, serverless patterns, multi-region resilience, and cost optimization.'
     },
     {
-      name: 'Viswanathan Ashok',
-      role: 'Hands-On Builder Lead · AWS SBG SIST',
-      focus: 'Arena Operations, Bay Setup & Prototyping Support'
+      name: 'Arena Operations & Bay Prototyping',
+      role: 'Hands-On Support',
+      focus: '1Gbps wired networking, high-density power grids, local-to-cloud testing, and table-side debugging.'
     },
     {
-      name: 'Shanmugapriyan S',
-      role: 'Technical Team Lead · AWS SBG SIST',
-      focus: 'Git Commit Telemetry, CI/CD & Serverless Scaling'
+      name: 'Git Commit Telemetry & CI/CD Scaling',
+      role: 'Telemetry Clinic',
+      focus: 'Live commit telemetry ingestion, event-driven pipelines, automated verification, and cloud observability.'
     }
   ],
   externalPanelNote: {
