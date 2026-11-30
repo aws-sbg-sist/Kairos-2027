@@ -398,20 +398,39 @@ export default function RulesPage() {
                   <HeartHandshake className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-white">5. Anti-Harassment & Professional Code of Conduct</h2>
-                  <p className="text-xs text-slate-400">Fostering a welcoming, inclusive, and high-performance environment</p>
+                  <h2 className="text-xl font-bold text-white">5. Code of Conduct &amp; Community Standards</h2>
+                  <p className="text-xs text-slate-400">Mutual respect, safety, and healthy collaboration for every builder</p>
                 </div>
               </div>
 
               <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
                 <p>
-                  KAIROS 2027 is dedicated to providing a harassment-free experience for everyone, regardless of gender, sexual orientation, disability, physical appearance, body size, race, or religion.
+                  KAIROS 2027 is a collaborative space dedicated to safe, inclusive, and high-energy building. We expect all participants, mentors, and partners to treat one another with dignity and professional courtesy.
                 </p>
-                <p>
-                  Harassment includes offensive verbal comments, deliberate intimidation, stalking, following, harassing photography or recording, sustained disruption of talks or checkpoint reviews, inappropriate physical contact, and unwelcome sexual attention.
-                </p>
-                <p className="text-xs text-slate-400">
-                  Participants asked to stop any harassing behavior are expected to comply immediately. Violators are subject to immediate expulsion from the hackathon and disqualification of their entire team, with zero eligibility for awards, honors, refunds, or certificates.
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-3">
+                  <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs space-y-1">
+                    <span className="font-mono text-purple-300 font-bold block">Respect &amp; Inclusion</span>
+                    <p className="text-slate-300 leading-normal">
+                      Welcome builders of all backgrounds, skill levels, and perspectives with open collaboration.
+                    </p>
+                  </div>
+                  <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs space-y-1">
+                    <span className="font-mono text-purple-300 font-bold block">Healthy Competition</span>
+                    <p className="text-slate-300 leading-normal">
+                      Compete with integrity, support neighboring bays, and keep discourse constructive.
+                    </p>
+                  </div>
+                  <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs space-y-1">
+                    <span className="font-mono text-rose-300 font-bold block">Zero Tolerance</span>
+                    <p className="text-slate-300 leading-normal">
+                      Harassment, intimidation, or disruptive behavior results in immediate team disqualification.
+                    </p>
+                  </div>
+                </div>
+
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Need help or need to report an incident? Reach out to any event volunteer or organizing cadre member at the Help Desk anytime during the 48 hours.
                 </p>
               </div>
             </div>
