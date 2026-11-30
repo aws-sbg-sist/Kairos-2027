@@ -12,7 +12,6 @@ function normalizeFile(filePath) {
 const files = [
   'src/app/judging/page.tsx',
   'src/app/sponsors/page.tsx',
-  'src/app/online-qualifier/page.tsx',
   'src/app/register/page.tsx',
   'src/lib/db.ts',
   'src/app/admin/page.tsx',

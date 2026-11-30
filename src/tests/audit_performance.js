@@ -80,7 +80,6 @@ async function runBenchmark() {
     { name: 'Problem PS01 (/tracks/ps01)', path: '/tracks/ps01' },
     { name: 'Schedule (/schedule)', path: '/schedule' },
     { name: 'Rules & FAQ (/rules)', path: '/rules' },
-    { name: 'Online Qualifier (/online-qualifier)', path: '/online-qualifier' },
     { name: 'On-Campus Guide (/on-campus)', path: '/on-campus' },
     { name: 'Sponsors (/sponsors)', path: '/sponsors' },
     { name: 'Builder Radar (/radar)', path: '/radar' },

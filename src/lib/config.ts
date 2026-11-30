@@ -629,8 +629,8 @@ export const PRE_HACK_CLINICS = [
     title: 'Online Round GitHub POC & Evaluation Prep',
     host: 'Faculty Coordinators & Evaluation Committee',
     summary: 'Rubric breakdown, repo commit hygiene standards, and pitching tradeoffs clearly ahead of the online evaluation window.',
-    ctaLabel: 'Inspect Qualifier Portal',
-    ctaHref: '/online-qualifier',
+    ctaLabel: 'Review Rules & Rubric',
+    ctaHref: '/rules',
     isDownload: false
   }
 ];

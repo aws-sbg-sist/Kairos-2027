@@ -152,15 +152,15 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                     {idx === 0 && (
                       <div className="flex items-center gap-3">
                         <Link
-                          href="/online-qualifier"
-                          data-cursor-label="SPEC"
+                          href="/tracks"
+                          data-cursor-label="CHALLENGES"
                           onClick={(e) => {
                             e.stopPropagation();
                             sound?.playClick();
                           }}
                           className="min-h-[44px] px-2 shrink-0 whitespace-nowrap text-slate-200 font-semibold hover:text-white inline-flex items-center gap-1 group/btn link-underline-sweep"
                         >
-                          <span>Qualifier Spec</span>
+                          <span>Explore Challenges</span>
                           <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
                         </Link>
                         <Link

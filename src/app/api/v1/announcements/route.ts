@@ -19,8 +19,8 @@ const OFFICIAL_ANNOUNCEMENTS: Announcement[] = [
     urgency: 'HIGH',
     date: '2027-01-04T18:00:00+05:30',
     summary: 'Ensure your squad problem title, 300-word technical abstract, and AWS architecture diagram are submitted before the cutoff.',
-    actionUrl: '/online-qualifier',
-    actionLabel: 'Submit Abstract'
+    actionUrl: '/rules',
+    actionLabel: 'View Guidelines'
   },
   {
     id: 'ann-02',

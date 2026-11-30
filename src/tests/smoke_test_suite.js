@@ -73,7 +73,6 @@ async function runSmokeTests() {
     { path: '/admin/login', name: 'Admin Login Portal' },
     { path: '/stage', name: 'Live Stage & Schedule' },
     { path: '/on-campus', name: 'On-Campus Logistics & Venue' },
-    { path: '/online-qualifier', name: 'Round 1 Qualifier Portal' },
     { path: '/portal', name: 'Portal Gateway' },
     { path: '/portal/pass', name: 'Digital Builder Pass' },
     { path: '/team/create', name: 'Create Squad' },
@@ -114,8 +113,7 @@ async function runSmokeTests() {
   // Check primary navigation button links
   const primaryButtons = [
     { label: 'Tracks', href: '/tracks' },
-    { label: 'Schedule', href: '/#schedule' },
-    { label: 'Qualifier', href: '/online-qualifier' },
+    { label: 'Schedule', href: '/schedule' },
     { label: 'Sponsors', href: '/sponsors' },
     { label: 'Rules', href: '/rules' },
   ];

@@ -187,16 +187,16 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                       <div
                         key={item.position}
                         className={`py-5 px-4 rounded-xl transition-all duration-300 ${isFirst
-                            ? 'bg-gradient-to-r from-amber-500/[0.09] via-amber-500/[0.04] to-transparent border border-amber-400/35 shadow-lg shadow-amber-950/30 my-1.5'
-                            : 'border border-transparent'
+                          ? 'bg-gradient-to-r from-amber-500/[0.09] via-amber-500/[0.04] to-transparent border border-amber-400/35 shadow-lg shadow-amber-950/30 my-1.5'
+                          : 'border border-transparent'
                           }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                           <div className="flex items-center gap-2.5">
                             <span
                               className={`w-7 h-7 rounded-lg flex items-center justify-center font-mono text-xs font-bold ${isFirst
-                                  ? 'bg-amber-400 text-slate-950'
-                                  : 'bg-white/10 text-white'
+                                ? 'bg-amber-400 text-slate-950'
+                                : 'bg-white/10 text-white'
                                 }`}
                             >
                               0{idx + 1}
@@ -207,8 +207,8 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                           </div>
                           <span
                             className={`text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full border ${isFirst
-                                ? 'border-amber-400/50 bg-amber-400/15 text-amber-300'
-                                : 'border-white/15 bg-white/5 text-slate-300'
+                              ? 'border-amber-400/50 bg-amber-400/15 text-amber-300'
+                              : 'border-white/15 bg-white/5 text-slate-300'
                               }`}
                           >
                             {item.badge}

@@ -20,7 +20,6 @@ const routes = [
   { path: '/resources', name: 'Builder Resources & Kits' },
   { path: '/sponsors', name: 'Sponsors & Ecosystem' },
   { path: '/on-campus', name: 'On-Campus Logistics & Fleet' },
-  { path: '/online-qualifier', name: 'Online Qualifier Info' },
   { path: '/stage', name: 'Live Stage Stream' },
   { path: '/csat', name: 'CSAT Feedback' },
 
