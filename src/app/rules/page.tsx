@@ -296,9 +296,16 @@ export default function RulesPage() {
                 </ul>
 
                 <div className="pt-2">
-                  <div className="text-xs font-mono font-bold text-purple-300 mb-3">
-                    Official Evaluation Matrix (100 Marks Total)
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span className="text-xs font-mono font-bold text-purple-300">
+                      Official Evaluation Matrix (200 Points Total)
+                    </span>
+                    <span className="text-[11px] font-mono text-purple-400 bg-purple-950/60 border border-purple-500/30 px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
+                      <Lock className="w-3 h-3 text-purple-400" />
+                      <span>100 Published Pts + 100 Hidden Integrity Pts</span>
+                    </span>
                   </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {EVALUATION_CRITERIA.map((item) => (
                       <div
@@ -309,11 +316,18 @@ export default function RulesPage() {
                         <strong className="text-purple-300 font-mono">{item.points} pts</strong>
                       </div>
                     ))}
+                    <div className="flex items-center justify-between gap-3 rounded-xl bg-purple-950/40 border border-purple-500/40 px-4 py-2.5 text-xs sm:col-span-2 lg:col-span-3">
+                      <div className="flex items-center gap-2">
+                        <Lock className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                        <span className="text-purple-200 font-semibold">Confidential Fairness &amp; Anti-Collision System (Unrevealed Criteria)</span>
+                      </div>
+                      <strong className="text-purple-300 font-mono">100 pts</strong>
+                    </div>
                   </div>
 
                   <div className="overflow-x-auto mt-4">
                     <table className="w-full text-left border-collapse border border-slate-800 rounded-xl overflow-hidden text-xs">
-                      <caption className="sr-only">KAIROS 2027 Evaluation Rubric Breakdown</caption>
+                      <caption className="sr-only">KAIROS 2027 Evaluation Rubric Breakdown (200 Points Total)</caption>
                       <thead>
                         <tr className="bg-slate-950 border-b border-slate-800 text-[11px] font-mono text-purple-300 uppercase tracking-wider">
                           <th scope="col" className="px-3.5 py-2.5">Evaluation Pillar</th>
@@ -326,20 +340,50 @@ export default function RulesPage() {
                           <tr key={item.label} className="hover:bg-purple-950/20 transition-colors">
                             <td className="px-3.5 py-2 text-slate-200">{item.label}</td>
                             <td className="px-3.5 py-2 text-right font-mono text-purple-300 font-semibold">{item.points} pts</td>
-                            <td className="px-3.5 py-2 text-right font-mono text-slate-400">{item.points}%</td>
+                            <td className="px-3.5 py-2 text-right font-mono text-slate-400">{(item.points / 2).toFixed(1)}%</td>
                           </tr>
                         ))}
-                        <tr className="bg-purple-950/30 font-bold text-white border-t border-purple-500/40">
-                          <td className="px-3.5 py-2">Total Maximum Score</td>
-                          <td className="px-3.5 py-2 text-right font-mono text-purple-200">100 pts</td>
+                        <tr className="bg-slate-950/60 font-semibold text-slate-300 border-t border-slate-800">
+                          <td className="px-3.5 py-2 text-slate-300">Subtotal (Published Demonstration Rubric)</td>
+                          <td className="px-3.5 py-2 text-right font-mono text-purple-300 font-semibold">100 pts</td>
+                          <td className="px-3.5 py-2 text-right font-mono text-slate-400">50.0%</td>
+                        </tr>
+                        <tr className="bg-purple-950/25 text-purple-200 hover:bg-purple-950/35 transition-colors">
+                          <td className="px-3.5 py-2 flex items-center gap-2">
+                            <Lock className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                            <span>Confidential Fairness &amp; Anti-Collision Telemetry (Hidden Parameters)</span>
+                          </td>
+                          <td className="px-3.5 py-2 text-right font-mono text-purple-300 font-semibold">100 pts</td>
+                          <td className="px-3.5 py-2 text-right font-mono text-purple-400 font-semibold">50.0%</td>
+                        </tr>
+                        <tr className="bg-purple-950/40 font-bold text-white border-t border-purple-500/50">
+                          <td className="px-3.5 py-2">Total Maximum Composite Score (Z-Score Calibrated)</td>
+                          <td className="px-3.5 py-2 text-right font-mono text-purple-200">200 pts</td>
                           <td className="px-3.5 py-2 text-right font-mono text-purple-200">100%</td>
                         </tr>
                       </tbody>
                     </table>
                   </div>
+
+                  {/* Hidden Points System & Anti-Collision Safeguard Box */}
+                  <div className="mt-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-purple-950/50 via-purple-900/20 to-slate-950/80 border border-purple-500/35 text-xs text-slate-200 space-y-2 backdrop-blur-md shadow-lg shadow-purple-950/25">
+                    <div className="flex items-center gap-2 font-mono font-bold text-purple-300 uppercase tracking-wider text-xs sm:text-sm">
+                      <ShieldCheck className="w-4 h-4 text-purple-400 shrink-0" />
+                      <span>200-Point Composite Evaluation &amp; Confidential Fairness Safeguard</span>
+                    </div>
+                    <p className="leading-relaxed text-slate-300">
+                      The official hackathon evaluation operates on a <strong className="text-white">total of 200 points</strong>: 100 points derived from the published evaluation pillars above, and an additional <strong className="text-purple-300">100 points under a confidential hidden points system</strong>.
+                    </p>
+                    <p className="leading-relaxed text-slate-300">
+                      To maintain absolute fairness, prevent collusion (collision), and prevent teams from gaming the evaluation rubric, the exact criteria of the hidden scoring system will remain confidential. It measures autonomous commit cadence, code originality, live problem-solving authenticity, architectural rigor, and table-side defense consistency.
+                    </p>
+                    <p className="leading-relaxed text-slate-300">
+                      All 200 composite points are mathematically calibrated and normalized using <strong className="text-white">Gaussian Z-Scores</strong> (<span className="font-mono text-purple-200">Z = (X - μ) / σ</span>) across all jury panels to eradicate judge variance, leniency bias, and subjective variances.
+                    </p>
+                  </div>
                 </div>
                 <p>
-                  <strong>Gaussian Normalization:</strong> Scores across all 25+ industry evaluators are normalized using standard Gaussian Z-scores (<span className="font-mono text-white">Z = (X - μ) / σ</span>) to eliminate deviations between lenient and strict judges.
+                  <strong>Gaussian Z-Score Normalization (200 Points Total):</strong> Scores across all 25+ industry evaluators and hidden integrity metrics are compiled into a 200-point composite score and normalized using standard Gaussian Z-scores (<span className="font-mono text-white">Z = (X - μ) / σ</span>) to eliminate deviations between lenient and strict judges.
                 </p>
                 <p>
                   <strong>Conflict of Interest Recusal:</strong> Any judge who shares an institutional affiliation, mentor relationship, or personal connection with a team is required to declare a recusal, whereupon an independent evaluator evaluates that team.

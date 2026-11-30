@@ -143,19 +143,14 @@ Submission Requirements:
     title: 'Evaluation Rubrics, Z-Score Normalization & Live Demos',
     keywords: ['judging', 'criteria', 'rubric', 'points', 'evaluation', 'score', 'z-score', 'weight', 'presentation', 'pitch', 'jury', 'demo'],
     content: `KAIROS 2027 uses a multilateral judging rubric with Z-score mathematical normalization across juries to eliminate individual bias.
-The 4 Core Evaluation Pillars:
-1. Technical Architecture, Reliability & Scalability:
-   - Modularity, cloud service selection (Bedrock, ECS, Lambda, DynamoDB), error resilience, IAM security hardening, clean code, enterprise scalability.
-2. Originality & Quality of Problem-Solving:
-   - Depth of domain understanding, freshness of engineering insight, avoidance of shallow prompt wrappers or trivial clones.
-3. Working Prototype & User Experience:
-   - Live functional demonstration during checkpoints and stage finals; responsive, intuitive frontend polish and operational backend endpoints.
-4. Practical Viability & Pitch Defense:
-   - Real-world deployment viability, clarity of presentation, defense rigor under jury grilling by VC partners and AWS Principal Architects.
-Checkpoint Scoring System:
-- Checkpoint 1 (Friday): Architecture & Feasibility (25 Points)
-- Checkpoint 2 (Saturday): Code Velocity & APIs (35 Points)
-- Checkpoint 3 (Sunday): Grand Finale Live Demos & Defense (40 Points) at the Indoor Auditorium.`
+The overall evaluation is scored out of a grand total of 200 points:
+- 100 Points (Published Demonstration Rubric): Problem Understanding (15 pts), Solution / Impact (20 pts), Working Prototype (25 pts), Innovation (15 pts), Technical Implementation (15 pts), and Presentation & Demo (10 pts).
+- 100 Points (Confidential Fairness & Anti-Collision System): An additional hidden scoring system measuring organic commit cadence, architectural authenticity, anti-collusion telemetry, and table-side defense consistency. These parameters remain unrevealed to ensure fairness and prevent rubric gaming.
+All 200 composite points are mathematically normalized via Gaussian Z-Scores across all 25+ industry judges.
+Checkpoint Scoring Gates on Campus:
+- Checkpoint 1 (Friday): Architecture & Feasibility Gate
+- Checkpoint 2 (Saturday): Code Velocity & API Integration Gate
+- Checkpoint 3 (Sunday): Grand Finale Live Demos & Defense at the Indoor Auditorium.`
   },
   {
     id: 'leadership-and-contacts',
