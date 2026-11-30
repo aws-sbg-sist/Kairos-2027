@@ -33,7 +33,6 @@ const requiredFeatures = [
   'perspective',
   '/assets/kairos-hourglass.png',
   '48H SAND SYNC',
-  'IST CALIBRATED · 12.87°N',
   'handleMouseMove',
   'animate-orbit-spin',
   'rotateX',

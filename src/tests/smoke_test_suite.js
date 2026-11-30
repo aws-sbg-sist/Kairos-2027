@@ -173,8 +173,8 @@ async function runSmokeTests() {
   const logoFile = path.join(__dirname, '..', 'components', 'hero', 'Logo25DAnimation.tsx');
   const logoSrc = fs.readFileSync(logoFile, 'utf8');
   assert(
-    logoSrc.includes('bottom-4') && !logoSrc.includes('-bottom-3'),
-    '2.5D Logo: "IST CALIBRATED · 12.87°N" chip positioned cleanly inside canvas bounds'
+    logoSrc.includes('48H SAND SYNC') && !logoSrc.includes('-bottom-3'),
+    '2.5D Logo: 48H SAND SYNC telemetry positioned cleanly inside canvas bounds'
   );
   assert(
     heroSrc.includes('mt-8 sm:mt-10'),

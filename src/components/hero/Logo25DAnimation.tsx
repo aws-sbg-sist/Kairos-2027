@@ -2,7 +2,6 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import Image from 'next/image';
-import { Compass } from 'lucide-react';
 import { HourglassLiveSand } from './HourglassLiveSand';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
@@ -263,15 +262,6 @@ export const Logo25DAnimation: React.FC = () => {
         >
           <span className="w-1.5 h-1.5 rounded-full bg-aws-orange animate-ping" />
           <span className="font-bold tracking-wider text-white">48H SAND SYNC</span>
-        </div>
-
-        {/* Bottom-Left Coordinates Chip */}
-        <div
-          className="absolute bottom-4 left-5 sm:left-7 px-2.5 py-1 rounded-lg text-[10px] font-mono bg-slate-950/90 border border-sky-500/40 text-sky-200 shadow-lg shadow-black/60 backdrop-blur-md flex items-center gap-1.5 pointer-events-none"
-          style={{ transform: 'translateZ(75px)' }}
-        >
-          <Compass className="w-3 h-3 text-sky-400" />
-          <span>IST CALIBRATED · 12.87°N</span>
         </div>
 
         {/* Center Waist Chronometric Aperture Node */}
