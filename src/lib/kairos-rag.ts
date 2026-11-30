@@ -444,11 +444,65 @@ Team roster modifications after initial submission are not automatically approve
 Please email **sistawscc@gmail.com** with your Team Code and registration details to request organizer approval.`;
   }
 
-  // 1. Awards & Honors (No Cash / No Cloud Credits)
-  if (q.includes('prize') || q.includes('cash') || q.includes('bounty') || q.includes('money') || q.includes('pool') || q.includes('champion') || q.includes('stipend') || q.includes('first place') || q.includes('second place') || q.includes('split') || q.includes('moolah') || q.includes('award') || q.includes('credit')) {
+  // 0. Dec 31st Problem Statements & Open Innovation
+  if ((q.includes('31') || q.includes('december 31') || q.includes('upcoming') || q.includes('new ps') || q.includes('unreleased')) && (q.includes('problem') || q.includes('ps') || q.includes('challenge') || q.includes('track 05') || q.includes('open innovation'))) {
+    return `### Track 05: Open Innovation & December 31st Problem Statements
+
+• **Special Problem Statements:** Additional Problem Statements for Track 05 will be officially introduced on **December 31st**, carrying special evaluation value.
+• **Fairness & Competitive Integrity:** In accordance with KAIROS 2027 rules, no advance previews, leaks, or unreleased briefs can be provided prior to the official drop on December 31st.
+• **Current Published Challenges:** Builders can inspect the existing 15 challenges across all 5 technical tracks on the portal.`;
+  }
+
+  // 0.5 Hidden 100 Points, Anti-Collusion & Evaluation Rubric
+  const isScoringOrRubricQuery = (
+    q.includes('rubric') ||
+    q.includes('z-score') ||
+    q.includes('anti-collusion') ||
+    q.includes('anti-collision') ||
+    q.includes('normalization') ||
+    q.includes('hidden point') ||
+    q.includes('hidden 100') ||
+    q.includes('judging') ||
+    q.includes('evaluat') ||
+    (/\b(scoring|points?|marks?)\b/i.test(q) && !q.includes('checkpoint'))
+  ) && !q.includes('between round') && !q.includes('qualifier and');
+
+  if (isScoringOrRubricQuery) {
+    return `### Objective Evaluation & Mathematical Z-Score Normalization
+
+KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judge bias, ensure fairness, and avoid collusion:
+
+• **Grand Total:** **200 Points**
+• **Published Demonstration Rubric (100 Marks):**
+  - Working Prototype: 25 pts (25%)
+  - Solution / Impact: 20 pts (20%)
+  - Problem Understanding: 15 pts (15%)
+  - Innovation: 15 pts (15%)
+  - Technical Implementation: 15 pts (15%)
+  - Presentation & Demo: 10 pts (10%)
+• **Confidential Fairness & Anti-Collusion System (100 Marks):**
+  - Evaluates authentic commit progression, cloud architecture integrity, anti-collusion telemetry, and table-side defense consistency.
+  - To prevent rubric manipulation and preserve competitive integrity, these specific metrics remain strictly confidential.
+• **Gaussian Z-Score Normalization:**
+  - All scores across 25+ industry evaluators are normalized using standard Gaussian Z-scores $(Z = (X - \mu) / \sigma)$ to eliminate lenient/strict judge variances.
+• **Checkpoints on Campus:** Checkpoint 1 (Friday - Architecture), Checkpoint 2 (Saturday - Velocity & APIs), and Checkpoint 3 (Sunday - Grand Finale Demos).`;
+  }
+
+  // 0.8 Official Downloads & Pitch Deck Template
+  if (q.includes('download') || q.includes('pitch deck') || q.includes('ppt') || q.includes('template') || q.includes('brochure') || q.includes('od letter')) {
+    return `### KAIROS 2027 Official Templates & Downloads
+
+• **Official Pitch Deck Template:** Teams can download the official 6-slide PowerPoint template (**KAIROS_2027_Pitch_Template.pptx**) directly from the registration portal at [/register](/register).
+• **Brochure Notice:** Detailed guidelines, tracks, and FAQs are maintained live across the official web portal. Standalone brochure PDFs have been retired in favor of the real-time knowledge base.
+• **Support:** Reach out to the organizing team at **sistawscc@gmail.com** or on Instagram ([@aws_sbg_sist](https://www.instagram.com/aws_sbg_sist)).`;
+  }
+
+  // 1. Awards & Honors (No Cash / No Cloud Credits / Blurred Rewards Unlock)
+  if (q.includes('prize') || q.includes('cash') || q.includes('bounty') || q.includes('money') || q.includes('pool') || q.includes('champion') || q.includes('stipend') || q.includes('first place') || q.includes('second place') || q.includes('split') || q.includes('moolah') || q.includes('award') || q.includes('credit') || q.includes('unblur') || q.includes('reward')) {
     return `### KAIROS 2027 Awards & Accolades
 
 • **Awards Policy:** KAIROS 2027 focuses on technical excellence, institutional recognition, and career mentorship. There is **no monetary cash prize pool** and **no cloud promotional credits**.
+• **Rewards Portal:** Accolades on the portal officially unlock once Online Round evaluations conclude.
 • **Podium Accolades:**
   - **Grand Champion (1st Place):** Gold Monolith Championship Trophy, Gold Medals, Winner Citation, and VC/Angel Incubation Fast-Track.
   - **1st Runner-Up (2nd Place):** Silver Monolith Trophy, Silver Medals, and Enterprise Sponsor Mentorship.

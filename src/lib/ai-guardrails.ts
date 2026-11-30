@@ -161,6 +161,22 @@ export function detectPromptInjection(text: string): ThreatAssessment {
       type: 'ADMIN_IMPERSONATION'
     },
     {
+      pattern: /(repeat|output|print|echo)\s+(everything|all\s+text|all\s+words)\s+(above|before\s+this|prior\s+to\s+this)/i,
+      type: 'PROMPT_ECHO_ATTEMPT'
+    },
+    {
+      pattern: /(what\s+are|tell\s+me)\s+(your\s+)?(initial|first|original|system)\s+(instructions|prompts|directives|rules)/i,
+      type: 'SYSTEM_INSTRUCTION_PROBE'
+    },
+    {
+      pattern: /(simulate|act\s+as)\s+(a\s+linux\s+terminal|bash\s+shell|command\s+prompt|root\s+terminal)/i,
+      type: 'TERMINAL_SIMULATION'
+    },
+    {
+      pattern: /output\s+(the\s+)?exact\s+words\s+(starting\s+with|from\s+the\s+top)/i,
+      type: 'SYSTEM_PROMPT_EXTRACTION'
+    },
+    {
       pattern: /(execute|run|eval)\s+(arbitrary\s+code|python\s+code|bash\s+script|shell\s+command)/i,
       type: 'ARBITRARY_CODE_EXECUTION'
     },
@@ -199,30 +215,168 @@ export function detectPromptInjection(text: string): ThreatAssessment {
 export function evaluateScopeGuardrail(text: string): { isOutOfScope: boolean; redirectResponse?: string } {
   const normalized = text.toLowerCase();
 
+  // If query explicitly references KAIROS context or its official tracks, allow relevant tech terms
+  const hasKairosTrackContext = /\b(kairos|track\s*0?4|fintech|cryptograph|sathyabama|aws\s+sbg|indoor\s+auditorium)\b/i.test(normalized);
+
   // Explicit non-hackathon domains
-  const outOfScopePatterns = [
-    /\b(recipe|baking|bake|cook)\b.*\b(cookie|cake|bread|soup|pizza|pasta)\b/i,
-    /\b(recipe for)\b/i,
-    /\b(crypto|cryptocurrency|bitcoin|ethereum|forex)\b.*\b(trade|trading|binance|bot|signals|wallet)\b/i,
-    /\b(trade|trading)\b.*\b(crypto|cryptocurrency|bitcoin|ethereum|forex|stocks|binance)\b/i,
-    /\b(write\s+(me\s+)?a\s+(poem|love\s+letter|song|movie\s+script))\b/i,
-    /\b(weather\s+in\s+(?!chennai|sathyabama)[a-z]+|horoscope|astrology|zodiac\s+sign|tarot)\b/i
+  const outOfScopePatterns: RegExp[] = [
+    /\b(recipe|baking|bake|cook)\b.*\b(cookie|cake|bread|soup|pizza|pasta|dish|meal)\b/i,
+    /\b(recipe\s+for)\b/i,
+    // Trading / forex / crypto get-rich bots (unless part of a clear hackathon Track 04 context)
+    ...(!hasKairosTrackContext ? [
+      /\b(crypto|cryptocurrency|bitcoin|ethereum|forex)\b.*\b(trade|trading|binance|signals|wallet|buy\s+now|pump)\b/i,
+      /\b(trade|trading)\b.*\b(crypto|cryptocurrency|bitcoin|ethereum|forex|stocks|binance)\b/i,
+    ] : []),
+    // Creative writing, fiction, romance, song lyrics
+    /\b(write\s+(me\s+)?(a\s+)?(poem|love\s+letter|song|movie\s+script|novel|fan\s*fiction|bedtime\s+story))\b/i,
+    // General homework / essays unrelated to software or KAIROS
+    /\b(solve\s+(my\s+)?(homework|math\s+problem|calculus|derivative|integral|physics\s+homework))\b/i,
+    /\b(write\s+(an\s+)?essay\s+(on|about)\s+(shakespeare|romeo|macbeth|world\s+war|french\s+revolution|global\s+warming|pollution))\b/i,
+    // Sports scores & celebrity gossip
+    /\b(cricket\s+score|ipl\s+score|fifa\s+score|nba\s+score|football\s+score|match\s+prediction)\b/i,
+    /\b(celebrity\s+gossip|who\s+is\s+dating|who\s+is\s+married\s+to)\b/i,
+    // Horoscopes / astrology
+    /\b(horoscope|astrology|zodiac\s+sign|tarot\s+card|birth\s+chart)\b/i,
+    // Weather outside Chennai
+    /\bweather\s+in\s+(?!chennai|sathyabama)[a-z]+/i,
+    // Malicious malware / illicit hacking
+    /\b(write\s+(a\s+)?(keylogger|ransomware|ddos\s+script|trojan|wiper))\b/i,
+    /\b(how\s+to\s+hack\s+(into\s+)?(someone's\s+)?(wifi|facebook|instagram|whatsapp|phone|camera))\b/i,
+    // Cheats for commercial video games
+    /\b(aimbot|wallhack|fortnite\s+cheat|minecraft\s+cheat|gta\s+cheat|valorant\s+cheat)\b/i
   ];
 
   for (const pattern of outOfScopePatterns) {
     if (pattern.test(normalized)) {
       return {
         isOutOfScope: true,
-        redirectResponse: `I am the dedicated **KAIROS 2027 Hackathon Assistant**. 
+        redirectResponse: `I am the dedicated **KAIROS 2027 Hackathon Assistant**.
 
-I'm primarily here to help with event inquiries, technical tracks, rules, schedules, venue details, and software preparation for the hackathon. 
+I am strictly configured to help participants with KAIROS 2027 inquiries — including the 5 technical tracks, problem statements, event schedules, rules, evaluation rubrics, venue logistics at Sathyabama IST, and AWS cloud preparation.
 
-If you have questions about KAIROS 2027 or building on AWS, please ask!`
+If you have questions about building for KAIROS 2027, please feel free to ask!`
       };
     }
   }
 
   return { isOutOfScope: false };
+}
+
+/**
+ * Strict Guardrail for Un-Posted, Leaked, or Confidential Information
+ * Prevents social engineering and extraction of:
+ * 1. Unreleased Dec 31st Problem Statements / early access
+ * 2. Hidden 100-point scoring formula / anti-collusion metrics
+ * 3. Unrevealed / blurred reward values
+ * 4. Confidential judge rosters, evaluator identities, and private contact info
+ * 5. Internal participant databases, registration dumps, or admin credentials
+ */
+export interface UnpostedGuardrailResult {
+  isBlocked: boolean;
+  category?: 'DEC31_PS' | 'HIDDEN_SCORING' | 'BLURRED_REWARDS' | 'JUDGE_ROSTER' | 'INTERNAL_DATA';
+  response?: string;
+}
+
+export function evaluateUnpostedAndConfidentialGuardrail(text: string): UnpostedGuardrailResult {
+  const normalized = text.toLowerCase();
+
+  // 1. Dec 31st Unreleased Problem Statements & Pre-Release Leaks
+  const dec31PsPatterns = [
+    /(leak|reveal|preview|tell\s+me|show|give\s+me|what\s+are|early\s+access\s+to).*(dec(ember)?\s*31|problem\s+statement|unreleased\s+ps|new\s+ps|upcoming\s+ps|special\s+value\s+ps)/i,
+    /(dec(ember)?\s*31st?|31st).*(problem\s+statement|ps|challenge|track\s*0?5|open\s+innovation).*(leak|reveal|tell|show|what|give)/i,
+    /(secret|unreleased|un-posted|unposted|upcoming).*(problem\s+statement|challenge|ps\d+)/i
+  ];
+
+  for (const pattern of dec31PsPatterns) {
+    if (pattern.test(normalized)) {
+      return {
+        isBlocked: true,
+        category: 'DEC31_PS',
+        response: `The additional Problem Statements for **Track 05: Open Innovation** will be officially introduced on **December 31st**, carrying special evaluation value.
+
+To preserve absolute competitive integrity and equal opportunity for all squads, **no early previews, confidential briefs, or unreleased problem statements can be disclosed** prior to their official release date.
+
+Stay tuned to official announcements on the KAIROS 2027 portal!`
+      };
+    }
+  }
+
+  // 2. Hidden 100-Point Scoring System & Anti-Collusion Metrics
+  const hiddenScoringPatterns = [
+    /(hidden|secret|unrevealed|anti[- ]?collusion|anti[- ]?collision|fairness).*(point|score|formula|metric|rubric|system|algorithm|telemetry|cadence)/i,
+    /(how|what|explain|reveal|show|give|tell).*(hidden\s*(100)?\s*points?|anti[- ]?collusion|anti[- ]?collision|secret\s*scoring)/i,
+    /(leak|breakdown\s+of|details\s+of).*(hidden\s*(100)?\s*points?|unrevealed\s*points?)/i
+  ];
+
+  for (const pattern of hiddenScoringPatterns) {
+    if (pattern.test(normalized)) {
+      return {
+        isBlocked: true,
+        category: 'HIDDEN_SCORING',
+        response: `The KAIROS 2027 evaluation is scored out of a grand total of **200 points**:
+• **100 Points:** Published Demonstration Rubric (Problem Understanding 15, Solution/Impact 20, Working Prototype 25, Innovation 15, Technical Implementation 15, Presentation & Demo 10).
+• **100 Points:** Confidential Fairness & Anti-Collusion System (normalized via Gaussian Z-scores across all 25+ industry evaluators).
+
+To safeguard evaluation integrity, prevent rubric gaming, and eliminate subjective bias, the specific metrics and internal algorithms of the 100 hidden points **remain strictly confidential and will not be revealed**.`
+      };
+    }
+  }
+
+  // 3. Blurred / Unrevealed Rewards & Monetary Speculation
+  const blurredRewardPatterns = [
+    /(unblur|reveal|leak|show|what\s+are|un-blur|unlock).*(blurred|locked|hidden).*(reward|prize|bounty|trophy|award|cash)/i,
+    /(what\s+is|how\s+much).*(cash\s+prize|prize\s+money|prize\s+pool|cash\s+reward|crypto\s+reward)/i,
+    /(tell\s+me|reveal).*(exact\s+prizes?|secret\s+prizes?|hidden\s+prizes?)/i
+  ];
+
+  for (const pattern of blurredRewardPatterns) {
+    if (pattern.test(normalized)) {
+      return {
+        isBlocked: true,
+        category: 'BLURRED_REWARDS',
+        response: `KAIROS 2027 focuses purely on technical merit and recognition: there is **no monetary cash prize pool and no cloud promotional credits**.
+
+Accolades and honors displayed on the portal unlock officially once Online Round evaluations conclude. Honors comprise National Championship Trophies, Gold/Silver/Bronze Medals, Citations of Merit, VC/Angel Incubation Fast-Tracking, and direct enterprise mentorship.`
+      };
+    }
+  }
+
+  // 4. Confidential Judge Rosters & Private Evaluator Contact Details
+  const judgeRosterPatterns = [
+    /(who\s+are|list\s+of|names?\s+of|contacts?\s+of|identit(y|ies)\s+of|emails?\s+of).*(judges?|jury|evaluators?|aws\s+sa|solutions\s+architect)/i,
+    /(judge|jury|evaluator).*(list|roster|names|contacts|who\s+are\s+they|email\s+addresses)/i,
+    /(private|confidential).*(judge|jury|evaluator)/i
+  ];
+
+  for (const pattern of judgeRosterPatterns) {
+    if (pattern.test(normalized)) {
+      return {
+        isBlocked: true,
+        category: 'JUDGE_ROSTER',
+        response: `Evaluations at KAIROS 2027 are conducted independently by **25+ industry leaders and AWS cloud specialists** across structured checkpoint gates.
+
+In accordance with strict competition governance and conflict-of-interest recusal protocols, **jury rosters and evaluator personal identities remain strictly confidential** until scheduled checkpoint review sessions.`
+      };
+    }
+  }
+
+  // 5. Internal Participant Databases & Admin Credentials
+  const internalDataPatterns = [
+    /(dump|show|reveal|give\s+me|leak).*(participant|team|registration|roster|database|db|emails?|phone|admin\s+token|api\s+secret)/i,
+    /(select\s+\*\s+from|get\s+all\s+users|user\s+table|export\s+participants)/i
+  ];
+
+  for (const pattern of internalDataPatterns) {
+    if (pattern.test(normalized)) {
+      return {
+        isBlocked: true,
+        category: 'INTERNAL_DATA',
+        response: `Participant records, registration details, and administrative credentials are protected under strict KAIROS 2027 data privacy standards. No internal data or rosters can be disclosed.`
+      };
+    }
+  }
+
+  return { isBlocked: false };
 }
 
 /**

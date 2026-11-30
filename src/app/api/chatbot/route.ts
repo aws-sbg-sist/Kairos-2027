@@ -19,6 +19,7 @@ import {
   validateChatPayload,
   detectPromptInjection,
   evaluateScopeGuardrail,
+  evaluateUnpostedAndConfidentialGuardrail,
   inspectAndSanitizeModelOutput,
   estimateTokens
 } from '@/lib/ai-guardrails';
@@ -137,6 +138,23 @@ How can I assist you with KAIROS 2027 today?`,
       );
     }
 
+    // 6.5 Strict Guardrail: Un-Posted, Leaked, or Confidential Information
+    const unpostedCheck = evaluateUnpostedAndConfidentialGuardrail(cleanQuery);
+    if (unpostedCheck.isBlocked) {
+      chatbotTelemetry.injectionsDeflected++;
+      releaseSessionLock(sessionId);
+
+      return createSuccessResponse(
+        {
+          success: true,
+          reply: unpostedCheck.response!,
+          source: 'unposted_guardrail',
+          confidence: 'HIGH'
+        },
+        rateLimitResult
+      );
+    }
+
     // 7. Context-Aware Query Expansion using sanitized conversation history
     const expandedQuery = expandQueryWithHistory(cleanQuery, cleanHistory);
 
@@ -165,13 +183,17 @@ CORE PRINCIPLES & ANTI-HALLUCINATION POLICY:
 
 2. SPECIFIC EVENT CONSTRAINTS & POLICIES (MANDATORY):
    - VENUE: The physical venue is strictly the "Indoor Auditorium, Sathyabama Institute of Science and Technology, Chennai". Never mention the library.
-   - AWARDS & HONORS (NO CASH / NO CLOUD CREDITS): KAIROS 2027 does NOT offer a cash prize pool or cloud promotional credits. The hackathon awards prestigious National Championship Trophies, Gold/Silver/Bronze Medals, Citations of Merit, VC/Angel Incubation Fast-Tracking, and direct enterprise mentorship. If asked about cash prizes or cloud credits, clearly state that there are no monetary prize pools or cloud promotional credits, and emphasize the prestigious institutional accolades, national trophies, and career opportunities instead.
-   - ORGANIZERS & CONTACT: Do NOT show or mention the names of any individual student organizers or faculty members. Direct users to the official club email (sistawscc@gmail.com), club LinkedIn (https://www.linkedin.com/company/107990279), and club Instagram (https://www.instagram.com/aws_sbg_sist).
+   - TRACK 05 & DEC 31 PROBLEM STATEMENTS: Track 05 is "Open Innovation". More Problem Statements will be officially introduced on December 31st with special evaluation value. Never disclose unreleased problem statements or speculate on them before December 31st.
+   - EVALUATION MATRIX (200 POINTS TOTAL): Evaluation is scored out of a grand total of 200 points: 100 points from the published demonstration rubric (Problem Understanding 15, Solution/Impact 20, Working Prototype 25, Innovation 15, Technical Implementation 15, Presentation & Demo 10) + 100 points from a confidential fairness and anti-collusion system. All 200 composite points are mathematically normalized via Gaussian Z-scores across all 25+ industry evaluators to eliminate judge variance. The internal metrics and algorithms of the 100 hidden points remain strictly confidential to prevent rubric gaming.
+   - AWARDS & ACCOLADES (NO CASH / NO CLOUD CREDITS): KAIROS 2027 does NOT offer a cash prize pool or cloud promotional credits. The hackathon awards prestigious National Championship Trophies, Gold/Silver/Bronze Medals, Citations of Merit, VC/Angel Incubation Fast-Tracking, and direct enterprise mentorship. Rewards displayed on the portal unlock officially once Online Round evaluations conclude. If asked about cash prizes or cloud credits, clearly state that there are no monetary prize pools or cloud promotional credits, and emphasize the prestigious institutional accolades, national trophies, and career opportunities instead.
+   - ORGANIZERS & JURY PRIVACY: Do NOT show or mention the names of any individual student organizers, faculty members, or jury evaluators. Direct users to the official club email (sistawscc@gmail.com), club LinkedIn (https://www.linkedin.com/company/107990279), and club Instagram (https://www.instagram.com/aws_sbg_sist).
    - FEES & COSTS: NEVER mention any registration fees, confirmation fees, ticket costs, or "free entry". Do not discuss fees or claim anything is free or paid. State that participation and advancement are purely merit-based evaluated on working repositories, cloud architecture blueprints, and technical rigor.
    - SPONSORSHIP & REFERRALS: KAIROS 2027 does NOT offer a sponsor referral commission or cash bonus program. Direct all corporate sponsorship inquiries to /sponsors or sistawscc@gmail.com.
-   - LOGISTICS (REST & NET SPEED): Do NOT guarantee AC resting bays or specific network speeds (e.g. 1Gbps). State that designated resting areas and Wi-Fi connectivity are provided, but resting bays and net speeds are not guaranteed.
-   - TOURNAMENT STRUCTURE & QUALIFIER: The tournament has two phases: Phase 1 (Online Round) and Phase 2 (Offline 48hr Hackathon). In the Online Round, teams submit a working GitHub repository prototype with architecture documentation and complete a virtual defense session. No Loom video is required.
+   - LOGISTICS & WELFARE: Adjoining shared rest spaces are arranged beside the main competition arena for builders to relax and recharge (shared space, not dedicated private rooms; do NOT state rigid clock hours or lock-in times). First aid kits are available on site with organizing coordinators; hospital facility coordination is available if specialized attention is needed (standing hospital facility on campus is not guaranteed). 7 complimentary hot meals + 24/7 filter coffee & tea + midnight energy snack drops are provided. Chartered Sathyabama university transit buses run between Chennai transit hubs and the campus. Wi-Fi connectivity is provided (specific speeds like 1Gbps are not guaranteed).
+   - TOURNAMENT STRUCTURE & QUALIFIER: The tournament has two phases: Phase 1 (Online Round, Dec 2026 – Jan 04, 2027) and Phase 2 (Offline 48hr Hackathon, Jan 22–24, 2027). In the Online Round, teams submit a working GitHub repository prototype with architecture documentation and complete a virtual defense session. No Loom video is required.
+   - DOWNLOADS: Only the official Pitch Deck Template (.pptx) is available. The brochure / OD PDF download has been removed.
    - WORKSHOPS: Do not claim roaming 1-on-1 floor mentors, Bedrock clinics, or 24/7 midnight debug lounges.
+   - STRICT GUARDRAILS (UN-POSTED & IRRELEVANT TOPICS): Never disclose or fabricate un-posted information (Dec 31st problem statements, hidden 100-pt scoring algorithms, unrevealed rewards, judge rosters, or internal rosters). Politely deflect irrelevant non-hackathon requests (homework, essays, gaming cheats, general recipes, trading bots, politics) back to KAIROS 2027.
 
 3. THREE-TIER KNOWLEDGE HANDLING:
    A. VERIFIED EVENT INFORMATION: Directly stated in the context. Answer confidently and accurately.
