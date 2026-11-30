@@ -29,13 +29,12 @@ export const EVENT_CONFIG = {
     mapsUrl: 'https://maps.google.com/?q=Sathyabama+Institute+of+Science+and+Technology+Chennai',
   },
   dates: {
-    // Round 0 Applications
-    round0Deadline: '2026-12-28T23:59:59+05:30',
-    // Round 1 Online Qualifier
+    // Online Round (Abstract, Architecture & Technical Qualifier)
+    onlineRoundDeadline: '2027-01-04T18:00:00+05:30',
     qualifierStartDate: '2027-01-02T10:00:00+05:30',
     qualifierEndDate: '2027-01-04T18:00:00+05:30',
-    qualifierDisplay: 'January 02–04, 2027 (Online Technical Qualifier)',
-    // Round 2 On-Campus Grand Finale
+    qualifierDisplay: 'December 2026 – January 04, 2027 (Online Round)',
+    // Phase 2 On-Campus Grand Finale
     checkInDate: '2027-01-22T09:30:00+05:30',
     startDate: '2027-01-22T12:15:00+05:30', // 48-Hour Sprint Commences (Clock Start)
     codeFreezeDate: '2027-01-24T12:15:00+05:30', // Hard Code Freeze (Clock Stop - Exactly 48.0 Hours)
@@ -53,7 +52,7 @@ export const EVENT_CONFIG = {
     onlineSemiFinalists: '250 Online Semi-Finalists (Top 250 Teams)',
     onCampusFinalists: '100 Elite On-Campus Teams',
     organizingCadre: '106 Student Organizers, Leads & Volunteers',
-    registrationFee: 'Free for Round 0 & Round 1 · Nominal fee only if shortlisted for Round 2',
+    evaluationCriteria: 'Strict Technical Merit & Working Prototype Evaluation',
     cashPrizePool: 'National Trophies & Honors',
     totalPrizesWithCredits: 'National Championship Trophies, Medals & Citations of Merit',
     mealsProvided: '100% Complimentary Meals, Midnight Sustenance, Swag & Campus Stay',
@@ -81,7 +80,7 @@ export const EVENT_CONFIG = {
   },
   downloads: {
     brochurePdf: '/assets/downloads/KAIROS_2027_Official_Brochure.pdf',
-    pitchTemplatePptx: '/assets/downloads/KAIROS_2027_Round0_Pitch_Template.pptx',
+    pitchTemplatePptx: '/assets/downloads/KAIROS_2027_Pitch_Template.pptx',
   }
 };
 
@@ -236,25 +235,16 @@ export const JUDGING_CRITERIA = [
 
 export const DUAL_PHASE_PIPELINE = [
   {
-    step: 'Phase 0',
-    title: 'Round 0 Abstract & Cloud Blueprint',
-    dates: 'Now – 28 Dec 2026',
-    scale: 'Free Entry · 2,000+ Teams',
-    description: 'Teams of 3–6 register free with their Meetup RSVP and AWS Builder Center profile. Submit project abstract and Round 0 pitch blueprint.',
-    badge: 'Free National Screening',
+    step: 'Phase 1',
+    title: 'Online Round',
+    dates: 'Dec 2026 – 04 Jan 2027',
+    scale: '2,000+ Applicant Teams',
+    description: 'Teams of 3–6 register with their Meetup RSVP and AWS Builder Center profile. Submit project abstract, cloud architecture blueprint, and working GitHub POC for virtual technical evaluation.',
+    badge: 'National Online Screening',
     status: 'ACTIVE_NOW'
   },
   {
-    step: 'Round 1',
-    title: 'Online Technical Qualifier (Semi-Finals)',
-    dates: '02 – 04 Jan 2027',
-    scale: 'Top 250 Semi-Finalist Teams',
-    description: 'Top 250 shortlisted teams submit a working GitHub repository POC and a 3-minute Loom demo. Live 7-minute virtual defense with AWS Solutions Architects.',
-    badge: 'Top 250 Virtual Review',
-    status: 'UPCOMING'
-  },
-  {
-    step: 'Round 2',
+    step: 'Phase 2',
     title: 'On-Campus 48-Hour Grand Finale',
     dates: '22 – 24 Jan 2027',
     scale: 'Top 100 Elite National Teams',
@@ -539,7 +529,7 @@ export const AWS_RESOURCE_LIBRARY = [
     title: 'AWS Cloud Quest: Cloud Practitioner Tournament',
     badge: 'Hands-on Gamified Tournament',
     category: 'Cloud Architecture & Fundamentals',
-    description: '12 free hands-on assignments with interactive architecture diagrams, quizzes, and live competitive tournament mode. Ideal pre-event training for Round 1 Online Qualifier participants.',
+    description: '12 hands-on assignments with interactive architecture diagrams, quizzes, and live competitive tournament mode. Ideal pre-event training for Online Round participants.',
     features: ['12 Hands-on Cloud Labs', 'Live Interactive Tournament', 'Solutions Architecture Quizzes', 'Earn Digital Badges'],
     source: 'AWS SBG Leader Library / Skill Builder',
     externalUrl: 'https://aws.amazon.com/training/digital/aws-cloud-quest/'
@@ -588,15 +578,15 @@ export const AWS_RESOURCE_LIBRARY = [
 export const FAQS = [
   {
     q: 'Who can participate and what is the required team size?',
-    a: 'Open to all undergraduate and postgraduate engineering and technology students across India. Teams must comprise 3 to 6 builders. Cross-college, cross-department, and cross-year teams are fully permitted — solo builders or 2-person duos can find teammates on our built-in Builder Radar.'
+    a: 'Open to all undergraduate and postgraduate engineering and technology students across India. Teams must comprise 3 to 6 builders. Cross-college, cross-department, and cross-year teams are fully permitted.'
   },
   {
-    q: 'How do registration and fee details work?',
-    a: 'Round 0 abstract submission and the Round 1 Online Technical Qualifier are 100% free (₹0). Only squads shortlisted among the Top 100 finalists for the on-campus Round 2 Grand Finale pay a nominal confirmation fee covering 48-hour arena hospitality, 7 meals, and builder kits.'
+    q: 'How does the Online Round selection process work?',
+    a: 'Teams of 3 to 6 builders register online, select one of 15 enterprise problem statements, and submit their project abstract, cloud architecture blueprint, and working GitHub repository proof-of-concept. Evaluators review submissions to select the Top 100 finalist teams for the On-Campus Grand Finale.'
   },
   {
-    q: 'What is the Round 1 Online Technical Qualifier?',
-    a: 'The Top 250 semi-finalist teams will participate in a virtual qualifier from January 02–04, 2027 (free entry). Teams submit a working GitHub repository proof-of-concept and attend a virtual architecture defense with evaluators. The Top 100 teams advance to the physical finale.'
+    q: 'What is required for the Online Round deliverables?',
+    a: 'Registered squads submit a working GitHub repository with clear commit telemetry, architecture blueprints, and prototype documentation. Evaluators assess architectural clarity, service boundaries, and prototype functionality to decide grand finale qualification.'
   },
   {
     q: 'What are the grand finale dates and venue?',
@@ -616,11 +606,11 @@ export const PRE_HACK_CLINICS = [
   {
     id: 'clinic-01',
     timing: 'Dec 2026 · Virtual Session',
-    title: 'Round 0 Pitch & Architecture Clinic',
+    title: 'Online Round Pitch & Architecture Clinic',
     host: 'AWS SBG SIST Engineering Cadre',
-    summary: 'Live walkthrough of the 6-slide Round 0 pitch template, problem-statement selection across PS01–PS15, and cloud system boundary diagrams.',
+    summary: 'Live walkthrough of the 6-slide pitch template, problem-statement selection across PS01–PS15, and cloud system boundary diagrams.',
     ctaLabel: 'Download PPT Template',
-    ctaHref: '/assets/downloads/KAIROS_2027_Round0_Pitch_Template.pptx',
+    ctaHref: '/assets/downloads/KAIROS_2027_Pitch_Template.pptx',
     isDownload: true
   },
   {
@@ -628,7 +618,7 @@ export const PRE_HACK_CLINICS = [
     timing: 'Dec 2026 – Jan 2027 · Hands-On Lab',
     title: 'Amazon Bedrock, Lambda & Hybrid RAG Lab',
     host: 'AWS SBGL Cloud Leads & Mentors',
-    summary: 'Turnkey foundation model starter kits, AWS Cloud Quest tournaments, and serverless prototyping patterns before Round 1 coding begins.',
+    summary: 'Turnkey foundation model starter kits, AWS Cloud Quest tournaments, and serverless prototyping patterns before online evaluation begins.',
     ctaLabel: 'Explore 5 Technical Tracks',
     ctaHref: '/tracks',
     isDownload: false
@@ -636,9 +626,9 @@ export const PRE_HACK_CLINICS = [
   {
     id: 'clinic-03',
     timing: 'Jan 01, 2027 · Pre-Qualifier Brief',
-    title: 'Round 1 GitHub POC & Virtual Defense Prep',
+    title: 'Online Round GitHub POC & Evaluation Prep',
     host: 'Faculty Coordinators & Evaluation Committee',
-    summary: 'Rubric breakdown, repo commit hygiene standards, and pitching tradeoffs clearly ahead of the Jan 02–04 online evaluation bay.',
+    summary: 'Rubric breakdown, repo commit hygiene standards, and pitching tradeoffs clearly ahead of the online evaluation window.',
     ctaLabel: 'Inspect Qualifier Portal',
     ctaHref: '/online-qualifier',
     isDownload: false

@@ -13,7 +13,7 @@ import { haptics } from '@/lib/haptics';
 
 export const DualPhasePipelineVisualizer: React.FC = () => {
   const [activeStep, setActiveStep] = useState<number>(0);
-  const icons = [Laptop, Video, Users];
+  const icons = [Laptop, Users];
 
   return (
     <section id="pipeline" className="relative py-16 lg:py-24 overflow-hidden bg-[#09090d] border-t border-white/10">
@@ -57,9 +57,9 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
         {/* Animated Horizontal Flow Connector (Desktop Only) */}
         <div className="hidden md:block relative mb-6 px-12" aria-hidden="true">
           <div className="h-[2px] w-full bg-white/10 rounded-full relative overflow-hidden">
-            <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-cyber-magenta to-sky-400 animate-data-packet" />
+            <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-cyber-magenta to-sky-400 animate-data-packet" />
           </div>
-          <div className="grid grid-cols-3 absolute inset-x-12 -top-[5px]">
+          <div className="grid grid-cols-2 absolute inset-x-12 -top-[5px]">
             {DUAL_PHASE_PIPELINE.map((stage, idx) => (
               <div key={stage.step} className="flex justify-center">
                 <button
@@ -80,7 +80,7 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
         </div>
 
         {/* Interactive Spotlight Stepper Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {DUAL_PHASE_PIPELINE.map((stage, idx) => {
             const Icon = icons[idx];
             const isSelected = activeStep === idx;
@@ -150,34 +150,34 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                   <div className="pt-4 mt-5 border-t border-white/10 flex items-center justify-between gap-2 text-xs font-mono">
                     <span className="min-w-0 text-slate-400 group-hover:text-slate-300 transition-colors">{stage.scale}</span>
                     {idx === 0 && (
-                      <Link
-                        href="/register"
-                        data-cursor-label="LOCKED"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          sound?.playClick();
-                        }}
-                        className="min-h-[44px] px-2 shrink-0 whitespace-nowrap text-purple-300 font-semibold hover:text-white inline-flex items-center gap-1.5 group/btn"
-                      >
-                        <Lock className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-                        <span>Opening Soon</span>
-                      </Link>
+                      <div className="flex items-center gap-3">
+                        <Link
+                          href="/online-qualifier"
+                          data-cursor-label="SPEC"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            sound?.playClick();
+                          }}
+                          className="min-h-[44px] px-2 shrink-0 whitespace-nowrap text-slate-200 font-semibold hover:text-white inline-flex items-center gap-1 group/btn link-underline-sweep"
+                        >
+                          <span>Qualifier Spec</span>
+                          <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                        </Link>
+                        <Link
+                          href="/register"
+                          data-cursor-label="LOCKED"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            sound?.playClick();
+                          }}
+                          className="min-h-[44px] px-2 shrink-0 whitespace-nowrap text-purple-300 font-semibold hover:text-white inline-flex items-center gap-1.5 group/btn"
+                        >
+                          <Lock className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                          <span>Opening Soon</span>
+                        </Link>
+                      </div>
                     )}
                     {idx === 1 && (
-                      <Link
-                        href="/online-qualifier"
-                        data-cursor-label="SPEC"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          sound?.playClick();
-                        }}
-                        className="min-h-[44px] px-2 shrink-0 whitespace-nowrap text-slate-200 font-semibold hover:text-white inline-flex items-center gap-1 group/btn link-underline-sweep"
-                      >
-                        <span>Qualifier Spec</span>
-                        <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-                      </Link>
-                    )}
-                    {idx === 2 && (
                       <Link
                         href="/schedule"
                         data-cursor-label="SCHEDULE"

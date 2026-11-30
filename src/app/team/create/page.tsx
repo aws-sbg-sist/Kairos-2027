@@ -124,7 +124,7 @@ function CreateTeamContent() {
           <div className="text-center space-y-3 mb-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono text-purple-300 bg-aws-squidInk border border-purple-500/30">
               <Users className="w-3.5 h-3.5 text-purple-400" />
-              <span>Team Leader Portal • Round 0 Submission</span>
+              <span>Team Leader Portal • Online Round Submission</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
               Create Team & <span className="gradient-text-kairos">Submit Abstract</span>
@@ -147,14 +147,14 @@ function CreateTeamContent() {
                   Official Team Registrations Opening Soon
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Squad creation and leader registration are temporarily locked for all participants while event timelines are finalized. You can prepare by assembling your 3–6 builders and downloading the Round 0 pitch template.
+                  Squad creation and leader registration are temporarily locked for all participants while event timelines are finalized. You can prepare by assembling your 3–6 builders and downloading the official pitch template.
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <a
                   href={EVENT_CONFIG.downloads.pitchTemplatePptx}
-                  download="KAIROS_2027_Round0_Pitch_Template.pptx"
+                  download="KAIROS_2027_Pitch_Template.pptx"
                   className="px-5 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -185,7 +185,7 @@ function CreateTeamContent() {
               </div>
               <h3 className="text-xl font-display font-bold text-white">Builder Account Required</h3>
               <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
-                Sign in or complete National Registration first so your Team Leader role and Round 0 pitch deck bind to your verified identity.
+                Sign in or complete National Registration first so your Team Leader role and Online Round pitch deck bind to your verified identity.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <Link
@@ -356,11 +356,11 @@ function CreateTeamContent() {
                   </div>
                 </div>
 
-                {/* Round 0 Abstract & Problem Statement */}
+                {/* Online Round Abstract & Problem Statement */}
                 <div className="space-y-4 pt-4 border-t border-white/10">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs font-mono  text-purple-300 font-bold">
-                      3. Round 0 Project Abstract
+                      3. Online Round Project Abstract
                     </h3>
                     <span className={`text-xs font-mono ${wordCount > 300 ? 'text-rose-400 font-bold' : 'text-slate-400'}`}>
                       {wordCount} / 300 words max
@@ -395,22 +395,22 @@ function CreateTeamContent() {
                     <div className="flex justify-end">
                       <a
                         href={EVENT_CONFIG.downloads.pitchTemplatePptx}
-                        download="KAIROS_2027_Round0_Pitch_Template.pptx"
+                        download="KAIROS_2027_Pitch_Template.pptx"
                         className="text-[11px] font-mono text-purple-300 hover:text-white underline"
                       >
-                        Download Official Round 0 .pptx Template →
+                        Download Official Pitch Template (.pptx) →
                       </a>
                     </div>
 
                     <DeckUploader
-                      label="Round 0 Pitch Deck / Architecture File (Optional)"
+                      label="Pitch Deck / Architecture File (Optional)"
                       artifactType="pitch_deck"
                       value={formData.architecturePdfUrl}
                       onChange={url => setFormData({ ...formData, architecturePdfUrl: url })}
                     />
 
                     <div className="space-y-1">
-                      <label className="text-xs font-mono text-slate-300">GitHub Repository URL (Optional for R0)</label>
+                      <label className="text-xs font-mono text-slate-300">GitHub Repository URL (Optional)</label>
                       <input
                         type="url"
                         value={formData.githubUrl}
@@ -445,13 +445,13 @@ function CreateTeamContent() {
 
               <div className="space-y-2">
                 <span className="text-xs font-mono text-emerald-400 font-bold ">
-                  Squad Registered • Selection Stage: ROUND 0 APPLICANT
+                  Squad Registered • Selection Stage: ONLINE ROUND APPLICANT
                 </span>
                 <h2 className="text-3xl font-display font-black text-white">
                   Team {createdTeam.teamName} Created!
                 </h2>
                 <p className="text-sm text-slate-300 max-w-md mx-auto">
-                  Share this unique Team Code with 2 to 5 teammates so they can join your official roster before the Round 0 deadline.
+                  Share this unique Team Code with 2 to 5 teammates so they can join your official roster before the Online Round deadline.
                 </p>
               </div>
 

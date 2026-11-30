@@ -1,6 +1,6 @@
 /**
  * ==============================================================================
- * KAIROS 2027 | GRAND EDITION — ROUND 0 FORM & SUPABASE REST SYNC ENGINE
+ * KAIROS 2027 | GRAND EDITION — ONLINE ROUND FORM & SUPABASE REST SYNC ENGINE
  * ==============================================================================
  * 
  * Description:
@@ -70,16 +70,16 @@ function getSupabaseConfig() {
 // ------------------------------------------------------------------------------
 
 /**
- * Builds the official KAIROS 2027 Round 0 Google Form with branching logic.
+ * Builds the official KAIROS 2027 Online Round Google Form with branching logic.
  */
 function createKairosRound0Form() {
-  var formTitle = 'KAIROS 2027 — Round 0 Registration & Idea Submission';
+  var formTitle = 'KAIROS 2027 — Online Round Registration & Idea Submission';
   var form = FormApp.create(formTitle);
 
   form.setDescription(
     'Welcome to KAIROS 2027 — National Flagship 48-Hour Technical Hackathon.\n' +
     'Organized by AWS Student Builder Group (SIST Chapter) at Sathyabama Institute of Science and Technology, Chennai.\n\n' +
-    'ROUND 0: Online Idea Synopsis & Pitch Submission.\n' +
+    'ONLINE ROUND: Online Idea Synopsis & Pitch Submission.\n' +
     '• Squad Format: 3 to 6 Builders (Inter-college squads permitted).\n' +
     '• Top 100 squads advance to the On-Campus 48-Hour Grand Finale on Jan 22–24, 2027.\n' +
     '• Solo applicants will be registered on the Talent Waitlist for squad matchmaking.\n\n' +
@@ -196,7 +196,7 @@ function createKairosRound0Form() {
     .setHelpText('Define your squad name, primary challenge track, and co-builder roster.');
 
   var pageBreakProject = form.addPageBreakItem()
-    .setTitle('Section 3: Round 0 Project Submission')
+    .setTitle('Section 3: Online Round Project Submission')
     .setHelpText('Submit your pitch deck, architectural abstract, and prototype demo.');
 
   // Q11: Registration Mode (Conditional Branching)
@@ -273,7 +273,7 @@ function createKairosRound0Form() {
     .setRequired(false);
 
   // ----------------------------------------------------------------------------
-  // SECTION 3: Round 0 Project Submission
+  // SECTION 3: Online Round Project Submission
   // ----------------------------------------------------------------------------
   // Q19: Project / Problem Title (Max 150 chars)
   var titleLimit = FormApp.createTextValidation()
@@ -335,7 +335,7 @@ function createKairosRound0Form() {
     .setRequired(true)
     .setValidation(urlValidation);
 
-  // Q23: GitHub Repository URL (Optional in Round 0)
+  // Q23: GitHub Repository URL (Optional in Online Round)
   form.addTextItem()
     .setTitle('Project GitHub Repository URL (Optional)')
     .setHelpText('If code has commenced, provide public repository URL.')
@@ -357,7 +357,7 @@ function createKairosRound0Form() {
   var publishedUrl = form.getPublishedUrl();
 
   Logger.log('================================================================');
-  Logger.log('✓ KAIROS 2027 Round 0 Form Created Successfully!');
+  Logger.log('✓ KAIROS 2027 Online Round Form Created Successfully!');
   Logger.log('Edit URL:      ' + formUrl);
   Logger.log('Published URL: ' + publishedUrl);
   Logger.log('================================================================');

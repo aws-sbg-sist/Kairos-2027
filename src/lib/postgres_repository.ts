@@ -2129,7 +2129,7 @@ export const postgresDb = {
     await this.addAuditLog(
       team.leaderEmail,
       'QUALIFIER_SUBMITTED',
-      `Round 1 qualifier artifacts submitted for team ${team.teamCode || team.id} (Loom: ${data.loomVideoUrl})`
+      `Online Round qualifier artifacts submitted for team ${team.teamCode || team.id} (Loom: ${data.loomVideoUrl})`
     );
     return true;
   },

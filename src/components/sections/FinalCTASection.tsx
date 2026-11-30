@@ -43,7 +43,7 @@ export const FinalCTASection: React.FC = () => {
 
           <ScrollReveal direction="up" distance={14} delay={0.12}>
             <p className="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
-              Form your squad of 3 to 6 builders, choose from 15 official problem statements, and apply free for Round 0 &amp; Round 1 in Chennai.
+              Form your squad of 3 to 6 builders, choose from 15 official problem statements, and submit your architecture for the Online Round.
             </p>
           </ScrollReveal>
         </div>

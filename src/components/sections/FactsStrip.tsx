@@ -70,8 +70,8 @@ export const FactsStrip: React.FC = () => {
       image: '/assets/challenges.png',
       imageGlow: 'rgba(118,48,217,0.35)',
       customValue: 'Dual-Phase',
-      label: 'Round 1 Qualifier → Round 2 Finale',
-      detail: 'Top 250 Online → Top 100 On-Campus',
+      label: 'Online Round → Grand Finale',
+      detail: 'Online Screening → Top 100 On-Campus',
       badge: 'Two-Tier Filter',
     },
   ];

@@ -73,7 +73,7 @@ export default function HomePage() {
           />
           <Marquee speed={30} pauseOnHover={true}>
             {[
-              { tag: 'ROUND 0 OPEN', val: 'Submit Blueprint Free', dot: 'bg-emerald-400' },
+              { tag: 'ONLINE ROUND', val: 'Submit Architecture Blueprint', dot: 'bg-emerald-400' },
               { tag: 'HONORS', val: 'National Trophies & Citations of Merit', dot: 'bg-amber-400' },
               { tag: 'BUILD CLOCK', val: '48 Hours Non-Stop On-Campus', dot: 'bg-cyber-magenta' },
               { tag: 'TRACKS', val: '5 Enterprise Domains · 15 Challenges', dot: 'bg-sky-400' },

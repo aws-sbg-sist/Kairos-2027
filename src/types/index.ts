@@ -148,7 +148,7 @@ export interface ParticipantTeam {
   githubUrl?: string;
   commitWebhookSecret?: string;
   
-  // Round 1 Online Qualifier
+  // Online Round Qualifier
   loomVideoUrl?: string;
   onlineQualifierScore?: number;
   onlineDefenseSlot?: string;
@@ -156,7 +156,7 @@ export interface ParticipantTeam {
   architectureSummary?: string;
   defenseSlotRequested?: string;
 
-  // Round 2 On-Campus
+  // Phase 2 On-Campus Grand Finale
   deskBayAllocation?: string;
   checkedIn?: boolean;
   checkedInAt?: string;

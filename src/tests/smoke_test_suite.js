@@ -154,7 +154,7 @@ async function runSmokeTests() {
   const heroSrc = fs.readFileSync(heroFile, 'utf8');
 
   assert(
-    heroSrc.includes('href="/register"') && (heroSrc.includes('Register Team') || heroSrc.includes('Submit Round 0 Project Abstract')),
+    heroSrc.includes('href="/register"') && (heroSrc.includes('Register Team') || heroSrc.includes('Submit Project Abstract')),
     'Hero Primary CTA: "Register Team" button targets /register'
   );
   assert(

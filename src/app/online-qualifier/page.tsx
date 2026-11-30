@@ -118,13 +118,13 @@ export default function OnlineQualifierPage() {
           <div className="text-center space-y-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono text-sky-300 bg-sky-950/40 border border-sky-500/30">
               <Calendar className="w-3.5 h-3.5" />
-              <span>Round 1 Online Technical Qualifier • Jan 02 to 04, 2027</span>
+              <span>Online Technical Qualifier • Dec 2026 – Jan 04, 2027</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
-              Round 1: Virtual <span className="gradient-text-kairos">Evaluation Bay</span>
+              Online Round: Virtual <span className="gradient-text-kairos">Evaluation Bay</span>
             </h1>
             <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-              Exclusive portal for the <strong>Top 250 Semi-Finalist Teams</strong>. Upload your updated architecture deck, GitHub repository proof-of-concept, and 3-minute Loom video walkthrough.
+              Exclusive portal for applicant teams. Upload your cloud architecture deck, GitHub repository proof-of-concept, and 3-minute Loom video walkthrough.
             </p>
           </div>
 
@@ -134,16 +134,16 @@ export default function OnlineQualifierPage() {
               <div className="flex items-center gap-2">
                 <Video className="w-5 h-5 text-purple-400" />
                 <h3 className="text-lg font-bold text-white font-display">
-                  Round 1 Google Meet Virtual Defense Scheduling
+                  Online Round Virtual Defense Scheduling
                 </h3>
               </div>
               <span className="px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
-                ROUND 0 / ROUND 1 SUBMISSION PORTAL
+                ONLINE ROUND SUBMISSION PORTAL
               </span>
             </div>
 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Virtual defense slots for the <strong>Top 250 Semi-Finalist Teams</strong> take place on <strong>January 02–04, 2027</strong>. Only the designated <strong>Team Leader</strong> may lock official Round 1 deliverables.
+              Virtual defense sessions take place through <strong>January 04, 2027</strong>. Only the designated <strong>Team Leader</strong> may lock official Online Round deliverables.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono pt-2">
@@ -174,7 +174,7 @@ export default function OnlineQualifierPage() {
               </div>
               <h3 className="text-xl font-display font-bold text-white">Team Leader Sign-In Required</h3>
               <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
-                Sign in with your builder account before uploading decks or locking Round 1 deliverables.
+                Sign in with your builder account before uploading decks or locking Online Round deliverables.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <Link
@@ -196,7 +196,7 @@ export default function OnlineQualifierPage() {
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
                 <div>
                   <h3 className="text-lg font-bold text-white font-display">
-                    Submit Deliverables for Round 1 Review
+                    Submit Deliverables for Online Round Review
                   </h3>
                   <p className="text-xs text-slate-400">
                     Signed in as <span className="font-mono text-slate-200">{signedInEmail}</span>
@@ -212,7 +212,7 @@ export default function OnlineQualifierPage() {
               {!isLeader && (
                 <div className="p-3.5 rounded-xl bg-amber-950/50 border border-amber-500/40 text-amber-200 text-xs flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Only your Team Leader can lock official Round 1 qualifier submissions. Ask your Team Leader to submit from their account.</span>
+                  <span>Only your Team Leader can lock official Online Round qualifier submissions. Ask your Team Leader to submit from their account.</span>
                 </div>
               )}
 
@@ -226,7 +226,7 @@ export default function OnlineQualifierPage() {
               {submitted ? (
                 <div className="p-6 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-center space-y-3 animate-fadeIn">
                   <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
-                  <h4 className="text-lg font-bold text-white">Round 1 Deliverables Submitted</h4>
+                  <h4 className="text-lg font-bold text-white">Online Round Deliverables Submitted</h4>
                   <p className="text-xs text-slate-300 max-w-md mx-auto leading-relaxed">
                     Your Loom walkthrough, architecture deck, and GitHub repository have been recorded into the organizer &amp; jury pipeline.
                   </p>
@@ -260,7 +260,7 @@ export default function OnlineQualifierPage() {
 
                   {/* Hybrid Pitch Deck / Architecture File Uploader */}
                   <DeckUploader
-                    label="Pitch Deck / Cloud Architecture Diagram (.pdf or .pptx, Optional if submitted in R0)"
+                    label="Pitch Deck / Cloud Architecture Diagram (.pdf or .pptx, Optional if submitted previously)"
                     artifactType="architecture_pdf"
                     value={architecturePdfUrl}
                     onChange={setArchitecturePdfUrl}
@@ -338,7 +338,7 @@ export default function OnlineQualifierPage() {
                       disabled={submitting || !isLeader}
                       className="w-full py-3.5 rounded-xl font-bold text-sm text-white btn-primary-themed shadow-lg shadow-purple-900/40 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
                     >
-                      <span>{submitting ? 'Submitting Deliverables...' : 'Lock Round 1 Qualifier Submission'}</span>
+                      <span>{submitting ? 'Submitting Deliverables...' : 'Lock Online Round Qualifier Submission'}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -350,10 +350,10 @@ export default function OnlineQualifierPage() {
           {/* Advancement Rule Card */}
           <div className="p-6 rounded-2xl bg-slate-900 border border-slate-700/60 text-xs text-slate-300 space-y-2">
             <span className="font-bold block font-mono text-purple-300">
-              Advancement to On-Campus Grand Finale (Round 2)
+              Advancement to On-Campus Grand Finale
             </span>
             <p className="leading-relaxed">
-              Following virtual evaluations across January 02 to 04, the <strong>Top 100 Elite Teams</strong> will receive official invitations to attend the 48-Hour On-Campus Grand Finale at Sathyabama Indoor Auditorium, Chennai (January 22 to 24, 2027).
+              Following online evaluations through January 04, the <strong>Top 100 Elite Teams</strong> will receive official invitations to attend the 48-Hour On-Campus Grand Finale at Sathyabama Indoor Auditorium, Chennai (January 22 to 24, 2027).
             </p>
           </div>
 

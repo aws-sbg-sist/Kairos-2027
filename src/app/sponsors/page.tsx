@@ -136,7 +136,7 @@ export default function SponsorsPage() {
               <div className="text-3xl font-black text-white font-mono mb-1 tabular-nums">400 to 600</div>
               <div className="text-xs text-purple-400 font-semibold  mb-2">Vetted National Hackers</div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Every contestant on campus has passed Phase 0 screening and a 3-day Round 1 technical defense with AWS Solutions Architects.
+                Every contestant on campus has passed rigorous Online Round screening and technical defense with AWS Solutions Architects.
               </p>
             </div>
 

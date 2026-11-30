@@ -203,9 +203,9 @@ export default function RulesPage() {
                     <div className="text-[11px] text-slate-400 mt-1">Cross-institutional teams permitted</div>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-                    <div className="text-xs text-slate-400 font-mono">Entry &amp; Fee Policy</div>
-                    <div className="text-lg font-bold text-emerald-400">Free R0 &amp; R1</div>
-                    <div className="text-[11px] text-slate-400 mt-1">Nominal fee only for R2 Finalists</div>
+                    <div className="text-xs text-slate-400 font-mono">Tournament Format</div>
+                    <div className="text-lg font-bold text-sky-400">2-Phase Sprint</div>
+                    <div className="text-[11px] text-slate-400 mt-1">Online Round → Grand Finale</div>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
                     <div className="text-xs text-slate-400 font-mono">AWS Verification</div>
@@ -216,17 +216,17 @@ export default function RulesPage() {
 
                 <div className="p-4 rounded-2xl bg-purple-950/25 border border-purple-500/30 flex flex-wrap items-center justify-between gap-3 text-xs">
                   <div className="space-y-0.5">
-                    <span className="font-bold text-white block">Starter Templates, Brochure &amp; Solo/Duo Pairing</span>
-                    <span className="text-slate-300">Download the Round 0 pitch template or find your 3rd teammate on Builder Radar.</span>
+                    <span className="font-bold text-white block">Official Pitch Template &amp; Event Brochure</span>
+                    <span className="text-slate-300">Download the official pitch template or the official tournament brochure.</span>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <a
                       href={EVENT_CONFIG.downloads.pitchTemplatePptx}
-                      download="KAIROS_2027_Round0_Pitch_Template.pptx"
+                      download="KAIROS_2027_Pitch_Template.pptx"
                       className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white text-white hover:text-slate-950 font-mono font-semibold inline-flex items-center gap-1.5 transition-colors"
                     >
                       <Download className="w-3.5 h-3.5" />
-                      <span>Round 0 PPT (.pptx)</span>
+                      <span>Pitch Deck (.pptx)</span>
                     </a>
                     <a
                       href={EVENT_CONFIG.downloads.brochurePdf}

@@ -32,7 +32,7 @@ export const KAIROS_KNOWLEDGE_BASE: KnowledgeChunk[] = [
     content: `KAIROS 2027 (Grand Edition) is India's premier national flagship 48-hour continuous technical hackathon organized by the AWS Student Builder Group (AWS SBG) — SIST Chapter, hosted at Sathyabama Institute of Science and Technology, Chennai.
 Tagline: "National 48-Hour Cloud Hackathon on AWS."
 Scale: 100 elite national finalist teams (300–600 builders), selected from 2,000+ national applications across two competitive technical tiers.
-Cost: Registration is 100% free (₹0) for Round 0 abstract screening and Round 1 Online Technical Qualifier; only shortlisted Round 2 teams pay a nominal on-campus confirmation fee.
+Selection: Strict technical merit-based screening across working code repositories, cloud architecture blueprints, and virtual technical defense.
 Prize Pool: KAIROS 2027 focuses on technical merit and accolades; there is no monetary cash prize pool or cloud promotional credits. Awards include National Championship Trophies, Medals, Citations of Merit, VC Incubation Fast-Tracking, and official Certificates of Excellence.
 Dates: January 22–24, 2027 (48 hours non-stop hacking).
 Venue: Indoor Stadium (Indoor Auditorium), Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu, India.`
@@ -43,9 +43,8 @@ Venue: Indoor Stadium (Indoor Auditorium), Sathyabama Institute of Science and T
     title: 'Key Dates, Deadlines and Event Schedule',
     keywords: ['dates', 'deadline', 'when', 'schedule', 'timeline', 'registration close', 'freeze', 'january', 'hours', 'starts', 'ends', 'timetable'],
     content: `Key Timelines for KAIROS 2027:
-- Round 0 Abstract Registration Closes: December 28, 2026 at 11:59 PM IST.
-- Round 1 Online Technical Qualifier: January 02–04, 2027 (Top shortlisted semi-finalist teams submit GitHub repository prototype with virtual defense).
-- Round 2 Finalist Announcement (Top 100 Teams): January 08, 2027.
+- Online Round Registration & Submission Closes: January 04, 2027 at 06:00 PM IST (Teams submit project abstract, cloud architecture blueprint, and working GitHub prototype).
+- Finalist Announcement (Top 100 Teams): January 08, 2027.
 - Grand Finale Check-In: Friday, January 22, 2027 at 09:30 AM IST (Kit distribution, smart NFC badge, onboarding).
 - Inauguration & Plenary: Jan 22, 2027 at 10:45 AM – 12:00 PM IST (Keynote by AWS Leadership).
 - CLOCK STARTS: Friday, January 22, 2027 at 12:15 PM IST (48-Hour Sprint commences with GitHub webhook lock).
@@ -103,11 +102,10 @@ Track 05: Open Enterprise & Campus Life Innovation
     id: 'qualification-pipeline',
     category: 'Process',
     title: 'Dual-Phase Merit Qualification Pipeline & Submission Guidelines',
-    keywords: ['qualifier', 'round 0', 'round 1', 'round 2', 'selection', 'how to join', 'steps', 'pipeline', 'github', 'submission', 'apply', 'procedure', 'defense'],
+    keywords: ['qualifier', 'online round', 'grand finale', 'selection', 'how to join', 'steps', 'pipeline', 'github', 'submission', 'apply', 'procedure', 'defense'],
     content: `The KAIROS 2027 selection pipeline is 100% merit-based across 2 competitive phases:
-- Phase 0 (Online Registration — Free ₹0): Submit project abstract and Round 0 pitch template before Dec 28, 2026. Teams of 3–6 builders. Mandatory Meetup RSVP and AWS Builder Center profile.
-- Round 1 (Online Technical Qualifier, Jan 02–04, 2027): Shortlisted teams submit a working GitHub repository prototype with architecture documentation, followed by a virtual technical defense session with solutions architects. (No Loom video required).
-- Round 2 (On-Campus 48-Hour Grand Finale, Jan 22–24, 2027): The Top 100 elite teams receive official on-campus qualification passes to assemble at the Indoor Auditorium, Sathyabama in Chennai for 48 hours of continuous building.
+- Phase 1 (Online Round, Dec 2026 – Jan 04, 2027): Teams of 3–6 builders register with their Meetup RSVP and AWS Builder Center profile. Submit project abstract, cloud architecture blueprint, and working GitHub repository prototype for virtual technical evaluation.
+- Phase 2 (On-Campus 48-Hour Grand Finale, Jan 22–24, 2027): The Top 100 elite teams receive official on-campus qualification passes to assemble at the Indoor Auditorium, Sathyabama in Chennai for 48 hours of continuous building.
 Submission Requirements:
 - Repositories must include a clean README with architecture blueprints, deployment instructions, and active commit history during the 48-hour window.`
   },
@@ -115,12 +113,12 @@ Submission Requirements:
     id: 'rules-and-eligibility',
     category: 'Rules',
     title: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property',
-    keywords: ['rules', 'eligibility', 'team size', 'cost', 'fee', 'free', 'who can apply', 'college', 'students', 'guidelines', 'members', 'solo', 'individual', 'code', 'ip', 'intellectual property', 'pre-existing'],
+    keywords: ['rules', 'eligibility', 'team size', 'who can apply', 'college', 'students', 'guidelines', 'members', 'solo', 'individual', 'code', 'ip', 'intellectual property', 'pre-existing'],
     content: `Rules & Eligibility for KAIROS 2027:
 - Eligibility: All registered undergraduate and postgraduate engineering and technology students across accredited institutions in India.
 - Team Size: Strictly 3 to 6 builders per team. Teams can be formed across different departments or across different colleges/universities (inter-college teams are fully permitted!).
-- Solo / Duo Builders: Individual builders or 2-person teams can register and find squad teammates using the on-site Builder Squad Radar (/radar) before final team locking.
-- Registration Fee: Round 0 abstract screening and the Round 1 Online Technical Qualifier are 100% free (₹0). Only squads shortlisted among the Top 100 finalists for Round 2 pay a nominal on-campus confirmation fee.
+- Solo / Duo Builders: Individual builders or 2-person teams can register and assemble teammates before the Online Round submission deadline.
+- Selection Policy: Merit-based evaluation conducted on working repositories, cloud architecture blueprints, and technical defense.
 - Code Authenticity: All project code must be authored during the 48-hour hackathon. Pre-existing codebases or pre-built complete apps are strictly disqualified. Open-source libraries, foundation models, pre-trained weights, and public APIs are fully allowed.
 - Hardware & Devices: Contestants bring their own laptops and hardware peripherals. Wi-Fi connectivity and power access are provided at team bays.
 - Intellectual Property (IP): Participants retain 100% ownership of their source code, models, and blueprints. Zero equity or IP claims are made by AWS, Sathyabama, or sponsors.`
@@ -136,7 +134,7 @@ Submission Requirements:
 - Rest Arrangements: Designated resting areas and campus spaces are available for participants (dedicated AC resting bays are not guaranteed).
 - Campus Night Lock-In: Strictly enforced from 10:00 PM to 06:00 AM for participant safety. Security personnel and 24/7 medical room with on-campus ambulance.
 - Sathyabama Bus Fleet: Complimentary chartered university transit buses running between Chennai transit hubs (Chennai Central Railway Station, Tambaram Station, Chennai International Airport, CMBT Koyambedu) and the campus.
-- Long-Distance Travel: Outstation flights and long-distance trains are self-arranged by participants; chartered bus shuttle transit within Chennai is free.
+- Long-Distance Travel: Outstation flights and long-distance trains are self-arranged by participants; chartered university bus shuttle transit within Chennai is provided.
 - Power & Connectivity: Arena Wi-Fi connectivity and multi-socket power strips are provided for team bays (specific network speeds such as 1Gbps are not guaranteed).`
   },
   {
@@ -180,10 +178,10 @@ For all official queries, permissions, team updates, and event questions, please
     content: `Frequently Asked Questions & Special Policies:
 - Where is the venue? Indoor Auditorium, Sathyabama Institute of Science and Technology, Chennai.
 - Can members be from different colleges? YES. Cross-college and cross-department teams are fully welcome!
-- Can I participate alone / solo? The competition requires teams of 3 to 6 builders. However, you can register as an individual or 2-person duo and match with teammates using the on-site Builder Squad Radar (/radar) before the deadline.
-- Can team members be changed after registration? Any modifications to team rosters must be officially requested via email to sistawscc@gmail.com before the Round 0 registration deadline (Dec 28, 2026), subject to organizer approval.
+- Can I participate alone / solo? The competition requires teams of 3 to 6 builders. However, you can register as an individual or 2-person duo and assemble teammates before the Online Round submission deadline.
+- Can team members be changed after registration? Any modifications to team rosters must be officially requested via email to sistawscc@gmail.com before the Online Round registration deadline (Jan 04, 2027), subject to organizer approval.
 - What should we bring? Every participant must bring their own laptop, charger, extension surge board, valid college ID card, government photo ID, printed On-Duty letter if required, and warm outerwear for air-conditioned halls.
-- Are attendance OD letters, pitch templates, or downloadable brochures provided? YES. Download the Official Brochure PDF (/assets/downloads/KAIROS_2027_Official_Brochure.pdf) and Round 0 Pitch PPTX Template (/assets/downloads/KAIROS_2027_Round0_Pitch_Template.pptx) directly from the site, and email sistawscc@gmail.com for OD verification.
+- Are attendance OD letters, pitch templates, or downloadable brochures provided? YES. Download the Official Brochure PDF (/assets/downloads/KAIROS_2027_Official_Brochure.pdf) and Pitch PPTX Template (/assets/downloads/KAIROS_2027_Pitch_Template.pptx) directly from the site, and email sistawscc@gmail.com for OD verification.
 - Venue Google Maps Link: https://maps.google.com/?q=Sathyabama+Institute+of+Science+and+Technology+Chennai`
   }
 ];
@@ -197,7 +195,7 @@ const SYNONYM_MAP: Record<string, string[]> = {
   food: ['meal', 'meals', 'eat', 'dinner', 'lunch', 'breakfast', 'refreshment', 'coffee', 'tea', 'snacks', 'drink'],
   stay: ['accommodation', 'hotel', 'hostel', 'rest', 'sleep', 'night', 'dorm', 'bay'],
   travel: ['bus', 'transit', 'shuttle', 'reach', 'transport', 'flight', 'train', 'ticket', 'reimbursement'],
-  rule: ['eligibility', 'eligible', 'team', 'size', 'limit', 'cost', 'fee', 'free', 'charge', 'solo', 'alone', 'students', 'college', 'ip', 'intellectual', 'code'],
+  rule: ['eligibility', 'eligible', 'team', 'size', 'limit', 'solo', 'alone', 'students', 'college', 'ip', 'intellectual', 'code'],
   track: ['theme', 'themes', 'problem', 'statements', 'agentic', 'ai', 'cloud', 'iot', 'fintech', 'enterprise', 'stack', 'bedrock', 'tech'],
   qualifier: ['round', 'pipeline', 'github', 'poc', 'submission', 'apply', 'procedure', 'defense'],
   judge: ['judging', 'rubric', 'criteria', 'evaluation', 'score', 'points', 'z-score', 'jury', 'pitch'],
@@ -406,7 +404,7 @@ How can I assist you with KAIROS 2027 today?`;
     return `### Corporate Sponsorships & Partnerships
 
 • **Sponsorship Inquiries:** KAIROS 2027 collaborates directly with industry leaders across Title Presenting, Co-Powered, Associate/Gold, and Track partnerships.
-• **Referral Fees:** KAIROS 2027 does not offer referral fees or cash commissions for sponsorships. All corporate partnerships are coordinated directly through our official institutional desk.
+• **Referral Commissions:** KAIROS 2027 does not offer referral commissions or finder percentages for sponsorships. All corporate partnerships are coordinated directly through our official institutional desk.
 • **Partnership Dossier:** Visit **/sponsors** or contact **sistawscc@gmail.com** to connect with our sponsorship team.`;
   }
 
@@ -437,7 +435,7 @@ Please contact **sistawscc@gmail.com** if your institution requires special trav
   // Edge Case: Unverified / Missing Policy: Team Roster Modification
   if (q.includes('change') && (q.includes('member') || q.includes('team') || q.includes('roster'))) {
     return `**What I can confirm:**
-Team sizes must remain strictly between 3 and 6 members, and Round 0 registration closes on December 28, 2026.
+Team sizes must remain strictly between 3 and 6 members, and Online Round registration closes on January 04, 2027.
 
 **What needs confirmation:**
 Team roster modifications after initial submission are not automatically approved via the portal and must be vetted by the organizing committee.
@@ -496,8 +494,7 @@ KAIROS 2027 features 5 core technical tracks:
   if (q.includes('date') || q.includes('when') || q.includes('schedule') || q.includes('time') || q.includes('timeline') || q.includes('deadline') || q.includes('freeze')) {
     return `### KAIROS 2027 Key Dates & Timetable
 
-• **Round 0 Applications Close:** December 28, 2026 at 11:59 PM IST
-• **Round 1 Online Qualifier (Top Shortlisted Teams):** January 02–04, 2027 (GitHub POC submission + virtual defense)
+• **Online Round Submissions Close:** January 04, 2027 at 06:00 PM IST (Abstract, architecture blueprint & working GitHub prototype)
 • **Finalist Announcement (Top 100 Teams):** January 08, 2027
 • **On-Campus Grand Finale:** January 22–24, 2027 at **Indoor Auditorium, Sathyabama, Chennai**
 • **Hackathon Clock Starts:** Friday, Jan 22, 2027 at 12:15 PM IST
@@ -505,12 +502,14 @@ KAIROS 2027 features 5 core technical tracks:
 • **Grand Demos & Valedictory:** Sunday, Jan 24, 2027 (01:15 PM – 05:00 PM IST)`;
   }
 
-  // 5. Registration Cost & Fee Updates
+  // 5. Registration & Selection Criteria
   if ((/\bfree\b/i.test(q) && !q.includes('freeze')) || q.includes('fee') || q.includes('cost') || q.includes('price') || q.includes('charge')) {
-    return `### Registration & Fee Structure
+    return `### Participation & Selection Process
 
-Round 0 abstract screening and the Round 1 Online Technical Qualifier are 100% free (₹0); only squads shortlisted among the Top 100 finalists for Round 2 pay a nominal on-campus confirmation fee. Every qualified finalist team receives:
-• Full campus access for 48 hours of continuous building at the Indoor Auditorium
+KAIROS 2027 operates strictly on **merit-based technical evaluation**. Teams of 3 to 6 builders are evaluated purely on technical architecture, problem-solving, and functional prototypes.
+
+Every qualified finalist team advancing to the On-Campus Grand Finale receives:
+• Full campus access for 48 hours of continuous building at the Indoor Auditorium, Sathyabama IST
 • 7 complimentary hot buffet meals, 24/7 filter coffee & midnight snack drops
 • Smart NFC builder badges & exclusive swag kits
 • Sathyabama chartered bus fleet transit within Chennai
@@ -546,9 +545,9 @@ For all inquiries, please reach out directly through the official club channels:
     return `### Team Composition & Eligibility
 
 • **Team Size:** **3 to 6 builders** per squad.
-• **Fee Policy:** **Free (₹0)** for Round 0 & Round 1 Qualifier; nominal fee only if shortlisted for the Round 2 Grand Finale.
-• **Cross-College Teams:** Fully allowed! Students from different colleges and departments can team up freely.
-• **Solo / 2-Member Builders:** Individual builders and duos can find teammates on **Builder Squad Radar** (/radar) before final team freezing.
+• **Selection:** Strict merit-based evaluation based on working code repositories, cloud architecture blueprints, and virtual technical defense.
+• **Cross-College Teams:** Fully allowed! Students from different colleges and departments can team up together without restriction.
+• **Solo / 2-Member Builders:** Individual builders and duos can assemble 3 to 6 members before the Online Round registration cutoff.
 • **Eligibility:** Registered undergraduate and postgraduate engineering and technology students across India.`;
   }
 
@@ -557,7 +556,7 @@ For all inquiries, please reach out directly through the official club channels:
     return `### Hackathon Guidance
 
 • **About KAIROS 2027:** It is an intense 48-hour continuous technical hackathon where teams architect, build, and deploy production-grade software prototypes on AWS.
-• **How to Prepare:** Review the 5 technical tracks, familiarize your squad with Amazon Bedrock, ECS, Lambda, and DynamoDB, and draft your architecture diagram before the Round 0 deadline.
+• **How to Prepare:** Review the 5 technical tracks, familiarize your squad with Amazon Bedrock, ECS, Lambda, and DynamoDB, and draft your architecture diagram before the Online Round deadline.
 • **Need Help?** For any specific queries, contact the club at **sistawscc@gmail.com** or connect with us on Instagram ([@aws_sbg_sist](https://www.instagram.com/aws_sbg_sist)) or [LinkedIn](https://www.linkedin.com/company/107990279).`;
   }
 

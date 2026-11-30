@@ -135,7 +135,7 @@ export function generateDigitalPass(
   }
 
   // Derive access tier
-  let accessTier = 'Round 0 Applicant Pass';
+  let accessTier = 'Online Round Applicant Pass';
   if (team?.selectionStage === 'ON_CAMPUS_QUALIFIED') {
     accessTier = '48H Arena Finalist + Meal Pass';
   } else if (team?.selectionStage === 'ONLINE_SEMI_FINALIST') {

@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Round 1 Online Qualifier | KAIROS 2027',
-  description: 'Submit your Round 1 architecture design, system diagrams, and project abstract for KAIROS 2027 online qualification.',
+  title: 'Online Round Qualifier | KAIROS 2027',
+  description: 'Submit your Online Round architecture design, system diagrams, and project abstract for KAIROS 2027 online qualification.',
   alternates: { canonical: '/online-qualifier' },
   openGraph: {
-    title: 'Round 1 Online Qualifier | KAIROS 2027',
-    description: 'Virtual technical qualification round (Jan 02–04, 2027). Top 250 semi-finalist squads compete for on-campus finale slots.',
+    title: 'Online Round Qualifier | KAIROS 2027',
+    description: 'Online technical qualification round. Applicant squads compete for 100 on-campus finale slots.',
     url: '/online-qualifier',
     type: 'website',
     images: [
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Round 1 Online Qualifier | KAIROS 2027',
-    description: 'Virtual technical qualification for KAIROS 2027 semi-finalists.',
+    title: 'Online Round Qualifier | KAIROS 2027',
+    description: 'Online technical qualification for KAIROS 2027 squads.',
     images: ['/assets/og-image.png'],
   },
 };

@@ -25,7 +25,7 @@ export default function StageScreenMode() {
   });
 
   const [activeAnnouncement, setActiveAnnouncement] = useState(
-    '★ REGISTRATION & ROUND 0 OPEN: Register your squad and submit your cloud architecture abstract before Dec 28, 2026.'
+    '★ ONLINE ROUND REGISTRATION OPEN: Register your squad and submit your cloud architecture abstract.'
   );
   const [telemetry, setTelemetry] = useState<{
     totalCommits: number;

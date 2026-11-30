@@ -122,7 +122,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li><Link href="/tracks" className="hover:text-white transition-colors link-underline-sweep inline-block">5 Enterprise Tracks</Link></li>
               <li><Link href="/schedule" className="hover:text-white transition-colors link-underline-sweep inline-block">48-Hour Agenda</Link></li>
-              <li><Link href="/online-qualifier" className="hover:text-white transition-colors link-underline-sweep inline-block">Round 1 Online Qualifier</Link></li>
+              <li><Link href="/online-qualifier" className="hover:text-white transition-colors link-underline-sweep inline-block">Online Round Qualifier</Link></li>
               <li><Link href="/stage" className="hover:text-white transition-colors link-underline-sweep inline-block">Auditorium Stage Screen</Link></li>
             </ul>
           </div>
@@ -148,11 +148,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               <li>
                 <a
                   href={EVENT_CONFIG.downloads.pitchTemplatePptx}
-                  download="KAIROS_2027_Round0_Pitch_Template.pptx"
+                  download="KAIROS_2027_Pitch_Template.pptx"
                   className="hover:text-white transition-colors flex items-center gap-1.5 text-slate-300"
                 >
                   <Download className="w-3.5 h-3.5 text-sky-400" />
-                  <span>Round 0 Pitch Deck (.pptx)</span>
+                  <span>Official Pitch Deck (.pptx)</span>
                 </a>
               </li>
               <li>

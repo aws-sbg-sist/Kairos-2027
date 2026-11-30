@@ -178,7 +178,7 @@ function JoinTeamContent() {
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <a
                   href={EVENT_CONFIG.downloads.pitchTemplatePptx}
-                  download="KAIROS_2027_Round0_Pitch_Template.pptx"
+                  download="KAIROS_2027_Pitch_Template.pptx"
                   className="px-5 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" />

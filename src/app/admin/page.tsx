@@ -735,7 +735,7 @@ export default function AdminDashboardPage() {
                 <h4 className="text-xs font-mono text-purple-300 font-bold">SELECTION PIPELINE</h4>
                 <div className="space-y-2 text-xs">
                   <div className="flex justify-between p-2 rounded-lg bg-slate-950/50">
-                    <span className="text-slate-300">Round 0 Applicants:</span>
+                    <span className="text-slate-300">Online Round Applicants:</span>
                     <span className="font-mono font-bold text-white">{teams.filter(t => (t.selectionStage || 'ROUND_0_APPLICANT') === 'ROUND_0_APPLICANT').length}</span>
                   </div>
                   <div className="flex justify-between p-2 rounded-lg bg-slate-950/50">
@@ -838,7 +838,7 @@ export default function AdminDashboardPage() {
                   className="px-3 py-1.5 rounded-lg bg-slate-950 border border-purple-500/30 text-xs"
                 >
                   <option value="ALL">All Selection Stages</option>
-                  <option value="ROUND_0_APPLICANT">Round 0 Applicant</option>
+                  <option value="ROUND_0_APPLICANT">Online Round Applicant</option>
                   <option value="ONLINE_SEMI_FINALIST">Online Semi-Finalist</option>
                   <option value="ON_CAMPUS_QUALIFIED">On-Campus Qualified</option>
                   <option value="DISQUALIFIED">Disqualified</option>

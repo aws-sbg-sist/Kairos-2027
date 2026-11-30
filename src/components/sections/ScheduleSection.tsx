@@ -279,7 +279,7 @@ export const ScheduleSection: React.FC = () => {
                   {clinic.isDownload ? (
                     <a
                       href={clinic.ctaHref}
-                      download="KAIROS_2027_Round0_Pitch_Template.pptx"
+                      download="KAIROS_2027_Pitch_Template.pptx"
                       className="min-h-[44px] text-xs font-mono font-semibold text-purple-300 hover:text-white inline-flex items-center gap-1.5 link-underline-sweep"
                     >
                       <Download className="w-3.5 h-3.5" />

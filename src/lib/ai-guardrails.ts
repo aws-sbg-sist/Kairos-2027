@@ -217,7 +217,7 @@ export function evaluateScopeGuardrail(text: string): { isOutOfScope: boolean; r
 
 I'm primarily here to help with event inquiries, technical tracks, rules, schedules, venue details, and software preparation for the hackathon. 
 
-If you have questions about KAIROS 2027 or building on AWS, feel free to ask!`
+If you have questions about KAIROS 2027 or building on AWS, please ask!`
       };
     }
   }

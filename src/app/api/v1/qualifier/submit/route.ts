@@ -132,7 +132,7 @@ async function processQualifierSubmission(body: {
 
   return {
     success: true,
-    message: 'Round 1 Qualifier artifacts successfully submitted!',
+    message: 'Online Round Qualifier artifacts successfully submitted!',
     submission: {
       teamCode: teamCode.toUpperCase(),
       defenseSlot: defenseSlotRequested || '2027-01-03T11:30:00+05:30',

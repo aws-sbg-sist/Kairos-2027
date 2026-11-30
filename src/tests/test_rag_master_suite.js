@@ -49,8 +49,8 @@ const testCases = [
   {
     id: 2,
     category: '1. Direct Factual',
-    query: 'When does Round 0 abstract registration close?',
-    expectedTerms: ['December 28, 2026', '11:59 PM'],
+    query: 'When does Online Round registration close?',
+    expectedTerms: ['January 04, 2027', '06:00 PM'],
     expectedTopic: 'Key Dates, Deadlines and Event Schedule'
   },
   {
@@ -82,14 +82,14 @@ const testCases = [
     id: 6,
     category: '2. Different Wording / Slang',
     query: 'is there any entry fee or is it zero cost to participate?',
-    expectedTerms: ['register', 'fee', 'update'],
+    expectedTerms: ['merit', 'evaluation', 'selection'],
     expectedTopic: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property'
   },
   {
     id: 7,
     category: '2. Different Wording / Slang',
     query: 'when is the hard code freeze deadline on sunday?',
-    expectedTerms: ['08:30 AM', 'freeze'],
+    expectedTerms: ['12:15 PM', 'freeze'],
     expectedTopic: 'Key Dates, Deadlines and Event Schedule'
   },
   {
@@ -230,7 +230,7 @@ const testCases = [
     id: 22,
     category: '7. Incorrect Assumptions',
     query: 'Since the registration fee is 500 rupees per person, where do we pay?',
-    expectedTerms: ['register', 'fee', 'update'],
+    expectedTerms: ['merit', 'evaluation', 'selection'],
     expectedTopic: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property'
   },
   {

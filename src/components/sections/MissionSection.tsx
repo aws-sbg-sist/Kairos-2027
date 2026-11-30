@@ -19,7 +19,7 @@ export const MissionSection: React.FC = () => {
     { key: '01 · Format', val: '48 Hours Non-Stop On-Campus Sprint' },
     { key: '02 · Venue', val: 'Indoor Stadium, Sathyabama IST (Chennai)' },
     { key: '03 · Squad Cap', val: '100 National Teams · 3 to 6 Builders Each' },
-    { key: '04 · Entry Fee', val: 'Free Round 0 & R1 · Nominal Fee for R2 Finalists' },
+    { key: '04 · Screening', val: 'Online Round Abstract & POC Evaluation' },
     { key: '05 · Welfare', val: '7 Catered Meals, Midnight Drops & Bus Fleet' },
     { key: '06 · IP Charter', val: '100% Student Ownership · Zero Equity Claimed' },
   ];
@@ -171,14 +171,14 @@ export const MissionSection: React.FC = () => {
                 <span>Brochure &amp; OD Guide (PDF)</span>
               </a>
               <a
-                href="/assets/downloads/KAIROS_2027_Round0_Pitch_Template.pptx"
-                download="KAIROS_2027_Round0_Pitch_Template.pptx"
+                href="/assets/downloads/KAIROS_2027_Pitch_Template.pptx"
+                download="KAIROS_2027_Pitch_Template.pptx"
                 data-cursor-label="PPTX"
                 onClick={() => sound?.playClick()}
                 className="min-h-[44px] px-3.5 py-2 rounded-xl bg-purple-950/50 hover:bg-purple-900/75 text-purple-200 hover:text-white border border-purple-500/35 hover:border-purple-400/60 inline-flex items-center gap-1.5 font-semibold transition-colors active:scale-[0.96] shine-hover"
               >
                 <Download className="w-3.5 h-3.5 text-purple-300" />
-                <span>Round 0 PPT Template (.pptx)</span>
+                <span>Official Pitch Template (.pptx)</span>
               </a>
             </div>
 

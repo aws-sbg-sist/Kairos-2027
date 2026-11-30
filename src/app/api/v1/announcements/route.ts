@@ -14,21 +14,21 @@ export interface Announcement {
 const OFFICIAL_ANNOUNCEMENTS: Announcement[] = [
   {
     id: 'ann-01',
-    title: 'Round 0 Problem Abstracts Deadline: Jan 06, 2027',
+    title: 'Online Round Architecture Deadline: Jan 04, 2027',
     category: 'SCHEDULE',
     urgency: 'HIGH',
-    date: '2027-01-06T23:59:59+05:30',
+    date: '2027-01-04T18:00:00+05:30',
     summary: 'Ensure your squad problem title, 300-word technical abstract, and AWS architecture diagram are submitted before the cutoff.',
     actionUrl: '/online-qualifier',
     actionLabel: 'Submit Abstract'
   },
   {
     id: 'ann-02',
-    title: 'Top 250 Semi-Finalist Shortlist Declaration: Jan 10, 2027',
+    title: 'Top 100 Finalist Declaration: Jan 10, 2027',
     category: 'EVALUATION',
     urgency: 'MEDIUM',
     date: '2027-01-10T12:00:00+05:30',
-    summary: 'Jury panel evaluation of Round 0 submissions will conclude. Qualified teams advance to the 3-day Online Video & Code Defense stage.',
+    summary: 'Jury panel evaluation of Online Round submissions will conclude. Qualified teams advance to the 48-Hour On-Campus Grand Finale at Sathyabama.',
     actionUrl: '/tracks',
     actionLabel: 'Review Evaluation Rubric'
   },
