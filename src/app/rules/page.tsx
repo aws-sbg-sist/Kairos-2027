@@ -248,27 +248,44 @@ export default function RulesPage() {
               </div>
             </div>
 
-            {/* Rule 3: Night Lock-in, Safety & Medical Welfare */}
+            {/* Rule 3: Overnight Protocol, Rest & Medical Support */}
             <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-3 rounded-xl bg-purple-500/15 text-purple-400">
                   <Lock className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-white">3. Campus Night Lock-In & Welfare Protocol</h2>
-                  <p className="text-xs text-slate-400">Comprehensive safety and security standards during the 48-hour stay</p>
+                  <h2 className="text-xl font-bold text-white">3. Campus Overnight Protocol &amp; Participant Welfare</h2>
+                  <p className="text-xs text-slate-400">Safety standards, rest spaces, and health support during the 48-hour event</p>
                 </div>
               </div>
 
               <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
-                <p>
-                  <strong>10:00 PM Night Lock-In:</strong> To guarantee absolute security, all campus perimeter access gates are secured at 10:00 PM each night. No unauthorized entry or exit is permitted between 10:00 PM and 06:00 AM without express authorization from the Organizing Directorate and Institutional Security.
-                </p>
-                <p>
-                  <strong>Rest Facilities:</strong> Dedicated, segregated air-conditioned resting bays for male and female participants are maintained with continuous student volunteer marshals and 24/7 security escorts.
-                </p>
-                <p>
-                  <strong>Medical Emergency:</strong> Sathyabama Hospital and on-campus 24/7 medical ambulances are stationed on site with paramedics and doctor supervision throughout the 48-hour event.
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-2">
+                  <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs space-y-2">
+                    <span className="font-mono text-purple-300 font-bold block text-sm">Overnight Safety Protocol</span>
+                    <p className="text-slate-300 leading-relaxed">
+                      To safeguard all participants and equipment, campus perimeter access is actively monitored and secured overnight in coordination with institutional security. Builders are requested to remain within designated competition arena areas during night hours for safety and rule consistency.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs space-y-2">
+                    <span className="font-mono text-sky-300 font-bold block text-sm">Rest &amp; Relaxation Space</span>
+                    <p className="text-slate-300 leading-relaxed">
+                      Resting facilities are arranged conveniently beside the main competition arena so builders can step away and recharge between coding sprints. Please note that these are open shared rest spaces adjacent to the bays rather than dedicated private accommodations; participants are welcome to bring travel pillows or light blankets for extra comfort.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs space-y-2">
+                    <span className="font-mono text-emerald-300 font-bold block text-sm">First Aid &amp; Health Support</span>
+                    <p className="text-slate-300 leading-relaxed">
+                      Standard first aid kits and basic care supplies are maintained on site with organizing coordinators for routine health needs. For any situation requiring advanced attention, our team is on standby to assist with transit coordination to nearby medical facilities (standing on-site hospital facilities are not guaranteed).
+                    </p>
+                  </div>
+                </div>
+
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Organizing volunteers and campus safety marshals are stationed throughout the venue to assist with participant queries and comfort at any point during the event.
                 </p>
               </div>
             </div>

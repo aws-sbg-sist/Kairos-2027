@@ -49,7 +49,7 @@ Venue: Indoor Stadium (Indoor Auditorium), Sathyabama Institute of Science and T
 - Inauguration & Plenary: Jan 22, 2027 at 10:45 AM – 12:00 PM IST (Keynote by AWS Leadership).
 - CLOCK STARTS: Friday, January 22, 2027 at 12:15 PM IST (48-Hour Sprint commences with GitHub webhook lock).
 - Checkpoint 1 (Architecture & Feasibility): Friday, Jan 22 at 04:00 PM – 06:30 PM (25 Points).
-- Campus Night Lock-In: Jan 22 & Jan 23 at 10:00 PM IST (Perimeter secured).
+- Overnight Security Protocol: Jan 22 & Jan 23 (Campus perimeter secured).
 - Checkpoint 2 (Code Velocity & APIs): Saturday, Jan 23 at 02:00 PM – 05:30 PM (35 Points).
 - Midnight Energy Drops: Saturday night / Sunday 01:30 AM (Snacks, filter coffee, energy boosters).
 - HARD CODE FREEZE: Sunday, January 24, 2027 at 12:15 PM IST (Exactly 48.0 Hours, GitHub commit freeze).
@@ -131,8 +131,9 @@ Submission Requirements:
     content: `Logistics & Builder Welfare at KAIROS 2027:
 - Venue: Indoor Auditorium, Sathyabama Institute of Science and Technology, Chennai.
 - Food & Sustenance: 100% complimentary hot meals (7 total services across 48 hours: Friday Lunch & Dinner, Saturday Breakfast, Lunch & Dinner, Sunday Breakfast & Celebration Luncheon) + 24/7 filter coffee/tea bars and midnight energy snack drops (01:30 AM).
-- Rest Arrangements: Designated resting areas and campus spaces are available for participants (dedicated AC resting bays are not guaranteed).
-- Campus Night Lock-In: Strictly enforced from 10:00 PM to 06:00 AM for participant safety. Security personnel and 24/7 medical room with on-campus ambulance.
+- Rest Arrangements: Resting spaces are arranged conveniently beside the competition arena for builders to relax between sprint cycles (these are shared adjoining rest spaces, not dedicated private rooms).
+- Overnight Security: Campus perimeter access is actively monitored and secured overnight in coordination with institutional security to safeguard participants and hardware.
+- Health & First Aid: First aid kits and basic care supplies are maintained on site with organizing coordinators; assistance with transit coordination to nearby hospital facilities is available if advanced attention is required (standing hospital facilities on campus are not guaranteed).
 - Sathyabama Bus Fleet: Complimentary chartered university transit buses running between Chennai transit hubs (Chennai Central Railway Station, Tambaram Station, Chennai International Airport, CMBT Koyambedu) and the campus.
 - Long-Distance Travel: Outstation flights and long-distance trains are self-arranged by participants; chartered university bus shuttle transit within Chennai is provided.
 - Power & Connectivity: Arena Wi-Fi connectivity and multi-socket power strips are provided for team bays (specific network speeds such as 1Gbps are not guaranteed).`
@@ -529,10 +530,10 @@ For all inquiries, please reach out directly through the official club channels:
     return `### Food, Accommodation, Travel & Builder Logistics
 
 • **Complimentary Meals:** 7 total services across the 48 hours + 24/7 filter coffee/tea bars and 01:30 AM midnight energy snack drops.
-• **Rest Facilities:** Designated resting spaces are provided on campus for builders (dedicated AC resting bays are not guaranteed).
+• **Rest Facilities:** Resting spaces are arranged beside the main competition arena for builders to relax and recharge (shared adjoining areas, not dedicated private rooms).
 • **Transit Bus Fleet:** Chartered Sathyabama buses connecting Chennai Central, Tambaram, Airport, and CMBT Koyambedu directly to the Indoor Auditorium.
 • **Power & Wi-Fi:** Wi-Fi connectivity and multi-socket power strips are provided at team bays (specific network speeds are not guaranteed).
-• **Safety:** Campus night lock-in strictly enforced from 10:00 PM to 06:00 AM with campus security and 24/7 first aid.`;
+• **Safety & First Aid:** Overnight perimeter security protocol is maintained across the campus, with on-site first aid kits and coordinator assistance for nearby hospital coordination if specialized care is needed (standing hospital facilities on campus are not guaranteed).`;
   }
 
   // 9. Team Size, Eligibility & Solo Matching
