@@ -13,14 +13,14 @@ export type ProblemStatement = {
 export const PROBLEM_STATEMENTS: ProblemStatement[] = [
   {
     id: 'PS01', trackId: 'agentic-ai', title: 'Autonomous Multi-Agent Research and Intelligence Assistant', category: 'Software', domain: 'Agentic AI, Multi-Agent Systems, Generative AI',
-    description: 'Research requires navigating multiple sources, extracting and validating information, and preparing structured reports. Existing assistants often struggle with complex research and source verification.',
+    description: 'Autonomous research assistant investigating topics across sources, validating evidence, and producing structured reports with citation integrity.',
     challenge: 'Build an autonomous research assistant that investigates a topic, gathers information from multiple sources, verifies findings, and produces an evidence-backed report.',
     expected: ['Accept research topics or complex queries', 'Break work into smaller tasks', 'Use specialized agents for research, analysis, and verification', 'Retrieve information from multiple sources', 'Identify conflicting or unreliable information', 'Generate structured reports with source references'],
     users: 'Researchers, students, business analysts, and academic institutions',
   },
   {
     id: 'PS02', trackId: 'agentic-ai', title: 'Autonomous AI-Powered Workflow Automation System', category: 'Software', domain: 'Agentic AI, Process Automation, Generative AI',
-    description: 'Organizations repeat workflows involving email, documents, task allocation, approvals, and data extraction. Rule-based automation struggles with unstructured information.',
+    description: 'Autonomous AI system planning multi-step enterprise workflows, processing unstructured docs, and executing tasks with human-in-the-loop approvals.',
     challenge: 'Develop a system that understands natural-language instructions, plans multi-step workflows, and executes approved operations across applications or simulated enterprise environments.',
     expected: ['Accept natural-language workflow instructions', 'Convert instructions into executable tasks', 'Assign tasks to specialized agents', 'Process documents and structured information', 'Maintain workflow state and execution history', 'Require human approval for sensitive operations', 'Provide logs and error recovery'],
     users: 'SMEs, administrative teams, process managers, and enterprise employees',

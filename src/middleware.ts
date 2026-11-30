@@ -64,7 +64,21 @@ async function verifyAdminEdgeToken(token: string): Promise<boolean> {
 }
 
 export async function middleware(request: NextRequest) {
+  const host = request.headers.get('host') || '';
+  if (host.includes('onrender.com') || host === 'kairos2027.in') {
+    const url = request.nextUrl.clone();
+    url.host = 'www.kairos2027.in';
+    url.protocol = 'https:';
+    url.port = '';
+    return NextResponse.redirect(url, 301);
+  }
+
   const { pathname } = request.nextUrl;
+
+  const isAdminRoute = pathname.startsWith('/admin') || pathname.startsWith('/api/admin');
+  if (!isAdminRoute) {
+    return NextResponse.next();
+  }
 
   if (pathname === '/admin/login' || pathname === '/api/admin/auth') {
     if (pathname === '/admin/login') {
@@ -99,8 +113,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/admin',
-    '/admin/:path*',
-    '/api/admin/:path*'
+    '/((?!_next/static|_next/image|favicon.ico|assets).*)',
   ],
 };

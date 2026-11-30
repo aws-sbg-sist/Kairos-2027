@@ -26,6 +26,7 @@ export interface GoogleSheetRegistrationPayload {
   meetupVerified?: boolean;
   awsBuilderCenterUrl?: string;
   teamCode?: string;
+  teamStatus?: string;
   status?: string;
   source?: string;
 }

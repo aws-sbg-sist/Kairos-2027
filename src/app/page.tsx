@@ -13,6 +13,7 @@ import { FAQSection } from '@/components/sections/FAQSection';
 import { FinalCTASection } from '@/components/sections/FinalCTASection';
 import { TermsModal } from '@/components/modals/TermsModal';
 import { Marquee } from '@/components/animation/Marquee';
+import { FAQS } from '@/lib/config';
 
 export default function HomePage() {
   const [termsModalOpen, setTermsModalOpen] = useState(false);
@@ -40,8 +41,25 @@ export default function HomePage() {
       .catch(err => console.error('[FeatureFlags Fetch Error]:', err));
   }, []);
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': FAQS.slice(0, 6).map((faq) => ({
+      '@type': 'Question',
+      'name': faq.q,
+      'acceptedAnswer': {
+        '@type': 'Answer',
+        'text': faq.a,
+      },
+    })),
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-aws-canvas text-aws-snow relative overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <Navbar />
 
       <main id="main-content" className="flex-grow">

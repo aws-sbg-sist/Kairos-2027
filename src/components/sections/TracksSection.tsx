@@ -287,6 +287,39 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
             </AnimatePresence>
           </SpotlightCard>
         </div>
+
+        {/* Crawlable Full Challenge Index (All 15 Problem Statements) */}
+        <div className="mt-10 pt-8 border-t border-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-purple-300">
+              All 15 Official Challenge Statements (PS01 – PS15)
+            </span>
+            <Link
+              href="/tracks"
+              className="text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1 transition-colors link-underline-sweep"
+            >
+              <span>View Full Problem Specifications</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+            {PROBLEM_STATEMENTS.map((ps) => (
+              <Link
+                key={ps.id}
+                href={`/tracks/${ps.id.toLowerCase()}`}
+                className="p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-purple-500/40 transition-colors group block"
+              >
+                <div className="flex items-center justify-between gap-1 mb-1">
+                  <span className="text-xs font-mono font-bold text-purple-300">{ps.id}</span>
+                  <span className="text-[10px] font-mono text-slate-400">{ps.category === 'Software' ? 'SW' : 'Hybrid'}</span>
+                </div>
+                <div className="text-xs font-medium text-slate-200 group-hover:text-white truncate">
+                  {ps.title}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

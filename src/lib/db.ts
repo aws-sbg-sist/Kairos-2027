@@ -3,18 +3,18 @@ import { postgresDb } from './postgres_repository';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
-import { 
-  WaitlistEntry, 
-  SponsorInquiry, 
-  FeatureFlags, 
-  AuditLog, 
-  ParticipantTeam, 
-  TeamRadarSignal, 
-  SponsorReferralLead, 
-  Judge, 
-  CheckpointEvaluation, 
+import {
+  WaitlistEntry,
+  SponsorInquiry,
+  FeatureFlags,
+  AuditLog,
+  ParticipantTeam,
+  TeamRadarSignal,
+  SponsorReferralLead,
+  Judge,
+  CheckpointEvaluation,
   GitHubCommitEvent,
-  CSATResponse, 
+  CSATResponse,
   OrgMember,
   StudentAccount,
   LeaderboardEntry,
@@ -44,7 +44,7 @@ interface StoreSchema {
   notificationLogs?: NotificationLog[];
 }
 
-const DEFAULT_MEMBERS: OrgMember[] = [
+export const DEFAULT_MEMBERS: OrgMember[] = [
   {
     id: 'mem-thenappan',
     username: 'thenappan-t',
@@ -435,7 +435,7 @@ function writeStore(data: StoreSchema) {
 }
 
 const jsonDb = {
-// Waitlist Operations
+  // Waitlist Operations
   getWaitlist(): WaitlistEntry[] {
     const store = readStore();
     return store.waitlist.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
@@ -444,7 +444,7 @@ const jsonDb = {
   addWaitlistEntry(entry: Omit<WaitlistEntry, 'id' | 'createdAt'>): { success: boolean; entry?: WaitlistEntry; error?: string } {
     const store = readStore();
     const normalizedEmail = entry.email.trim().toLowerCase();
-    
+
     const existing = store.waitlist.find(w => w.email.trim().toLowerCase() === normalizedEmail);
     if (existing) {
       return { success: false, error: 'This email address is already on the KAIROS 2027 registration list!' };
@@ -531,8 +531,8 @@ const jsonDb = {
 
     // Data Consistency: Verify leader is not already on any team
     const normLeader = teamData.leaderEmail.trim().toLowerCase();
-    const existing = store.teams.find(t => 
-      t.leaderEmail.toLowerCase() === normLeader || 
+    const existing = store.teams.find(t =>
+      t.leaderEmail.toLowerCase() === normLeader ||
       (t.members || []).some(m => m.email.toLowerCase() === normLeader)
     );
     if (existing) {
@@ -617,7 +617,7 @@ const jsonDb = {
     }
 
     const normEmail = member.email.trim().toLowerCase();
-    const existingTeam = store.teams.find(t => 
+    const existingTeam = store.teams.find(t =>
       (t.leaderEmail && t.leaderEmail.toLowerCase() === normEmail) ||
       (t.members || []).some(m => m.email.toLowerCase() === normEmail)
     );
@@ -660,9 +660,9 @@ const jsonDb = {
   }): { success: boolean; team?: ParticipantTeam; error?: string } {
     const store = readStore();
     const clean = teamCode.trim().toUpperCase();
-    const team = store.teams.find(t => 
-      (t.teamCode && t.teamCode.toUpperCase() === clean) || 
-      (t.id && t.id.toUpperCase() === clean) || 
+    const team = store.teams.find(t =>
+      (t.teamCode && t.teamCode.toUpperCase() === clean) ||
+      (t.id && t.id.toUpperCase() === clean) ||
       (t.inviteCode && t.inviteCode.toUpperCase() === clean)
     );
     if (!team) {
@@ -683,9 +683,9 @@ const jsonDb = {
   removeTeamMember(teamCode: string, memberEmail: string): { success: boolean; team?: ParticipantTeam; error?: string } {
     const store = readStore();
     const clean = teamCode.trim().toUpperCase();
-    const team = store.teams.find(t => 
-      (t.teamCode && t.teamCode.toUpperCase() === clean) || 
-      (t.id && t.id.toUpperCase() === clean) || 
+    const team = store.teams.find(t =>
+      (t.teamCode && t.teamCode.toUpperCase() === clean) ||
+      (t.id && t.id.toUpperCase() === clean) ||
       (t.inviteCode && t.inviteCode.toUpperCase() === clean)
     );
     if (!team) {
@@ -711,9 +711,9 @@ const jsonDb = {
   transferTeamLeadership(teamCode: string, currentLeaderEmail: string, newLeaderEmail: string): { success: boolean; team?: ParticipantTeam; error?: string } {
     const store = readStore();
     const clean = teamCode.trim().toUpperCase();
-    const team = store.teams.find(t => 
-      (t.teamCode && t.teamCode.toUpperCase() === clean) || 
-      (t.id && t.id.toUpperCase() === clean) || 
+    const team = store.teams.find(t =>
+      (t.teamCode && t.teamCode.toUpperCase() === clean) ||
+      (t.id && t.id.toUpperCase() === clean) ||
       (t.inviteCode && t.inviteCode.toUpperCase() === clean)
     );
     if (!team) {
@@ -727,7 +727,7 @@ const jsonDb = {
       return { success: false, error: 'New leader must be a different confirmed team member.' };
     }
 
-    const isLeader = 
+    const isLeader =
       (team.leaderEmail && team.leaderEmail.toLowerCase() === normCurrent) ||
       team.members.some(m => m.email.toLowerCase() === normCurrent && m.role === 'Leader');
 
@@ -788,9 +788,9 @@ const jsonDb = {
   updateTeamAdmin(teamIdOrCode: string, updates: Partial<ParticipantTeam>, organizerName?: string): { success: boolean; team?: ParticipantTeam; error?: string } {
     const store = readStore();
     const clean = teamIdOrCode.trim().toUpperCase();
-    const team = store.teams.find(t => 
-      (t.teamCode && t.teamCode.toUpperCase() === clean) || 
-      (t.id && t.id.toUpperCase() === clean) || 
+    const team = store.teams.find(t =>
+      (t.teamCode && t.teamCode.toUpperCase() === clean) ||
+      (t.id && t.id.toUpperCase() === clean) ||
       (t.inviteCode && t.inviteCode.toUpperCase() === clean)
     );
     if (!team) {
@@ -843,9 +843,9 @@ const jsonDb = {
   checkInTeam(teamIdOrCode: string, organizerName?: string): { success: boolean; alreadyCheckedIn?: boolean; team?: ParticipantTeam; error?: string; message?: string } {
     const store = readStore();
     const clean = teamIdOrCode.trim().toUpperCase();
-    const team = store.teams.find(t => 
-      (t.teamCode && t.teamCode.toUpperCase() === clean) || 
-      (t.id && t.id.toUpperCase() === clean) || 
+    const team = store.teams.find(t =>
+      (t.teamCode && t.teamCode.toUpperCase() === clean) ||
+      (t.id && t.id.toUpperCase() === clean) ||
       (t.inviteCode && t.inviteCode.toUpperCase() === clean) ||
       (t.leaderEmail && t.leaderEmail.toUpperCase() === clean) ||
       (t.members && t.members.some(m => m.email.toUpperCase() === clean))
@@ -921,8 +921,8 @@ const jsonDb = {
   getReferralByCode(code: string): SponsorReferralLead | undefined {
     const store = readStore();
     const clean = code.trim().toUpperCase();
-    return store.referrals.find(r => 
-      r.referralCode?.toUpperCase() === clean || 
+    return store.referrals.find(r =>
+      r.referralCode?.toUpperCase() === clean ||
       r.id.toUpperCase() === clean ||
       r.companyName.toUpperCase() === clean
     );
@@ -931,10 +931,10 @@ const jsonDb = {
   searchReferral(query: string): SponsorReferralLead[] {
     const store = readStore();
     const q = query.trim().toLowerCase();
-    return store.referrals.filter(r => 
-      (r.studentEmail && r.studentEmail.toLowerCase().includes(q)) || 
+    return store.referrals.filter(r =>
+      (r.studentEmail && r.studentEmail.toLowerCase().includes(q)) ||
       (r.referrerEmail && r.referrerEmail.toLowerCase().includes(q)) ||
-      (r.studentPhone && r.studentPhone.includes(q)) || 
+      (r.studentPhone && r.studentPhone.includes(q)) ||
       r.companyName.toLowerCase().includes(q)
     );
   },
@@ -1049,8 +1049,8 @@ const jsonDb = {
     const store = readStore();
     const clean = teamIdOrCode.trim().toLowerCase();
     const targetIds = new Set<string>([clean]);
-    const team = store.teams.find(t => 
-      t.id.toLowerCase() === clean || 
+    const team = store.teams.find(t =>
+      t.id.toLowerCase() === clean ||
       (t.teamCode && t.teamCode.toLowerCase() === clean) ||
       (t.inviteCode && t.inviteCode.toLowerCase() === clean)
     );
@@ -1065,8 +1065,8 @@ const jsonDb = {
     const store = readStore();
     const clean = (teamIdOrCode || '').trim().toLowerCase();
     const targetIds = new Set<string>([clean]);
-    const team = store.teams.find(t => 
-      t.id.toLowerCase() === clean || 
+    const team = store.teams.find(t =>
+      t.id.toLowerCase() === clean ||
       (t.teamCode && t.teamCode.toLowerCase() === clean) ||
       (t.inviteCode && t.inviteCode.toLowerCase() === clean)
     );
@@ -1075,9 +1075,9 @@ const jsonDb = {
       if (team.teamCode) targetIds.add(team.teamCode.toLowerCase());
     }
 
-    return store.evaluations.find(e => 
-      e.judgeId === judgeId && 
-      e.checkpointGate === checkpointGate && 
+    return store.evaluations.find(e =>
+      e.judgeId === judgeId &&
+      e.checkpointGate === checkpointGate &&
       targetIds.has(e.teamId.toLowerCase())
     );
   },
@@ -1100,8 +1100,8 @@ const jsonDb = {
 
     // Canonicalize team identifier
     const cleanTeamInput = evalData.teamId.trim().toLowerCase();
-    const team = store.teams.find(t => 
-      t.id.toLowerCase() === cleanTeamInput || 
+    const team = store.teams.find(t =>
+      t.id.toLowerCase() === cleanTeamInput ||
       (t.teamCode && t.teamCode.toLowerCase() === cleanTeamInput) ||
       (t.inviteCode && t.inviteCode.toLowerCase() === cleanTeamInput)
     );
@@ -1223,8 +1223,8 @@ const jsonDb = {
     return eligibleTeams.map(t => {
       const tCode = (t.teamCode || '').toLowerCase();
       const tId = (t.id || '').toLowerCase();
-      const teamEvals = store.evaluations.filter(e => 
-        e.judgeId === judgeId && 
+      const teamEvals = store.evaluations.filter(e =>
+        e.judgeId === judgeId &&
         (e.teamId.toLowerCase() === tCode || e.teamId.toLowerCase() === tId)
       );
 
@@ -1295,10 +1295,10 @@ const jsonDb = {
         commitCount >= 10
           ? 'High Velocity'
           : commitCount >= 4
-          ? 'Sustained Velocity'
-          : commitCount > 0
-          ? 'Active'
-          : 'Awaiting Commits';
+            ? 'Sustained Velocity'
+            : commitCount > 0
+              ? 'Active'
+              : 'Awaiting Commits';
 
       let status: LeaderboardEntry['status'] = 'IN_EVALUATION';
       if (team.selectionStage === 'ON_CAMPUS_QUALIFIED') {
@@ -1461,8 +1461,8 @@ const jsonDb = {
     }
     if (filter?.search) {
       const q = filter.search.toLowerCase();
-      members = members.filter(m => 
-        m.fullName.toLowerCase().includes(q) || 
+      members = members.filter(m =>
+        m.fullName.toLowerCase().includes(q) ||
         m.roleTitle.toLowerCase().includes(q) ||
         m.division.toLowerCase().includes(q)
       );
@@ -1857,7 +1857,7 @@ const jsonDb = {
   getStudentTeam(email: string): ParticipantTeam | null {
     const store = readStore();
     const norm = email.trim().toLowerCase();
-    const team = store.teams.find(t => 
+    const team = store.teams.find(t =>
       t.leaderEmail.toLowerCase() === norm ||
       (t.members || []).some(m => m.email.toLowerCase() === norm)
     );

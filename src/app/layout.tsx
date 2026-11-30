@@ -7,6 +7,8 @@ import { KeyboardShortcutsModal } from '@/components/modals/KeyboardShortcutsMod
 import { MobileFloatingBar } from '@/components/navigation/MobileFloatingBar';
 import { MagneticGlowCursor } from '@/components/effects/MagneticGlowCursor';
 
+import { getSiteUrl } from '@/lib/site';
+
 const ibmPlexSans = IBM_Plex_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
@@ -59,7 +61,7 @@ export const metadata: Metadata = {
     'FinTech Hackathon'
   ],
   authors: [{ name: 'AWS Student Builder Group — SIST Chapter' }],
-  metadataBase: new URL(process.env.RENDER_EXTERNAL_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://kairos.sathyabama.ac.in'),
+  metadataBase: new URL(getSiteUrl()),
   alternates: {
     canonical: '/',
   },
@@ -74,6 +76,20 @@ export const metadata: Metadata = {
     siteName: 'KAIROS 2027 Hackathon',
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'KAIROS 2027 | Grand Edition: 48-Hour National AWS Cloud Hackathon',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'KAIROS 2027 | Architect and Deploy Live on AWS Cloud',
+    description: '48 Hours Non-Stop · ₹1,75,000 Total Prize Pool · 100 Elite Teams · Sathyabama Indoor Stadium, Chennai.',
+    images: ['/opengraph-image'],
   },
   icons: {
     icon: [
@@ -85,15 +101,20 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
+const siteUrl = getSiteUrl();
+
+const hackathonJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Hackathon',
+  '@id': `${siteUrl}/#hackathon`,
   name: 'KAIROS 2027 | Grand Edition',
+  url: siteUrl,
   description: 'National 48-Hour Technical Hackathon on AWS Cloud at Sathyabama Institute of Science and Technology, Chennai.',
   startDate: '2027-01-22T09:30:00+05:30',
   endDate: '2027-01-24T17:00:00+05:30',
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  image: `${siteUrl}/opengraph-image`,
   location: {
     '@type': 'Place',
     name: 'Indoor Stadium, Sathyabama Institute of Science and Technology',
@@ -117,16 +138,62 @@ const jsonLd = {
     priceCurrency: 'INR',
     availability: 'https://schema.org/InStock',
     validFrom: '2026-10-25T00:00:00+05:30',
+    url: `${siteUrl}/register`,
     description: 'National merit-based qualification and live jury defense.'
   },
   organizer: {
     '@type': 'Organization',
+    '@id': `${siteUrl}/#organization`,
     name: 'AWS Student Builder Group — SIST Chapter',
-    url: process.env.RENDER_EXTERNAL_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://kairos.sathyabama.ac.in',
+    url: siteUrl,
+    logo: `${siteUrl}/assets/kairos-hourglass.png`,
+    sameAs: [
+      'https://www.instagram.com/aws_sbg_sist',
+      'https://www.linkedin.com/company/107990279',
+      'https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/'
+    ],
     parentOrganization: {
-      '@type': 'EducationalOrganization',
-      name: 'Sathyabama Institute of Science and Technology'
+      '@type': 'CollegeOrUniversity',
+      name: 'Sathyabama Institute of Science and Technology',
+      url: 'https://www.sathyabama.ac.in',
+      sameAs: [
+        'https://en.wikipedia.org/wiki/Sathyabama_Institute_of_Science_and_Technology',
+        'https://www.linkedin.com/school/sathyabama-institute-of-science-and-technology'
+      ]
     }
+  },
+  speakable: {
+    '@type': 'SpeakableSpecification',
+    cssSelector: ['#hero-headline', '#hero-description', '#faq', '.speakable-answer']
+  }
+};
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${siteUrl}/#organization`,
+  name: 'AWS Student Builder Group — SIST Chapter',
+  url: siteUrl,
+  logo: `${siteUrl}/assets/kairos-hourglass.png`,
+  email: 'sistawscc@gmail.com',
+  telephone: '+91 6381801640',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Jeppiaar Nagar, Rajiv Gandhi Salai (OMR)',
+    addressLocality: 'Chennai',
+    addressRegion: 'Tamil Nadu',
+    postalCode: '600119',
+    addressCountry: 'IN'
+  },
+  sameAs: [
+    'https://www.instagram.com/aws_sbg_sist',
+    'https://www.linkedin.com/company/107990279',
+    'https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/'
+  ],
+  parentOrganization: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Sathyabama Institute of Science and Technology',
+    url: 'https://www.sathyabama.ac.in'
   }
 };
 
@@ -143,7 +210,11 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(hackathonJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
       </head>
       <body className="bg-aws-canvas text-aws-snow font-sans antialiased min-h-screen ambient-cosmic-bg selection:bg-cyber-magenta/40 selection:text-white">

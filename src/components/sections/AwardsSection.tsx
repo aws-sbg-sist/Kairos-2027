@@ -152,6 +152,59 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               })}
             </div>
 
+            {/* Semantic Prize Distribution Table */}
+            <div className="overflow-x-auto pt-2 pb-2">
+              <table className="w-full text-left border-collapse border border-white/10 rounded-xl overflow-hidden text-xs">
+                <caption className="sr-only">KAIROS 2027 Podium Honors and Prize Distribution</caption>
+                <thead>
+                  <tr className="bg-slate-950/80 border-b border-white/10 text-[11px] font-mono text-amber-300 uppercase tracking-wider">
+                    <th scope="col" className="px-4 py-3">Podium Rank</th>
+                    <th scope="col" className="px-4 py-3">Direct Cash Award</th>
+                    <th scope="col" className="px-4 py-3">AWS Promotional Credits</th>
+                    <th scope="col" className="px-4 py-3">Trophy &amp; Honors</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5 bg-slate-900/40">
+                  <tr className="hover:bg-amber-500/10 transition-colors">
+                    <th scope="row" className="px-4 py-3 font-bold text-white flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-amber-400" />
+                      Grand Champion (1st Place)
+                    </th>
+                    <td className="px-4 py-3 font-mono font-bold text-amber-300">₹50,000</td>
+                    <td className="px-4 py-3 font-mono text-slate-200">$5,000 Credits</td>
+                    <td className="px-4 py-3 text-slate-300">Gold Monolith Trophy &amp; Direct VC Introductions</td>
+                  </tr>
+                  <tr className="hover:bg-purple-950/20 transition-colors">
+                    <th scope="row" className="px-4 py-3 font-bold text-white flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-slate-300" />
+                      1st Runner-Up (2nd Place)
+                    </th>
+                    <td className="px-4 py-3 font-mono font-bold text-slate-200">Podium Honors</td>
+                    <td className="px-4 py-3 font-mono text-slate-200">$2,500 Credits</td>
+                    <td className="px-4 py-3 text-slate-300">Silver Monolith Trophy &amp; Enterprise Interview Slots</td>
+                  </tr>
+                  <tr className="hover:bg-purple-950/20 transition-colors">
+                    <th scope="row" className="px-4 py-3 font-bold text-white flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-amber-600" />
+                      2nd Runner-Up (3rd Place)
+                    </th>
+                    <td className="px-4 py-3 font-mono font-bold text-slate-200">Podium Honors</td>
+                    <td className="px-4 py-3 font-mono text-slate-200">$1,000 Credits</td>
+                    <td className="px-4 py-3 text-slate-300">Bronze Monolith Trophy &amp; Cloud Quest Badges</td>
+                  </tr>
+                  <tr className="hover:bg-purple-950/20 transition-colors">
+                    <th scope="row" className="px-4 py-3 font-bold text-white flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-purple-400" />
+                      5 Technical Track Champions
+                    </th>
+                    <td className="px-4 py-3 font-mono font-bold text-purple-300">₹25,000 × 5 = ₹1,25,000</td>
+                    <td className="px-4 py-3 font-mono text-slate-200">Track AWS Credits</td>
+                    <td className="px-4 py-3 text-slate-300">Domain Excellence Trophies across 5 Tracks</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
             {/* Compact Additional Honors Row with Cyber Edge Highlights */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
               <div className="p-4 rounded-xl bg-[#0d0d13] border border-white/10 hover:bg-[#12101c] cyber-edge-card space-y-1 group">

@@ -70,6 +70,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const account = result.account;
+
     // Attempt to send verification email (truthful local simulation or live AWS SES)
     const appOrigin = process.env.NEXT_PUBLIC_APP_URL || req.nextUrl.origin;
     const verificationUrl = `${appOrigin}/auth/verify?token=${encodeURIComponent(result.verificationToken || '')}`;
@@ -104,7 +106,6 @@ export async function POST(req: NextRequest) {
       process.env.NODE_ENV === 'test' ||
       (process.env.NODE_ENV !== 'production' && process.env.KAIROS_EXPOSE_DEV_TOKENS === 'true');
 
-    const account = result.account;
     const sessionToken = createStudentToken({
       studentId: account.id,
       email: account.email,

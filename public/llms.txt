@@ -1,0 +1,86 @@
+# KAIROS 2027: India's Premier 48-Hour National Hackathon
+
+> Official builder reference and technical index for KAIROS 2027, organized by the AWS Student Builder Group at Sathyabama Institute of Science and Technology (SIST), Chennai, in collaboration with AWS Cloud Clubs.
+
+KAIROS 2027 is a dual-phase national engineering hackathon uniting 2,000+ applicants and 100 on-campus finalist squads (400–600 builders) for 48 non-stop hours of architecture, cloud computing, and deployment.
+
+- **Canonical URL:** https://www.kairos2027.in
+- **Dates (Grand Finale):** January 22–24, 2027 (48 hours non-stop)
+- **Venue:** Indoor Stadium / Indoor Auditorium, Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai, Chennai, Tamil Nadu 600119, India
+- **Geo Coordinates:** Latitude 12.8715, Longitude 80.2205
+- **Eligibility:** Undergraduate and postgraduate engineering and technology students across India. Teams of 3 to 6 members. Cross-college and cross-year squads are permitted.
+- **Entry Fee:** ₹0 (100% Free) for Round 0 Abstract Screening & Round 1 Online Technical Qualifier.
+- **Prizes:** ₹1,75,000 total cash pool (₹50,000 Grand Champion + 5 × ₹25,000 Track Bounties) + $50,000+ AWS Cloud Promotional Credits.
+- **Intellectual Property:** 100% student IP ownership. Organizers, university, and sponsors claim zero equity or IP.
+
+## Dual-Phase Competition Pipeline
+
+1. **Phase 0: Registration & Architecture Blueprint (Now – 28 Dec 2026):**
+   - Free online registration via Meetup RSVP and AWS Builder Center profile.
+   - Teams submit project abstract and 6-slide Round 0 architecture blueprint choosing from 15 official problem statements.
+2. **Round 1: Online Technical Qualifier (02 – 04 Jan 2027):**
+   - Top 250 semi-finalist teams compete in a 72-hour virtual qualifier.
+   - Deliverables: Functional GitHub proof-of-concept repository, clear commit history, and virtual architecture defense before evaluators.
+3. **Round 2: On-Campus Grand Finale (22 – 24 Jan 2027):**
+   - Top 100 finalist teams (400–600 builders) gather for 48 non-stop hours at Sathyabama Indoor Stadium, Chennai.
+   - 3 Table-Side Checkpoint Gates: Architecture & Feasibility, Code Velocity & API Integration, and Final Stage Defense.
+
+## 5 Technical Tracks & 15 Problem Statements
+
+### Track 1: Agentic AI & Autonomous Systems
+- [PS01: Autonomous Multi-Agent Research and Intelligence Assistant](https://www.kairos2027.in/tracks/ps01): Autonomous research assistant that investigates topics, cross-validates evidence, and produces cited intelligence reports.
+- [PS02: Autonomous AI-Powered Workflow Automation System](https://www.kairos2027.in/tracks/ps02): Natural-language multi-step workflow planner and executor with human-in-the-loop approvals.
+- [PS03: Multimodal AI Assistant for Contextual Problem Detection](https://www.kairos2027.in/tracks/ps03): Cross-modal problem detection combining image, audio, and sensor inputs for field troubleshooting.
+
+### Track 2: Cloud-Native & Distributed Systems
+- [PS04: Intelligent Cloud Resource Monitoring and Optimization Platform](https://www.kairos2027.in/tracks/ps04): Real-time cloud infrastructure cost and performance optimizer.
+- [PS05: Scalable Distributed Real-Time Event Processing System](https://www.kairos2027.in/tracks/ps05): High-throughput low-latency event processing for financial and IoT telemetry.
+- [PS06: Self-Healing and Fault-Tolerant Cloud-Native Application Platform](https://www.kairos2027.in/tracks/ps06): Automated chaos-resilient recovery orchestrator for cloud clusters.
+
+### Track 3: Next-Gen Generative & Multimodal AI
+- [PS07: Context-Aware Enterprise Knowledge Retrieval and Synthesis System](https://www.kairos2027.in/tracks/ps07): Enterprise hybrid RAG engine with citation verification and ACL enforcement.
+- [PS08: Multimodal Content Adaptation and Localization Platform](https://www.kairos2027.in/tracks/ps08): Automated regional language translation, dubbing, and video layout adaptation.
+- [PS09: AI-Assisted Code Quality, Vulnerability Detection, and Refactoring Platform](https://www.kairos2027.in/tracks/ps09): Static and semantic AST security vulnerability scanner and automated patch generator.
+
+### Track 4: Web3, Decentralized Systems & Digital Trust
+- [PS10: Decentralized Identity and Verifiable Credential Management System](https://www.kairos2027.in/tracks/ps10): W3C DID-compliant credential issuance and cryptographic zero-knowledge verification.
+- [PS11: Transparent Supply Chain Tracking and Provenance Verification System](https://www.kairos2027.in/tracks/ps11): Immutable tamper-evident provenance ledger for pharmaceuticals and manufacturing.
+- [PS12: Tamper-Proof Academic and Professional Certificate Verification Platform](https://www.kairos2027.in/tracks/ps12): Cryptographically verifiable academic credential registry with instant QR verification.
+
+### Track 5: Open Enterprise & Smart Infrastructure
+- [PS13: Smart Campus Resource Allocation and Infrastructure Management](https://www.kairos2027.in/tracks/ps13): Real-time IoT-enabled scheduling and resource allocation for campus facilities.
+- [PS14: AI-Powered Student Skill Mapping and Career Opportunity Recommendation](https://www.kairos2027.in/tracks/ps14): Competency gap analyzer matching student portfolios to industry roles.
+- [PS15: Smart Campus Issue Reporting and Resolution Management Platform](https://www.kairos2027.in/tracks/ps15): Computer-vision ticketing system with automated municipal department routing.
+
+## Evaluation Rubric (100 Marks Total)
+
+- **Problem Understanding & Scope Definition (15 Marks / 15%):** Depth of domain understanding and validation of user pain points.
+- **Solution & Practical Impact (20 Marks / 20%):** Viability in real-world deployment, economic impact, and target audience fit.
+- **Working Prototype Completeness (25 Marks / 25%):** Functional live implementation demonstrated during checkpoints and stage finals.
+- **Innovation & Technical Originality (15 Marks / 15%):** Non-trivial engineering depth, creative architecture, and avoidance of shallow wrappers.
+- **Technical Architecture & Cloud Integration (15 Marks / 15%):** Cloud architecture selection (AWS Bedrock, Lambda, ECS, RDS), security hardening, and reliability.
+- **Presentation, Demo & Defense (10 Marks / 10%):** Technical clarity, live demonstration, and collaborative team defense against jury questions.
+
+*Scoring Normalization:* Scores across 25+ industry judges are normalized using Gaussian Z-Scores (Z = (X - μ) / σ) to eliminate grading biases.
+
+## Key Links & Endpoints
+
+- [Homepage](https://www.kairos2027.in/): Overview, live telemetry ticker, and quick navigation.
+- [Official Tracks & Challenges](https://www.kairos2027.in/tracks): Complete briefs, expected deliverables, and rubric for all 15 problem statements.
+- [Rules & Governance](https://www.kairos2027.in/rules): Code integrity, anti-plagiarism guidelines, and 100% student IP ownership charter.
+- [48-Hour Schedule](https://www.kairos2027.in/schedule): Calibrated IST milestone timetable and iCal calendar feed.
+- [Register Team](https://www.kairos2027.in/register): Free national team registration and Meetup RSVP.
+- [Builder Radar](https://www.kairos2027.in/radar): Squad matchmaking and beacon broadcast for solo/duo builders.
+- [Corporate Sponsorship](https://www.kairos2027.in/sponsors): Partnership prospectus and sponsor inquiry portal.
+- [On-Campus Logistics](https://www.kairos2027.in/on-campus): Sathyabama campus maps, shuttle schedules, meals, and safety.
+- [Resources & Starter Kits](https://www.kairos2027.in/resources): AWS Bedrock SDK boilerplates, Cloud Quest tournaments, and prompt engineering kits.
+- [Organizing Committee](https://www.kairos2027.in/members): Student Builder Group leaders and departmental mentors.
+- [Lead Organizer Profile](https://www.kairos2027.in/members/thenappan-t): Thenappan T, President & SBGL.
+
+## Organizer & Verification Contact
+
+- **Lead Organizer:** Thenappan T, President & Student Builder Group Leader (Register No: 44110855)
+- **Institution:** Department of Computer Science & Engineering, Sathyabama Institute of Science and Technology, Chennai
+- **Official Inquiries & OD Verification:** sistawscc@gmail.com
+- **Phone:** +91 6381801640
+- **Meetup Chapter:** https://www.meetup.com/aws-cloud-club-sist/

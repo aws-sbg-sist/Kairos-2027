@@ -4,14 +4,14 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { EVENT_CONFIG } from '@/lib/config';
-import { 
-  Clock, 
-  Maximize, 
-  Minimize, 
-  GitCommit, 
-  Trophy, 
-  Radio, 
-  Users, 
+import {
+  Clock,
+  Maximize,
+  Minimize,
+  GitCommit,
+  Trophy,
+  Radio,
+  Users,
   ShieldCheck,
   CheckCircle2
 } from 'lucide-react';
@@ -90,10 +90,10 @@ export default function StageScreenMode() {
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
+      document.documentElement.requestFullscreen().catch(() => { });
       setIsFullscreen(true);
     } else {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().catch(() => { });
       setIsFullscreen(false);
     }
   };
@@ -115,9 +115,9 @@ export default function StageScreenMode() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-display font-black text-2xl  text-white">
-                KAIROS 2027
-              </span>
+              <h1 className="font-display font-black text-2xl text-white">
+                KAIROS 2027 Stage Broadcast
+              </h1>
               <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-gradient-to-r from-purple-700 to-purple-900 text-black">
                 GRAND FINALE
               </span>
@@ -155,7 +155,7 @@ export default function StageScreenMode() {
 
       {/* Main Center Display: Mega Countdown & Status */}
       <main className="relative z-10 py-8 text-center space-y-8 flex-grow flex flex-col justify-center">
-        
+
         {/* Stage Announcement Marquee */}
         <div className="max-w-4xl mx-auto w-full p-3.5 rounded-2xl bg-aws-squidInk/90 border border-purple-500/40 text-purple-300 font-mono text-xs sm:text-sm shadow-xl flex items-center justify-center gap-2.5">
           <span className="w-2 h-2 rounded-full bg-gradient-to-r from-purple-700 to-purple-900 animate-ping" />

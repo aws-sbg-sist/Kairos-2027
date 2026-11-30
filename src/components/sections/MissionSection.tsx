@@ -105,7 +105,7 @@ export const MissionSection: React.FC = () => {
                   <Image
                     key="arena-floor-img"
                     src="/assets/visuals/arena-stage.jpg"
-                    alt="Sathyabama Indoor Stadium Hackathon Floor"
+                    alt="Sathyabama Indoor Auditorium Hackathon Arena Live Floor"
                     fill
                     sizes="(max-width: 1024px) 100vw, 60vw"
                     className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"

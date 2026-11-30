@@ -65,9 +65,9 @@ export function TeamRadarSection() {
             <span>BUILDER RADAR & MATCHING</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white font-display tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white font-display tracking-tight mb-4">
             Assemble Your <span className="gradient-text-kairos">Elite Squad</span>
-          </h2>
+          </h1>
 
           <p className="text-base sm:text-lg text-slate-300">
             KAIROS 2027 requires <strong className="text-white">3 to 6 builders</strong> per team. Solo builder or 2-person squad? Find complementary engineers or broadcast your beacon.
@@ -102,8 +102,8 @@ export function TeamRadarSection() {
               onClick={() => { sound?.playClick(); setSelectedTrack('all'); }}
               onMouseEnter={() => sound?.playHover()}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 ${selectedTrack === 'all'
-                  ? 'bg-gradient-to-r from-purple-700 to-purple-900 text-white shadow-md shadow-purple-900/40 font-bold'
-                  : 'bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/5'
+                ? 'bg-gradient-to-r from-purple-700 to-purple-900 text-white shadow-md shadow-purple-900/40 font-bold'
+                : 'bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/5'
                 }`}
             >
               All Tracks
@@ -114,8 +114,8 @@ export function TeamRadarSection() {
                 onClick={() => { sound?.playClick(); setSelectedTrack(t.id); }}
                 onMouseEnter={() => sound?.playHover()}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 ${selectedTrack === t.id
-                    ? 'bg-gradient-to-r from-purple-700 to-purple-900 text-white shadow-md shadow-purple-900/40 font-bold'
-                    : 'bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/5'
+                  ? 'bg-gradient-to-r from-purple-700 to-purple-900 text-white shadow-md shadow-purple-900/40 font-bold'
+                  : 'bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/5'
                   }`}
               >
                 {t.title.split('&')[0]}
@@ -141,8 +141,8 @@ export function TeamRadarSection() {
                 onClick={() => { sound?.playClick(); setSelectedRole(r.id); }}
                 onMouseEnter={() => sound?.playHover()}
                 className={`px-3 py-1 rounded-md text-xs font-mono transition-colors shrink-0 ${selectedRole === r.id
-                    ? 'bg-purple-600 text-white font-bold border border-purple-400/40 shadow-sm'
-                    : 'bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-white/5'
+                  ? 'bg-purple-600 text-white font-bold border border-purple-400/40 shadow-sm'
+                  : 'bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-white/5'
                   }`}
               >
                 {r.label}

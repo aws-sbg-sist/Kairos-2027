@@ -26,6 +26,32 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'kairos-2027.onrender.com',
+          },
+        ],
+        destination: 'https://www.kairos2027.in/:path*',
+        permanent: true,
+      },
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'kairos2027.in',
+          },
+        ],
+        destination: 'https://www.kairos2027.in/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || 'https://nwdpzcaxmfvcobnfwdwa.supabase.co';
     return [

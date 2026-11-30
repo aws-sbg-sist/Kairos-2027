@@ -164,11 +164,11 @@ export default function OnCampusGuidePage() {
               </div>
             </div>
 
-            {/* Campus Architectural Panorama Illustration */}
+            {/* Sathyabama Indoor Auditorium Live Arena */}
             <div className="relative rounded-2xl overflow-hidden border border-purple-500/30 bg-slate-950/80 aspect-[21/9] max-h-[320px] w-full flex items-center justify-center group shadow-xl">
               <Image
                 src="/assets/visuals/arena-stage.jpg"
-                alt="Sathyabama Indoor Stadium Hackathon Arena"
+                alt="Sathyabama Indoor Auditorium Hackathon Arena with active participant bays and main stage"
                 fill
                 className="object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-95"
               />

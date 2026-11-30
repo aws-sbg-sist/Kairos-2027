@@ -1,13 +1,14 @@
 import { MetadataRoute } from 'next';
+import { getSiteUrl } from '@/lib/site';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = (process.env.RENDER_EXTERNAL_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://kairos.sathyabama.ac.in').replace(/\/$/, '');
+  const baseUrl = getSiteUrl();
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/api/', '/dashboard', '/portal/', '/judging', '/login', '/auth/'],
+        disallow: ['/admin/', '/api/', '/dashboard', '/portal/', '/judging', '/login', '/auth/', '/csat'],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

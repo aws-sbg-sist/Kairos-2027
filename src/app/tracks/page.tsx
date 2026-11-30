@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
@@ -82,9 +82,8 @@ export default function TracksPage() {
                       haptics?.light();
                       setTrackId(item.id);
                     }}
-                    className={`relative min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-mono font-semibold transition-colors ${
-                      isSelected ? 'text-white' : 'text-slate-400 hover:text-white bg-white/[0.03] border border-white/10'
-                    }`}
+                    className={`relative min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-mono font-semibold transition-colors ${isSelected ? 'text-white' : 'text-slate-400 hover:text-white bg-white/[0.03] border border-white/10'
+                      }`}
                   >
                     {isSelected && (
                       <motion.span
@@ -100,58 +99,62 @@ export default function TracksPage() {
             </div>
 
             <div className="border-t border-white/10 pt-7">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={track.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-                >
-                  <p className="text-xs font-mono text-purple-300">TRACK {track.number} / 05</p>
-                  <h3 className="text-2xl sm:text-3xl font-display font-bold text-white mt-2">{track.title}</h3>
-                  <p className="mt-3 max-w-3xl text-slate-300">{track.shortDescription}</p>
+              {TECHNICAL_TRACKS.map((t) => {
+                const isSelected = t.id === trackId;
+                const trackStatements = PROBLEM_STATEMENTS.filter((item) => item.trackId === t.id);
+                return (
+                  <div
+                    key={t.id}
+                    id={`track-panel-${t.id}`}
+                    role="tabpanel"
+                    aria-labelledby={`track-tab-${t.id}`}
+                    className={isSelected ? 'block' : 'hidden'}
+                  >
+                    <p className="text-xs font-mono text-purple-300">TRACK {t.number} / 05</p>
+                    <h3 className="text-2xl sm:text-3xl font-display font-bold text-white mt-2">{t.title}</h3>
+                    <p className="mt-3 max-w-3xl text-slate-300">{t.shortDescription}</p>
 
-                  <div className="grid md:grid-cols-3 gap-4 mt-8">
-                    {statements.map((statement) => (
-                      <SpotlightCard
-                        key={statement.id}
-                        enableTilt={true}
-                        maxTilt={4}
-                        spotlightColor="rgba(238, 5, 242, 0.14)"
-                        borderColor="rgba(238, 5, 242, 0.42)"
-                        cursorLabel="SPEC"
-                        className="border border-slate-700/70 bg-slate-950/75 p-5 group"
-                      >
-                        <article className="flex flex-col h-full">
-                          <div className="flex items-center justify-between gap-3">
-                            <span className="font-mono text-sm font-bold px-2 py-0.5 rounded bg-purple-950/60 border border-purple-500/35 text-purple-300">
-                              {statement.id}
-                            </span>
-                            <span className="text-[11px] text-slate-300 rounded-full border border-slate-600 px-2.5 py-0.5">
-                              {statement.category === 'Software' ? 'Software' : 'Hardware + Software'}
-                            </span>
-                          </div>
-                          <h4 className="text-lg font-bold text-white leading-snug mt-5 group-hover:text-purple-200 transition-colors">
-                            {statement.title}
-                          </h4>
-                          <p className="text-xs text-purple-300 mt-3">{statement.domain}</p>
-                          <p className="text-sm text-slate-300 leading-relaxed mt-4 flex-grow">{statement.challenge}</p>
-                          <Link
-                            href={`/tracks/${statement.id.toLowerCase()}`}
-                            onClick={() => sound?.playClick()}
-                            className="min-h-[44px] mt-5 inline-flex items-center gap-2 text-sm font-bold text-white hover:text-purple-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-400 rounded link-underline-sweep self-start"
-                            aria-label={`View problem statement ${statement.id}: ${statement.title}`}
-                          >
-                            <span>View Problem Statement</span>
-                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                          </Link>
-                        </article>
-                      </SpotlightCard>
-                    ))}
+                    <div className="grid md:grid-cols-3 gap-4 mt-8">
+                      {trackStatements.map((statement) => (
+                        <SpotlightCard
+                          key={statement.id}
+                          enableTilt={true}
+                          maxTilt={4}
+                          spotlightColor="rgba(238, 5, 242, 0.14)"
+                          borderColor="rgba(238, 5, 242, 0.42)"
+                          cursorLabel="SPEC"
+                          className="border border-slate-700/70 bg-slate-950/75 p-5 group"
+                        >
+                          <article className="flex flex-col h-full">
+                            <div className="flex items-center justify-between gap-3">
+                              <span className="font-mono text-sm font-bold px-2 py-0.5 rounded bg-purple-950/60 border border-purple-500/35 text-purple-300">
+                                {statement.id}
+                              </span>
+                              <span className="text-[11px] text-slate-300 rounded-full border border-slate-600 px-2.5 py-0.5">
+                                {statement.category === 'Software' ? 'Software' : 'Hardware + Software'}
+                              </span>
+                            </div>
+                            <h4 className="text-lg font-bold text-white leading-snug mt-5 group-hover:text-purple-200 transition-colors">
+                              {statement.title}
+                            </h4>
+                            <p className="text-xs text-purple-300 mt-3">{statement.domain}</p>
+                            <p className="text-sm text-slate-300 leading-relaxed mt-4 flex-grow">{statement.challenge}</p>
+                            <Link
+                              href={`/tracks/${statement.id.toLowerCase()}`}
+                              onClick={() => sound?.playClick()}
+                              className="min-h-[44px] mt-5 inline-flex items-center gap-2 text-sm font-bold text-white hover:text-purple-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-400 rounded link-underline-sweep self-start"
+                              aria-label={`View problem statement ${statement.id}: ${statement.title}`}
+                            >
+                              <span>View Problem Statement</span>
+                              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                            </Link>
+                          </article>
+                        </SpotlightCard>
+                      ))}
+                    </div>
                   </div>
-                </motion.div>
-              </AnimatePresence>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -167,6 +170,33 @@ export default function TracksPage() {
                   <strong className="text-purple-300 tabular-nums">{item.points}</strong>
                 </div>
               ))}
+            </div>
+
+            <div className="overflow-x-auto mt-6">
+              <table className="w-full text-left border-collapse border border-slate-700/60 rounded-xl overflow-hidden text-sm">
+                <caption className="sr-only">KAIROS 2027 Hackathon Evaluation Rubric (100 Points Total)</caption>
+                <thead>
+                  <tr className="bg-slate-950/80 border-b border-slate-700/60 text-xs font-mono text-purple-300 uppercase tracking-wider">
+                    <th scope="col" className="px-4 py-3">Evaluation Criterion</th>
+                    <th scope="col" className="px-4 py-3 text-right">Max Points</th>
+                    <th scope="col" className="px-4 py-3 text-right">Scoring Weight</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800">
+                  {EVALUATION_CRITERIA.map((item) => (
+                    <tr key={item.label} className="hover:bg-purple-950/20 transition-colors">
+                      <td className="px-4 py-3 text-slate-200 font-medium">{item.label}</td>
+                      <td className="px-4 py-3 text-right font-mono text-purple-300 font-bold tabular-nums">{item.points}</td>
+                      <td className="px-4 py-3 text-right font-mono text-slate-400 tabular-nums">{item.points}%</td>
+                    </tr>
+                  ))}
+                  <tr className="bg-purple-950/40 font-bold text-white border-t-2 border-purple-500/50">
+                    <td className="px-4 py-3">Total Cumulative Score</td>
+                    <td className="px-4 py-3 text-right font-mono text-purple-200 tabular-nums">100</td>
+                    <td className="px-4 py-3 text-right font-mono text-purple-200 tabular-nums">100%</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </section>

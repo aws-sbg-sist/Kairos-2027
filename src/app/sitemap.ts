@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next';
 import { PROBLEM_STATEMENTS } from '@/lib/problem-statements';
+import { getSiteUrl } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = (process.env.RENDER_EXTERNAL_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://kairos.sathyabama.ac.in').replace(/\/$/, '');
+  const baseUrl = getSiteUrl();
   const now = new Date();
 
   const publicRoutes = [
@@ -22,12 +23,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/on-campus', priority: 0.8, changeFrequency: 'weekly' as const },
     { path: '/online-qualifier', priority: 0.85, changeFrequency: 'daily' as const },
     { path: '/register', priority: 0.95, changeFrequency: 'daily' as const },
-    { path: '/team/create', priority: 0.85, changeFrequency: 'daily' as const },
-    { path: '/team/join', priority: 0.85, changeFrequency: 'daily' as const },
     { path: '/members', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/members/leadership', priority: 0.75, changeFrequency: 'monthly' as const },
+    { path: '/members/thenappan-t', priority: 0.75, changeFrequency: 'monthly' as const },
     { path: '/stage', priority: 0.7, changeFrequency: 'daily' as const },
-    { path: '/csat', priority: 0.6, changeFrequency: 'weekly' as const },
   ];
 
   return publicRoutes.map(route => ({

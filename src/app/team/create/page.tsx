@@ -458,7 +458,14 @@ function CreateTeamContent() {
 
 export default function CreateTeamPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-aws-canvas text-white pt-32 text-center font-mono">Loading team registration...</div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-aws-canvas text-white pt-32 text-center font-mono">
+          <h1 className="text-2xl font-bold font-display text-white mb-2">Create Team &amp; Submit Abstract</h1>
+          <p className="text-xs text-slate-400">Loading team registration...</p>
+        </div>
+      }
+    >
       <CreateTeamContent />
     </Suspense>
   );

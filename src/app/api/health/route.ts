@@ -90,12 +90,6 @@ export async function GET(req: NextRequest) {
       },
       { status: 200 }
     );
-        uptimeSeconds: Math.round(process.uptime()),
-        memory: memoryInfo,
-        timestamp
-      },
-      { status: 200 }
-    );
   } catch (err: any) {
     console.error('[HEALTH CHECK] Unhandled database health failure:', err?.message || 'Unknown error');
     return NextResponse.json(

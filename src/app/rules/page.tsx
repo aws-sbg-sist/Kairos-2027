@@ -25,8 +25,48 @@ import { EVENT_CONFIG, FAQS } from '@/lib/config';
 import { EVALUATION_CRITERIA } from '@/lib/problem-statements';
 
 export default function RulesPage() {
+  const rulesFaqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': FAQS.map((faq) => ({
+      '@type': 'Question',
+      'name': faq.q,
+      'acceptedAnswer': {
+        '@type': 'Answer',
+        'text': faq.a,
+      },
+    })),
+  };
+
+  const rulesBreadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      {
+        '@type': 'ListItem',
+        'position': 1,
+        'name': 'Home',
+        'item': 'https://www.kairos2027.in',
+      },
+      {
+        '@type': 'ListItem',
+        'position': 2,
+        'name': 'Rules & Governance',
+        'item': 'https://www.kairos2027.in/rules',
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-aws-canvas text-slate-100 flex flex-col justify-between">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(rulesFaqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(rulesBreadcrumbSchema) }}
+      />
       <Navbar />
       <div className="pt-28 pb-24 flex-1">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -276,6 +316,33 @@ export default function RulesPage() {
                       <strong className="text-purple-300 font-mono">{item.points} pts</strong>
                     </div>
                   ))}
+                </div>
+
+                <div className="overflow-x-auto mt-4">
+                  <table className="w-full text-left border-collapse border border-slate-800 rounded-xl overflow-hidden text-xs">
+                    <caption className="sr-only">KAIROS 2027 Evaluation Rubric Breakdown</caption>
+                    <thead>
+                      <tr className="bg-slate-950 border-b border-slate-800 text-[11px] font-mono text-purple-300 uppercase tracking-wider">
+                        <th scope="col" className="px-3.5 py-2.5">Evaluation Pillar</th>
+                        <th scope="col" className="px-3.5 py-2.5 text-right">Max Marks</th>
+                        <th scope="col" className="px-3.5 py-2.5 text-right">Scoring Weight</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/80">
+                      {EVALUATION_CRITERIA.map((item) => (
+                        <tr key={item.label} className="hover:bg-purple-950/20 transition-colors">
+                          <td className="px-3.5 py-2 text-slate-200">{item.label}</td>
+                          <td className="px-3.5 py-2 text-right font-mono text-purple-300 font-semibold">{item.points} pts</td>
+                          <td className="px-3.5 py-2 text-right font-mono text-slate-400">{item.points}%</td>
+                        </tr>
+                      ))}
+                      <tr className="bg-purple-950/30 font-bold text-white border-t border-purple-500/40">
+                        <td className="px-3.5 py-2">Total Maximum Score</td>
+                        <td className="px-3.5 py-2 text-right font-mono text-purple-200">100 pts</td>
+                        <td className="px-3.5 py-2 text-right font-mono text-purple-200">100%</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
               <p>

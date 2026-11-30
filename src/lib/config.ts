@@ -16,7 +16,7 @@ export const EVENT_CONFIG = {
     leadOrganizer: 'Thenappan T, President & Student Builder Group Leader (SBGL)',
     meetupUrl: 'https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/',
     assetGeneratorUrl: 'https://aws-version-3--assets-generator.netlify.app/',
-    targetDomain: process.env.NEXT_PUBLIC_APP_URL || process.env.RENDER_EXTERNAL_URL || 'https://kairos.sathyabama.ac.in',
+    targetDomain: process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://www.kairos2027.in',
   },
   venue: {
     name: 'Indoor Stadium (Indoor Auditorium)',

@@ -53,9 +53,9 @@ export const ScheduleSection: React.FC = () => {
           </ScrollReveal>
 
           <ScrollReveal direction="up" distance={20} delay={0.1}>
-            <h2 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
+            <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
               The 48-Hour <span className="gradient-text-kairos">Experience</span>
-            </h2>
+            </h1>
           </ScrollReveal>
 
           <ScrollReveal direction="up" distance={20} delay={0.2}>
@@ -90,11 +90,10 @@ export const ScheduleSection: React.FC = () => {
                   sound?.playClick();
                   setSelectedDayIdx(idx);
                 }}
-                className={`p-4 sm:p-5 rounded-2xl text-left transition-colors duration-200 relative select-none ${
-                  isActive
+                className={`p-4 sm:p-5 rounded-2xl text-left transition-colors duration-200 relative select-none ${isActive
                     ? 'bg-aws-squidInk border-2 border-purple-500 shadow-xl shadow-purple-900/30 scale-[1.02]'
                     : 'bg-aws-card/80 border border-slate-700/60 hover:border-purple-500/40 hover:bg-slate-900/80'
-                }`}
+                  }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-xs font-mono text-purple-400 block font-bold">
@@ -154,13 +153,12 @@ export const ScheduleSection: React.FC = () => {
                       maxTilt={5}
                       spotlightColor="rgba(238, 5, 242, 0.15)"
                       borderColor={isFreeze ? 'rgba(238, 5, 242, 0.5)' : isCheckpoint ? 'rgba(118, 48, 217, 0.4)' : 'rgba(255, 255, 255, 0.1)'}
-                      className={`w-[290px] sm:w-[320px] p-5 rounded-2xl border transition-colors flex flex-col justify-between shrink-0 ${
-                        isFreeze
+                      className={`w-[290px] sm:w-[320px] p-5 rounded-2xl border transition-colors flex flex-col justify-between shrink-0 ${isFreeze
                           ? 'bg-gradient-to-b from-purple-950/60 to-slate-950 border-purple-500/50 shadow-lg shadow-purple-900/30'
                           : isCheckpoint
-                          ? 'bg-aws-card/90 border-purple-500/30'
-                          : 'bg-aws-card/70 border-slate-700/60'
-                      }`}
+                            ? 'bg-aws-card/90 border-purple-500/30'
+                            : 'bg-aws-card/70 border-slate-700/60'
+                        }`}
                     >
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
@@ -204,6 +202,42 @@ export const ScheduleSection: React.FC = () => {
             </div>
           </motion.div>
         </AnimatePresence>
+
+        {/* Full 48-Hour Semantic Timetable */}
+        <div className="mt-12 overflow-x-auto">
+          <h3 className="text-xl font-bold font-display text-white mb-4">
+            Complete 48-Hour Event Timetable (IST)
+          </h3>
+          <table className="w-full text-left border-collapse border border-slate-800 rounded-2xl overflow-hidden text-sm">
+            <caption className="sr-only">KAIROS 2027 48-Hour Continuous Agenda and Checkpoint Schedule</caption>
+            <thead>
+              <tr className="bg-slate-950 border-b border-slate-800 text-xs font-mono text-purple-300 uppercase tracking-wider">
+                <th scope="col" className="px-4 py-3">Day</th>
+                <th scope="col" className="px-4 py-3">IST Time</th>
+                <th scope="col" className="px-4 py-3">Milestone</th>
+                <th scope="col" className="px-4 py-3">Category</th>
+                <th scope="col" className="px-4 py-3">Details</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800/80 bg-slate-900/60 text-xs">
+              {EVENT_SCHEDULE.flatMap((day) =>
+                day.events.map((evt, idx) => (
+                  <tr key={`${day.day}-${idx}`} className="hover:bg-purple-950/20 transition-colors">
+                    <td className="px-4 py-3 font-mono font-semibold text-slate-300">{day.dayName.split(' ')[0]}</td>
+                    <td className="px-4 py-3 font-mono text-purple-300 font-bold whitespace-nowrap">{evt.time}</td>
+                    <td className="px-4 py-3 font-semibold text-white">{evt.title}</td>
+                    <td className="px-4 py-3">
+                      <span className="font-mono text-[10px] px-2 py-0.5 rounded border border-purple-500/30 bg-purple-950/40 text-purple-300">
+                        {evt.category}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-slate-300 max-w-md">{evt.desc}</td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
 
         {/* Pre-Hackathon Enablement & AWS Clinics */}
         <div id="clinics" className="mt-16 pt-12 border-t border-white/10 space-y-6">

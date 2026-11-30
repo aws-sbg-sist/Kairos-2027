@@ -433,7 +433,14 @@ function JoinTeamContent() {
 
 export default function JoinTeamPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-aws-canvas text-white pt-32 text-center font-mono">Loading team invitation...</div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-aws-canvas text-white pt-32 text-center font-mono">
+          <h1 className="text-2xl font-bold font-display text-white mb-2">Join an Existing Squad</h1>
+          <p className="text-xs text-slate-400">Loading team invitation...</p>
+        </div>
+      }
+    >
       <JoinTeamContent />
     </Suspense>
   );

@@ -259,6 +259,68 @@ export default function SponsorsPage() {
             })}
           </div>
 
+          {/* Semantic Comparison Table for Tiers & Deliverables */}
+          <div className="overflow-x-auto my-14">
+            <h3 className="text-xl font-bold font-display text-white mb-4">
+              Partnership Matrix &amp; Deliverables Breakdown
+            </h3>
+            <table className="w-full text-left border-collapse border border-slate-800 rounded-2xl overflow-hidden text-sm">
+              <caption className="sr-only">Corporate Partnership Tiers &amp; Deliverables Comparison</caption>
+              <thead>
+                <tr className="bg-slate-950 border-b border-slate-800 text-xs font-mono text-purple-300 uppercase tracking-wider">
+                  <th scope="col" className="px-5 py-4">Sponsorship Tier</th>
+                  <th scope="col" className="px-5 py-4">Investment</th>
+                  <th scope="col" className="px-5 py-4">Stage Keynote</th>
+                  <th scope="col" className="px-5 py-4">Foyer Booth</th>
+                  <th scope="col" className="px-5 py-4">Jury Seats</th>
+                  <th scope="col" className="px-5 py-4">Talent &amp; Resume Access</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/80 bg-slate-900/60">
+                <tr className="hover:bg-purple-950/20 transition-colors">
+                  <th scope="row" className="px-5 py-4 font-bold text-white">Title Presenting Partner</th>
+                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹2,00,000</td>
+                  <td className="px-5 py-4 text-slate-300">20-Min Plenary Keynote</td>
+                  <td className="px-5 py-4 text-slate-300">Exclusive 10x10 ft Demo Booth</td>
+                  <td className="px-5 py-4 text-slate-300">2 Grand Jury Seats</td>
+                  <td className="px-5 py-4 text-slate-300">Full 2,000+ Applicant Pool</td>
+                </tr>
+                <tr className="hover:bg-purple-950/20 transition-colors">
+                  <th scope="row" className="px-5 py-4 font-bold text-white">Co-Powered By Partner</th>
+                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹1,00,000</td>
+                  <td className="px-5 py-4 text-slate-300">10-Min Technical Masterclass</td>
+                  <td className="px-5 py-4 text-slate-300">Dedicated 6x6 ft Foyer Booth</td>
+                  <td className="px-5 py-4 text-slate-300">1 Grand Jury Seat</td>
+                  <td className="px-5 py-4 text-slate-300">Top 250 Semi-Finalists</td>
+                </tr>
+                <tr className="hover:bg-purple-950/20 transition-colors">
+                  <th scope="row" className="px-5 py-4 font-bold text-white">Associate / Gold Partner</th>
+                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹50,000</td>
+                  <td className="px-5 py-4 text-slate-300">5-Min Briefing Address</td>
+                  <td className="px-5 py-4 text-slate-300">Physical Standee Corridor</td>
+                  <td className="px-5 py-4 text-slate-300">1 Checkpoint Evaluator Slot</td>
+                  <td className="px-5 py-4 text-slate-300">Top 100 Finalists</td>
+                </tr>
+                <tr className="hover:bg-purple-950/20 transition-colors">
+                  <th scope="row" className="px-5 py-4 font-bold text-white">Track &amp; Bounty Partner</th>
+                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹25,000</td>
+                  <td className="px-5 py-4 text-slate-300">Track Inaugural Briefing</td>
+                  <td className="px-5 py-4 text-slate-300">Track Banner Branding</td>
+                  <td className="px-5 py-4 text-slate-300">Track Domain Evaluator</td>
+                  <td className="px-5 py-4 text-slate-300">Domain Track Finalists</td>
+                </tr>
+                <tr className="hover:bg-purple-950/20 transition-colors">
+                  <th scope="row" className="px-5 py-4 font-bold text-white">In-Kind / Cloud / F&amp;B Partner</th>
+                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">Credits / Fuel</td>
+                  <td className="px-5 py-4 text-slate-300">Product Sampling / Welcome</td>
+                  <td className="px-5 py-4 text-slate-300">Activation Zone</td>
+                  <td className="px-5 py-4 text-slate-300">—</td>
+                  <td className="px-5 py-4 text-slate-300">Digital Reach &amp; Swag Insertion</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
           {/* Partnership Inquiry Form */}
           <div id="inquiry-form" className="max-w-3xl mx-auto rounded-3xl bg-slate-900/90 border border-slate-800 p-8 sm:p-10 shadow-2xl backdrop-blur-xl">
             <div className="flex items-center gap-3 mb-3">

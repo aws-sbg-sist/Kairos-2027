@@ -91,24 +91,17 @@ export const FAQSection: React.FC = () => {
                   />
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`faq-answer-${idx}`}
-                      role="region"
-                      aria-label={faq.q}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div className="pl-10 pr-4 pb-5 text-sm text-slate-300 leading-relaxed">
-                        {faq.a}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div
+                  id={`faq-answer-${idx}`}
+                  role="region"
+                  aria-label={faq.q}
+                  className={`overflow-hidden transition-all duration-300 ease-out ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                    }`}
+                >
+                  <div className="pl-10 pr-4 pb-5 text-sm text-slate-300 leading-relaxed speakable-answer">
+                    {faq.a}
+                  </div>
+                </div>
               </div>
             );
           })}
