@@ -105,7 +105,7 @@ Track 05: Open Enterprise & Campus Life Innovation
     keywords: ['qualifier', 'online round', 'grand finale', 'selection', 'how to join', 'steps', 'pipeline', 'github', 'submission', 'apply', 'procedure', 'defense'],
     content: `The KAIROS 2027 selection pipeline is 100% merit-based across 2 competitive phases:
 - Phase 1 (Online Round, Dec 2026 – Jan 04, 2027): Teams of 3–6 builders register with their Meetup RSVP and AWS Builder Center profile. Submit project abstract, cloud architecture blueprint, and working GitHub repository prototype for virtual technical evaluation.
-- Phase 2 (On-Campus 48-Hour Grand Finale, Jan 22–24, 2027): The Top 100 elite teams receive official on-campus qualification passes to assemble at the Indoor Auditorium, Sathyabama in Chennai for 48 hours of continuous building.
+- Phase 2 (Offline 48hr Hackathon, Jan 22–24, 2027): The Top 100 elite teams receive official on-campus qualification passes to assemble at the Indoor Auditorium, Sathyabama in Chennai for 48 hours of continuous building.
 Submission Requirements:
 - Repositories must include a clean README with architecture blueprints, deployment instructions, and active commit history during the 48-hour window.`
   },

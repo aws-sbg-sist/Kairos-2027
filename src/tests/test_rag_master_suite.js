@@ -353,12 +353,12 @@ async function runTestSuite() {
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemInstruction }] },
             contents: [
-            ...(tc.history || []).map(h => ({
-              role: h.role === 'assistant' ? 'model' : 'user',
-              parts: [{ text: h.content }]
-            })),
-            { role: 'user', parts: [{ text: tc.query }] }
-          ],
+              ...(tc.history || []).map(h => ({
+                role: h.role === 'assistant' ? 'model' : 'user',
+                parts: [{ text: h.content }]
+              })),
+              { role: 'user', parts: [{ text: tc.query }] }
+            ],
             generationConfig: { temperature: 0.3, maxOutputTokens: 500 }
           }),
           signal: AbortSignal.timeout(5000)

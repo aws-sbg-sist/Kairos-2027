@@ -18,7 +18,7 @@ export default function SchedulePage() {
             <div className="flex items-center gap-2">
               <Link href="/" className="hover:text-slate-200">Home</Link>
               <span>/</span>
-              <span className="text-purple-400 font-mono">48-Hour Schedule</span>
+              <span className="text-purple-400 font-mono">Offline 48hr Hackathon Schedule</span>
             </div>
             <Link
               href="/tracks"

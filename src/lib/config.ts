@@ -34,14 +34,14 @@ export const EVENT_CONFIG = {
     qualifierStartDate: '2027-01-02T10:00:00+05:30',
     qualifierEndDate: '2027-01-04T18:00:00+05:30',
     qualifierDisplay: 'December 2026 – January 04, 2027 (Online Round)',
-    // Phase 2 On-Campus Grand Finale
+    // Phase 2: Offline 48hr Hackathon
     checkInDate: '2027-01-22T09:30:00+05:30',
     startDate: '2027-01-22T12:15:00+05:30', // 48-Hour Sprint Commences (Clock Start)
     codeFreezeDate: '2027-01-24T12:15:00+05:30', // Hard Code Freeze (Clock Stop - Exactly 48.0 Hours)
     endDate: '2027-01-24T17:00:00+05:30', // Bus Dispersal
     valedictoryDate: '2027-01-24T16:00:00+05:30',
     timezone: 'Asia/Kolkata',
-    displayRange: 'January 22–24, 2027 (On-Campus Grand Finale)',
+    displayRange: 'January 22–24, 2027 (Offline 48hr Hackathon)',
     durationHours: 48,
   },
   scale: {
@@ -245,7 +245,7 @@ export const DUAL_PHASE_PIPELINE = [
   },
   {
     step: 'Phase 2',
-    title: 'On-Campus 48-Hour Grand Finale',
+    title: 'Offline 48hr Hackathon',
     dates: '22 – 24 Jan 2027',
     scale: 'Top 100 Elite National Teams',
     description: 'The Top 100 teams assemble at Sathyabama Indoor Auditorium, Chennai for 48 hours of continuous hacking, 3 evaluation checkpoints, and national podium honors.',

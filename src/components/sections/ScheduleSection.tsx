@@ -48,13 +48,13 @@ export const ScheduleSection: React.FC = () => {
                   className="object-contain"
                 />
               </div>
-              <span>Interactive 48-Hour Participant Agenda</span>
+              <span>Online Round → Offline 48hr Hackathon Agenda</span>
             </div>
           </ScrollReveal>
 
           <ScrollReveal direction="up" distance={20} delay={0.1}>
             <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
-              The 48-Hour <span className="gradient-text-kairos">Experience</span>
+              Offline 48hr <span className="gradient-text-kairos">Hackathon Timetable</span>
             </h1>
           </ScrollReveal>
 
@@ -78,6 +78,19 @@ export const ScheduleSection: React.FC = () => {
             </div>
           </ScrollReveal>
         </div>
+
+        {/* Tentative Schedule Callout Banner */}
+        <ScrollReveal direction="up" distance={12} delay={0.28}>
+          <div className="max-w-4xl mx-auto mb-8 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 shadow-lg shadow-amber-950/20 backdrop-blur-md flex items-start sm:items-center gap-3.5 text-amber-200">
+            <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+              <AlertCircle className="w-4 h-4 text-amber-300" />
+            </div>
+            <div className="text-xs sm:text-sm leading-relaxed">
+              <strong className="font-mono font-bold text-amber-300 uppercase tracking-wider block sm:inline sm:mr-2">Tentative Schedule Notice:</strong>
+              <span>This timetable is tentative and can change anytime according to circumstances and operational requirements.</span>
+            </div>
+          </div>
+        </ScrollReveal>
 
         {/* Day Tabs */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-10 max-w-4xl mx-auto">
@@ -133,6 +146,10 @@ export const ScheduleSection: React.FC = () => {
                 <span className="text-purple-300">{activeDay.title}</span>
               </div>
               <div className="flex items-center gap-2 text-slate-400">
+                <span className="text-amber-300/90 font-mono text-[11px] bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+                  <AlertCircle className="w-3 h-3 text-amber-400" />
+                  <span>Tentative</span>
+                </span>
                 <Clock className="w-3.5 h-3.5 text-sky-400" />
                 <span>{activeDay.events.length} Calibrated Milestones</span>
               </div>
@@ -205,9 +222,15 @@ export const ScheduleSection: React.FC = () => {
 
         {/* Full 48-Hour Semantic Timetable */}
         <div className="mt-12 overflow-x-auto">
-          <h3 className="text-xl font-bold font-display text-white mb-4">
-            Complete 48-Hour Event Timetable (IST)
-          </h3>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <h3 className="text-xl font-bold font-display text-white">
+              Complete 48-Hour Event Timetable (IST)
+            </h3>
+            <span className="text-xs font-mono text-amber-300 bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-500/25 inline-flex items-center gap-1.5 self-start sm:self-auto">
+              <AlertCircle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span>Timetable is tentative and can change anytime</span>
+            </span>
+          </div>
           <table className="w-full text-left border-collapse border border-slate-800 rounded-2xl overflow-hidden text-sm">
             <caption className="sr-only">KAIROS 2027 48-Hour Continuous Agenda and Checkpoint Schedule</caption>
             <thead>

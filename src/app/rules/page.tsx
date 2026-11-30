@@ -205,7 +205,7 @@ export default function RulesPage() {
                   <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
                     <div className="text-xs text-slate-400 font-mono">Tournament Format</div>
                     <div className="text-lg font-bold text-sky-400">2-Phase Sprint</div>
-                    <div className="text-[11px] text-slate-400 mt-1">Online Round → Grand Finale</div>
+                    <div className="text-[11px] text-slate-400 mt-1">Online Round → Offline 48hr Hackathon</div>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
                     <div className="text-xs text-slate-400 font-mono">AWS Verification</div>

@@ -32,12 +32,12 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                 Dual-Phase Merit Pipeline
               </span>
               <KineticText
-                text="How You Reach the Grand Finale"
-                highlightWords={['Grand', 'Finale']}
+                text="Online Round → Offline 48hr Hackathon"
+                highlightWords={['Offline', '48hr', 'Hackathon']}
                 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight"
               />
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Two-tier technical screening evaluated strictly on working repositories, architecture clarity, and live demonstrations.
+                Two-tier technical screening: submit your abstract and prototype in the Online Round, then compete on-campus in the Offline 48hr Hackathon.
               </p>
             </div>
 

@@ -1,28 +1,28 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: '48-Hour Schedule & Checkpoints | KAIROS 2027',
-  description: 'Hour-by-hour timetable, Online Round deadlines, technical checkpoints, meals, and bus dispersal at Sathyabama Indoor Stadium.',
+  title: 'Offline 48hr Hackathon Schedule & Checkpoints | KAIROS 2027',
+  description: 'Tentative hour-by-hour timetable, evaluation checkpoints, meals, and bus transit schedules for KAIROS 2027 at Sathyabama Indoor Stadium. Schedule is tentative and subject to change.',
   alternates: { canonical: '/schedule' },
   openGraph: {
-    title: '48-Hour Schedule & Checkpoints | KAIROS 2027',
-    description: '48-hour timetable, submission deadlines, technical evaluation gates, and bus transit schedules for KAIROS 2027.',
+    title: 'Offline 48hr Hackathon Schedule & Checkpoints | KAIROS 2027',
+    description: 'Tentative 48-hour timetable, submission deadlines, technical evaluation gates, and transit schedules for KAIROS 2027. Subject to change.',
     url: '/schedule',
     type: 'website',
     images: [
       {
-        url: '/assets/og-image.png',
+        url: '/assets/kairos-hero-banner.png?v=2027',
         width: 1200,
         height: 630,
-        alt: '48-Hour Schedule - KAIROS 2027',
+        alt: 'Offline 48hr Hackathon Schedule - KAIROS 2027',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: '48-Hour Schedule & Checkpoints | KAIROS 2027',
-    description: '48-hour timetable, evaluation checkpoints, and transit schedules for KAIROS 2027.',
-    images: ['/assets/og-image.png'],
+    title: 'Offline 48hr Hackathon Schedule & Checkpoints | KAIROS 2027',
+    description: 'Tentative 48-hour timetable, evaluation checkpoints, and transit schedules for KAIROS 2027.',
+    images: ['/assets/kairos-hero-banner.png?v=2027'],
   },
 };
 

@@ -9,20 +9,16 @@ KAIROS 2027 is a dual-phase national engineering hackathon uniting 2,000+ applic
 - **Venue:** Indoor Stadium / Indoor Auditorium, Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai, Chennai, Tamil Nadu 600119, India
 - **Geo Coordinates:** Latitude 12.8715, Longitude 80.2205
 - **Eligibility:** Undergraduate and postgraduate engineering and technology students across India. Teams of 3 to 6 members. Cross-college and cross-year squads are permitted.
-- **Entry Fee:** ₹0 (100% Free) for Round 0 Abstract Screening & Round 1 Online Technical Qualifier.
 - **Honors:** National Championship Trophies, Medals & Citations of Merit.
 - **Intellectual Property:** 100% student IP ownership. Organizers, university, and sponsors claim zero equity or IP.
 
 ## Dual-Phase Competition Pipeline
 
-1. **Phase 0: Registration & Architecture Blueprint (Now – 28 Dec 2026):**
-   - Free online registration via Meetup RSVP and AWS Builder Center profile.
-   - Teams submit project abstract and 6-slide Round 0 architecture blueprint choosing from 15 official problem statements.
-2. **Round 1: Online Technical Qualifier (02 – 04 Jan 2027):**
-   - Top 250 semi-finalist teams compete in a 72-hour virtual qualifier.
-   - Deliverables: Functional GitHub proof-of-concept repository, clear commit history, and virtual architecture defense before evaluators.
-3. **Round 2: On-Campus Grand Finale (22 – 24 Jan 2027):**
-   - Top 100 finalist teams (400–600 builders) gather for 48 non-stop hours at Sathyabama Indoor Stadium, Chennai.
+1. **Phase 1: Online Round (Dec 2026 – 04 Jan 2027):**
+   - Teams of 3–6 register with their Meetup RSVP and AWS Builder Center profile.
+   - Teams submit project abstract, cloud architecture blueprint, and working GitHub prototype choosing from 15 official problem statements for virtual technical defense.
+2. **Phase 2: Offline 48hr Hackathon (22 – 24 Jan 2027):**
+   - Top 100 finalist teams (400–600 builders) assemble at Sathyabama Indoor Stadium, Chennai for 48 non-stop hours.
    - 3 Table-Side Checkpoint Gates: Architecture & Feasibility, Code Velocity & API Integration, and Final Stage Defense.
 
 ## 5 Technical Tracks & 15 Problem Statements
