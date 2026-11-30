@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
 /* Hallmark - theme: ultraviolet - modern-minimal */
 /* Hallmark - pre-emit critique: P5 H5 E5 S5 R5 V5 - weakest: E, tightened transition-colors to transition-colors/transform and removed AI-slop gradients */
 
@@ -19,7 +21,11 @@
 [data-theme="cyber"] {
   --theme-name: 'cyber';
 
-  /* Engineered Typography Stack (IBM Plex Sans + Space Grotesk + JetBrains Mono + Helvetica fallback) */
+  /* Engineered Typography Stack (IBM Plex Sans + Space Grotesk + JetBrains Mono + Plus Jakarta Sans + Helvetica fallback) */
+  --font-inter: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-outfit: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-ai: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-helvetica: 'Helvetica Neue', Helvetica, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
 
   /* 5 Exact Swatch Colors from Adobe ASE Swatch */
