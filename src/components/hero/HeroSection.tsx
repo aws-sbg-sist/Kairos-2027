@@ -21,14 +21,14 @@ export const HeroSection: React.FC = () => {
             <p className="text-xs sm:text-sm font-mono text-purple-300">
               AWS Student Builder Group SIST · National Hackathon
             </p>
-            <div className="relative w-full max-w-[240px] sm:max-w-[300px] mx-auto lg:mx-0 h-14 sm:h-16">
+            <div className="relative w-[220px] sm:w-[280px] md:w-[320px] aspect-[1.618/1] mx-auto lg:mx-0 my-1">
               <Image
-                src="/assets/kairos-wordmark.png"
-                alt="KAIROS 2027"
+                src="/assets/kairos-logo.jpeg"
+                alt="KAIROS 2027 — A 48-Hour Hackathon"
                 fill
-                sizes="(min-width: 640px) 300px, 240px"
+                sizes="(min-width: 768px) 320px, (min-width: 640px) 280px, 220px"
                 priority
-                className="object-contain object-center lg:object-left drop-shadow-2xl"
+                className="object-contain object-center lg:object-left mix-blend-screen filter drop-shadow-[0_0_25px_rgba(168,85,247,0.45)]"
               />
             </div>
             <h1 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-white leading-[1.1]">

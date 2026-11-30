@@ -58,9 +58,8 @@ export const MissionSection: React.FC = () => {
                       haptics?.light();
                       setActiveVisual(tab.id);
                     }}
-                    className={`relative min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg transition-colors z-10 ${
-                      isActive ? 'text-slate-950 font-bold' : 'text-slate-300 hover:text-white'
-                    }`}
+                    className={`relative min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg transition-colors z-10 ${isActive ? 'text-slate-950 font-bold' : 'text-slate-300 hover:text-white'
+                      }`}
                   >
                     {isActive && (
                       <motion.span
@@ -98,9 +97,8 @@ export const MissionSection: React.FC = () => {
                 </div>
 
                 <div
-                  className={`absolute inset-0 transition-opacity duration-300 ${
-                    activeVisual === 'arena' ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'
-                  }`}
+                  className={`absolute inset-0 transition-opacity duration-300 ${activeVisual === 'arena' ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'
+                    }`}
                 >
                   <Image
                     key="arena-floor-img"
@@ -114,9 +112,8 @@ export const MissionSection: React.FC = () => {
                 </div>
 
                 <div
-                  className={`absolute inset-0 transition-opacity duration-300 bg-black ${
-                    activeVisual === 'brochure' ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'
-                  }`}
+                  className={`absolute inset-0 transition-opacity duration-300 bg-black ${activeVisual === 'brochure' ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'
+                    }`}
                 >
                   <Image
                     key="official-brochure-img"

@@ -6,18 +6,18 @@ import Image from 'next/image';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
 import { EVENT_CONFIG } from '@/lib/config';
-import { 
-  MapPin, 
-  Bus, 
-  Shirt, 
+import {
+  MapPin,
+  Bus,
+  Shirt,
   ShieldAlert,
   Lock,
-  Bed, 
-  Navigation, 
-  Clock, 
-  CheckCircle2, 
-  Building2, 
-  PhoneCall, 
+  Bed,
+  Navigation,
+  Clock,
+  CheckCircle2,
+  Building2,
+  PhoneCall,
   ShieldCheck,
   Compass,
   Download,
@@ -113,7 +113,7 @@ export default function OnCampusGuidePage() {
 
       <main className="flex-grow pt-32 pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          
+
           {/* Header */}
           <div className="text-center space-y-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono text-purple-300 bg-aws-squidInk border border-purple-500/30">
@@ -190,11 +190,10 @@ export default function OnCampusGuidePage() {
                   key={floor}
                   type="button"
                   onClick={() => setSelectedFloor(floor)}
-                  className={`min-h-[44px] p-3 rounded-xl text-xs font-bold font-mono capitalize transition-all active:scale-[0.96] ${
-                    selectedFloor === floor
+                  className={`min-h-[44px] p-3 rounded-xl text-xs font-bold font-mono capitalize transition-all active:scale-[0.96] ${selectedFloor === floor
                       ? 'btn-primary-themed text-white shadow-md'
                       : 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-700/60 hover:border-purple-500/40'
-                  }`}
+                    }`}
                 >
                   {floor} Floor
                 </button>
@@ -268,11 +267,10 @@ export default function OnCampusGuidePage() {
                 <button
                   key={h.id}
                   onClick={() => setSelectedHub(h.id as any)}
-                  className={`p-3 rounded-xl text-xs font-bold transition-colors ${
-                    selectedHub === h.id
+                  className={`p-3 rounded-xl text-xs font-bold transition-colors ${selectedHub === h.id
                       ? 'bg-sky-500 text-slate-950 font-bold shadow-md'
                       : 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-700/60'
-                  }`}
+                    }`}
                 >
                   {h.label}
                 </button>
