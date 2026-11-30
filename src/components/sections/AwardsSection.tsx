@@ -179,7 +179,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               className="relative rounded-2xl border border-white/15 bg-black/60 p-4 sm:p-6 overflow-hidden cursor-pointer group/rewards focus:outline-none focus:ring-2 focus:ring-amber-400/50 transition-all duration-300 hover:border-amber-400/40"
             >
               {/* Blurred Content */}
-              <div className="filter blur-md opacity-35 select-none pointer-events-none transition-all duration-300 group-hover/rewards:blur-lg group-hover/rewards:opacity-25 space-y-6">
+              <div className="filter blur-md opacity-35 select-none pointer-events-none transition-all duration-300 group-hover/rewards:blur-lg group-hover/rewards:opacity-25">
                 <div className="divide-y divide-white/10 border-y border-white/10">
                   {PRIZE_POOL_CARDS.slice(0, 3).map((item, idx) => {
                     const isFirst = idx === 0;
@@ -226,71 +226,6 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                       </div>
                     );
                   })}
-                </div>
-
-                {/* Semantic Honors Distribution Table */}
-                <div className="overflow-x-auto pt-2 pb-2">
-                  <table className="w-full text-left border-collapse border border-white/10 rounded-xl overflow-hidden text-xs">
-                    <thead>
-                      <tr className="bg-slate-950/80 border-b border-white/10 text-[11px] font-mono text-amber-300 uppercase tracking-wider">
-                        <th scope="col" className="px-4 py-3">Podium Honor</th>
-                        <th scope="col" className="px-4 py-3">Trophy &amp; Medals</th>
-                        <th scope="col" className="px-4 py-3">Institutional Accolades</th>
-                        <th scope="col" className="px-4 py-3">Ecosystem &amp; Mentorship</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-white/5 bg-slate-900/40">
-                      <tr>
-                        <th scope="row" className="px-4 py-3 font-bold text-white flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full bg-amber-400" />
-                          Grand Champion (1st Place)
-                        </th>
-                        <td className="px-4 py-3 font-mono font-bold text-amber-300">Gold Monolith Trophy &amp; Medals</td>
-                        <td className="px-4 py-3 text-slate-200">National Champion Citation of Excellence</td>
-                        <td className="px-4 py-3 text-slate-300">Direct VC &amp; Angel Incubation Fast-Track</td>
-                      </tr>
-                      <tr>
-                        <th scope="row" className="px-4 py-3 font-bold text-white flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full bg-slate-300" />
-                          1st Runner-Up (2nd Place)
-                        </th>
-                        <td className="px-4 py-3 font-mono font-bold text-slate-200">Silver Monolith Trophy &amp; Medals</td>
-                        <td className="px-4 py-3 text-slate-200">First Runner-Up Citation of Merit</td>
-                        <td className="px-4 py-3 text-slate-300">Priority Enterprise Sponsor Mentorship</td>
-                      </tr>
-                      <tr>
-                        <th scope="row" className="px-4 py-3 font-bold text-white flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full bg-amber-600" />
-                          2nd Runner-Up (3rd Place)
-                        </th>
-                        <td className="px-4 py-3 font-mono font-bold text-slate-200">Bronze Monolith Trophy &amp; Medals</td>
-                        <td className="px-4 py-3 text-slate-200">Second Runner-Up Citation of Merit</td>
-                        <td className="px-4 py-3 text-slate-300">Cloud Architecture Portfolio Showcase</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-
-                {/* Compact Additional Honors Row */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-                  <div className="p-4 rounded-xl bg-[#0d0d13] border border-white/10 space-y-1">
-                    <span className="font-mono text-purple-300 font-bold block">Startup Fast-Track</span>
-                    <p className="text-slate-400 leading-relaxed">
-                      VC &amp; angel Demo Day introductions for finalist prototypes ready to spin out.
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-[#0d0d13] border border-white/10 space-y-1">
-                    <span className="font-mono text-emerald-400 font-bold block">Diversity &amp; Architecture</span>
-                    <p className="text-slate-400 leading-relaxed">
-                      Special honors for Best All-Women Squad &amp; Most Scalable Serverless Design.
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-[#0d0d13] border border-white/10 space-y-1">
-                    <span className="font-mono text-sky-400 font-bold block">All 100 Finalist Squads</span>
-                    <p className="text-slate-400 leading-relaxed">
-                      Official physical Certificates of Excellence, custom NFC builder credentials, and mentor roundtables.
-                    </p>
-                  </div>
                 </div>
               </div>
 
