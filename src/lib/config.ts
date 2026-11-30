@@ -79,7 +79,6 @@ export const EVENT_CONFIG = {
     meetup: 'https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/',
   },
   downloads: {
-    brochurePdf: '/assets/downloads/KAIROS_2027_Official_Brochure.pdf',
     pitchTemplatePptx: '/assets/downloads/KAIROS_2027_Pitch_Template.pptx',
   }
 };
@@ -598,7 +597,7 @@ export const FAQS = [
   },
   {
     q: 'Do outstation builders get On-Duty (OD) letters, meals & campus travel?',
-    a: 'Yes. Seven principal meal services, midnight snacks, and chartered Sathyabama pickup buses from Chennai Central, Tambaram, Airport, and CMBT are arranged for finalists. Download the Official Brochure PDF alongside your registered Team Code for college OD requests, or email sistawscc@gmail.com for verification.'
+    a: 'Yes. Seven principal meal services, midnight snacks, and chartered Sathyabama pickup buses from Chennai Central, Tambaram, Airport, and CMBT are arranged for finalists. Use your registered Team Code alongside official confirmation for college OD requests, or email sistawscc@gmail.com for verification.'
   }
 ];
 

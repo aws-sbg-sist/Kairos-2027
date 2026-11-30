@@ -177,7 +177,7 @@ For all official queries, permissions, team updates, and event questions, please
 - Can I participate alone / solo? The competition requires teams of 3 to 6 builders. However, you can register as an individual or 2-person duo and assemble teammates before the Online Round submission deadline.
 - Can team members be changed after registration? Any modifications to team rosters must be officially requested via email to sistawscc@gmail.com before the Online Round registration deadline (Jan 04, 2027), subject to organizer approval.
 - What should we bring? Every participant must bring their own laptop, charger, extension surge board, valid college ID card, government photo ID, printed On-Duty letter if required, and warm outerwear for air-conditioned halls.
-- Are attendance OD letters, pitch templates, or downloadable brochures provided? YES. Download the Official Brochure PDF (/assets/downloads/KAIROS_2027_Official_Brochure.pdf) and Pitch PPTX Template (/assets/downloads/KAIROS_2027_Pitch_Template.pptx) directly from the site, and email sistawscc@gmail.com for OD verification.
+- Are attendance OD letters or pitch templates provided? YES. Download the Official Pitch PPTX Template (/assets/downloads/KAIROS_2027_Pitch_Template.pptx) directly from the site, and email sistawscc@gmail.com for OD verification.
 - Venue Google Maps Link: https://maps.google.com/?q=Sathyabama+Institute+of+Science+and+Technology+Chennai`
   }
 ];

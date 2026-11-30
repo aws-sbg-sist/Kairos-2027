@@ -136,16 +136,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               <li><Link href="/rules" className="hover:text-white transition-colors link-underline-sweep inline-block">100% Student IP &amp; Rules</Link></li>
               <li>
                 <a
-                  href={EVENT_CONFIG.downloads.brochurePdf}
-                  download="KAIROS_2027_Official_Brochure.pdf"
-                  className="hover:text-white transition-colors flex items-center gap-1.5 text-slate-300"
-                >
-                  <Download className="w-3.5 h-3.5 text-purple-400" />
-                  <span>Official Brochure (PDF)</span>
-                </a>
-              </li>
-              <li>
-                <a
                   href={EVENT_CONFIG.downloads.pitchTemplatePptx}
                   download="KAIROS_2027_Pitch_Template.pptx"
                   className="hover:text-white transition-colors flex items-center gap-1.5 text-slate-300"

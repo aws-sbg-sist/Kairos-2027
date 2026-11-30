@@ -216,8 +216,8 @@ export default function RulesPage() {
 
                 <div className="p-4 rounded-2xl bg-purple-950/25 border border-purple-500/30 flex flex-wrap items-center justify-between gap-3 text-xs">
                   <div className="space-y-0.5">
-                    <span className="font-bold text-white block">Official Pitch Template &amp; Event Brochure</span>
-                    <span className="text-slate-300">Download the official pitch template or the official tournament brochure.</span>
+                    <span className="font-bold text-white block">Official Pitch Template</span>
+                    <span className="text-slate-300">Download the official pitch deck template for your submission.</span>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <a
@@ -227,14 +227,6 @@ export default function RulesPage() {
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Pitch Deck (.pptx)</span>
-                    </a>
-                    <a
-                      href={EVENT_CONFIG.downloads.brochurePdf}
-                      download="KAIROS_2027_Official_Brochure.pdf"
-                      className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white text-white hover:text-slate-950 font-mono font-semibold inline-flex items-center gap-1.5 transition-colors"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Brochure / OD (PDF)</span>
                     </a>
                   </div>
                 </div>
