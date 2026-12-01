@@ -80,7 +80,7 @@ function createKairosRound0Form() {
     'Welcome to KAIROS 2027 — National Flagship 48-Hour Technical Hackathon.\n' +
     'Organized by AWS Student Builder Group (SIST Chapter) at Sathyabama Institute of Science and Technology, Chennai.\n\n' +
     'ONLINE ROUND: Online Idea Synopsis & Pitch Submission.\n' +
-    '• Squad Format: 3 to 6 Builders (Inter-college squads permitted).\n' +
+    '• Squad Format: 3 to 5 Builders (Inter-college squads permitted).\n' +
     '• Top 100 squads advance to the On-Campus 48-Hour Grand Finale on Jan 22–24, 2027.\n' +
     '• Solo applicants will be registered on the Talent Waitlist for squad matchmaking.\n\n' +
     'Please ensure all GitHub, Meetup, and Builder Center URLs are accurate.'
@@ -192,7 +192,7 @@ function createKairosRound0Form() {
   // SECTION 2 & 3 PAGE BREAKS FOR CONDITIONAL BRANCHING
   // ----------------------------------------------------------------------------
   var pageBreakSquad = form.addPageBreakItem()
-    .setTitle('Section 2: Squad Details (3–6 Builders)')
+    .setTitle('Section 2: Squad Details (3–5 Builders)')
     .setHelpText('Define your squad name, primary challenge track, and co-builder roster.');
 
   var pageBreakProject = form.addPageBreakItem()
@@ -203,14 +203,14 @@ function createKairosRound0Form() {
   var regModeItem = form.addMultipleChoiceItem()
     .setTitle('Registration Mode')
     .setHelpText(
-      'Choose whether you are registering as a Squad Leader (with 3 to 6 builders) ' +
+      'Choose whether you are registering as a Squad Leader (with 3 to 5 builders) ' +
       'or as a Solo Builder seeking a squad.'
     )
     .setRequired(true);
 
   // Branching: Squad goes to Section 2, Solo jumps straight to SUBMIT
   var squadChoice = regModeItem.createChoice(
-    'Creating / Leading a Squad (3–6 members)',
+    'Creating / Leading a Squad (3–5 members)',
     pageBreakSquad
   );
   var soloChoice = regModeItem.createChoice(

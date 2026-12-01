@@ -77,7 +77,7 @@ export default function HomePage() {
               { tag: 'HONORS', val: 'National Trophies & Citations of Merit', dot: 'bg-amber-400' },
               { tag: 'BUILD CLOCK', val: '48 Hours Non-Stop On-Campus', dot: 'bg-cyber-magenta' },
               { tag: 'TRACKS', val: '5 Enterprise Domains · 15 Challenges', dot: 'bg-sky-400' },
-              { tag: 'SQUAD SIZE', val: '3–6 Builders per National Team', dot: 'bg-purple-400' },
+              { tag: 'SQUAD SIZE', val: '3–5 Builders per National Team', dot: 'bg-purple-400' },
               { tag: 'OWNERSHIP', val: '100% Student IP · Zero Equity', dot: 'bg-emerald-400' },
             ].map((item) => (
               <div

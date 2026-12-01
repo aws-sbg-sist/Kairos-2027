@@ -79,7 +79,7 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({ isOpen, onClose, p
             Join the KAIROS 2027 Waitlist
           </h3>
           <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-            Reserve priority notification for your 3–6 builder team for the Online Round.
+            Reserve priority notification for your 3–5 builder team for the Online Round.
           </p>
         </div>
 

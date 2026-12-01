@@ -18,7 +18,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: 'KAIROS 2027 — 48-Hour AWS Cloud Hackathon | Sathyabama IST',
-  description: '48-hour national AWS Cloud hackathon at Sathyabama IST, Chennai. Teams of 3–6, Online Round qualifier, 5 innovation tracks, national trophies & institutional accolades.',
+  description: '48-hour national AWS Cloud hackathon at Sathyabama IST, Chennai. Teams of 3–5, Online Round qualifier, 5 innovation tracks, national trophies & institutional accolades.',
   keywords: [
     'KAIROS 2027',
     'KAIROS Hackathon',

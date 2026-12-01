@@ -199,7 +199,7 @@ export default function RulesPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
                   <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
                     <div className="text-xs text-slate-400 font-mono">Roster Size</div>
-                    <div className="text-lg font-bold text-white">3 to 6 Builders</div>
+                    <div className="text-lg font-bold text-white">3 to 5 Builders</div>
                     <div className="text-[11px] text-slate-400 mt-1">Cross-institutional teams permitted</div>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">

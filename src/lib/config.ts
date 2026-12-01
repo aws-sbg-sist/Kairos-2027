@@ -46,8 +46,8 @@ export const EVENT_CONFIG = {
   },
   scale: {
     maxTeams: 100,
-    teamSize: '3 to 6 Builders',
-    estimatedBuilders: '300–600 Contestants',
+    teamSize: '3 to 5 Builders',
+    estimatedBuilders: '300–500 Contestants',
     onlineApplications: '2,000+ Online Applications',
     onlineSemiFinalists: '250 Online Semi-Finalists (Top 250 Teams)',
     onCampusFinalists: '100 Elite On-Campus Teams',
@@ -238,7 +238,7 @@ export const DUAL_PHASE_PIPELINE = [
     title: 'Online Round',
     dates: 'Dec 2026 – 04 Jan 2027',
     scale: '2,000+ Applicant Teams',
-    description: 'Teams of 3–6 register with their Meetup RSVP and AWS Builder Center profile. Submit project abstract, cloud architecture blueprint, and working GitHub POC for virtual technical evaluation.',
+    description: 'Teams of 3–5 register with their Meetup RSVP and AWS Builder Center profile. Submit project abstract, cloud architecture blueprint, and working GitHub POC for virtual technical evaluation.',
     badge: 'National Online Screening',
     status: 'ACTIVE_NOW'
   },
@@ -442,7 +442,7 @@ export const PROPOSED_SPONSOR_TIERS = [
       'Naming rights: "KAIROS 2027 Presented by [Your Brand]"',
       'Prime 20-minute keynote address at inaugural plenary (11:15 AM)',
       'Exclusive 10x10 ft demo booth in Indoor Auditorium foyer',
-      'Prime branding on chest of 106 organizer shirts & all 600 builder lanyards',
+      'Prime branding on chest of 106 organizer shirts & all 500 builder lanyards',
       '2 Grand Jury seats for final stage evaluation & awards conferral',
       'Access to opt-in developer database (2,000+ national applicants)',
       '4 Dedicated social media spotlights tagged to @awsdevelopers'
@@ -577,7 +577,7 @@ export const AWS_RESOURCE_LIBRARY = [
 export const FAQS = [
   {
     q: 'Who can participate and what is the required team size?',
-    a: 'Open to all undergraduate and postgraduate engineering and technology students across India. Teams must comprise 3 to 6 builders. Cross-college, cross-department, and cross-year teams are fully permitted.'
+    a: 'Open to all undergraduate and postgraduate engineering and technology students across India. Teams must comprise 3 to 5 builders. Cross-college, cross-department, and cross-year teams are fully permitted.'
   },
   {
     q: 'How does the registration and selection process work?',

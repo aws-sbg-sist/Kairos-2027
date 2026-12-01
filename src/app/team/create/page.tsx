@@ -130,7 +130,7 @@ function CreateTeamContent() {
               Create Team & <span className="gradient-text-kairos">Submit Abstract</span>
             </h1>
             <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-              Register your squad name, choose an enterprise track, and submit your project abstract. Teams require 3 to 6 members to qualify.
+              Register your squad name, choose an enterprise track, and submit your project abstract. Teams require 3 to 5 members to qualify.
             </p>
           </div>
 
@@ -147,7 +147,7 @@ function CreateTeamContent() {
                   Official Team Registrations Opening Soon
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Squad creation and leader registration are temporarily locked for all participants while event timelines are finalized. You can prepare by assembling your 3–6 builders and downloading the official pitch template.
+                  Squad creation and leader registration are temporarily locked for all participants while event timelines are finalized. You can prepare by assembling your 3–5 builders and downloading the official pitch template.
                 </p>
               </div>
 
@@ -212,7 +212,7 @@ function CreateTeamContent() {
                 <div className="text-xs space-y-1">
                   <span className="font-bold text-amber-200 text-sm block">Team Registrations Opening Soon</span>
                   <span className="text-slate-300 block leading-relaxed">
-                    Official squad registration and team creation have not yet officially opened. Please finalize your team roster (3–6 members), Meetup RSVP, and project blueprint. Creation will unlock with the official launch.
+                    Official squad registration and team creation have not yet officially opened. Please finalize your team roster (3–5 members), Meetup RSVP, and project blueprint. Creation will unlock with the official launch.
                   </span>
                 </div>
               </div>
@@ -475,7 +475,7 @@ function CreateTeamContent() {
               {/* Roster Preview */}
               <div className="max-w-md mx-auto p-4 rounded-xl bg-slate-900 border border-slate-700/60 text-left space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono text-slate-400">
-                  <span>Current Roster (1 / 6 builders):</span>
+                  <span>Current Roster (1 / 5 builders):</span>
                   <span className="text-purple-300">Min 3 Required</span>
                 </div>
                 <div className="p-2.5 rounded-lg bg-slate-950 flex items-center justify-between text-xs">

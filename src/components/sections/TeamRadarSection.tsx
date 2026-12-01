@@ -70,7 +70,7 @@ export function TeamRadarSection() {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-300">
-            KAIROS 2027 requires <strong className="text-white">3 to 6 builders</strong> per team. Solo builder or 2-person squad? Find complementary engineers or broadcast your beacon.
+            KAIROS 2027 requires <strong className="text-white">3 to 5 builders</strong> per team. Solo builder or 2-person squad? Find complementary engineers or broadcast your beacon.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4">

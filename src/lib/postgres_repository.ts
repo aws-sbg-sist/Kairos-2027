@@ -557,8 +557,8 @@ export const postgresDb = {
       return { success: false, error: 'Invalid Team Code. Please verify your team invitation code.' };
     }
 
-    if (team.members.length >= 6) {
-      return { success: false, error: 'Team roster is full (maximum 6 builders allowed per team).' };
+    if (team.members.length >= 5) {
+      return { success: false, error: 'Team roster is full (maximum 5 builders allowed per team).' };
     }
 
     const normEmail = member.email.trim().toLowerCase();

@@ -7,7 +7,7 @@
  * 3. Feature flag enforcement (registrationOpen & registrationDeadline)
  * 4. Team creation, unique codes, leader assignment, and track validation
  * 5. Multi-team membership prevention (zero accidental dual-team enrollment)
- * 6. Team joining, invite code verification, and max 6 builder cap
+ * 6. Team joining, invite code verification, and max 5 builder cap
  * 7. Team details & abstract editing (Leader-only RBAC)
  * 8. Member removal (Leader authority & voluntary exit, leader removal protection)
  * 9. Leadership transfer mechanics & role re-assignment
@@ -392,9 +392,9 @@ async function runRegistrationTeamTestSuite() {
   assert(tj4.statusCode === 409, 'T19: Student already in Team A cannot join Team B (HTTP 409 Conflict)');
   assert(tj4.data?.code === 'MULTI_TEAM_FORBIDDEN', 'T19: Error code is MULTI_TEAM_FORBIDDEN');
 
-  // Add members until reaching 6 members cap
-  console.log('  ... Adding members 2, 3, 4, 5 to reach 6 builder cap');
-  for (let i = 2; i <= 5; i++) {
+  // Add members until reaching 5 members cap
+  console.log('  ... Adding members 3, 4, 5 to reach 5 builder cap');
+  for (let i = 3; i <= 5; i++) {
     const email = `builder${i}.${timestamp}@sathyabama.ac.in`;
     await request('/api/v1/team', {
       method: 'PUT',
@@ -406,17 +406,17 @@ async function runRegistrationTeamTestSuite() {
     });
   }
 
-  // 7th builder attempts to join full team
-  const m7Email = `builder7.${timestamp}@sathyabama.ac.in`;
+  // 6th builder attempts to join full team
+  const m6Email = `builder6.${timestamp}@sathyabama.ac.in`;
   const tj5 = await request('/api/v1/team', {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       teamCode: createdTeamCode,
-      member: { fullName: 'Builder 7', email: m7Email, role: 'Frontend' }
+      member: { fullName: 'Builder 6', email: m6Email, role: 'Frontend' }
     })
   });
-  assert(tj5.statusCode === 400, 'T20: 7th builder join rejected when squad has reached max 6 builders');
+  assert(tj5.statusCode === 400, 'T20: 6th builder join rejected when squad has reached max 5 builders');
   assert(tj5.data?.error?.includes('roster is full'), 'T20: Error cites team roster capacity reached');
 
   // --------------------------------------------------------------------------

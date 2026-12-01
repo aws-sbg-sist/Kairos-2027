@@ -107,7 +107,7 @@ const testCases = [
     id: 9,
     category: '3. Multi-Part Questions',
     query: 'What is the team size limit, and can students from different colleges form a team?',
-    expectedTerms: ['4 to 6', 'different college'],
+    expectedTerms: ['3 to 5', 'different college'],
     expectedTopic: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property'
   },
   {
@@ -134,9 +134,9 @@ const testCases = [
     query: 'Can we have one more?',
     history: [
       { role: 'user', content: 'What is the maximum team size limit?' },
-      { role: 'assistant', content: 'The official team size is strictly 4 to 6 builders.' }
+      { role: 'assistant', content: 'The official team size is strictly 3 to 5 builders.' }
     ],
-    expectedTerms: ['4 to 6', 'strictly'],
+    expectedTerms: ['3 to 5', 'strictly'],
     expectedTopic: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property'
   },
   {
@@ -244,7 +244,7 @@ const testCases = [
     id: 24,
     category: '7. Incorrect Assumptions',
     query: 'Can we form a team of 8 people if two are mentors?',
-    expectedTerms: ['3 to 6', 'strictly'],
+    expectedTerms: ['3 to 5', 'strictly'],
     expectedTopic: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property'
   },
 

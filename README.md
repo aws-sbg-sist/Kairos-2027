@@ -16,12 +16,12 @@
 | **Event Name** | KAIROS 2027 (Grand Edition) |
 | **Duration & Clock** | **Exactly 48.0 Hours** (11:30 AM IST Fri 22 Jan – 11:30 AM IST Sun 24 Jan 2027) |
 | **Venue** | Indoor Auditorium, Sathyabama Institute of Science and Technology, Chennai - 600119 |
-| **Scale** | Up to 75 teams (4–6 builders per team, ~400 on-campus contestants) |
-| **Registration Fee** | **₹0 / 100% Free Merit Admission** |
+| **Scale** | 100 teams (3–5 builders per team, 300–500 on-campus finalists) |
+| **Admission** | **Merit Admission** (Strict technical screening across working POC, architecture & defense) |
 | **Meals Provided** | 7 Scheduled Principal Meals & Continuous Refreshment Stations |
 | **Organizing Cadre** | Up to 100 Volunteers & 8 Core Committee Leads |
-| **Five Technical Tracks** | 1. Agentic AI & Generative Workflows<br/>2. Cloud-Native Distributed Systems<br/>3. Web3, Cryptography & Decentralized Security<br/>4. FinTech & Digital Trust<br/>5. Open Enterprise Applications & Sustainable Smart Cities |
-| **Judging Rubric** | 100-Point Transparent Scale: Architecture (30 pts), Originality (25 pts), Prototype & UX (25 pts), Pitch Defense (20 pts) |
+| **Five Technical Tracks** | 1. Agentic AI & Autonomous Systems<br/>2. Cloud-Native Distributed Systems<br/>3. Web3, Cryptography & Decentralized Security<br/>4. FinTech & Digital Trust<br/>5. Open Enterprise Applications & Sustainable Smart Cities |
+| **Judging Rubric** | 200-Point Mathematical Evaluation Scale (Z-Score Normalized across checkpoints and confidential technical rubric) |
 | **Public Status** | **Early-Interest Waitlist is Active**. Full registration is gated and will unlock for Phase 2. |
 
 ---
@@ -69,12 +69,9 @@ Open [http://localhost:3000](http://localhost:3000) to view the KAIROS 2027 land
 | Route | Purpose & Description | Access Level |
 | :--- | :--- | :--- |
 | `/` | **Master Single-Page Marketing Experience:** All 13 sections (Hero, Facts, Mission, Tracks, Schedule, Judging, Awards, Roadmap, Sponsorship, Committee, FAQs, Footer). | Public |
-| `/admin` | **Organizer Control Suite:** Real-time metrics, Waitlist CRM (search/filter/CSV export), Sponsor Inquiries CRM, and live Feature Flags. | Protected (Requires Passkey) |
-| `/admin/login` | **Organizer Identity Sign-In:** Roster-based login with master passkey authentication and HMAC cookie issuance. | Public |
-| `/portal` | **Participant Dashboard (Gated):** Team roster creation (4–6 members), join codes, project abstract readiness, and bay allocation. | Gated / Demo Preview |
+| `/portal` | **Participant Dashboard (Gated):** Team roster creation (3–5 members), join codes, project abstract readiness, and bay allocation. | Gated / Demo Preview |
 | `/portal/pass` | **Stadium Security Pass:** Digital badge with live QR code generation (via `qrcode`) for arena check-in. | Public / Participant |
 | `/api/calendar` | **Dynamic Calendar File:** RFC 5545 `.ics` file download calibrated in `Asia/Kolkata` (IST). | Public |
-| `/api/admin/export` | **CSV Data Exporter:** One-click CSV export of waitlist entries or sponsor inquiries. | Admin Only |
 
 ---
 

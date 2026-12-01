@@ -221,7 +221,7 @@ export default function RegisterPage() {
               National Developer <span className="gradient-text-kairos">Registration</span>
             </h1>
             <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-              Create your unified Builder Account, verify your AWS Student Builder Group Meetup RSVP, and form your 3–6 member squad.
+              Create your unified Builder Account, verify your AWS Student Builder Group Meetup RSVP, and form your 3–5 member squad.
             </p>
           </div>
 
@@ -294,7 +294,7 @@ export default function RegisterPage() {
                       <span>Assemble Your Squad</span>
                     </div>
                     <p className="text-xs text-slate-400 leading-relaxed">
-                      Form a team of 3 to 6 builders covering Frontend, Backend / Cloud, AI Systems, and UI/UX engineering.
+                      Form a team of 3 to 5 builders covering Frontend, Backend / Cloud, AI Systems, and UI/UX engineering.
                     </p>
                     <Link
                       href="/tracks"
@@ -357,7 +357,7 @@ export default function RegisterPage() {
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div className="text-xs space-y-1">
-                    <span className="font-bold text-white block">Online Round Screening · Squads of 3 to 6 Builders</span>
+                    <span className="font-bold text-white block">Online Round Screening · Squads of 3 to 5 Builders</span>
                     <span className="text-slate-300 block">Submit your project abstract, cloud architecture blueprint, and working GitHub proof-of-concept for online evaluation.</span>
                     <div className="flex flex-wrap items-center gap-3 pt-0.5 font-mono">
                       <Link href="/tracks" className="text-purple-300 hover:text-white underline">
@@ -734,7 +734,7 @@ export default function RegisterPage() {
                   Welcome to KAIROS 2027, {formData.fullName.split(' ')[0]}!
                 </h2>
                 <p className="text-sm text-slate-300 max-w-lg mx-auto">
-                  Every squad must consist of <strong>3 to 6 builders</strong>. Create a new squad, join an existing team code, or access your Builder Dashboard.
+                  Every squad must consist of <strong>3 to 5 builders</strong>. Create a new squad, join an existing team code, or access your Builder Dashboard.
                 </p>
               </div>
 

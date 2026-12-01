@@ -88,11 +88,11 @@ export async function POST(req: NextRequest) {
       }, { status: 409 });
     }
 
-    // Check maximum squad capacity (6 builders)
-    if (team.members.length >= 6) {
+    // Check maximum squad capacity (5 builders)
+    if (team.members.length >= 5) {
       return NextResponse.json({
         success: false,
-        error: 'Team has already reached maximum squad capacity (6 builders).',
+        error: 'Team has already reached maximum squad capacity (5 builders).',
         code: 'TEAM_FULL'
       }, { status: 400 });
     }

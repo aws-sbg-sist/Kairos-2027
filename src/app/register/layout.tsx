@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Register Team | KAIROS 2027 AWS Cloud Hackathon',
-  description: 'Register your 3 to 6 member engineering squad for the Online Round of KAIROS 2027. Compete for national trophies, citations of merit, and industry mentorship.',
+  description: 'Register your 3 to 5 member engineering squad for the Online Round of KAIROS 2027. Compete for national trophies, citations of merit, and industry mentorship.',
   alternates: { canonical: '/register' },
   openGraph: {
     title: 'Register Team | KAIROS 2027 AWS Cloud Hackathon',
@@ -45,7 +45,7 @@ export default function RegisterLayout({ children }: { children: React.ReactNode
         '@type': 'HowToStep',
         'position': 2,
         'name': 'Assemble Engineering Squad',
-        'text': 'Form a team of 3 to 6 builders across engineering disciplines.',
+        'text': 'Form a team of 3 to 5 builders across engineering disciplines.',
         'url': 'https://www.kairos2027.in/register',
       },
       {

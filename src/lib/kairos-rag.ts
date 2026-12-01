@@ -31,7 +31,7 @@ export const KAIROS_KNOWLEDGE_BASE: KnowledgeChunk[] = [
     keywords: ['kairos', 'overview', 'about', 'what is', 'sist', 'aws', 'sbgl', 'hackathon', 'mission', 'vision', 'scale', 'edition', 'venue', 'auditorium'],
     content: `KAIROS 2027 (Grand Edition) is India's premier national flagship 48-hour continuous technical hackathon organized by the AWS Student Builder Group (AWS SBG) — SIST Chapter, hosted at Sathyabama Institute of Science and Technology, Chennai.
 Tagline: "National 48-Hour Cloud Hackathon on AWS."
-Scale: 100 elite national finalist teams (300–600 builders), selected from 2,000+ national applications across two competitive technical tiers.
+Scale: 100 elite national finalist teams (300–500 builders), selected from 2,000+ national applications across two competitive technical tiers.
 Selection: Strict technical merit-based screening across working code repositories, cloud architecture blueprints, and virtual technical defense.
 Prize Pool: KAIROS 2027 focuses on technical merit and accolades; there is no monetary cash prize pool or cloud promotional credits. Awards include National Championship Trophies, Medals, Citations of Merit, VC Incubation Fast-Tracking, and official Certificates of Excellence.
 Dates: January 22–24, 2027 (48 hours non-stop hacking).
@@ -104,7 +104,7 @@ Track 05: Open Innovation
     title: 'Dual-Phase Merit Qualification Pipeline & Submission Guidelines',
     keywords: ['qualifier', 'online round', 'grand finale', 'selection', 'how to join', 'steps', 'pipeline', 'github', 'submission', 'apply', 'procedure', 'defense'],
     content: `The KAIROS 2027 selection pipeline is 100% merit-based across 2 competitive phases:
-- Phase 1 (Online Round, Dec 2026 – Jan 04, 2027): Teams of 3–6 builders register with their Meetup RSVP and AWS Builder Center profile. Submit project abstract, cloud architecture blueprint, and working GitHub repository prototype for virtual technical evaluation.
+- Phase 1 (Online Round, Dec 2026 – Jan 04, 2027): Teams of 3–5 builders register with their Meetup RSVP and AWS Builder Center profile. Submit project abstract, cloud architecture blueprint, and working GitHub repository prototype for virtual technical evaluation.
 - Phase 2 (Offline 48hr Hackathon, Jan 22–24, 2027): The Top 100 elite teams receive official on-campus qualification passes to assemble at the Indoor Auditorium, Sathyabama in Chennai for 48 hours of continuous building.
 Submission Requirements:
 - Repositories must include a clean README with architecture blueprints, deployment instructions, and active commit history during the 48-hour window.`
@@ -116,7 +116,7 @@ Submission Requirements:
     keywords: ['rules', 'eligibility', 'team size', 'who can apply', 'college', 'students', 'guidelines', 'members', 'solo', 'individual', 'code', 'ip', 'intellectual property', 'pre-existing'],
     content: `Rules & Eligibility for KAIROS 2027:
 - Eligibility: All registered undergraduate and postgraduate engineering and technology students across accredited institutions in India.
-- Team Size: Strictly 3 to 6 builders per team. Teams can be formed across different departments or across different colleges/universities (inter-college teams are fully permitted!).
+- Team Size: Strictly 3 to 5 builders per team. Teams can be formed across different departments or across different colleges/universities (inter-college teams are fully permitted!).
 - Solo / Duo Builders: Individual builders or 2-person teams can register and assemble teammates before the Online Round submission deadline.
 - Selection Policy: Merit-based evaluation conducted on working repositories, cloud architecture blueprints, and technical defense.
 - Code Authenticity: All project code must be authored during the 48-hour hackathon. Pre-existing codebases or pre-built complete apps are strictly disqualified. Open-source libraries, foundation models, pre-trained weights, and public APIs are fully allowed.
@@ -174,10 +174,10 @@ For all official queries, permissions, team updates, and event questions, please
     content: `Frequently Asked Questions & Special Policies:
 - Where is the venue? Indoor Auditorium, Sathyabama Institute of Science and Technology, Chennai.
 - What are the dates and venue for the Offline 48hr Hackathon? Friday, January 22 to Sunday, January 24, 2027 (48 continuous non-stop hours) at Sathyabama Institute of Science and Technology, Chennai.
-- How does the registration and selection process work? Teams of 3 to 6 builders register online, choose an enterprise problem statement, and submit their project abstract, architecture blueprint, and working GitHub POC for the Online Round. Evaluators review submissions on merit to select the Top 100 squads for the Offline 48hr Hackathon.
+- How does the registration and selection process work? Teams of 3 to 5 builders register online, choose an enterprise problem statement, and submit their project abstract, architecture blueprint, and working GitHub POC for the Online Round. Evaluators review submissions on merit to select the Top 100 squads for the Offline 48hr Hackathon.
 - What deliverables are required in the Online Round? A working GitHub repository with clear commit history, cloud architecture blueprints, and a brief video demonstration.
 - Can members be from different colleges? YES. Cross-college and cross-department teams are fully welcome!
-- Can I participate alone / solo? The competition requires teams of 3 to 6 builders. However, you can register as an individual or 2-person duo and assemble teammates before the Online Round submission deadline.
+- Can I participate alone / solo? The competition requires teams of 3 to 5 builders. However, you can register as an individual or 2-person duo and assemble teammates before the Online Round submission deadline.
 - Can team members be changed after registration? Any modifications to team rosters must be officially requested via email to sistawscc@gmail.com before the Online Round registration deadline (Jan 04, 2027), subject to organizer approval.
 - What should we bring? Every participant must bring their own laptop, charger, extension surge board, valid college ID card, government photo ID, printed On-Duty letter if required, and warm outerwear for air-conditioned halls.
 - Are attendance OD letters or pitch templates provided? YES. Download the Official Pitch PPTX Template (/assets/downloads/KAIROS_2027_Pitch_Template.pptx) directly from the site, and email sistawscc@gmail.com for OD verification.
@@ -435,7 +435,7 @@ Please contact **sistawscc@gmail.com** if your institution requires special trav
   // Edge Case: Unverified / Missing Policy: Team Roster Modification
   if (q.includes('change') && (q.includes('member') || q.includes('team') || q.includes('roster'))) {
     return `**What I can confirm:**
-Team sizes must remain strictly between 3 and 6 members, and Online Round registration closes on January 04, 2027.
+Team sizes must remain strictly between 3 and 5 members, and Online Round registration closes on January 04, 2027.
 
 **What needs confirmation:**
 Team roster modifications after initial submission are not automatically approved via the portal and must be vetted by the organizing committee.
@@ -560,7 +560,7 @@ KAIROS 2027 features 5 core technical tracks:
   if ((/\bfree\b/i.test(q) && !q.includes('freeze')) || q.includes('fee') || q.includes('cost') || q.includes('price') || q.includes('charge')) {
     return `### Participation & Selection Process
 
-KAIROS 2027 operates strictly on **merit-based technical evaluation**. Teams of 3 to 6 builders are evaluated purely on technical architecture, problem-solving, and functional prototypes.
+KAIROS 2027 operates strictly on **merit-based technical evaluation**. Teams of 3 to 5 builders are evaluated purely on technical architecture, problem-solving, and functional prototypes.
 
 Every qualified finalist team advancing to the Offline 48hr Hackathon receives:
 • Full campus access for 48 hours of continuous building at the Indoor Auditorium, Sathyabama IST
@@ -598,10 +598,10 @@ For all inquiries, please reach out directly through the official club channels:
   if (q.includes('team') || q.includes('member') || q.includes('size') || q.includes('alone') || q.includes('solo') || q.includes('college') || q.includes('cross') || q.includes('inter')) {
     return `### Team Composition & Eligibility
 
-• **Team Size:** **3 to 6 builders** per squad.
+• **Team Size:** **3 to 5 builders** per squad.
 • **Selection:** Strict merit-based evaluation based on working code repositories, cloud architecture blueprints, and virtual technical defense.
 • **Cross-College Teams:** Fully allowed! Students from different colleges and departments can team up together without restriction.
-• **Solo / 2-Member Builders:** Individual builders and duos can assemble 3 to 6 members before the Online Round registration cutoff.
+• **Solo / 2-Member Builders:** Individual builders and duos can assemble 3 to 5 members before the Online Round registration cutoff.
 • **Eligibility:** Registered undergraduate and postgraduate engineering and technology students across India.`;
   }
 

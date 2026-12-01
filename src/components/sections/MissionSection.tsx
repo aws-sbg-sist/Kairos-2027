@@ -13,7 +13,7 @@ export const MissionSection: React.FC = () => {
   const specs = [
     { key: '01 · Format', val: '48 Hours Non-Stop On-Campus Sprint' },
     { key: '02 · Venue', val: 'Indoor Stadium, Sathyabama IST (Chennai)' },
-    { key: '03 · Squad Cap', val: '100 National Teams · 3 to 6 Builders Each' },
+    { key: '03 · Squad Cap', val: '100 National Teams · 3 to 5 Builders Each' },
     { key: '04 · Screening', val: 'Online Round Abstract & POC Evaluation' },
     { key: '05 · Welfare', val: '7 Catered Meals, Midnight Drops & Bus Fleet' },
     { key: '06 · IP Charter', val: '100% Student Ownership · Zero Equity Claimed' },
