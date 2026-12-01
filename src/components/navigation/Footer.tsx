@@ -227,10 +227,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               <a href="https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/" target="_blank" rel="noopener noreferrer" className="hover:text-white">
                 Official Meetup Chapter ↗
               </a>
-              <span>|</span>
-              <Link href="/admin/login" className="hover:text-purple-300 font-mono text-[11px]">
-                Organizer Console
-              </Link>
             </div>
           </div>
         </div>

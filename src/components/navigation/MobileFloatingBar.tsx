@@ -24,7 +24,7 @@ export const MobileFloatingBar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [dismissed]);
 
-  const hiddenRoutes = ['/register', '/sponsors', '/admin', '/login'];
+  const hiddenRoutes = ['/register', '/sponsors', '/login'];
   const isHiddenRoute = hiddenRoutes.some((route) => pathname?.startsWith(route));
   const shouldShow = !isHiddenRoute && visible && !dismissed;
 

@@ -11,8 +11,7 @@ import {
   Award,
   Cloud,
   MessageSquare,
-  TrendingUp,
-  FileSpreadsheet
+  TrendingUp
 } from 'lucide-react';
 import { EVENT_CONFIG } from '@/lib/config';
 
@@ -33,7 +32,6 @@ export default function CSATPage() {
 
   // Live Metrics for Organizers
   const [stats, setStats] = useState<any>(null);
-  const [isSuperadmin, setIsSuperadmin] = useState(false);
 
   const availableServices = [
     'Amazon Bedrock',
@@ -70,23 +68,6 @@ export default function CSATPage() {
     }
     loadStats();
   }, [submitted]);
-
-  useEffect(() => {
-    async function checkSuperadmin() {
-      try {
-        const res = await fetch('/api/admin/auth');
-        if (res.ok) {
-          const data = await res.json();
-          if (data.authenticated && data.organizer?.isSuperadmin) {
-            setIsSuperadmin(true);
-          }
-        }
-      } catch {
-        // non-blocking
-      }
-    }
-    checkSuperadmin();
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -131,17 +112,6 @@ export default function CSATPage() {
             <span>/</span>
             <span className="text-emerald-400 font-mono">Post-Event CSAT Survey</span>
           </div>
-
-          {isSuperadmin && (
-            <a
-              href="/api/v1/csat/export"
-              download="kairos_2027_csat_export.csv"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300 hover:border-emerald-400 transition"
-            >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
-              Export AWS SBG CSV
-            </a>
-          )}
         </div>
 
         {/* Header */}
