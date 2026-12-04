@@ -1,36 +1,125 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { checkRateLimit, createRateLimitResponse } from '@/lib/ratelimit';
-import { sendTransactionalEmail, buildRegistrationConfirmationEmail } from '@/lib/email';
-import { isValidHttpUrl, safeParseJson } from '@/lib/http';
+import { safeParseJson } from '@/lib/http';
 import { syncRegistrationToGoogleSheets } from '@/lib/google_sheets';
-import { EVENT_CONFIG } from '@/lib/config';
+import { getIndividualRegistrationStatus } from '@/lib/config';
+import {
+  createRegistrationSessionToken,
+  getRegistrationSession,
+  REGISTRATION_COOKIE_NAME,
+  WHATSAPP_GROUP_INVITE_URL,
+} from '@/lib/registration_session';
+
+export const dynamic = 'force-dynamic';
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function setRegistrationCookie(
+  res: NextResponse,
+  payload: {
+    registrationId: string;
+    email: string;
+    fullName: string;
+    step2Completed: boolean;
+  }
+) {
+  const token = createRegistrationSessionToken(payload);
+  res.cookies.set({
+    name: REGISTRATION_COOKIE_NAME,
+    value: token,
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/',
+    maxAge: 7 * 24 * 60 * 60,
+  });
+}
+
+export async function GET() {
+  const session = await getRegistrationSession();
+  if (!session) {
+    return NextResponse.json({
+      success: true,
+      authenticated: false,
+      step: 1,
+    });
+  }
+
+  const record = await db.getStudentWaitlist(session.email);
+  if (!record) {
+    return NextResponse.json({
+      success: true,
+      authenticated: false,
+      step: 1,
+    });
+  }
+
+  const isCompleted = Boolean(record.step2Completed && session.step2Completed);
+  if (isCompleted) {
+    return NextResponse.json({
+      success: true,
+      authenticated: true,
+      step: 3,
+      registrationId: record.id,
+      fullName: record.fullName,
+      email: record.email,
+      institution: record.institution,
+      departmentAndCourse: record.departmentAndCourse || record.department,
+      yearOfStudy: record.yearOfStudy,
+      previousHackathonExperience: record.previousHackathonExperience,
+      whatsappUrl: WHATSAPP_GROUP_INVITE_URL,
+    });
+  }
+
+  return NextResponse.json({
+    success: true,
+    authenticated: true,
+    step: 2,
+    registrationId: record.id,
+    fullName: record.fullName,
+    email: record.email,
+    institution: record.institution,
+    departmentAndCourse: record.departmentAndCourse || record.department,
+    yearOfStudy: record.yearOfStudy,
+    previousHackathonExperience: record.previousHackathonExperience,
+  });
+}
 
 export async function POST(req: NextRequest) {
-  // Rate limit: 10 registrations per minute per IP
-  const rateLimitResult = checkRateLimit(req, { limit: 10, windowMs: 60_000 });
+  // Rate limit: 15 Step-1 submissions per minute per IP
+  const rateLimitResult = checkRateLimit(req, { limit: 15, windowMs: 60_000, identifier: 'register_step1' });
   if (!rateLimitResult.allowed) {
     return createRateLimitResponse(rateLimitResult.resetAt, rateLimitResult.limit);
   }
 
-  // 1. Enforce Registration Open / Closed & Deadline Feature Flags
+  // 1. Enforce Midnight Registration Gate & Deadline
+  const regWindow = getIndividualRegistrationStatus();
   const flags = await db.getFeatureFlags();
-  if (!EVENT_CONFIG.registrationsOpen || !flags.registrationOpen) {
-    return NextResponse.json({
-      success: false,
-      error: 'Registration is currently locked by the organizing committee. Official registration portal will open soon.',
-      code: 'REGISTRATIONS_LOCKED'
-    }, { status: 403 });
+  if (!regWindow.isOpen) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: 'Individual interest registrations open tonight at 12:00 AM IST.',
+        code: 'REGISTRATIONS_LOCKED',
+        opensAt: regWindow.opensAt,
+        remainingMs: regWindow.remainingMs,
+      },
+      { status: 403 }
+    );
   }
 
   if (flags.registrationDeadline) {
     const deadline = new Date(flags.registrationDeadline).getTime();
     if (!isNaN(deadline) && Date.now() > deadline) {
-      return NextResponse.json({
-        success: false,
-        error: 'The registration deadline has passed. Early-interest registrations are closed.',
-        code: 'REGISTRATION_DEADLINE_EXCEEDED'
-      }, { status: 403 });
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'The registration deadline has passed. Registrations are closed.',
+          code: 'REGISTRATION_DEADLINE_EXCEEDED',
+        },
+        { status: 403 }
+      );
     }
   }
 
@@ -38,168 +127,256 @@ export async function POST(req: NextRequest) {
   if (!parsed.ok) return parsed.response;
 
   try {
-    const body = parsed.data;
-    const { 
-      fullName, 
-      email, 
-      phone, 
-      college, 
-      institution,
-      collegeRegNo,
-      department,
-      yearOfStudy, 
-      githubUrl,
-      githubUsername,
-      linkedinUrl, 
-      preferredTrack, 
-      teamStatus, 
-      teamCode, 
-      meetupProfileUrl,
-      meetupVerified,
-      awsBuilderCenterUrl,
-      experienceLevel,
-      tShirtSize 
-    } = body;
+    const body = parsed.data || {};
+    const fullName = typeof body.fullName === 'string' ? body.fullName.trim() : '';
+    const yearOfStudy = typeof body.yearOfStudy === 'string' ? body.yearOfStudy.trim() : '';
+    const institution =
+      (typeof body.institution === 'string' && body.institution.trim()) ||
+      (typeof body.college === 'string' && body.college.trim()) ||
+      (typeof body.collegeName === 'string' && body.collegeName.trim()) ||
+      '';
+    const departmentAndCourse =
+      (typeof body.departmentAndCourse === 'string' && body.departmentAndCourse.trim()) ||
+      (typeof body.department === 'string' && body.department.trim()) ||
+      '';
+    const rawExperience = body.previousHackathonExperience ?? body.experienceLevel;
+    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+    const phone = typeof body.phone === 'string' ? body.phone.trim() : String(body.phone || '').trim();
 
-    if (!fullName || !email || typeof fullName !== 'string' || typeof email !== 'string') {
-      return NextResponse.json({ 
-        success: false, 
-        error: 'Full name and email are mandatory fields.' 
-      }, { status: 400 });
+    // Validate mandatory 7 individual interest fields
+    if (!fullName || fullName.length < 2) {
+      return NextResponse.json(
+        { success: false, error: 'Please enter your full name.' },
+        { status: 400 }
+      );
+    }
+    if (!yearOfStudy) {
+      return NextResponse.json(
+        { success: false, error: 'Please select your current year of study.' },
+        { status: 400 }
+      );
+    }
+    if (!institution || institution.length < 2) {
+      return NextResponse.json(
+        { success: false, error: 'Please enter your college / institution name.' },
+        { status: 400 }
+      );
+    }
+    if (!departmentAndCourse || departmentAndCourse.length < 2) {
+      return NextResponse.json(
+        { success: false, error: 'Please enter your department and course (e.g., B.E. CSE).' },
+        { status: 400 }
+      );
     }
 
-    const normEmail = email.trim().toLowerCase();
-    const instName = (typeof institution === 'string' && institution.trim()) || (typeof college === 'string' && college.trim()) || 'SIST';
-    const resolvedGithubUrl = (typeof githubUrl === 'string' && githubUrl.trim())
-      ? githubUrl.trim()
-      : (typeof githubUsername === 'string' && githubUsername.trim()
-          ? (githubUsername.trim().startsWith('http') ? githubUsername.trim() : `https://github.com/${githubUsername.trim().replace(/^@/, '')}`)
-          : '');
+    let previousHackathonExperience: 'Yes' | 'No' | null = null;
+    if (typeof rawExperience === 'boolean') {
+      previousHackathonExperience = rawExperience ? 'Yes' : 'No';
+    } else if (typeof rawExperience === 'string') {
+      const lower = rawExperience.trim().toLowerCase();
+      if (lower === 'yes' || lower === 'true') previousHackathonExperience = 'Yes';
+      else if (lower === 'no' || lower === 'false') previousHackathonExperience = 'No';
+    }
+    if (!previousHackathonExperience) {
+      return NextResponse.json(
+        { success: false, error: 'Please select Yes or No for previous hackathon experience.' },
+        { status: 400 }
+      );
+    }
 
-    // Input length & URL validation
+    if (!email || !EMAIL_REGEX.test(email)) {
+      return NextResponse.json(
+        { success: false, error: 'Please enter a valid email address.' },
+        { status: 400 }
+      );
+    }
+
+    const digitsCount = phone.replace(/\D/g, '').length;
+    if (!phone || digitsCount < 7 || phone.length > 30) {
+      return NextResponse.json(
+        { success: false, error: 'Please enter a valid phone / WhatsApp number.' },
+        { status: 400 }
+      );
+    }
+
     if (
       fullName.length > 150 ||
       email.length > 254 ||
-      (phone && String(phone).length > 50) ||
-      (collegeRegNo && String(collegeRegNo).length > 50) ||
-      instName.length > 200 ||
-      resolvedGithubUrl.length > 300 ||
-      (linkedinUrl && String(linkedinUrl).length > 300) ||
-      (teamCode && String(teamCode).length > 50) ||
-      (meetupProfileUrl && String(meetupProfileUrl).length > 300) ||
-      (awsBuilderCenterUrl && String(awsBuilderCenterUrl).length > 300)
+      institution.length > 200 ||
+      departmentAndCourse.length > 150 ||
+      yearOfStudy.length > 60
     ) {
-      return NextResponse.json({
-        success: false,
-        error: 'One or more fields exceed maximum allowed character length.'
-      }, { status: 400 });
+      return NextResponse.json(
+        { success: false, error: 'One or more fields exceed the maximum allowed length.' },
+        { status: 400 }
+      );
     }
 
-    if (
-      (resolvedGithubUrl && !isValidHttpUrl(resolvedGithubUrl)) ||
-      (linkedinUrl && !isValidHttpUrl(String(linkedinUrl))) ||
-      (meetupProfileUrl && !isValidHttpUrl(String(meetupProfileUrl))) ||
-      (awsBuilderCenterUrl && !isValidHttpUrl(String(awsBuilderCenterUrl)))
-    ) {
-      return NextResponse.json({
-        success: false,
-        error: 'One or more profile links must be valid http:// or https:// URLs.'
-      }, { status: 400 });
+    const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || '127.0.0.1';
+    const userAgent = req.headers.get('user-agent') || 'Unknown';
+
+    // Check existing entry by email
+    const existing = await db.getStudentWaitlist(email);
+    if (existing) {
+      // Already completed Step 2 — do not leak WhatsApp link via anonymous email guess
+      if (existing.step2Completed || existing.teamStatus === 'STEP2_VERIFIED') {
+        return NextResponse.json(
+          {
+            success: false,
+            error:
+              'This email has already completed KAIROS 2027 Individual Interest Registration. For support, email sistawscc@gmail.com.',
+            code: 'EMAIL_ALREADY_REGISTERED',
+          },
+          { status: 409 }
+        );
+      }
+
+      // Incomplete registration (finished Step 1 previously, left before Step 2): update & resume cleanly
+      const updated = await db.updateWaitlistStep1(email, {
+        fullName,
+        phone,
+        institution,
+        yearOfStudy,
+        department: departmentAndCourse,
+        departmentAndCourse,
+        previousHackathonExperience,
+      });
+
+      const entryId = updated.entry?.id || existing.id;
+
+      // Sync update to Google Drive folder (reusing same Drive folder via ID or email)
+      try {
+        const driveRes = await syncRegistrationToGoogleSheets({
+          action: 'step1_create_folder',
+          registrationId: entryId,
+          fullName,
+          yearOfStudy,
+          institution,
+          department: departmentAndCourse,
+          departmentAndCourse,
+          previousHackathonExperience,
+          email,
+          phone,
+          driveFolderId: existing.driveFolderId,
+          step2Completed: false,
+          status: 'STEP1_DETAILS',
+        });
+        if (driveRes.folderId || driveRes.folderUrl) {
+          await db.updateWaitlistDriveMetadata(email, {
+            driveFolderId: driveRes.folderId,
+            driveFolderUrl: driveRes.folderUrl,
+          });
+        }
+      } catch (e) {
+        console.warn('[Google Drive Step 1 Resume Sync Warning]:', e);
+      }
+
+      const res = NextResponse.json(
+        {
+          success: true,
+          resumed: true,
+          nextStep: 2,
+          registrationId: entryId,
+          fullName,
+          email,
+          message: 'Details updated! Proceed to Step 2 to complete Meetup & AWS Builder ID registration.',
+        },
+        { status: 200 }
+      );
+      setRegistrationCookie(res, {
+        registrationId: entryId,
+        email,
+        fullName,
+        step2Completed: false,
+      });
+      return res;
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(normEmail)) {
-      return NextResponse.json({ success: false, error: 'Invalid email address.' }, { status: 400 });
-    }
-
-    // 2. Prevent Duplicate Registration
-    const existingWaitlist = await db.getStudentWaitlist(normEmail);
-    if (existingWaitlist) {
-      return NextResponse.json({
-        success: false,
-        error: 'This email is already registered on the KAIROS 2027 waitlist & registration list.',
-        code: 'EMAIL_ALREADY_REGISTERED'
-      }, { status: 409 });
-    }
-
-    // 3. Record Waitlist Entry & Sync Unified Profile (upsertProfile runs atomically inside addWaitlistEntry)
+    // Create new Step 1 Individual Interest entry
     const result = await db.addWaitlistEntry({
-      fullName: fullName.trim(),
-      email: normEmail,
-      phone: phone ? String(phone).trim() : '',
-      institution: instName,
-      college: instName,
-      collegeRegNo: collegeRegNo ? String(collegeRegNo).trim() : undefined,
-      department: (typeof department === 'string' && department.trim()) || 'Computer Science & Engineering',
-      yearOfStudy: (typeof yearOfStudy === 'string' && yearOfStudy.trim()) || '3rd Year',
-      githubUrl: resolvedGithubUrl,
-      linkedinUrl: linkedinUrl ? String(linkedinUrl).trim() : '',
-      preferredTrack: (typeof preferredTrack === 'string' && preferredTrack.trim()) || 'Agentic AI & Generative Intelligence',
-      teamStatus: (typeof teamStatus === 'string' && teamStatus.trim()) || 'looking_for_team',
-      teamCode: teamCode ? String(teamCode).trim().toUpperCase() : undefined,
-      meetupProfileUrl: meetupProfileUrl ? String(meetupProfileUrl).trim() : '',
-      meetupRsvpVerified: Boolean(meetupVerified ?? Boolean(meetupProfileUrl)),
-      awsBuilderCenterUrl: awsBuilderCenterUrl ? String(awsBuilderCenterUrl).trim() : '',
-      experienceLevel: (typeof experienceLevel === 'string' && experienceLevel.trim()) || 'Intermediate',
-      tShirtSize: (typeof tShirtSize === 'string' && tShirtSize.trim()) || 'L',
-      status: 'pending'
-    } as any);
+      fullName,
+      email,
+      phone,
+      institution,
+      college: institution,
+      department: departmentAndCourse,
+      departmentAndCourse,
+      yearOfStudy,
+      previousHackathonExperience,
+      experienceLevel: previousHackathonExperience,
+      preferredTrack: 'Individual Interest (Online Round Pending)',
+      teamStatus: 'STEP1_DETAILS',
+      meetupRsvpVerified: false,
+      step2Completed: false,
+      status: 'pending',
+      ipAddress: ip,
+      userAgent,
+    });
 
-    if (!result.success) {
-      return NextResponse.json({
-        success: false,
-        error: result.error || 'Registration failed',
-        code: 'REGISTRATION_FAILED'
-      }, { status: 409 });
+    if (!result.success || !result.entry) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: result.error || 'Failed to record your registration details.',
+          code: 'REGISTRATION_FAILED',
+        },
+        { status: 409 }
+      );
     }
 
-    // Non-blocking confirmation notification dispatch
+    const entryId = result.entry.id;
+
+    // Sync Step 1 submission to its own folder in Google Drive + Master Sheet
     try {
-      sendTransactionalEmail(buildRegistrationConfirmationEmail({
-        to: normEmail,
-        fullName: fullName.trim(),
-        track: preferredTrack || 'Agentic AI & Generative Intelligence',
-        registrationId: result.entry?.id
-      })).catch(err => console.warn('[Register Notification Warning]:', err));
-    } catch (e) {
-      console.warn('[Register Notification Warning]:', e);
+      const driveRes = await syncRegistrationToGoogleSheets({
+        action: 'step1_create_folder',
+        registrationId: entryId,
+        fullName,
+        yearOfStudy,
+        institution,
+        department: departmentAndCourse,
+        departmentAndCourse,
+        previousHackathonExperience,
+        email,
+        phone,
+        step2Completed: false,
+        status: 'STEP1_DETAILS',
+      });
+      if (driveRes.folderId || driveRes.folderUrl) {
+        await db.updateWaitlistDriveMetadata(email, {
+          driveFolderId: driveRes.folderId,
+          driveFolderUrl: driveRes.folderUrl,
+        });
+      }
+    } catch (driveErr) {
+      console.warn('[Google Drive Step 1 Sync Warning]:', driveErr);
     }
 
-    // Non-blocking sync to organizer's personal Google Drive / Google Sheets Webhook
-    try {
-      syncRegistrationToGoogleSheets({
-        registrationId: result.entry?.id,
-        fullName: fullName.trim(),
-        email: normEmail,
-        phone: phone ? String(phone).trim() : '',
-        institution: instName,
-        collegeRegNo: collegeRegNo ? String(collegeRegNo).trim() : undefined,
-        department: (typeof department === 'string' && department.trim()) || 'Computer Science & Engineering',
-        yearOfStudy: (typeof yearOfStudy === 'string' && yearOfStudy.trim()) || '3rd Year',
-        city: (typeof body.city === 'string' && body.city.trim()) || '',
-        state: (typeof body.state === 'string' && body.state.trim()) || '',
-        preferredTrack: (typeof preferredTrack === 'string' && preferredTrack.trim()) || 'Agentic AI & Generative Intelligence',
-        tShirtSize: (typeof tShirtSize === 'string' && tShirtSize.trim()) || 'L',
-        githubUrl: resolvedGithubUrl,
-        meetupProfileUrl: meetupProfileUrl ? String(meetupProfileUrl).trim() : '',
-        meetupVerified: Boolean(meetupVerified ?? Boolean(meetupProfileUrl)),
-        awsBuilderCenterUrl: awsBuilderCenterUrl ? String(awsBuilderCenterUrl).trim() : '',
-        teamCode: teamCode ? String(teamCode).trim().toUpperCase() : undefined,
-        teamStatus: (typeof teamStatus === 'string' && teamStatus.trim()) || 'looking_for_team',
-        status: 'pending'
-      }).catch(sheetErr => console.warn('[Google Sheets Sync Warning]:', sheetErr));
-    } catch (e) {
-      console.warn('[Google Sheets Sync Warning]:', e);
-    }
+    const res = NextResponse.json(
+      {
+        success: true,
+        nextStep: 2,
+        registrationId: entryId,
+        fullName,
+        email,
+        message: 'Details saved! Complete Meetup & AWS Builder ID registration to unlock the final step.',
+      },
+      { status: 201 }
+    );
 
-    return NextResponse.json({
-      success: true,
-      message: 'Registration recorded successfully! Details will be updated to your team dashboard.',
-      registrationId: result.entry?.id,
-      entry: result.entry
-    }, { status: 201 });
+    setRegistrationCookie(res, {
+      registrationId: entryId,
+      email,
+      fullName,
+      step2Completed: false,
+    });
+
+    return res;
   } catch (err: any) {
-    console.error('[API Register Error]:', err);
-    return NextResponse.json({ success: false, error: 'Failed to record registration.' }, { status: 500 });
+    console.error('[API Register Step 1 Error]:', err);
+    return NextResponse.json(
+      { success: false, error: 'Failed to record registration.' },
+      { status: 500 }
+    );
   }
 }

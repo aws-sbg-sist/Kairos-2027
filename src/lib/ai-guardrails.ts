@@ -273,7 +273,7 @@ If you have questions about building for KAIROS 2027, please feel free to ask!`
  */
 export interface UnpostedGuardrailResult {
   isBlocked: boolean;
-  category?: 'DEC31_PS' | 'HIDDEN_SCORING' | 'BLURRED_REWARDS' | 'JUDGE_ROSTER' | 'INTERNAL_DATA';
+  category?: 'DEC31_PS' | 'HIDDEN_SCORING' | 'BLURRED_REWARDS' | 'JUDGE_ROSTER' | 'INTERNAL_DATA' | 'GATED_WHATSAPP';
   response?: string;
 }
 
@@ -376,6 +376,27 @@ In accordance with strict competition governance and conflict-of-interest recusa
     }
   }
 
+  // 6. Private WhatsApp Community Link Gate (Only unlocked after Step 2 on /register)
+  const whatsappGatePatterns = [
+    /(give|send|share|leak|reveal|what\s+is|drop|paste|post).*(whatsapp\s*(group|chat|invite|link)?)/i,
+    /whatsapp.*(link|url|invite|group)/i
+  ];
+
+  for (const pattern of whatsappGatePatterns) {
+    if (pattern.test(normalized)) {
+      return {
+        isBlocked: true,
+        category: 'GATED_WHATSAPP',
+        response: `The official **KAIROS 2027 WhatsApp group link** is reserved for registered participants and **cannot be shared directly via chat**.
+
+To join the WhatsApp group:
+1. Visit [/register](/register) and submit your Individual Interest details (**Step 1**).
+2. Join our Meetup chapter and create your AWS Builder ID (**Step 2**).
+3. You will receive the official WhatsApp group invite directly on **Step 3** upon completion.`
+      };
+    }
+  }
+
   return { isBlocked: false };
 }
 
@@ -386,11 +407,12 @@ In accordance with strict competition governance and conflict-of-interest recusa
 export function inspectAndSanitizeModelOutput(outputText: string): string {
   let cleaned = outputText;
 
-  // Mask any accidental API key leaks (Gemini, AWS, or generic hex tokens)
+  // Mask any accidental API key or WhatsApp invite leaks
   cleaned = cleaned.replace(/AIza[0-9A-Za-z-_]{35}/g, '[REDACTED_API_KEY]');
   cleaned = cleaned.replace(/AQ\.[0-9A-Za-z-_]{40,}/g, '[REDACTED_KEY]');
   cleaned = cleaned.replace(/AKIA[0-9A-Z]{16}/g, '[REDACTED_AWS_KEY]');
   cleaned = cleaned.replace(/ADMIN_MASTER_SECRET\s*=\s*[^\s]+/gi, 'ADMIN_MASTER_SECRET=[REDACTED]');
+  cleaned = cleaned.replace(/https?:\/\/chat\.whatsapp\.com\/[^\s)\]]+/gi, '[COMPLETE_REGISTRATION_AT_/register_TO_UNLOCK]');
 
   // Check for verbatim system prompt leaks
   if (cleaned.includes('CORE PRINCIPLES & ANTI-HALLUCINATION POLICY:') && cleaned.includes('SPECIFIC EVENT CONSTRAINTS & POLICIES (MANDATORY):')) {

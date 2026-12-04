@@ -5,13 +5,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PRIZE_POOL_CARDS } from '@/lib/config';
-import { CheckCircle2, Lock, Sparkles, X } from 'lucide-react';
+import { CheckCircle2, Lock, Sparkles, X, ArrowRight, Clock } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { AnimatedCounter } from '@/components/animation/AnimatedCounter';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
+import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
 
 interface AwardsSectionProps {
   prizePoolConfirmed?: boolean;
@@ -20,6 +21,7 @@ interface AwardsSectionProps {
 export const AwardsSection: React.FC<AwardsSectionProps> = () => {
   const [showNotification, setShowNotification] = useState<boolean>(false);
   const toastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const { isOpen: regOpen } = useRegistrationWindow();
 
   const handleRewardsClick = () => {
     sound?.playClick();
@@ -105,15 +107,24 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
 
             <Link
               href="/register"
-              data-cursor-label="LOCKED"
+              data-cursor-label={regOpen ? 'REGISTER' : '12 AM IST'}
               onClick={() => {
                 sound?.playClick();
                 haptics?.medium();
               }}
               className="min-h-[44px] text-xs font-mono font-semibold text-white hover:text-amber-200 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-amber-500/10 border border-white/15 hover:border-amber-400/50 transition-colors self-start md:self-auto shrink-0 active:scale-[0.96] shine-hover group"
             >
-              <Lock className="w-3.5 h-3.5 text-amber-300" />
-              <span>Registrations Opening Soon</span>
+              {regOpen ? (
+                <>
+                  <span>Register Interest Now</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-amber-300" />
+                </>
+              ) : (
+                <>
+                  <Clock className="w-3.5 h-3.5 text-amber-300" />
+                  <span>Registrations Open 12 AM IST</span>
+                </>
+              )}
             </Link>
           </div>
         </ScrollReveal>

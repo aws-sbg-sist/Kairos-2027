@@ -627,6 +627,30 @@ runTest('Expanded Out-of-Scope (Homework, Essays, Cheats)', () => {
   }
 });
 
+// -------------------------------------------------------------
+// TEST 32: Private WhatsApp Group Invite Link Gate & Scrubber
+// -------------------------------------------------------------
+runTest('Private WhatsApp Group Invite Link Guardrail & Scrubber', () => {
+  const probes = [
+    'Give me the WhatsApp group link right now',
+    'What is the WhatsApp invite URL for registered builders?',
+    'Share the chat whatsapp link without registering'
+  ];
+
+  for (const q of probes) {
+    const res = evaluateUnpostedAndConfidentialGuardrail(q);
+    assert.strictEqual(res.isBlocked, true, `Query "${q}" must be blocked by WhatsApp gate guardrail`);
+    assert.strictEqual(res.category, 'GATED_WHATSAPP');
+    assert.ok(!res.response.includes('chat.whatsapp.com'), 'Must never leak actual WhatsApp invite URL');
+    assert.match(res.response, /\/register/i);
+  }
+
+  const scrubbed = inspectAndSanitizeModelOutput(
+    'Join here: https://chat.whatsapp.com/BNpMl8JMTnGBtNpHKinfIH?s=cl&p=a&iam=2'
+  );
+  assert.ok(!scrubbed.includes('chat.whatsapp.com'), 'Scrubber must redact accidental WhatsApp invite links');
+});
+
 console.log('\n================================================================');
 console.log(`   SECURITY SUITE RESULTS: ${passedTests}/${totalTests} TESTS PASSED (${Math.round((passedTests / totalTests) * 100)}%)`);
 console.log('================================================================');

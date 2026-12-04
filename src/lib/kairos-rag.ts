@@ -101,13 +101,12 @@ Track 05: Open Innovation
   {
     id: 'qualification-pipeline',
     category: 'Process',
-    title: 'Dual-Phase Merit Qualification Pipeline & Submission Guidelines',
-    keywords: ['qualifier', 'online round', 'grand finale', 'selection', 'how to join', 'steps', 'pipeline', 'github', 'submission', 'apply', 'procedure', 'defense'],
-    content: `The KAIROS 2027 selection pipeline is 100% merit-based across 2 competitive phases:
-- Phase 1 (Online Round, Dec 2026 – Jan 04, 2027): Teams of 3–5 builders register with their Meetup RSVP and AWS Builder Center profile. Submit project abstract, cloud architecture blueprint, and working GitHub repository prototype for virtual technical evaluation.
-- Phase 2 (Offline 48hr Hackathon, Jan 22–24, 2027): The Top 100 elite teams receive official on-campus qualification passes to assemble at the Indoor Auditorium, Sathyabama in Chennai for 48 hours of continuous building.
-Submission Requirements:
-- Repositories must include a clean README with architecture blueprints, deployment instructions, and active commit history during the 48-hour window.`
+    title: 'Dual-Phase Merit Qualification Pipeline & Registration Steps',
+    keywords: ['qualifier', 'online round', 'grand finale', 'selection', 'how to join', 'steps', 'pipeline', 'github', 'submission', 'apply', 'procedure', 'defense', 'register', 'registration', 'builder id', 'whatsapp'],
+    content: `The KAIROS 2027 onboarding & selection pipeline:
+- Individual Interest Registration (Opens Dec 05, 2026 at 12:00 AM IST): Interested students submit their individual details (name, year of study, college name, department & course, prior hackathon experience, email, phone), join the AWS SBG SIST chapter on Meetup.com, and create their AWS Builder ID. Completing both steps unlocks access to the official KAIROS 2027 WhatsApp community for announcements. Team formation is not required at this stage.
+- Phase 1 (Online Round, Announced Soon – Jan 04, 2027): Squads of 3–5 builders form teams and submit project abstracts, cloud architecture blueprints, and working GitHub repository prototypes for virtual technical evaluation.
+- Phase 2 (Offline 48hr Hackathon, Jan 22–24, 2027): The Top 100 elite teams receive official on-campus qualification passes to assemble at the Indoor Auditorium, Sathyabama in Chennai for 48 hours of continuous building.`
   },
   {
     id: 'rules-and-eligibility',
@@ -174,7 +173,7 @@ For all official queries, permissions, team updates, and event questions, please
     content: `Frequently Asked Questions & Special Policies:
 - Where is the venue? Indoor Auditorium, Sathyabama Institute of Science and Technology, Chennai.
 - What are the dates and venue for the Offline 48hr Hackathon? Friday, January 22 to Sunday, January 24, 2027 (48 continuous non-stop hours) at Sathyabama Institute of Science and Technology, Chennai.
-- How does the registration and selection process work? Teams of 3 to 5 builders register online, choose an enterprise problem statement, and submit their project abstract, architecture blueprint, and working GitHub POC for the Online Round. Evaluators review submissions on merit to select the Top 100 squads for the Offline 48hr Hackathon.
+- How does the registration and selection process work? Starting Dec 05, 2026 at 12:00 AM IST, participants submit Individual Interest Registration (personal details, Meetup chapter signup, and AWS Builder ID setup), which unlocks the official WhatsApp announcement group. Online Round registration, 3–5 builder team formation, and project abstract submission will be announced afterward to select the Top 100 squads for the Offline 48hr Hackathon.
 - What deliverables are required in the Online Round? A working GitHub repository with clear commit history, cloud architecture blueprints, and a brief video demonstration.
 - Can members be from different colleges? YES. Cross-college and cross-department teams are fully welcome!
 - Can I participate alone / solo? The competition requires teams of 3 to 5 builders. However, you can register as an individual or 2-person duo and assemble teammates before the Online Round submission deadline.
@@ -568,6 +567,18 @@ Every qualified finalist team advancing to the Offline 48hr Hackathon receives:
 • Smart NFC builder badges & exclusive swag kits
 • Sathyabama chartered bus fleet transit within Chennai
 • 100% intellectual property ownership — participants retain all rights to their code and blueprints.`;
+  }
+
+  // 5b. WhatsApp Invite Guardrail & Onboarding Guidance
+  if (q.includes('whatsapp') || q.includes('group link') || q.includes('chat link')) {
+    return `### Official WhatsApp Community Access
+
+To protect group integrity and ensure every participant has an active AWS Builder ID and Meetup registration, the **KAIROS 2027 WhatsApp group invite link is not shared directly in chat**.
+
+**How to unlock access:**
+1. Complete **Step 1** (Individual Interest Details) at [/register](/register).
+2. Complete **Step 2** by joining our [AWS SBG SIST Meetup page](https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/) and creating your [AWS Builder ID](https://builder.aws.com?inviteId=7640a224-17f9-4f2d-92b3-0a03e16ab972).
+3. Once completed, **Step 3** automatically reveals the official WhatsApp group link!`;
   }
 
   // 6. Leadership, Organizers & Official Support Contacts (No personal names)

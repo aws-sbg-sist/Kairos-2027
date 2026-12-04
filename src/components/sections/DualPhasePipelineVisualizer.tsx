@@ -4,15 +4,17 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { DUAL_PHASE_PIPELINE } from '@/lib/config';
-import { ArrowRight, Laptop, Video, Users, Calendar, Lock } from 'lucide-react';
+import { ArrowRight, Laptop, Video, Users, Calendar, Clock } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
+import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
 
 export const DualPhasePipelineVisualizer: React.FC = () => {
   const [activeStep, setActiveStep] = useState<number>(0);
+  const { isOpen: regOpen } = useRegistrationWindow();
   const icons = [Laptop, Users];
 
   return (
@@ -165,15 +167,24 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                         </Link>
                         <Link
                           href="/register"
-                          data-cursor-label="LOCKED"
+                          data-cursor-label={regOpen ? 'REGISTER' : '12 AM IST'}
                           onClick={(e) => {
                             e.stopPropagation();
                             sound?.playClick();
                           }}
                           className="min-h-[44px] px-2 shrink-0 whitespace-nowrap text-purple-300 font-semibold hover:text-white inline-flex items-center gap-1.5 group/btn"
                         >
-                          <Lock className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-                          <span>Opening Soon</span>
+                          {regOpen ? (
+                            <>
+                              <span>Register Interest</span>
+                              <ArrowRight className="w-3.5 h-3.5 text-purple-300 shrink-0 group-hover/btn:translate-x-1 transition-transform" />
+                            </>
+                          ) : (
+                            <>
+                              <Clock className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                              <span>Opens 12 AM IST</span>
+                            </>
+                          )}
                         </Link>
                       </div>
                     )}

@@ -1,813 +1,967 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
 import {
-  ShieldCheck,
   CheckCircle2,
   ArrowRight,
-  Users,
-  UserPlus,
   ExternalLink,
-  Lock,
   AlertCircle,
-  Download
+  Clock,
+  Sparkles,
+  Users,
+  MessageCircle,
+  Copy,
+  Check,
+  ShieldCheck,
+  Cloud,
 } from 'lucide-react';
-import { EVENT_CONFIG, TECHNICAL_TRACKS } from '@/lib/config';
+import confetti from 'canvas-confetti';
+import { EVENT_CONFIG, getIndividualRegistrationStatus } from '@/lib/config';
+import { sound } from '@/lib/audio';
+import { haptics } from '@/lib/haptics';
+
+type RegStep = 1 | 2 | 3;
+
+function formatCountdown(ms: number) {
+  const totalSec = Math.max(0, Math.floor(ms / 1000));
+  const hours = Math.floor(totalSec / 3600);
+  const minutes = Math.floor((totalSec % 3600) / 60);
+  const seconds = totalSec % 60;
+  return {
+    hours: String(hours).padStart(2, '0'),
+    minutes: String(minutes).padStart(2, '0'),
+    seconds: String(seconds).padStart(2, '0'),
+  };
+}
 
 export default function RegisterPage() {
+  // Server-synchronized midnight gate state
+  const initialStatus = getIndividualRegistrationStatus();
+  const [isGateOpen, setIsGateOpen] = useState<boolean>(initialStatus.isOpen);
+  const [opensAtIso, setOpensAtIso] = useState<string>(initialStatus.opensAt);
+  const [serverOffsetMs, setServerOffsetMs] = useState<number>(0);
+  const [remainingMs, setRemainingMs] = useState<number>(initialStatus.remainingMs);
+
+  // 3-Step Registration Flow state
+  const [step, setStep] = useState<RegStep>(1);
+  const [registrationId, setRegistrationId] = useState<string>('');
+
+  // Step 1 Form Data (strictly the 7 requested individual interest fields)
   const [formData, setFormData] = useState({
     fullName: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
-    phone: '',
-    collegeRegNo: '',
-    institution: '',
-    city: '',
-    state: '',
     yearOfStudy: '3rd Year',
-    department: 'Computer Science & Engineering',
-    preferredTrack: TECHNICAL_TRACKS[0].title,
-    tShirtSize: 'L',
-    githubUsername: '',
-    meetupProfileUrl: '',
-    awsBuilderCenterUrl: '',
+    institution: '',
+    departmentAndCourse: '',
+    previousHackathonExperience: '' as '' | 'Yes' | 'No',
+    email: '',
+    phone: '',
   });
+  const [step1Error, setStep1Error] = useState('');
+  const [step1Loading, setStep1Loading] = useState(false);
 
-  const [sessionEmail, setSessionEmail] = useState<string | null>(null);
-  const [meetupVerified, setMeetupVerified] = useState(false);
-  const [verifyingMeetup, setVerifyingMeetup] = useState(false);
-  const [meetupError, setMeetupError] = useState('');
-  const [submitError, setSubmitError] = useState('');
-  const [alreadyRegisteredConflict, setAlreadyRegisteredConflict] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+  // Step 2 Verification Gate Data
+  const [meetupClicked, setMeetupClicked] = useState(false);
+  const [awsBuilderClicked, setAwsBuilderClicked] = useState(false);
+  const [meetupProfile, setMeetupProfile] = useState('');
+  const [awsBuilderId, setAwsBuilderId] = useState('');
+  const [confirmedMeetup, setConfirmedMeetup] = useState(false);
+  const [confirmedAwsBuilder, setConfirmedAwsBuilder] = useState(false);
+  const [step2Error, setStep2Error] = useState('');
+  const [step2Loading, setStep2Loading] = useState(false);
 
+  // Step 3 Final Confirmation & WhatsApp Invite (returned ONLY by server after Step 2)
+  const [whatsappUrl, setWhatsappUrl] = useState('');
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  // Fetch authoritative server flags + existing registration session on mount
   useEffect(() => {
-    fetch('/api/v1/student/me')
-      .then(res => (res.ok ? res.json() : null))
-      .then(data => {
-        if (data?.success && data.student) {
-          const s = data.student;
-          setSessionEmail(s.email);
-          setFormData(prev => ({
-            ...prev,
-            fullName: s.fullName || prev.fullName,
-            email: s.email || prev.email,
-            phone: s.phone || prev.phone,
-            institution: s.institution || prev.institution,
-            department: s.department || prev.department,
-            yearOfStudy: s.yearOfStudy || prev.yearOfStudy,
-            tShirtSize: s.tshirtSize || prev.tShirtSize,
-            githubUsername: s.githubUrl || prev.githubUsername,
-          }));
+    let active = true;
+
+    fetch('/api/v1/flags', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data?.individualRegistration) return;
+        const info = data.individualRegistration;
+        if (typeof info.serverNowMs === 'number') {
+          setServerOffsetMs(info.serverNowMs - Date.now());
+        }
+        if (info.opensAt) setOpensAtIso(info.opensAt);
+        setIsGateOpen(Boolean(info.isOpen));
+        setRemainingMs(Number(info.remainingMs || 0));
+      })
+      .catch(() => {
+        // Fallback cleanly to client config
+      });
+
+    fetch('/api/v1/register', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data?.success || !data.authenticated) return;
+        if (data.registrationId) setRegistrationId(data.registrationId);
+        setFormData((prev) => ({
+          ...prev,
+          fullName: data.fullName || prev.fullName,
+          email: data.email || prev.email,
+          institution: data.institution || prev.institution,
+          departmentAndCourse: data.departmentAndCourse || prev.departmentAndCourse,
+          yearOfStudy: data.yearOfStudy || prev.yearOfStudy,
+          previousHackathonExperience:
+            data.previousHackathonExperience || prev.previousHackathonExperience,
+        }));
+
+        if (data.step === 3 && data.whatsappUrl) {
+          setWhatsappUrl(data.whatsappUrl);
+          setStep(3);
+        } else if (data.step === 2) {
+          setStep(2);
         }
       })
       .catch(() => {
-        // Anonymous visitor stays in standard registration flow
+        // Anonymous visitor begins cleanly on Step 1
       });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const handleVerifyMeetup = async () => {
-    if (!formData.meetupProfileUrl.trim()) {
-      setMeetupError('Please enter your Meetup profile URL.');
+  // Live countdown ticker until 12:00 AM IST midnight unlock
+  useEffect(() => {
+    if (isGateOpen) return;
+
+    const targetMs = new Date(opensAtIso).getTime();
+    if (isNaN(targetMs)) {
+      setIsGateOpen(true);
+      setRemainingMs(0);
       return;
     }
 
-    setVerifyingMeetup(true);
-    setMeetupError('');
-
-    try {
-      const res = await fetch('/api/v1/meetup/verify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          meetup_profile_url: formData.meetupProfileUrl,
-          email: formData.email
-        }),
-      });
-
-      const data = await res.json();
-      if (res.ok && data.verified) {
-        setMeetupVerified(true);
+    const tick = () => {
+      const syncedNow = Date.now() + serverOffsetMs;
+      const diff = targetMs - syncedNow;
+      if (diff <= 0) {
+        setRemainingMs(0);
+        setIsGateOpen(true);
       } else {
-        setMeetupError(data.message || data.error || 'Unable to verify RSVP. Please ensure you joined the SIST chapter on Meetup.com.');
+        setRemainingMs(diff);
       }
+    };
+
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  }, [isGateOpen, opensAtIso, serverOffsetMs]);
+
+  const fireCelebration = useCallback(() => {
+    try {
+      confetti({
+        particleCount: 90,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: ['#a855f7', '#ee05f2', '#38bdf8', '#34d399'],
+      });
     } catch {
-      setMeetupError('Network error reaching verification service. Please check your connection and try again.');
-    } finally {
-      setVerifyingMeetup(false);
+      // Ignore confetti issues in headless browsers
     }
-  };
+  }, []);
 
-  const handleProfileSubmit = async (e: React.FormEvent) => {
+  const handleStep1Submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitError('');
-    setAlreadyRegisteredConflict(false);
+    setStep1Error('');
 
-    if (!meetupVerified) {
-      setMeetupError('Mandatory per AWS SBGL guidelines: Please verify your Meetup RSVP before continuing.');
+    if (!formData.previousHackathonExperience) {
+      setStep1Error('Please select Yes or No for previous hackathon experience.');
       return;
     }
 
-    if (!sessionEmail) {
-      if (formData.password.length < 8) {
-        setSubmitError('Builder account password must be at least 8 characters long.');
-        return;
-      }
-      if (formData.password !== formData.confirmPassword) {
-        setSubmitError('Passwords do not match. Please re-enter carefully.');
-        return;
-      }
+    const digits = formData.phone.replace(/\D/g, '').length;
+    if (digits < 7) {
+      setStep1Error('Please enter a valid 10-digit mobile / WhatsApp number.');
+      return;
     }
 
-    setLoading(true);
+    setStep1Loading(true);
+    sound?.playClick();
+    haptics?.medium();
 
     try {
-      const normalizedEmail = formData.email.trim().toLowerCase();
-
-      // Step 1: Create/claim persistent builder account & set session cookie if not signed in
-      if (!sessionEmail) {
-        const authRes = await fetch('/api/auth/register', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            fullName: formData.fullName.trim(),
-            email: normalizedEmail,
-            password: formData.password,
-            institution: formData.institution.trim(),
-            phone: formData.phone.trim(),
-            department: formData.department.trim(),
-            yearOfStudy: formData.yearOfStudy,
-            tshirtSize: formData.tShirtSize,
-          }),
-        });
-
-        const authData = await authRes.json();
-        if (!authRes.ok || !authData.success) {
-          if (authRes.status === 409) {
-            setAlreadyRegisteredConflict(true);
-          }
-          setSubmitError(authData.error || 'Unable to create your builder login account.');
-          return;
-        }
-        setSessionEmail(normalizedEmail);
-      }
-
-      // Step 2: Persist full participant & Meetup intake record
-      const cleanGithub = formData.githubUsername.trim();
-      const githubUrl = cleanGithub
-        ? (cleanGithub.startsWith('http://') || cleanGithub.startsWith('https://')
-          ? cleanGithub
-          : `https://github.com/${cleanGithub.replace(/^@/, '')}`)
-        : '';
-
-      const regRes = await fetch('/api/v1/register', {
+      const res = await fetch('/api/v1/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           fullName: formData.fullName.trim(),
-          email: normalizedEmail,
-          phone: formData.phone.trim(),
-          collegeRegNo: formData.collegeRegNo.trim(),
-          institution: formData.institution.trim(),
-          city: formData.city.trim(),
-          state: formData.state.trim(),
           yearOfStudy: formData.yearOfStudy,
-          department: formData.department.trim(),
-          preferredTrack: formData.preferredTrack,
-          tShirtSize: formData.tShirtSize,
-          githubUrl,
-          meetupProfileUrl: formData.meetupProfileUrl.trim(),
-          meetupVerified,
-          awsBuilderCenterUrl: formData.awsBuilderCenterUrl.trim(),
+          institution: formData.institution.trim(),
+          departmentAndCourse: formData.departmentAndCourse.trim(),
+          previousHackathonExperience: formData.previousHackathonExperience,
+          email: formData.email.trim().toLowerCase(),
+          phone: formData.phone.trim(),
         }),
       });
 
-      const regData = await regRes.json();
-      if (regRes.ok && regData.success) {
-        setSubmitted(true);
-      } else if (regRes.status === 409 && regData.code === 'EMAIL_ALREADY_REGISTERED') {
-        // Account just authenticated or already on waitlist — still advance cleanly
-        setSubmitted(true);
-      } else {
-        setSubmitError(regData.error || 'Failed to save your participant profile. Please review your details.');
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        if (data.code === 'REGISTRATIONS_LOCKED') {
+          setIsGateOpen(false);
+        }
+        setStep1Error(data.error || 'Could not record your details. Please review and try again.');
+        return;
       }
+
+      if (data.registrationId) setRegistrationId(data.registrationId);
+      sound?.playSuccess?.();
+      setStep(2);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {
-      setSubmitError('Network error while recording your registration. Please try again.');
+      setStep1Error('Network error while saving your details. Please check your connection and try again.');
     } finally {
-      setLoading(false);
+      setStep1Loading(false);
     }
   };
+
+  const canProceedToStep3 =
+    meetupClicked &&
+    awsBuilderClicked &&
+    meetupProfile.trim().length >= 3 &&
+    awsBuilderId.trim().length >= 3 &&
+    confirmedMeetup &&
+    confirmedAwsBuilder;
+
+  const handleStep2Submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStep2Error('');
+
+    if (!meetupClicked) {
+      setStep2Error('Please open the official Meetup.com link above to join and RSVP first.');
+      return;
+    }
+    if (!awsBuilderClicked) {
+      setStep2Error('Please open the AWS Builder ID invite link above to create your Builder ID first.');
+      return;
+    }
+    if (!meetupProfile.trim()) {
+      setStep2Error('Please enter your Meetup profile URL or username.');
+      return;
+    }
+    if (!awsBuilderId.trim()) {
+      setStep2Error('Please enter the email or handle used for your AWS Builder ID.');
+      return;
+    }
+    if (!confirmedMeetup || !confirmedAwsBuilder) {
+      setStep2Error('Please check both confirmation boxes to unlock the final WhatsApp group step.');
+      return;
+    }
+
+    setStep2Loading(true);
+    sound?.playClick();
+    haptics?.heavy();
+
+    try {
+      const res = await fetch('/api/v1/register/complete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          meetupClicked,
+          awsBuilderClicked,
+          meetupProfile: meetupProfile.trim(),
+          awsBuilderId: awsBuilderId.trim(),
+          confirmedMeetup,
+          confirmedAwsBuilder,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        if (data.code === 'STEP1_SESSION_REQUIRED') {
+          setStep(1);
+        }
+        setStep2Error(data.error || 'Verification failed. Please double-check your Meetup & AWS Builder ID details.');
+        return;
+      }
+
+      if (data.registrationId) setRegistrationId(data.registrationId);
+      if (data.whatsappUrl) setWhatsappUrl(data.whatsappUrl);
+      sound?.playSuccess?.();
+      setStep(3);
+      fireCelebration();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      setStep2Error('Network error while completing verification. Please try again.');
+    } finally {
+      setStep2Loading(false);
+    }
+  };
+
+  const handleCopyWhatsappLink = async () => {
+    if (!whatsappUrl) return;
+    try {
+      await navigator.clipboard.writeText(whatsappUrl);
+      setCopiedLink(true);
+      sound?.playClick();
+      setTimeout(() => setCopiedLink(false), 2500);
+    } catch {
+      // Fallback ignored
+    }
+  };
+
+  const countdown = formatCountdown(remainingMs);
+
+  const stepsMeta = [
+    { num: 1, title: 'Your Details', sub: 'Individual interest' },
+    { num: 2, title: 'Meetup & AWS ID', sub: '2 required signups' },
+    { num: 3, title: 'WhatsApp Group', sub: 'Official community' },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-aws-canvas text-aws-snow">
       <Navbar />
 
-      <main className="flex-grow pt-32 pb-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          {/* Header */}
-          <div className="text-center space-y-3 mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono text-amber-300 bg-amber-950/40 border border-amber-500/30 shadow-md">
-              <Lock className="w-3.5 h-3.5 text-amber-400" />
-              <span>Registrations Locked • Opening Soon</span>
+      <main className="flex-grow pt-28 sm:pt-32 pb-24">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Page Header */}
+          <div className="text-center space-y-3 mb-8 sm:mb-10">
+            <div
+              className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono shadow-md border ${
+                isGateOpen
+                  ? 'text-emerald-300 bg-emerald-950/50 border-emerald-500/40'
+                  : 'text-purple-200 bg-purple-950/60 border-purple-500/40'
+              }`}
+            >
+              {isGateOpen ? (
+                <>
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>Individual Interest Registrations Live</span>
+                </>
+              ) : (
+                <>
+                  <Clock className="w-3.5 h-3.5 text-purple-300" />
+                  <span>Opening Tonight at 12:00 AM IST</span>
+                </>
+              )}
             </div>
+
             <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
-              National Developer <span className="gradient-text-kairos">Registration</span>
+              KAIROS 2027 <span className="gradient-text-kairos">Registration</span>
             </h1>
-            <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-              Create your unified Builder Account, verify your AWS Student Builder Group Meetup RSVP, and form your 3–5 member squad.
+
+            <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
+              Register individually to express your interest in KAIROS 2027. Online Round timelines and 3–5 member team formation will be announced soon.
             </p>
           </div>
 
-          {!EVENT_CONFIG.registrationsOpen ? (
-            /* Dedicated Locked Portal View */
-            <div className="space-y-6 animate-fadeIn">
-              <div className="p-8 sm:p-12 rounded-3xl bg-aws-card border-2 border-amber-500/40 shadow-2xl space-y-8 text-center relative overflow-hidden">
-                <div className="absolute top-0 right-0 transform translate-x-12 -translate-y-12 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="absolute bottom-0 left-0 transform -translate-x-12 translate-y-12 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+          {!isGateOpen ? (
+            /* Countdown Card prior to 12:00 AM IST Midnight */
+            <div className="p-6 sm:p-10 rounded-3xl bg-aws-card border-2 border-purple-500/40 shadow-2xl space-y-8 text-center relative overflow-hidden">
+              <div className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 bg-purple-600/15 rounded-full blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl" />
 
-                <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-500/20 to-amber-700/10 border border-amber-500/40 text-amber-300 mx-auto flex items-center justify-center font-bold shadow-xl shadow-amber-950/40 relative z-10">
-                  <Lock className="w-10 h-10 text-amber-400" />
+              <div className="relative z-10 space-y-4">
+                <div className="w-16 h-16 rounded-2xl bg-purple-500/20 border border-purple-400/40 text-purple-300 mx-auto flex items-center justify-center shadow-lg">
+                  <Clock className="w-8 h-8" />
                 </div>
 
-                <div className="space-y-3 max-w-xl mx-auto relative z-10">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                    <span>PORTAL STATUS: LOCKED • OPENING SOON</span>
-                  </div>
-                  <h2 className="text-3xl sm:text-4xl font-display font-black text-white">
-                    Official Registrations Are Currently Locked
-                  </h2>
-                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                    National registration and team admissions have not yet officially opened. The registration system is temporarily locked for all participants while qualifier infrastructure and tournament milestones are finalized.
-                  </p>
-                </div>
-
-                {/* 4 Steps to Prepare */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left max-w-2xl mx-auto relative z-10">
-                  <div className="p-5 rounded-2xl bg-aws-squidInk border border-white/10 space-y-2.5 hover:border-amber-500/40 transition-colors">
-                    <div className="flex items-center gap-2 text-xs font-mono font-bold text-amber-300">
-                      <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center text-[11px]">1</span>
-                      <span>Download Pitch Deck</span>
-                    </div>
-                    <p className="text-xs text-slate-400 leading-relaxed">
-                      Download the official PowerPoint template to start structuring your cloud architecture and impact proposal.
-                    </p>
-                    <a
-                      href={EVENT_CONFIG.downloads.pitchTemplatePptx}
-                      download="KAIROS_2027_Pitch_Template.pptx"
-                      className="text-xs font-mono text-sky-400 hover:text-sky-300 font-semibold inline-flex items-center gap-1.5 underline pt-1"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Official Pitch Template (.pptx)</span>
-                    </a>
-                  </div>
-
-                  <div className="p-5 rounded-2xl bg-aws-squidInk border border-white/10 space-y-2.5 hover:border-purple-500/40 transition-colors">
-                    <div className="flex items-center gap-2 text-xs font-mono font-bold text-purple-300">
-                      <span className="w-5 h-5 rounded-full bg-purple-500/20 text-purple-300 flex items-center justify-center text-[11px]">2</span>
-                      <span>RSVP on AWS SBG Meetup</span>
-                    </div>
-                    <p className="text-xs text-slate-400 leading-relaxed">
-                      Verify your participation profile on Meetup.com with the AWS Student Builder Group SIST Chapter community.
-                    </p>
-                    <a
-                      href={EVENT_CONFIG.organizer.meetupUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-mono text-purple-300 hover:text-white font-semibold inline-flex items-center gap-1.5 underline pt-1"
-                    >
-                      <span>RSVP on AWS SBG Meetup</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-
-                  <div className="p-5 rounded-2xl bg-aws-squidInk border border-white/10 space-y-2.5 hover:border-emerald-500/40 transition-colors">
-                    <div className="flex items-center gap-2 text-xs font-mono font-bold text-emerald-300">
-                      <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[11px]">3</span>
-                      <span>Assemble Your Squad</span>
-                    </div>
-                    <p className="text-xs text-slate-400 leading-relaxed">
-                      Form a team of 3 to 5 builders covering Frontend, Backend / Cloud, AI Systems, and UI/UX engineering.
-                    </p>
-                    <Link
-                      href="/tracks"
-                      className="text-xs font-mono text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center gap-1.5 underline pt-1"
-                    >
-                      <span>Explore Tracks →</span>
-                    </Link>
-                  </div>
-
-                  <div className="p-5 rounded-2xl bg-aws-squidInk border border-white/10 space-y-2.5 hover:border-sky-500/40 transition-colors">
-                    <div className="flex items-center gap-2 text-xs font-mono font-bold text-sky-300">
-                      <span className="w-5 h-5 rounded-full bg-sky-500/20 text-sky-300 flex items-center justify-center text-[11px]">4</span>
-                      <span>Explore 5 Technical Tracks</span>
-                    </div>
-                    <p className="text-xs text-slate-400 leading-relaxed">
-                      Deep dive into Enterprise Generative AI, Cloud-Native Fintech, Cyber Resilience, Intelligent IoT, and Next-Gen SaaS.
-                    </p>
-                    <Link
-                      href="/tracks"
-                      className="text-xs font-mono text-sky-400 hover:text-sky-300 font-semibold inline-flex items-center gap-1.5 underline pt-1"
-                    >
-                      <span>Explore Tracks →</span>
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Return and Navigation Actions */}
-                <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-3 relative z-10">
-                  <Link
-                    href="/"
-                    className="px-6 py-3 rounded-xl font-bold text-xs bg-white/10 hover:bg-white/20 text-white transition-colors"
-                  >
-                    Return to Homepage
-                  </Link>
-                  <Link
-                    href="/rules"
-                    className="px-6 py-3 rounded-xl font-semibold text-xs bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors"
-                  >
-                    Competition Rules
-                  </Link>
-                  <Link
-                    href="/login"
-                    className="px-6 py-3 rounded-xl font-semibold text-xs bg-purple-900/40 hover:bg-purple-900/60 text-purple-200 border border-purple-500/30 transition-colors"
-                  >
-                    Sign In to Existing Account →
-                  </Link>
-                </div>
-
-                <div className="pt-2 text-[11px] font-mono text-slate-500 relative z-10">
-                  Organizing Committee • AWS Student Builder Group SIST • Sathyabama Chennai
-                </div>
-              </div>
-            </div>
-          ) : (
-            <>
-              {/* Online Round Screening & Resources Card */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-aws-squidInk border border-purple-500/30 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div className="flex items-start sm:items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 border border-purple-500/30 flex items-center justify-center font-bold shrink-0">
-                    <ShieldCheck className="w-5 h-5" />
-                  </div>
-                  <div className="text-xs space-y-1">
-                    <span className="font-bold text-white block">Online Round Screening · Squads of 3 to 5 Builders</span>
-                    <span className="text-slate-300 block">Submit your project abstract, cloud architecture blueprint, and working GitHub proof-of-concept for online evaluation.</span>
-                    <div className="flex flex-wrap items-center gap-3 pt-0.5 font-mono">
-                      <Link href="/tracks" className="text-purple-300 hover:text-white underline">
-                        Explore 5 Technical Tracks →
-                      </Link>
-                      <a
-                        href={EVENT_CONFIG.downloads.pitchTemplatePptx}
-                        download="KAIROS_2027_Pitch_Template.pptx"
-                        className="text-sky-300 hover:text-white inline-flex items-center gap-1 underline"
-                      >
-                        <Download className="w-3 h-3" />
-                        Official Pitch Template (.pptx)
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                <div className="text-right flex-shrink-0">
-                  <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
-                    ONLINE ROUND
+                <div className="space-y-2">
+                  <span className="text-xs font-mono uppercase tracking-widest text-purple-300 font-bold block">
+                    Opens Tonight · 12:00 AM IST
                   </span>
+                  <h2 className="text-2xl sm:text-3xl font-display font-black text-white">
+                    Interest Registration Unlocks at Midnight
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
+                    Keep your college details, email, and phone number ready. The 3-step individual onboarding opens automatically when the clock strikes 12:00 AM IST.
+                  </p>
+                </div>
+
+                {/* Live Countdown */}
+                <div className="grid grid-cols-3 gap-3 max-w-sm mx-auto pt-2">
+                  {[
+                    { label: 'Hours', val: countdown.hours },
+                    { label: 'Minutes', val: countdown.minutes },
+                    { label: 'Seconds', val: countdown.seconds },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="p-4 rounded-2xl bg-aws-squidInk border border-purple-500/30 shadow-inner"
+                    >
+                      <span className="font-mono font-black text-3xl sm:text-4xl text-white tabular-nums block">
+                        {item.val}
+                      </span>
+                      <span className="text-[11px] font-mono text-purple-300 uppercase tracking-wider">
+                        {item.label}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-          {!submitted ? (
-            <div className="p-4 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl bg-aws-card border border-slate-700/60 shadow-xl">
-              {sessionEmail && (
-                <div className="mb-6 p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs flex flex-wrap items-center justify-between gap-2">
-                  <span>Signed in as <strong className="text-white font-mono">{sessionEmail}</strong></span>
-                  <Link href="/" className="font-mono underline hover:text-white">
-                    Return to Home →
-                  </Link>
-                </div>
-              )}
-
-              {submitError && (
-                <div className="mb-6 p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
-                    <span>{submitError}</span>
-                  </div>
-                  {alreadyRegisteredConflict && (
-                    <Link href="/login" className="px-3 py-1 rounded-lg bg-purple-600 text-white font-semibold hover:bg-purple-500">
-                      Sign In Instead →
-                    </Link>
-                  )}
-                </div>
-              )}
-
-              <form onSubmit={handleProfileSubmit} className="space-y-6">
-
-                {/* Step 1: Personal, Account & College Details */}
-                <div className="space-y-4">
-                  <h3 className="text-xs font-mono text-purple-300 font-bold border-b border-white/10 pb-2">
-                    Step 1: Builder Identity &amp; Academic Details
-                  </h3>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1">
-                      <label className="text-xs font-mono text-slate-300">Full Name *</label>
-                      <input
-                        type="text"
-                        required
-                        autoComplete="name"
-                        value={formData.fullName}
-                        onChange={e => setFormData({ ...formData, fullName: e.target.value })}
-                        placeholder="e.g. Aarav Sharma"
-                        className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm"
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-xs font-mono text-slate-300">College / Personal Email *</label>
-                      <input
-                        type="email"
-                        required
-                        autoComplete="email"
-                        disabled={Boolean(sessionEmail)}
-                        value={formData.email}
-                        onChange={e => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="aarav@student.ac.in"
-                        className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm disabled:opacity-60"
-                      />
-                    </div>
-
-                    {!sessionEmail && (
-                      <>
-                        <div className="space-y-1">
-                          <label className="text-xs font-mono text-slate-300 flex items-center gap-1">
-                            <Lock className="w-3 h-3 text-purple-400" />
-                            <span>Create Portal Password *</span>
-                          </label>
-                          <input
-                            type="password"
-                            required
-                            minLength={8}
-                            autoComplete="new-password"
-                            value={formData.password}
-                            onChange={e => setFormData({ ...formData, password: e.target.value })}
-                            placeholder="Minimum 8 characters"
-                            className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm"
-                          />
-                        </div>
-
-                        <div className="space-y-1">
-                          <label className="text-xs font-mono text-slate-300 flex items-center gap-1">
-                            <Lock className="w-3 h-3 text-purple-400" />
-                            <span>Confirm Password *</span>
-                          </label>
-                          <input
-                            type="password"
-                            required
-                            minLength={8}
-                            autoComplete="new-password"
-                            value={formData.confirmPassword}
-                            onChange={e => setFormData({ ...formData, confirmPassword: e.target.value })}
-                            placeholder="Re-enter password"
-                            className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm"
-                          />
-                        </div>
-                      </>
-                    )}
-
-                    <div className="space-y-1">
-                      <label className="text-xs font-mono text-slate-300">WhatsApp Mobile Number *</label>
-                      <input
-                        type="tel"
-                        required
-                        autoComplete="tel"
-                        value={formData.phone}
-                        onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+91 98765 43210"
-                        className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm"
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-xs font-mono text-slate-300">College Register / Roll Number *</label>
-                      <input
-                        type="text"
-                        required
-                        autoComplete="off"
-                        value={formData.collegeRegNo}
-                        onChange={e => setFormData({ ...formData, collegeRegNo: e.target.value })}
-                        placeholder="e.g. 44110855"
-                        className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm"
-                      />
-                    </div>
-
-                    <div className="sm:col-span-2 space-y-1">
-                      <label className="text-xs font-mono text-slate-300">Institution / College Name *</label>
-                      <input
-                        type="text"
-                        required
-                        autoComplete="organization"
-                        value={formData.institution}
-                        onChange={e => setFormData({ ...formData, institution: e.target.value })}
-                        placeholder="e.g. Sathyabama Institute of Science and Technology"
-                        className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm"
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-xs font-mono text-slate-300">Department / Specialization *</label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.department}
-                        onChange={e => setFormData({ ...formData, department: e.target.value })}
-                        placeholder="e.g. Computer Science & Engineering"
-                        className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm"
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-xs font-mono text-slate-300">Preferred Track</label>
-                      <select
-                        value={formData.preferredTrack}
-                        onChange={e => setFormData({ ...formData, preferredTrack: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm bg-slate-900"
-                      >
-                        {TECHNICAL_TRACKS.map(track => (
-                          <option key={track.id} value={track.title}>
-                            {track.title}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-xs font-mono text-slate-300">City *</label>
-                      <input
-                        type="text"
-                        required
-                        autoComplete="address-level2"
-                        value={formData.city}
-                        onChange={e => setFormData({ ...formData, city: e.target.value })}
-                        placeholder="e.g. Chennai"
-                        className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm"
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-xs font-mono text-slate-300">State *</label>
-                      <input
-                        type="text"
-                        required
-                        autoComplete="address-level1"
-                        value={formData.state}
-                        onChange={e => setFormData({ ...formData, state: e.target.value })}
-                        placeholder="e.g. Tamil Nadu"
-                        className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm"
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-xs font-mono text-slate-300">Year of Study</label>
-                      <select
-                        value={formData.yearOfStudy}
-                        onChange={e => setFormData({ ...formData, yearOfStudy: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm bg-slate-900"
-                      >
-                        <option value="1st Year">1st Year (Freshman / Debutant)</option>
-                        <option value="2nd Year">2nd Year</option>
-                        <option value="3rd Year">3rd Year</option>
-                        <option value="4th Year">4th Year</option>
-                        <option value="Postgraduate">Postgraduate / Masters</option>
-                      </select>
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-xs font-mono text-slate-300">T-Shirt Size (Finalist Swag)</label>
-                      <select
-                        value={formData.tShirtSize}
-                        onChange={e => setFormData({ ...formData, tShirtSize: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm bg-slate-900"
-                      >
-                        <option value="S">Small (S)</option>
-                        <option value="M">Medium (M)</option>
-                        <option value="L">Large (L)</option>
-                        <option value="XL">Extra Large (XL)</option>
-                        <option value="XXL">Double Extra Large (XXL)</option>
-                      </select>
-                    </div>
-
-                    <div className="sm:col-span-2 space-y-1">
-                      <label className="text-xs font-mono text-slate-300">GitHub Profile URL or Username *</label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.githubUsername}
-                        onChange={e => setFormData({ ...formData, githubUsername: e.target.value })}
-                        placeholder="e.g. aarav-sharma or https://github.com/aarav-sharma"
-                        className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm font-mono"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Step 2: Mandatory Meetup RSVP Verification */}
-                <div className="space-y-4 pt-4 border-t border-white/10">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <h3 className="text-xs font-mono text-purple-300 font-bold">
-                      Step 2: Official AWS SBG Meetup RSVP (Mandatory)
-                    </h3>
-                    <a
-                      href={EVENT_CONFIG.socialHandles.meetup}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs text-sky-400 hover:underline flex items-center gap-1 font-mono"
-                    >
-                      <span>Join SIST Meetup Chapter ↗</span>
-                    </a>
-                  </div>
-
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    Per the <em>AWS Student Builder Group Leader Handbook</em>, all participants must join our official university chapter on Meetup.com and RSVP to Kairos 2027.
-                  </p>
-
-                  <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/60 space-y-3">
-                    <div className="space-y-1">
-                      <label className="text-xs font-mono text-slate-300">
-                        Your Meetup Profile URL *
-                      </label>
-                      <div className="flex flex-col sm:flex-row gap-2">
-                        <input
-                          type="url"
-                          required
-                          value={formData.meetupProfileUrl}
-                          onChange={e => {
-                            setFormData({ ...formData, meetupProfileUrl: e.target.value });
-                            setMeetupVerified(false);
-                          }}
-                          placeholder="https://www.meetup.com/members/12345678/"
-                          className="flex-grow px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm font-mono"
-                        />
-                        <button
-                          type="button"
-                          onClick={handleVerifyMeetup}
-                          disabled={verifyingMeetup}
-                          className="px-4 py-2.5 rounded-xl text-xs font-bold bg-aws-squidInk hover:bg-slate-800 border border-purple-500/40 text-purple-300 flex items-center justify-center gap-1.5 transition-colors flex-shrink-0"
-                        >
-                          {verifyingMeetup ? 'Verifying...' : 'Verify Meetup RSVP'}
-                        </button>
-                      </div>
-                    </div>
-
-                    {meetupVerified ? (
-                      <div className="p-2.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                        <span className="font-semibold">Meetup RSVP Verified for AWS Student Builder Group SIST</span>
-                      </div>
-                    ) : (
-                      meetupError && (
-                        <div className="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs flex items-center gap-2">
-                          <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
-                          <span>{meetupError}</span>
-                        </div>
-                      )
-                    )}
-                  </div>
-                </div>
-
-                {/* Step 3: AWS Builder Center Profile */}
-                <div className="space-y-3 pt-4 border-t border-white/10">
-                  <h3 className="text-xs font-mono text-purple-300 font-bold">
-                    Step 3: AWS Builder Center Profile (Optional)
-                  </h3>
-                  <input
-                    type="url"
-                    value={formData.awsBuilderCenterUrl}
-                    onChange={e => setFormData({ ...formData, awsBuilderCenterUrl: e.target.value })}
-                    placeholder="https://community.aws/@username"
-                    className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm font-mono"
-                  />
-                </div>
-
-                {/* Submit Profile & Continue */}
-                <div className="pt-4 border-t border-white/10 space-y-3">
-                  <button
-                    type="submit"
-                    disabled={true}
-                    className="w-full py-4 rounded-xl font-bold text-sm text-slate-300 bg-white/10 border border-amber-500/30 shadow-lg flex items-center justify-center gap-2 cursor-not-allowed opacity-80"
+              {/* Preview of the 3-step individual journey */}
+              <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left pt-2">
+                {stepsMeta.map((s) => (
+                  <div
+                    key={s.num}
+                    className="p-4 rounded-2xl bg-aws-squidInk/90 border border-white/10 space-y-1"
                   >
-                    <Lock className="w-4 h-4 text-amber-300" />
-                    <span>Registrations Opening Soon (Portal Locked)</span>
-                  </button>
-                  <p className="text-[11px] font-mono text-center text-amber-300/90">
-                    * Official registrations have not yet opened. Follow AWS SBG SIST announcements for portal unlock timing.
-                  </p>
-                  {!sessionEmail && (
-                    <p className="text-xs text-center text-slate-400">
-                      Already have an account?{' '}
-                      <Link href="/login" className="text-purple-400 hover:text-purple-300 font-semibold underline">
-                        Sign In to Builder Portal
-                      </Link>
-                    </p>
-                  )}
-                </div>
-
-              </form>
+                    <span className="text-[11px] font-mono font-bold text-purple-300">
+                      STEP 0{s.num}
+                    </span>
+                    <div className="text-sm font-bold text-white">{s.title}</div>
+                    <p className="text-xs text-slate-400">{s.sub}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           ) : (
-            /* Branching Step: Create vs Join Team */
-            <div className="p-8 sm:p-12 rounded-3xl bg-aws-card border border-purple-500/40 shadow-2xl space-y-8 animate-fadeIn text-center">
-              <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center border border-emerald-500/40">
-                <CheckCircle2 className="w-8 h-8" />
+            <div className="space-y-6">
+              {/* 3-Step Visual Stepper */}
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 p-2 sm:p-3 rounded-2xl bg-aws-squidInk/95 border border-white/10">
+                {stepsMeta.map((s) => {
+                  const isActive = step === s.num;
+                  const isCompleted = step > s.num;
+                  return (
+                    <div
+                      key={s.num}
+                      className={`px-2.5 sm:px-4 py-2.5 rounded-xl flex items-center gap-2.5 transition-all ${
+                        isActive
+                          ? 'bg-purple-950/80 border border-purple-400/60 shadow-md shadow-purple-950/60'
+                          : isCompleted
+                          ? 'bg-emerald-950/40 border border-emerald-500/40'
+                          : 'bg-white/[0.02] border border-transparent opacity-60'
+                      }`}
+                    >
+                      <div
+                        className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold shrink-0 ${
+                          isCompleted
+                            ? 'bg-emerald-500 text-slate-950'
+                            : isActive
+                            ? 'bg-purple-500 text-white'
+                            : 'bg-white/10 text-slate-300'
+                        }`}
+                      >
+                        {isCompleted ? <Check className="w-4 h-4" /> : s.num}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs sm:text-sm font-bold text-white truncate">
+                          {s.title}
+                        </div>
+                        <div className="text-[10px] sm:text-[11px] font-mono text-slate-400 truncate hidden sm:block">
+                          {s.sub}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
 
-              <div className="space-y-2">
-                <span role="status" className="text-xs font-mono text-emerald-400 font-medium">
-                  Builder Account Active · Profile Stored &amp; Meetup Verified
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-display font-black text-white">
-                  Welcome to KAIROS 2027, {formData.fullName.split(' ')[0]}!
-                </h2>
-                <p className="text-sm text-slate-300 max-w-lg mx-auto">
-                  Every squad must consist of <strong>3 to 5 builders</strong>. Create a new squad, join an existing team code, or access your Builder Dashboard.
-                </p>
-              </div>
+              {/* ================================================================= */}
+              {/* PAGE 1: INDIVIDUAL DETAILS (7 FIELDS)                              */}
+              {/* ================================================================= */}
+              {step === 1 && (
+                <div className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-aws-card border border-purple-500/30 shadow-2xl space-y-6 animate-fadeIn">
+                  <div className="p-4 rounded-2xl bg-purple-950/40 border border-purple-500/30 flex items-start gap-3">
+                    <Sparkles className="w-5 h-5 text-purple-300 shrink-0 mt-0.5" />
+                    <div className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                      <strong className="text-white block mb-0.5">
+                        Step 1 of 3 — Individual Interest Registration
+                      </strong>
+                      No team is required right now. This form records your individual interest — details about team formation and the Online Round will be announced later.
+                    </div>
+                  </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto pt-4">
-                <Link
-                  href={`/team/create?name=${encodeURIComponent(formData.fullName)}&email=${encodeURIComponent(formData.email)}&college=${encodeURIComponent(formData.institution)}&meetup=${encodeURIComponent(formData.meetupProfileUrl)}`}
-                  className="p-6 rounded-2xl bg-aws-squidInk border-2 border-purple-500 hover:bg-slate-800 transition-colors text-left space-y-3 group"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-r from-purple-700 to-purple-900 text-white flex items-center justify-center font-bold">
-                    <UserPlus className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-lg font-bold text-white group-hover:text-purple-400 transition-colors">
-                    Create a New Team
-                  </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    Become the <strong>Team Lead</strong>, upload your project abstract or pitch deck, and invite 2 to 5 teammates.
-                  </p>
-                  <div className="pt-2 flex items-center gap-1.5 text-xs font-bold text-purple-300">
-                    <span>Launch Team Creator</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </Link>
+                  {step1Error && (
+                    <div className="p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs sm:text-sm flex items-center gap-2">
+                      <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                      <span>{step1Error}</span>
+                    </div>
+                  )}
 
-                <Link
-                  href={`/team/join?name=${encodeURIComponent(formData.fullName)}&email=${encodeURIComponent(formData.email)}&college=${encodeURIComponent(formData.institution)}&meetup=${encodeURIComponent(formData.meetupProfileUrl)}`}
-                  className="p-6 rounded-2xl bg-slate-900 border border-slate-700 hover:border-purple-500/40 hover:bg-slate-800 transition-colors text-left space-y-3 group"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center font-bold">
-                    <Users className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-lg font-bold text-white group-hover:text-purple-400 transition-colors">
-                    Join an Existing Team
-                  </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    Have a <strong>Team Code (e.g. KAIROS-T042)</strong>? Enter it now and lock in your squad spot.
-                  </p>
-                  <div className="pt-2 flex items-center gap-1.5 text-xs font-bold text-slate-300 group-hover:text-white">
-                    <span>Enter Team Code</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </Link>
-              </div>
+                  <form onSubmit={handleStep1Submit} className="space-y-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                      {/* 1. Name */}
+                      <div className="sm:col-span-2 space-y-1.5">
+                        <label htmlFor="fullName" className="text-xs font-mono text-slate-200 block">
+                          Full Name *
+                        </label>
+                        <input
+                          id="fullName"
+                          type="text"
+                          required
+                          autoComplete="name"
+                          value={formData.fullName}
+                          onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                          placeholder="e.g. Aarav Sharma"
+                          className="w-full px-4 py-3 rounded-xl glass-input text-sm"
+                        />
+                      </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <Link
-                  href="/"
-                  className="px-5 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold transition-colors"
-                >
-                  Return to Homepage →
-                </Link>
-                <a
-                  href={EVENT_CONFIG.downloads.pitchTemplatePptx}
-                  download="KAIROS_2027_Pitch_Template.pptx"
-                  className="px-3 py-2 rounded-lg bg-white/10 hover:bg-white text-white hover:text-slate-950 text-xs font-mono inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Official Pitch Template (.pptx)</span>
-                </a>
-                <a
-                  href={EVENT_CONFIG.socialHandles.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-mono inline-flex items-center gap-1 transition-colors"
-                >
-                  <span>Instagram ({EVENT_CONFIG.socialHandles.instagram})</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
+                      {/* 2. Email Address */}
+                      <div className="space-y-1.5">
+                        <label htmlFor="email" className="text-xs font-mono text-slate-200 block">
+                          Email Address *
+                        </label>
+                        <input
+                          id="email"
+                          type="email"
+                          required
+                          autoComplete="email"
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          placeholder="you@college.edu"
+                          className="w-full px-4 py-3 rounded-xl glass-input text-sm"
+                        />
+                      </div>
+
+                      {/* 3. Phone Number */}
+                      <div className="space-y-1.5">
+                        <label htmlFor="phone" className="text-xs font-mono text-slate-200 block">
+                          Phone Number (WhatsApp) *
+                        </label>
+                        <input
+                          id="phone"
+                          type="tel"
+                          required
+                          autoComplete="tel"
+                          value={formData.phone}
+                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          placeholder="+91 98765 43210"
+                          className="w-full px-4 py-3 rounded-xl glass-input text-sm"
+                        />
+                      </div>
+
+                      {/* 4. College Name */}
+                      <div className="sm:col-span-2 space-y-1.5">
+                        <label htmlFor="institution" className="text-xs font-mono text-slate-200 block">
+                          College Name *
+                        </label>
+                        <input
+                          id="institution"
+                          type="text"
+                          required
+                          autoComplete="organization"
+                          value={formData.institution}
+                          onChange={(e) => setFormData({ ...formData, institution: e.target.value })}
+                          placeholder="e.g. Sathyabama Institute of Science and Technology"
+                          className="w-full px-4 py-3 rounded-xl glass-input text-sm"
+                        />
+                      </div>
+
+                      {/* 5. Year of Study */}
+                      <div className="space-y-1.5">
+                        <label htmlFor="yearOfStudy" className="text-xs font-mono text-slate-200 block">
+                          Year of Study *
+                        </label>
+                        <select
+                          id="yearOfStudy"
+                          required
+                          value={formData.yearOfStudy}
+                          onChange={(e) => setFormData({ ...formData, yearOfStudy: e.target.value })}
+                          className="w-full px-4 py-3 rounded-xl glass-input text-sm bg-slate-900"
+                        >
+                          <option value="1st Year">1st Year</option>
+                          <option value="2nd Year">2nd Year</option>
+                          <option value="3rd Year">3rd Year</option>
+                          <option value="4th Year">4th Year</option>
+                          <option value="Postgraduate / Masters">Postgraduate / Masters</option>
+                        </select>
+                      </div>
+
+                      {/* 6. Department and Course */}
+                      <div className="space-y-1.5">
+                        <label htmlFor="departmentAndCourse" className="text-xs font-mono text-slate-200 block">
+                          Department and Course *
+                        </label>
+                        <input
+                          id="departmentAndCourse"
+                          type="text"
+                          required
+                          value={formData.departmentAndCourse}
+                          onChange={(e) =>
+                            setFormData({ ...formData, departmentAndCourse: e.target.value })
+                          }
+                          placeholder="e.g. B.E. CSE / B.Tech AI & DS"
+                          className="w-full px-4 py-3 rounded-xl glass-input text-sm"
+                        />
+                      </div>
+
+                      {/* 7. Previous Hackathon Experience (Yes/No) */}
+                      <div className="sm:col-span-2 space-y-2">
+                        <label className="text-xs font-mono text-slate-200 block">
+                          Previous Hackathon Experience *
+                        </label>
+                        <div className="grid grid-cols-2 gap-3">
+                          {(['Yes', 'No'] as const).map((option) => {
+                            const selected = formData.previousHackathonExperience === option;
+                            return (
+                              <button
+                                key={option}
+                                type="button"
+                                onClick={() => {
+                                  sound?.playClick();
+                                  setFormData({
+                                    ...formData,
+                                    previousHackathonExperience: option,
+                                  });
+                                }}
+                                aria-pressed={selected}
+                                className={`min-h-[48px] px-4 py-3 rounded-xl border text-sm font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98] ${
+                                  selected
+                                    ? 'bg-purple-600/30 border-purple-400 text-white shadow-md shadow-purple-950/50'
+                                    : 'bg-aws-squidInk border-white/15 text-slate-300 hover:border-purple-500/40 hover:text-white'
+                                }`}
+                              >
+                                <span
+                                  className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                                    selected
+                                      ? 'border-purple-300 bg-purple-400'
+                                      : 'border-slate-500'
+                                  }`}
+                                >
+                                  {selected && <span className="w-1.5 h-1.5 rounded-full bg-slate-950" />}
+                                </span>
+                                <span>
+                                  {option === 'Yes' ? 'Yes, I have participated before' : 'No, this will be my first'}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-white/10">
+                      <button
+                        type="submit"
+                        disabled={step1Loading}
+                        className="w-full min-h-[52px] py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base text-white btn-primary-themed shadow-xl shadow-purple-900/40 flex items-center justify-center gap-2 transition-transform active:scale-[0.98] disabled:opacity-60"
+                      >
+                        {step1Loading ? (
+                          <span>Saving Your Details...</span>
+                        ) : (
+                          <>
+                            <span>Save Details &amp; Proceed to Step 2</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              )}
+
+              {/* ================================================================= */}
+              {/* PAGE 2: MEETUP.COM + AWS BUILDER ID GATE                          */}
+              {/* ================================================================= */}
+              {step === 2 && (
+                <div className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-aws-card border border-purple-500/35 shadow-2xl space-y-6 animate-fadeIn">
+                  <div className="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 text-xs sm:text-sm text-emerald-200">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+                      <span>
+                        Step 1 Saved for <strong className="text-white">{formData.fullName}</strong>{' '}
+                        (<span className="font-mono">{formData.email}</span>)
+                      </span>
+                    </div>
+                    {registrationId && (
+                      <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                        REF: {registrationId}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h2 className="text-xl sm:text-2xl font-display font-black text-white">
+                      Step 2 of 3 — Mandatory Meetup &amp; AWS Builder ID
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      Complete both actions below before proceeding to the final page and unlocking the official KAIROS 2027 WhatsApp group link.
+                    </p>
+                  </div>
+
+                  {step2Error && (
+                    <div className="p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs sm:text-sm flex items-center gap-2">
+                      <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                      <span>{step2Error}</span>
+                    </div>
+                  )}
+
+                  <form onSubmit={handleStep2Submit} className="space-y-5">
+                    {/* Action 1: Meetup.com */}
+                    <div
+                      className={`p-5 rounded-2xl border space-y-4 transition-colors ${
+                        meetupClicked && confirmedMeetup && meetupProfile.trim()
+                          ? 'bg-emerald-950/20 border-emerald-500/45'
+                          : 'bg-aws-squidInk border-white/15'
+                      }`}
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="flex items-start gap-3">
+                          <div className="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-300 flex items-center justify-center shrink-0">
+                            <Users className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <h3 className="text-sm sm:text-base font-bold text-white">
+                              1. Register on Meetup.com (AWS SBG SIST)
+                            </h3>
+                            <p className="text-xs text-slate-400">
+                              Open our official Meetup chapter page, join the group, and RSVP for the event.
+                            </p>
+                          </div>
+                        </div>
+
+                        <a
+                          href={EVENT_CONFIG.organizer.meetupUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => {
+                            sound?.playClick();
+                            setMeetupClicked(true);
+                          }}
+                          className={`min-h-[42px] px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0 transition-all ${
+                            meetupClicked
+                              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50'
+                              : 'bg-purple-600 hover:bg-purple-500 text-white shadow-md'
+                          }`}
+                        >
+                          <span>{meetupClicked ? 'Opened Meetup ✓' : 'Open Meetup Page'}</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label htmlFor="meetupProfile" className="text-xs font-mono text-slate-300 block">
+                          Your Meetup Profile URL or Username *
+                        </label>
+                        <input
+                          id="meetupProfile"
+                          type="text"
+                          required
+                          value={meetupProfile}
+                          onChange={(e) => setMeetupProfile(e.target.value)}
+                          placeholder="e.g. https://www.meetup.com/members/12345678/ or @username"
+                          className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm font-mono"
+                        />
+                      </div>
+
+                      <label className="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm text-slate-200 select-none">
+                        <input
+                          type="checkbox"
+                          checked={confirmedMeetup}
+                          onChange={(e) => setConfirmedMeetup(e.target.checked)}
+                          className="mt-0.5 w-4 h-4 rounded border-slate-500 accent-purple-500"
+                        />
+                        <span>
+                          I confirm that I have joined{' '}
+                          <strong className="text-white">AWS SBG at Sathyabama IST</strong> on Meetup.com.
+                        </span>
+                      </label>
+                    </div>
+
+                    {/* Action 2: AWS Builder ID */}
+                    <div
+                      className={`p-5 rounded-2xl border space-y-4 transition-colors ${
+                        awsBuilderClicked && confirmedAwsBuilder && awsBuilderId.trim()
+                          ? 'bg-emerald-950/20 border-emerald-500/45'
+                          : 'bg-aws-squidInk border-white/15'
+                      }`}
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="flex items-start gap-3">
+                          <div className="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
+                            <Cloud className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <h3 className="text-sm sm:text-base font-bold text-white">
+                              2. Create Your AWS Builder ID
+                            </h3>
+                            <p className="text-xs text-slate-400">
+                              Use our official invite link to create your AWS Builder ID account.
+                            </p>
+                          </div>
+                        </div>
+
+                        <a
+                          href={EVENT_CONFIG.organizer.awsBuilderInviteUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => {
+                            sound?.playClick();
+                            setAwsBuilderClicked(true);
+                          }}
+                          className={`min-h-[42px] px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0 transition-all ${
+                            awsBuilderClicked
+                              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50'
+                              : 'bg-sky-600 hover:bg-sky-500 text-white shadow-md'
+                          }`}
+                        >
+                          <span>{awsBuilderClicked ? 'Opened AWS Invite ✓' : 'Create AWS Builder ID'}</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label htmlFor="awsBuilderId" className="text-xs font-mono text-slate-300 block">
+                          Your AWS Builder ID Email or Handle *
+                        </label>
+                        <input
+                          id="awsBuilderId"
+                          type="text"
+                          required
+                          value={awsBuilderId}
+                          onChange={(e) => setAwsBuilderId(e.target.value)}
+                          placeholder="e.g. aarav@gmail.com or https://community.aws/@handle"
+                          className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm font-mono"
+                        />
+                      </div>
+
+                      <label className="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm text-slate-200 select-none">
+                        <input
+                          type="checkbox"
+                          checked={confirmedAwsBuilder}
+                          onChange={(e) => setConfirmedAwsBuilder(e.target.checked)}
+                          className="mt-0.5 w-4 h-4 rounded border-slate-500 accent-sky-500"
+                        />
+                        <span>
+                          I confirm that I have created my <strong className="text-white">AWS Builder ID</strong> using the invite link above.
+                        </span>
+                      </label>
+                    </div>
+
+                    {/* Gate Status & Final Unlock Submit */}
+                    <div className="pt-2 space-y-3">
+                      {!canProceedToStep3 && (
+                        <div className="p-3 rounded-xl bg-amber-950/35 border border-amber-500/30 text-amber-200 text-xs font-mono flex items-center gap-2">
+                          <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
+                          <span>
+                            Complete both actions above (click both links, fill both fields, and check both boxes) to unlock the WhatsApp group.
+                          </span>
+                        </div>
+                      )}
+
+                      <button
+                        type="submit"
+                        disabled={!canProceedToStep3 || step2Loading}
+                        className="w-full min-h-[52px] py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base text-white btn-primary-themed shadow-xl shadow-purple-900/40 flex items-center justify-center gap-2 transition-all active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed"
+                      >
+                        {step2Loading ? (
+                          <span>Finalizing Verification...</span>
+                        ) : (
+                          <>
+                            <span>Proceed to Final Step &amp; Unlock WhatsApp Group</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              )}
+
+              {/* ================================================================= */}
+              {/* PAGE 3: FINAL CONFIRMATION & WHATSAPP GROUP INVITE                */}
+              {/* ================================================================= */}
+              {step === 3 && (
+                <div className="p-6 sm:p-10 rounded-3xl bg-aws-card border-2 border-emerald-500/50 shadow-2xl space-y-8 text-center animate-fadeIn relative overflow-hidden">
+                  <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl" />
+
+                  <div className="relative z-10 space-y-3">
+                    <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center border border-emerald-500/40 shadow-lg">
+                      <CheckCircle2 className="w-9 h-9" />
+                    </div>
+
+                    {registrationId && (
+                      <span className="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-950/70 text-emerald-300 border border-emerald-500/40">
+                        REGISTRATION ID: {registrationId}
+                      </span>
+                    )}
+
+                    <h2 className="text-2xl sm:text-4xl font-display font-black text-white">
+                      You&apos;re In{formData.fullName ? `, ${formData.fullName.split(' ')[0]}` : ''}!
+                    </h2>
+
+                    <p className="text-sm sm:text-base text-slate-300 max-w-lg mx-auto leading-relaxed">
+                      Your individual interest details, Meetup membership, and AWS Builder ID setup have been recorded. Team formation &amp; Online Round dates will be announced shortly.
+                    </p>
+                  </div>
+
+                  {/* Official WhatsApp Group Card */}
+                  <div className="relative z-10 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-emerald-950/60 via-aws-squidInk to-purple-950/40 border border-emerald-500/50 space-y-5 max-w-xl mx-auto shadow-xl">
+                    <div className="flex items-center justify-center gap-2 text-emerald-300 text-xs font-mono font-bold uppercase tracking-wider">
+                      <MessageCircle className="w-4 h-4" />
+                      <span>Final Step · Official Announcement Channel</span>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <h3 className="text-xl sm:text-2xl font-display font-extrabold text-white">
+                        Join the KAIROS 2027 WhatsApp Group
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        All Online Round announcements, problem statement releases, and squad formation instructions will be posted here first.
+                      </p>
+                    </div>
+
+                    {whatsappUrl && (
+                      <div className="space-y-3 pt-1">
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => {
+                            sound?.playClick();
+                            haptics?.heavy();
+                          }}
+                          className="w-full min-h-[52px] px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm sm:text-base shadow-lg shadow-emerald-950/60 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                        >
+                          <MessageCircle className="w-5 h-5" />
+                          <span>Join WhatsApp Group Now</span>
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+
+                        <div className="flex items-center gap-2 p-2.5 rounded-xl bg-black/40 border border-white/10">
+                          <code className="text-[11px] sm:text-xs font-mono text-slate-300 truncate flex-1 text-left px-1">
+                            {whatsappUrl}
+                          </code>
+                          <button
+                            type="button"
+                            onClick={handleCopyWhatsappLink}
+                            className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-mono font-semibold inline-flex items-center gap-1 shrink-0 transition-colors"
+                          >
+                            {copiedLink ? (
+                              <>
+                                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                <span>Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3.5 h-3.5" />
+                                <span>Copy</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="relative z-10 flex flex-wrap items-center justify-center gap-4 pt-2 text-xs font-mono">
+                    <Link
+                      href="/tracks"
+                      className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 hover:text-white transition-colors"
+                    >
+                      Explore 5 Technical Tracks →
+                    </Link>
+                    <Link
+                      href="/"
+                      className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 hover:text-white transition-colors"
+                    >
+                      Return to Home
+                    </Link>
+                  </div>
+                </div>
+              )}
             </div>
           )}
-        </>
-      )}
-
         </div>
       </main>
 

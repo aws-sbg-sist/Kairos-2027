@@ -3,18 +3,20 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { CheckCircle2, ArrowRight, ShieldCheck, Send, User, Mail, School, BookOpen, Layers, ExternalLink, Lock } from 'lucide-react';
+import { CheckCircle2, ArrowRight, ShieldCheck, Send, User, Mail, School, BookOpen, Layers, ExternalLink, Clock } from 'lucide-react';
 import { TECHNICAL_TRACKS } from '@/lib/config';
 import { sound } from '@/lib/audio';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
+import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
 
 interface PathwaySectionProps {
   initialTrack?: string;
   registrationOpen?: boolean;
 }
 
-export const PathwaySection: React.FC<PathwaySectionProps> = ({ initialTrack, registrationOpen = false }) => {
+export const PathwaySection: React.FC<PathwaySectionProps> = ({ initialTrack }) => {
+  const { isOpen: regOpen } = useRegistrationWindow();
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -57,8 +59,14 @@ export const PathwaySection: React.FC<PathwaySectionProps> = ({ initialTrack, re
   };
 
   const steps = [
-    { number: '01', title: 'Early Interest', desc: 'Reserve your priority notification spot now with instant confirmation.', status: 'ACTIVE NOW', current: true },
-    { number: '02', title: 'National Applications', desc: 'Submit abstract, proposed system architecture, and 3–5 builder team roster.', status: 'OPENS SOON' },
+    {
+      number: '01',
+      title: 'Individual Interest',
+      desc: 'Submit your individual details, join Meetup, and create an AWS Builder ID.',
+      status: regOpen ? 'ACTIVE NOW' : 'OPENS 12 AM IST',
+      current: true,
+    },
+    { number: '02', title: 'Online Round & Squads', desc: 'Form 3–5 builder squads and submit architecture & working prototype when announced.', status: 'ANNOUNCED LATER' },
     { number: '03', title: 'Technical Screening', desc: 'Evaluation of abstracts by faculty & engineers to shortlist 100 teams.', status: 'PLANNED' },
     { number: '04', title: 'On-Campus 48H Finale', desc: 'Build live in Chennai at Sathyabama Indoor Auditorium with power, Wi-Fi & meals.', status: '22-24 JAN 2027' },
     { number: '05', title: 'Grand Stage Demos', desc: 'Top 20 teams demonstrate before the Grand Jury on the main auditorium stage.', status: 'VALEDICTORY' },
@@ -154,8 +162,17 @@ export const PathwaySection: React.FC<PathwaySectionProps> = ({ initialTrack, re
                   onClick={() => sound?.playClick()}
                   className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold btn-primary-themed text-white flex items-center gap-2 shadow-lg shadow-purple-900/30"
                 >
-                  <Lock className="w-4 h-4 text-purple-200" />
-                  <span>Registration Opening Soon</span>
+                  {regOpen ? (
+                    <>
+                      <span>Register Interest Now</span>
+                      <ArrowRight className="w-4 h-4 text-purple-100" />
+                    </>
+                  ) : (
+                    <>
+                      <Clock className="w-4 h-4 text-purple-200" />
+                      <span>Opens Tonight 12 AM IST</span>
+                    </>
+                  )}
                 </Link>
               </div>
 

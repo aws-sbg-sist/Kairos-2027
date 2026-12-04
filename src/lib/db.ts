@@ -242,6 +242,91 @@ const jsonDb = {
     return true;
   },
 
+  updateWaitlistStep1(
+    email: string,
+    updates: {
+      fullName: string;
+      phone: string;
+      institution: string;
+      yearOfStudy: string;
+      department: string;
+      departmentAndCourse: string;
+      previousHackathonExperience: 'Yes' | 'No';
+    }
+  ): { success: boolean; entry?: WaitlistEntry; error?: string } {
+    const store = readStore();
+    const normEmail = email.trim().toLowerCase();
+    const entry = store.waitlist.find(w => w.email.trim().toLowerCase() === normEmail);
+    if (!entry) {
+      return { success: false, error: 'Registration entry not found.' };
+    }
+
+    entry.fullName = updates.fullName.trim();
+    entry.phone = updates.phone.trim();
+    entry.institution = updates.institution.trim();
+    entry.college = updates.institution.trim();
+    entry.yearOfStudy = updates.yearOfStudy.trim();
+    entry.department = updates.departmentAndCourse.trim();
+    entry.departmentAndCourse = updates.departmentAndCourse.trim();
+    entry.previousHackathonExperience = updates.previousHackathonExperience;
+    entry.experienceLevel = updates.previousHackathonExperience;
+    entry.teamStatus = 'STEP1_DETAILS';
+
+    writeStore(store);
+    return { success: true, entry };
+  },
+
+  updateWaitlistDriveMetadata(
+    email: string,
+    meta: { driveFolderId?: string; driveFolderUrl?: string }
+  ): boolean {
+    const store = readStore();
+    const normEmail = email.trim().toLowerCase();
+    const entry = store.waitlist.find(w => w.email.trim().toLowerCase() === normEmail);
+    if (!entry) return false;
+    if (meta.driveFolderId) entry.driveFolderId = meta.driveFolderId;
+    if (meta.driveFolderUrl) entry.driveFolderUrl = meta.driveFolderUrl;
+    writeStore(store);
+    return true;
+  },
+
+  completeWaitlistStep2(
+    email: string,
+    step2: {
+      meetupProfileUrl: string;
+      awsBuilderId: string;
+      driveFolderId?: string;
+      driveFolderUrl?: string;
+    }
+  ): { success: boolean; entry?: WaitlistEntry; error?: string } {
+    const store = readStore();
+    const normEmail = email.trim().toLowerCase();
+    const entry = store.waitlist.find(w => w.email.trim().toLowerCase() === normEmail);
+    if (!entry) {
+      return { success: false, error: 'Registration entry not found.' };
+    }
+
+    entry.meetupProfileUrl = step2.meetupProfileUrl.trim();
+    entry.meetupRsvpVerified = true;
+    entry.awsBuilderCenterUrl = step2.awsBuilderId.trim();
+    entry.awsBuilderId = step2.awsBuilderId.trim();
+    entry.step2Completed = true;
+    entry.step2CompletedAt = new Date().toISOString();
+    entry.teamStatus = 'STEP2_VERIFIED';
+    if (step2.driveFolderId) entry.driveFolderId = step2.driveFolderId;
+    if (step2.driveFolderUrl) entry.driveFolderUrl = step2.driveFolderUrl;
+
+    const acc = (store.studentAccounts || []).find(s => s.email.toLowerCase() === normEmail);
+    if (acc) {
+      acc.meetupProfileUrl = entry.meetupProfileUrl;
+      acc.meetupRsvpVerified = true;
+      acc.awsBuilderCenterUrl = entry.awsBuilderId;
+    }
+
+    writeStore(store);
+    return { success: true, entry };
+  },
+
   // Teams Operations
   getTeams(): ParticipantTeam[] {
     const store = readStore();
@@ -1713,6 +1798,46 @@ export const db = {
     if (getDbDriver() === 'supabase') return await postgresDb.updateWaitlistStatus(id, status, updatedBy);
     assertJsonAllowed();
     return jsonDb.updateWaitlistStatus(id, status, updatedBy);
+  },
+
+  async updateWaitlistStep1(
+    email: string,
+    updates: {
+      fullName: string;
+      phone: string;
+      institution: string;
+      yearOfStudy: string;
+      department: string;
+      departmentAndCourse: string;
+      previousHackathonExperience: 'Yes' | 'No';
+    }
+  ): Promise<{ success: boolean; entry?: WaitlistEntry; error?: string }> {
+    if (getDbDriver() === 'supabase') return await postgresDb.updateWaitlistStep1(email, updates);
+    assertJsonAllowed();
+    return jsonDb.updateWaitlistStep1(email, updates);
+  },
+
+  async updateWaitlistDriveMetadata(
+    email: string,
+    meta: { driveFolderId?: string; driveFolderUrl?: string }
+  ): Promise<boolean> {
+    if (getDbDriver() === 'supabase') return await postgresDb.updateWaitlistDriveMetadata(email, meta);
+    assertJsonAllowed();
+    return jsonDb.updateWaitlistDriveMetadata(email, meta);
+  },
+
+  async completeWaitlistStep2(
+    email: string,
+    step2: {
+      meetupProfileUrl: string;
+      awsBuilderId: string;
+      driveFolderId?: string;
+      driveFolderUrl?: string;
+    }
+  ): Promise<{ success: boolean; entry?: WaitlistEntry; error?: string }> {
+    if (getDbDriver() === 'supabase') return await postgresDb.completeWaitlistStep2(email, step2);
+    assertJsonAllowed();
+    return jsonDb.completeWaitlistStep2(email, step2);
   },
 
   // Teams Operations

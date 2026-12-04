@@ -1,12 +1,15 @@
-import { OrganizerAccount } from '@/types';
+import type { OrganizerAccount } from '@/types';
 
 export const EVENT_CONFIG = {
   name: 'KAIROS 2027',
   edition: 'Grand Edition',
   tagline: 'National 48-Hour Cloud Hackathon on AWS.',
   subtitle: '48 Hours of Non-Stop Cloud Engineering, Real-Time Architecture Reviews, and Prestigious Cloud Honors.',
-  notificationBar: 'OFFICIAL REGISTRATIONS OPENING SOON • 48-HOUR IN-PERSON CLOUD HACKATHON • SATHYABAMA CHENNAI',
-  registrationsOpen: false,
+  notificationBar: 'INDIVIDUAL REGISTRATIONS OPENING TONIGHT AT 12:00 AM IST • 48-HOUR AWS CLOUD HACKATHON • SATHYABAMA CHENNAI',
+  registrationsOpen: false, // Team/Squad Portal remains locked until Online Round opens
+  individualRegistrationForcedOpen:
+    process.env.NEXT_PUBLIC_FORCE_INDIVIDUAL_REG_OPEN === 'true' ||
+    process.env.KAIROS_FORCE_INDIVIDUAL_REG_OPEN === 'true',
   organizer: {
     name: 'AWS Student Builder Group (AWS SBG)',
     chapter: 'AWS Student Builder Group — SIST Chapter',
@@ -16,6 +19,7 @@ export const EVENT_CONFIG = {
     contactEmail: 'sistawscc@gmail.com',
     leadOrganizer: 'AWS Student Builder Group Directorate, SIST',
     meetupUrl: 'https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/',
+    awsBuilderInviteUrl: 'https://builder.aws.com?inviteId=7640a224-17f9-4f2d-92b3-0a03e16ab972',
     assetGeneratorUrl: 'https://aws-version-3--assets-generator.netlify.app/',
     targetDomain: process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://www.kairos2027.in',
   },
@@ -29,6 +33,11 @@ export const EVENT_CONFIG = {
     mapsUrl: 'https://maps.google.com/?q=Sathyabama+Institute+of+Science+and+Technology+Chennai',
   },
   dates: {
+    // Individual Interest Registration opens at Midnight IST (12:00 AM, Dec 5, 2026)
+    individualRegistrationOpensAt:
+      process.env.NEXT_PUBLIC_REGISTRATION_OPENS_AT ||
+      process.env.KAIROS_REGISTRATION_OPENS_AT ||
+      '2026-12-05T00:00:00+05:30',
     // Online Round (Abstract, Architecture & Technical Qualifier)
     onlineRoundDeadline: '2027-01-04T18:00:00+05:30',
     qualifierStartDate: '2027-01-02T10:00:00+05:30',
@@ -581,7 +590,7 @@ export const FAQS = [
   },
   {
     q: 'How does the registration and selection process work?',
-    a: 'Teams register online with their Meetup RSVP and AWS Builder Center profile, choose one of 15 enterprise problem statements, and submit their project abstract, cloud architecture blueprint, and working GitHub POC during the Online Round. Evaluators review submissions to select the Top 100 squads for the Offline 48hr Hackathon.'
+    a: 'Interested participants start by submitting individual interest details, joining the official AWS SBG SIST Meetup chapter, and creating an AWS Builder ID via our portal. Online Round registration, team formation (3 to 5 builders), and project submission timelines will be announced afterward to shortlist the Top 100 squads for the Offline 48hr Hackathon.'
   },
   {
     q: 'What deliverables are required in the Online Round?',
@@ -661,4 +670,43 @@ export const ECOSYSTEM_LOCKUPS = [
     type: 'Academic Convenor'
   }
 ];
+
+/**
+ * Returns whether the midnight Individual Interest Registration gate is open.
+ * Automatically unlocks at 2026-12-05T00:00:00+05:30 (12:00 AM IST).
+ */
+export function isIndividualRegistrationOpen(nowMs: number = Date.now()): boolean {
+  const runtimeEnv = typeof process !== 'undefined' ? process.env : undefined;
+  if (runtimeEnv?.['KAIROS_INDIVIDUAL_REG_CLOSED'] === 'true') return false;
+  if (
+    EVENT_CONFIG.individualRegistrationForcedOpen ||
+    runtimeEnv?.['KAIROS_FORCE_INDIVIDUAL_REG_OPEN'] === 'true'
+  ) {
+    return true;
+  }
+  const rawOpensAt =
+    runtimeEnv?.['KAIROS_REGISTRATION_OPENS_AT'] ||
+    EVENT_CONFIG.dates.individualRegistrationOpensAt;
+  const opensAtMs = new Date(rawOpensAt).getTime();
+  if (isNaN(opensAtMs)) return true;
+  return nowMs >= opensAtMs;
+}
+
+export function getIndividualRegistrationStatus(nowMs: number = Date.now()) {
+  const runtimeEnv = typeof process !== 'undefined' ? process.env : undefined;
+  const opensAt =
+    runtimeEnv?.['KAIROS_REGISTRATION_OPENS_AT'] ||
+    EVENT_CONFIG.dates.individualRegistrationOpensAt;
+  const opensAtMs = new Date(opensAt).getTime();
+  const isOpen = isIndividualRegistrationOpen(nowMs);
+  const remainingMs = isOpen || isNaN(opensAtMs) ? 0 : Math.max(0, opensAtMs - nowMs);
+  return {
+    isOpen,
+    opensAt,
+    opensAtMs,
+    remainingMs,
+    serverNowMs: nowMs,
+  };
+}
+
 

@@ -5,9 +5,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Lock } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Clock } from 'lucide-react';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
+import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
 
 interface NavLinkItem {
   label: string;
@@ -25,6 +26,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
+  const { isOpen: regOpen } = useRegistrationWindow();
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -151,15 +153,19 @@ export const Navbar: React.FC<NavbarProps> = () => {
           <div className="hidden lg:flex items-center gap-2.5 flex-shrink-0">
             <Link
               href="/register"
-              data-cursor-label="LOCKED"
+              data-cursor-label={regOpen ? 'REGISTER' : '12 AM IST'}
               onClick={() => {
                 sound?.playClick();
                 haptics?.medium();
               }}
               className="relative group px-4 py-2 rounded-lg text-xs font-bold text-white btn-primary-themed shadow-md shadow-purple-900/40 transition-transform active:scale-[0.96] flex items-center gap-1.5 whitespace-nowrap shine-hover"
             >
-              <span>Register Team</span>
-              <Lock className="w-3.5 h-3.5 text-purple-200" />
+              <span>{regOpen ? 'Register Now' : 'Opens 12 AM IST'}</span>
+              {regOpen ? (
+                <ArrowUpRight className="w-3.5 h-3.5 text-purple-100" />
+              ) : (
+                <Clock className="w-3.5 h-3.5 text-purple-200" />
+              )}
             </Link>
           </div>
 
@@ -173,8 +179,9 @@ export const Navbar: React.FC<NavbarProps> = () => {
               }}
               className="min-h-[44px] px-3.5 py-2 inline-flex items-center gap-1.5 rounded-lg text-xs font-bold btn-primary-themed text-white shadow-sm whitespace-nowrap active:scale-[0.96] shine-hover"
             >
-              <Lock className="w-3 h-3 text-purple-200" />
-              <span>Register</span>
+              {!regOpen && <Clock className="w-3 h-3 text-purple-200" />}
+              <span>{regOpen ? 'Register' : '12 AM IST'}</span>
+              {regOpen && <ArrowUpRight className="w-3 h-3 text-purple-100" />}
             </Link>
             <button
               onClick={() => {
@@ -252,8 +259,12 @@ export const Navbar: React.FC<NavbarProps> = () => {
                     }}
                     className="w-full min-h-[46px] flex items-center justify-center gap-1.5 py-2.5 rounded-xl font-bold btn-primary-themed text-white active:scale-[0.96] transition shadow-md shadow-purple-900/35 shine-hover text-xs sm:text-sm"
                   >
-                    <Lock className="w-3.5 h-3.5 text-purple-200" />
-                    <span>Register Squad</span>
+                    {regOpen ? (
+                      <ArrowUpRight className="w-3.5 h-3.5 text-purple-100" />
+                    ) : (
+                      <Clock className="w-3.5 h-3.5 text-purple-200" />
+                    )}
+                    <span>{regOpen ? 'Register Interest Now' : 'Registrations Open 12 AM IST'}</span>
                   </Link>
                 </div>
               </motion.div>

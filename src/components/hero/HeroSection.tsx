@@ -3,13 +3,15 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Calendar, MapPin, Lock } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, Clock } from 'lucide-react';
 import { Logo25DAnimation } from './Logo25DAnimation';
 import { sound } from '@/lib/audio';
 import { CosmicBackground } from '@/components/animation/CosmicBackground';
 import { LayeredParallax } from '@/components/animation/LayeredParallax';
+import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
 
 export const HeroSection: React.FC = () => {
+  const { isOpen: regOpen } = useRegistrationWindow();
   return (
     <section className="relative pt-20 sm:pt-28 pb-12 sm:pb-16 overflow-hidden">
       <LayeredParallax />
@@ -41,12 +43,21 @@ export const HeroSection: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-1">
               <Link
                 href="/register"
-                data-cursor-label="LOCKED"
+                data-cursor-label={regOpen ? 'REGISTER' : '12 AM IST'}
                 onClick={() => sound?.playClick()}
                 className="w-full sm:w-auto min-w-0 px-6 py-3.5 rounded-xl text-base font-bold text-white btn-primary-themed shadow-xl shadow-purple-900/40 flex items-center justify-center gap-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-400"
               >
-                <Lock className="w-4 h-4 text-purple-200 shrink-0" />
-                <span>Register Team (Opening Soon)</span>
+                {regOpen ? (
+                  <>
+                    <span>Register Interest Now</span>
+                    <ArrowRight className="w-4 h-4 text-purple-100 shrink-0" />
+                  </>
+                ) : (
+                  <>
+                    <Clock className="w-4 h-4 text-purple-200 shrink-0" />
+                    <span>Register (Opens Tonight 12 AM IST)</span>
+                  </>
+                )}
               </Link>
               <Link href="#tracks" className="px-4 py-3 text-sm font-semibold text-purple-300 hover:text-white text-center">
                 Explore the five tracks

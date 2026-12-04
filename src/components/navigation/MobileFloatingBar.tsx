@@ -4,14 +4,16 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Layers, X, Lock } from 'lucide-react';
+import { ArrowRight, Layers, X, Clock } from 'lucide-react';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
+import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
 
 export const MobileFloatingBar: React.FC = () => {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const { isOpen: regOpen } = useRegistrationWindow();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -70,8 +72,17 @@ export const MobileFloatingBar: React.FC = () => {
               }}
               className="min-h-[44px] flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl btn-primary-themed text-white font-bold text-xs shadow-md shadow-purple-900/40 active:scale-[0.96] transition shine-hover"
             >
-              <Lock className="w-3.5 h-3.5 text-purple-200 shrink-0" />
-              <span>Register Squad (Locked)</span>
+              {regOpen ? (
+                <>
+                  <span>Register Now</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-purple-100 shrink-0" />
+                </>
+              ) : (
+                <>
+                  <Clock className="w-3.5 h-3.5 text-purple-200 shrink-0" />
+                  <span>Opens 12 AM IST</span>
+                </>
+              )}
             </Link>
 
             {/* Right: Dismiss button */}

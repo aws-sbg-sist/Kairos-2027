@@ -2,15 +2,17 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Calendar, MapPin, ShieldCheck, Trophy, Lock } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, ShieldCheck, Trophy, Clock } from 'lucide-react';
 import { MagneticButton } from '@/components/animation/MagneticButton';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { Hourglass3DModel } from '@/components/animation/Hourglass3DModel';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
+import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
 
 export const FinalCTASection: React.FC = () => {
+  const { isOpen: regOpen } = useRegistrationWindow();
   return (
     <section className="relative py-20 lg:py-28 overflow-hidden bg-[#07070b] select-none border-t border-white/10">
       {/* Radial Championship Stage Aura */}
@@ -43,7 +45,7 @@ export const FinalCTASection: React.FC = () => {
 
           <ScrollReveal direction="up" distance={14} delay={0.12}>
             <p className="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
-              Form your squad of 3 to 5 builders, choose from 15 official problem statements, and submit your architecture for the Online Round.
+              Submit your individual interest details, join our Meetup &amp; AWS Builder ID community, and get ready for the Online Round announcement.
             </p>
           </ScrollReveal>
         </div>
@@ -71,15 +73,24 @@ export const FinalCTASection: React.FC = () => {
           <MagneticButton pullStrength={8}>
             <Link
               href="/register"
-              data-cursor-label="LOCKED"
+              data-cursor-label={regOpen ? 'REGISTER' : '12 AM IST'}
               onClick={() => {
                 sound?.playClick();
                 haptics?.heavy();
               }}
               className="min-h-[48px] px-8 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-white btn-primary-themed shadow-2xl shadow-purple-900/45 flex items-center gap-2 group active:scale-[0.96] shine-hover"
             >
-              <Lock className="w-4 h-4 text-purple-200 shrink-0" />
-              <span>Register Team (Opening Soon)</span>
+              {regOpen ? (
+                <>
+                  <span>Register Interest Now</span>
+                  <ArrowRight className="w-4 h-4 text-purple-100 shrink-0 group-hover:translate-x-1 transition-transform" />
+                </>
+              ) : (
+                <>
+                  <Clock className="w-4 h-4 text-purple-200 shrink-0" />
+                  <span>Register (Opens Tonight 12 AM IST)</span>
+                </>
+              )}
             </Link>
           </MagneticButton>
 

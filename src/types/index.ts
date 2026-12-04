@@ -8,6 +8,8 @@ export interface WaitlistEntry {
   collegeRegNo?: string;
   yearOfStudy: string;
   department: string;
+  departmentAndCourse?: string;
+  previousHackathonExperience?: 'Yes' | 'No';
   preferredTrack: string;
   portfolioUrl?: string;
   githubUrl?: string;
@@ -16,6 +18,11 @@ export interface WaitlistEntry {
   meetupMemberId?: string;
   meetupRsvpVerified?: boolean;
   awsBuilderCenterUrl?: string;
+  awsBuilderId?: string;
+  step2Completed?: boolean;
+  step2CompletedAt?: string;
+  driveFolderId?: string;
+  driveFolderUrl?: string;
   teamStatus?: string;
   teamCode?: string;
   experienceLevel?: string;

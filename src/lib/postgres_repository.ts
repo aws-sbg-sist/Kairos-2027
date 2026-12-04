@@ -408,6 +408,170 @@ export const postgresDb = {
     return true;
   },
 
+  async updateWaitlistStep1(
+    email: string,
+    updates: {
+      fullName: string;
+      phone: string;
+      institution: string;
+      yearOfStudy: string;
+      department: string;
+      departmentAndCourse: string;
+      previousHackathonExperience: 'Yes' | 'No';
+    }
+  ): Promise<{ success: boolean; entry?: WaitlistEntry; error?: string }> {
+    const supabase = getSupabaseAdminClient();
+    if (!supabase) return { success: false, error: 'Database not configured' };
+
+    const normEmail = email.trim().toLowerCase();
+    try {
+      await this.upsertProfile({
+        email: normEmail,
+        fullName: updates.fullName.trim(),
+        phone: updates.phone.trim(),
+        institution: updates.institution.trim(),
+        yearOfStudy: updates.yearOfStudy.trim(),
+        department: updates.departmentAndCourse.trim(),
+      });
+
+      const { data, error } = await supabase
+        .from('waitlist')
+        .update({
+          full_name: updates.fullName.trim(),
+          phone: updates.phone.trim(),
+          institution: updates.institution.trim(),
+          year_of_study: updates.yearOfStudy.trim(),
+          department: updates.departmentAndCourse.trim(),
+          experience_level: updates.previousHackathonExperience,
+          team_status: 'STEP1_DETAILS',
+        })
+        .eq('email', normEmail)
+        .select()
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .single();
+
+      if (error || !data) {
+        return { success: false, error: error?.message || 'Entry not found' };
+      }
+
+      return {
+        success: true,
+        entry: {
+          id: data.id,
+          fullName: data.full_name,
+          email: data.email,
+          phone: data.phone,
+          institution: data.institution,
+          yearOfStudy: data.year_of_study,
+          department: data.department,
+          departmentAndCourse: data.department,
+          previousHackathonExperience: data.experience_level === 'Yes' ? 'Yes' : 'No',
+          preferredTrack: data.preferred_track,
+          teamStatus: data.team_status,
+          experienceLevel: data.experience_level,
+          status: data.status,
+          createdAt: data.created_at,
+        },
+      };
+    } catch (err: any) {
+      return { success: false, error: err?.message || 'Failed to update registration details' };
+    }
+  },
+
+  async updateWaitlistDriveMetadata(
+    email: string,
+    meta: { driveFolderId?: string; driveFolderUrl?: string }
+  ): Promise<boolean> {
+    const supabase = getSupabaseAdminClient();
+    if (!supabase) return false;
+    if (!meta.driveFolderId && !meta.driveFolderUrl) return true;
+
+    const normEmail = email.trim().toLowerCase();
+    const { error } = await supabase
+      .from('waitlist')
+      .update({
+        portfolio_url: meta.driveFolderUrl || null,
+        motivation: meta.driveFolderId ? `gdrive_folder_id:${meta.driveFolderId}` : null,
+      })
+      .eq('email', normEmail);
+
+    return !error;
+  },
+
+  async completeWaitlistStep2(
+    email: string,
+    step2: {
+      meetupProfileUrl: string;
+      awsBuilderId: string;
+      driveFolderId?: string;
+      driveFolderUrl?: string;
+    }
+  ): Promise<{ success: boolean; entry?: WaitlistEntry; error?: string }> {
+    const supabase = getSupabaseAdminClient();
+    if (!supabase) return { success: false, error: 'Database not configured' };
+
+    const normEmail = email.trim().toLowerCase();
+    try {
+      const existing = await this.getStudentWaitlist(normEmail);
+      await this.upsertProfile({
+        email: normEmail,
+        fullName: existing?.fullName || normEmail,
+        meetupProfileUrl: step2.meetupProfileUrl.trim(),
+        meetupRsvpVerified: true,
+        awsBuilderCenterUrl: step2.awsBuilderId.trim(),
+      });
+
+      const updateFields: Record<string, any> = {
+        team_status: 'STEP2_VERIFIED',
+      };
+      if (step2.driveFolderUrl) updateFields.portfolio_url = step2.driveFolderUrl;
+      if (step2.driveFolderId) updateFields.motivation = `gdrive_folder_id:${step2.driveFolderId}`;
+
+      const { data, error } = await supabase
+        .from('waitlist')
+        .update(updateFields)
+        .eq('email', normEmail)
+        .select()
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .single();
+
+      if (error || !data) {
+        return { success: false, error: error?.message || 'Registration entry not found' };
+      }
+
+      return {
+        success: true,
+        entry: {
+          id: data.id,
+          fullName: data.full_name,
+          email: data.email,
+          phone: data.phone,
+          institution: data.institution,
+          yearOfStudy: data.year_of_study,
+          department: data.department,
+          departmentAndCourse: data.department,
+          previousHackathonExperience: data.experience_level === 'Yes' ? 'Yes' : 'No',
+          preferredTrack: data.preferred_track,
+          meetupProfileUrl: step2.meetupProfileUrl.trim(),
+          meetupRsvpVerified: true,
+          awsBuilderCenterUrl: step2.awsBuilderId.trim(),
+          awsBuilderId: step2.awsBuilderId.trim(),
+          step2Completed: true,
+          driveFolderUrl: data.portfolio_url || step2.driveFolderUrl,
+          driveFolderId: step2.driveFolderId || (data.motivation?.startsWith('gdrive_folder_id:') ? data.motivation.replace('gdrive_folder_id:', '') : undefined),
+          teamStatus: data.team_status,
+          experienceLevel: data.experience_level,
+          status: data.status,
+          createdAt: data.created_at,
+        },
+      };
+    } catch (err: any) {
+      return { success: false, error: err?.message || 'Failed to complete verification step' };
+    }
+  },
+
   // --------------------------------------------------------------------------
   // 3. TEAMS & TEAM MEMBERS
   // --------------------------------------------------------------------------
@@ -2051,13 +2215,22 @@ export const postgresDb = {
     const norm = email.trim().toLowerCase();
     const { data, error } = await supabase
       .from('waitlist')
-      .select('*')
+      .select('*, profiles(meetup_profile_url, meetup_rsvp_verified, aws_builder_center_url)')
       .eq('email', norm)
       .order('created_at', { ascending: false })
       .limit(1)
       .single();
 
     if (error || !data) return null;
+    const prof = Array.isArray((data as any).profiles) ? (data as any).profiles[0] : (data as any).profiles;
+    const step2Done =
+      data.team_status === 'STEP2_VERIFIED' ||
+      Boolean(prof?.meetup_rsvp_verified && prof?.aws_builder_center_url);
+    const folderId =
+      typeof data.motivation === 'string' && data.motivation.startsWith('gdrive_folder_id:')
+        ? data.motivation.replace('gdrive_folder_id:', '')
+        : undefined;
+
     return {
       id: data.id,
       fullName: data.full_name,
@@ -2066,8 +2239,20 @@ export const postgresDb = {
       institution: data.institution,
       yearOfStudy: data.year_of_study,
       department: data.department,
+      departmentAndCourse: data.department,
+      previousHackathonExperience:
+        data.experience_level === 'Yes' || data.experience_level === 'No'
+          ? (data.experience_level as 'Yes' | 'No')
+          : undefined,
       preferredTrack: data.preferred_track,
       portfolioUrl: data.portfolio_url,
+      meetupProfileUrl: prof?.meetup_profile_url || undefined,
+      meetupRsvpVerified: Boolean(prof?.meetup_rsvp_verified),
+      awsBuilderCenterUrl: prof?.aws_builder_center_url || undefined,
+      awsBuilderId: prof?.aws_builder_center_url || undefined,
+      step2Completed: step2Done,
+      driveFolderId: folderId,
+      driveFolderUrl: typeof data.portfolio_url === 'string' && data.portfolio_url.includes('drive.google.com') ? data.portfolio_url : undefined,
       motivation: data.motivation,
       teamStatus: data.team_status,
       teamCode: data.team_code,
