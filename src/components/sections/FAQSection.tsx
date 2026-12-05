@@ -78,7 +78,7 @@ export const FAQSection: React.FC = () => {
                   aria-controls={`faq-answer-${idx}`}
                 >
                   <div className="flex items-center gap-3.5">
-                    <span className={`text-xs font-mono font-bold shrink-0 transition-colors ${isOpen ? 'text-cyber-magenta' : 'text-slate-500'}`}>
+                    <span className={`text-xs font-mono font-bold shrink-0 transition-colors ${isOpen ? 'text-cyber-magenta' : 'text-slate-400'}`}>
                       0{idx + 1}
                     </span>
                     <span className={`text-sm sm:text-base font-bold leading-snug transition-colors ${isOpen ? 'text-white' : 'text-slate-200'}`}>

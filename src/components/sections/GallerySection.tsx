@@ -15,7 +15,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     title: 'The Arena: Indoor Auditorium',
     caption: 'Air-conditioned stadium with dedicated gigabit LAN drops, 24/7 power backups, and private team cubicles.',
     category: 'Arena',
-    src: '/assets/visuals/arena-stage.jpg',
+    src: '/assets/visuals/arena-stage.webp',
   },
   {
     id: 'coding-pits',
@@ -246,7 +246,7 @@ export const GallerySection: React.FC = () => {
                       <Eye className="w-3.5 h-3.5" />
                       <span>Click to expand</span>
                     </span>
-                    <span className="text-slate-500">KAIROS 2027</span>
+                    <span className="text-slate-400">KAIROS 2027</span>
                   </div>
                 </SpotlightCard>
               </ScrollReveal>

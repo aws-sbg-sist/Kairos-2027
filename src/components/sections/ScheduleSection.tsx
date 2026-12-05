@@ -127,6 +127,7 @@ export const ScheduleSection: React.FC = () => {
         </div>
 
         {/* Horizontal Event Journey Container */}
+        <h2 className="sr-only">Daily Timeline &amp; Milestone Breakdown</h2>
         <AnimatePresence mode="wait">
           <motion.div
             key={activeDay.day}
@@ -155,7 +156,7 @@ export const ScheduleSection: React.FC = () => {
             </div>
 
             {/* Horizontal Timeline Track */}
-            <div className="overflow-x-auto pb-4 pt-2 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-thin">
+            <div tabIndex={0} role="region" aria-label="Daily timeline milestones" className="overflow-x-auto pb-4 pt-2 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-thin">
               <div className="flex gap-4 min-w-max">
                 {activeDay.events.map((milestone, idx) => {
                   const badgeClass = getCategoryBadgeClass(milestone.category);
@@ -187,9 +188,9 @@ export const ScheduleSection: React.FC = () => {
                           </span>
                         </div>
 
-                        <h4 className="text-base font-display font-bold text-white leading-snug">
+                        <h3 className="text-base font-display font-bold text-white leading-snug">
                           {milestone.title}
-                        </h4>
+                        </h3>
 
                         <p className="text-sm text-slate-200 leading-relaxed">
                           {milestone.desc}
@@ -220,11 +221,11 @@ export const ScheduleSection: React.FC = () => {
         </AnimatePresence>
 
         {/* Full 48-Hour Semantic Timetable */}
-        <div className="mt-12 overflow-x-auto">
+        <div className="mt-12 overflow-x-auto" tabIndex={0} role="region" aria-label="Complete 48-hour event timetable">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-            <h3 className="text-xl font-bold font-display text-white">
+            <h2 className="text-xl font-bold font-display text-white">
               Complete 48-Hour Event Timetable (IST)
-            </h3>
+            </h2>
             <span className="text-xs font-mono text-amber-300 bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-500/25 inline-flex items-center gap-1.5 self-start sm:self-auto">
               <AlertCircle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span>Timetable is tentative and can change anytime</span>

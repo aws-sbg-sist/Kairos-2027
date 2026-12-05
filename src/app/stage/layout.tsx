@@ -4,7 +4,7 @@ import { getSiteUrl } from '@/lib/site';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Live Stage & Countdown | KAIROS 2027 48-Hour Chennai Hackathon',
+  title: 'Live Stage & Countdown | KAIROS 2027 Hackathon Chennai',
   description:
     'Live countdown, arena announcements, and real-time GitHub commit telemetry for KAIROS 2027 (Jan 22–24, 2027) at Sathyabama IST, Chennai, Tamil Nadu.',
   alternates: { canonical: `${siteUrl}/stage` },

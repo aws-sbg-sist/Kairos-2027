@@ -116,9 +116,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
 
           {/* Column 2: Event Navigation */}
           <div>
-            <h4 className="text-xs font-mono text-purple-300 font-semibold mb-4 flex items-center gap-1.5">
+            <h3 className="text-xs font-mono text-purple-300 font-semibold mb-4 flex items-center gap-1.5">
               <span>Main Journey</span>
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li><Link href="/tracks" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">5 Enterprise Tracks</Link></li>
               <li><Link href="/schedule" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">48-Hour Agenda</Link></li>
@@ -130,9 +130,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
 
           {/* Column 3: Resources & Partnerships */}
           <div>
-            <h4 className="text-xs font-mono text-purple-300 font-semibold mb-4">
+            <h3 className="text-xs font-mono text-purple-300 font-semibold mb-4">
               Resources &amp; Partnerships
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li><Link href="/sponsors" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Sponsorship Prospectus</Link></li>
               <li><Link href="/rules" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">100% Student IP &amp; Rules</Link></li>
@@ -161,9 +161,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
 
           {/* Column 4: Community & Leadership */}
           <div>
-            <h4 className="text-xs font-mono  text-purple-300 font-semibold mb-4">
+            <h3 className="text-xs font-mono  text-purple-300 font-semibold mb-4">
               AWS SBGL Governance
-            </h4>
+            </h3>
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-white/15 flex-shrink-0">

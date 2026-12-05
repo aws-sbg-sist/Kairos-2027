@@ -73,7 +73,7 @@ export default function SponsorsPage() {
   return (
     <div className="min-h-screen bg-aws-canvas text-slate-100 flex flex-col justify-between">
       <Navbar />
-      <div className="pt-28 pb-24 flex-1">
+      <main id="main-content" className="pt-28 pb-24 flex-1">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
           {/* Header Breadcrumb & Tag */}
@@ -260,7 +260,7 @@ export default function SponsorsPage() {
           </div>
 
           {/* Semantic Comparison Table for Tiers & Deliverables */}
-          <div className="overflow-x-auto my-14">
+          <div tabIndex={0} role="region" aria-label="Partnership matrix comparison table" className="overflow-x-auto my-14">
             <h3 className="text-xl font-bold font-display text-white mb-4">
               Partnership Matrix &amp; Deliverables Breakdown
             </h3>
@@ -416,10 +416,12 @@ export default function SponsorsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono  text-slate-300 mb-2">
+                  <label htmlFor="sponsor-tier" className="block text-xs font-mono  text-slate-300 mb-2">
                     Interested Partnership Tier *
                   </label>
                   <select
+                    id="sponsor-tier"
+                    aria-label="Interested Partnership Tier"
                     value={formData.interestedTier}
                     onChange={e => setFormData({ ...formData, interestedTier: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-purple-500 text-sm text-white outline-none transition"
@@ -478,7 +480,7 @@ export default function SponsorsPage() {
           </div>
 
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );

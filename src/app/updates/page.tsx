@@ -8,9 +8,9 @@ import { getSiteUrl } from '@/lib/site';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Updates & Milestones (2026–2027) | KAIROS 2027 Hackathon Chennai',
+  title: 'Updates & Milestones | KAIROS Jan 2027 Chennai Hackathon',
   description:
-    'Official announcements, registration milestones, Dec 31 problem drops, and January 22–24, 2027 hackathon timeline updates for KAIROS 2027 in Chennai, Tamil Nadu.',
+    'Official milestones, free registration status, Dec 31 problem drops & Jan 22–24, 2027 schedule updates for KAIROS 2027 in Chennai, Tamil Nadu.',
   keywords: [
     'KAIROS 2027 updates',
     'upcoming hackathon announcements 2027',

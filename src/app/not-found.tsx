@@ -9,7 +9,7 @@ export default function NotFound() {
     <div className="min-h-screen flex flex-col bg-aws-canvas text-aws-snow">
       <Navbar />
 
-      <main className="flex-grow flex items-center justify-center pt-32 pb-24 px-4">
+      <main id="main-content" className="flex-grow flex items-center justify-center pt-32 pb-24 px-4">
         <div className="max-w-md w-full p-8 rounded-3xl bg-aws-card border border-slate-700/60 shadow-2xl text-center space-y-6">
           <div className="w-16 h-16 rounded-2xl bg-purple-950/60 border border-purple-500/40 flex items-center justify-center mx-auto text-purple-400">
             <Compass className="w-8 h-8 animate-spin" style={{ animationDuration: '10s' }} />

@@ -65,7 +65,7 @@ export const MissionSection: React.FC = () => {
                 <div className="absolute inset-0">
                   <Image
                     key="arena-floor-img"
-                    src="/assets/visuals/arena-stage.jpg"
+                    src="/assets/visuals/arena-stage.webp"
                     alt="Sathyabama Indoor Auditorium Hackathon Arena Live Floor"
                     fill
                     sizes="(max-width: 1024px) 100vw, 60vw"

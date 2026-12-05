@@ -21,8 +21,21 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
   const track = TECHNICAL_TRACKS.find((entry) => entry.id.toLowerCase() === normalized);
   if (track) {
-    const pageTitle = `Track ${track.number}: ${track.shortTitle} | KAIROS 2027 48hr Hackathon Chennai`;
-    const pageDesc = `${track.shortDescription} Compete on ${track.recommendedStacks.slice(0, 3).join(', ')} at KAIROS 2027 on Jan 22–24, 2027 in Chennai, Tamil Nadu.`;
+    const tPrefix = `Track ${track.number}: `;
+    const tSuffix = ' | KAIROS 2027 Chennai';
+    const maxTrackTitleLen = 60 - tPrefix.length - tSuffix.length;
+    const compactTrackTitle = track.shortTitle.length > maxTrackTitleLen
+      ? `${track.shortTitle.substring(0, maxTrackTitleLen - 1).trim()}…`
+      : track.shortTitle;
+    const pageTitle = `${tPrefix}${compactTrackTitle}${tSuffix}`;
+    const descTail = ' Compete Jan 22–24, 2027 in Chennai 48hr.';
+    const maxDescLen = 155 - descTail.length;
+    const rawCut = track.shortDescription.substring(0, maxDescLen - 1);
+    const wordCut = rawCut.includes(' ') ? rawCut.replace(/\s+\S*$/, '') : rawCut;
+    const compactDesc = track.shortDescription.length > maxDescLen
+      ? `${wordCut.replace(/[,:;.\s]+$/, '')}…`
+      : track.shortDescription;
+    const pageDesc = `${compactDesc}${descTail}`;
     return {
       title: pageTitle,
       description: pageDesc,
@@ -343,7 +356,7 @@ export default async function TrackOrProblemStatementPage({ params }: { params: 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(challengeLd) }}
       />
       <Navbar />
-      <main className="flex-grow pt-32 pb-24 px-4 sm:px-6">
+      <main id="main-content" className="flex-grow pt-32 pb-24 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-slate-400">
             <Link href="/" className="hover:text-purple-300 transition-colors">Home</Link>

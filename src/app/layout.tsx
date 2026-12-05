@@ -20,11 +20,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: 'KAIROS 2027 — Upcoming 48-Hour Mega Hackathon in Chennai, Tamil Nadu',
+    default: 'KAIROS 2027: Upcoming 48hr Hackathon | Chennai, Tamil Nadu',
     template: '%s',
   },
   description:
-    'Register free for KAIROS 2027, an upcoming 48-hour national mega hackathon on January 22–24, 2027 in Chennai, Tamil Nadu at Sathyabama IST. 5 AWS Cloud & AI tracks.',
+    'Register free for KAIROS 2027, an upcoming 48-hour mega hackathon on Jan 22–24, 2027 in Chennai, Tamil Nadu at Sathyabama IST. 5 AWS & AI tracks.',
   keywords: [
     'KAIROS 2027',
     'KAIROS Hackathon',
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'KAIROS 2027 — Upcoming 48-Hour Mega Hackathon in Chennai, Tamil Nadu (Jan 2027)',
+    title: 'KAIROS 2027: Upcoming 48hr Hackathon | Chennai, Tamil Nadu',
     description: '48 Hours Non-Stop · January 22–24, 2027 · Top 75 National Finalist Teams · 5 AWS Cloud & AI Tracks · Sathyabama Indoor Stadium, Chennai, Tamil Nadu.',
     url: '/',
     siteName: 'KAIROS 2027 Hackathon',
@@ -111,7 +111,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'KAIROS 2027 — Upcoming 48-Hour Mega Hackathon | Chennai, Tamil Nadu (Jan 2027)',
+    title: 'KAIROS 2027: Upcoming 48hr Hackathon | Chennai, Tamil Nadu',
     description: '48 Hours Non-Stop · January 22–24, 2027 · 5 AWS Cloud & AI Tracks · Teams of 3–5 · Sathyabama Indoor Stadium, Chennai.',
     images: ['/assets/kairos-hero-banner.png?v=2027'],
   },

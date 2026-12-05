@@ -4,9 +4,9 @@ import { getSiteUrl } from '@/lib/site';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Register Free — KAIROS 2027 January Mega Hackathon | Chennai & Tamil Nadu',
+  title: 'Register Free | KAIROS 2027 48hr Hackathon Tamil Nadu',
   description:
-    'Register free for KAIROS 2027, an upcoming 48-hour mega hackathon on January 22–24, 2027 in Chennai, Tamil Nadu at Sathyabama IST. Open to college builders across India.',
+    'Register free for KAIROS 2027, an upcoming 48-hour Jan 22–24, 2027 mega hackathon in Chennai, Tamil Nadu at Sathyabama IST for college builders.',
   keywords: [
     'register hackathon 2027',
     'free hackathon registration India',

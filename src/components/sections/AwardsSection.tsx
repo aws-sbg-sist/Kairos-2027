@@ -179,7 +179,6 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
             <div
               role="button"
               tabIndex={0}
-              aria-label="Podium Rewards Locked - Click to view unlock details"
               onClick={handleRewardsClick}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -190,7 +189,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               className="relative rounded-2xl border border-white/15 bg-black/60 p-4 sm:p-6 overflow-hidden cursor-pointer group/rewards focus:outline-none focus:ring-2 focus:ring-amber-400/50 transition-all duration-300 hover:border-amber-400/40"
             >
               {/* Blurred Content */}
-              <div className="filter blur-md opacity-35 select-none pointer-events-none transition-all duration-300 group-hover/rewards:blur-lg group-hover/rewards:opacity-25">
+              <div aria-hidden="true" className="filter blur-md opacity-35 select-none pointer-events-none transition-all duration-300 group-hover/rewards:blur-lg group-hover/rewards:opacity-25">
                 <div className="divide-y divide-white/10 border-y border-white/10">
                   {PRIZE_POOL_CARDS.slice(0, 3).map((item, idx) => {
                     const isFirst = idx === 0;
@@ -245,9 +244,9 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                 <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center mb-3.5 shadow-xl shadow-amber-950/70 group-hover/rewards:scale-110 transition-transform">
                   <Lock className="w-6 h-6 text-amber-300" />
                 </div>
-                <h4 className="text-base sm:text-lg font-bold font-display text-white tracking-wide mb-1.5">
+                <h3 className="text-base sm:text-lg font-bold font-display text-white tracking-wide mb-1.5">
                   Rewards &amp; Accolades Locked
-                </h4>
+                </h3>
                 <p className="text-xs sm:text-sm text-slate-300 max-w-sm font-sans mb-3.5 leading-relaxed">
                   Podium rankings, trophies, and accolades will unlock once online rounds are over.
                 </p>

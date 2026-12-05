@@ -141,7 +141,7 @@ function JoinTeamContent() {
     <div className="min-h-screen flex flex-col bg-aws-canvas text-aws-snow">
       <Navbar />
 
-      <main className="flex-grow pt-32 pb-24">
+      <main id="main-content" className="flex-grow pt-32 pb-24">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Header */}

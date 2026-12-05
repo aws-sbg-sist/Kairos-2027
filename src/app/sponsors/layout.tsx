@@ -4,7 +4,7 @@ import { getSiteUrl } from '@/lib/site';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Sponsor KAIROS 2027 — 48-Hour Mega Hackathon in Chennai, Tamil Nadu',
+  title: 'Sponsor KAIROS 2027 — 48-Hour Hackathon Chennai India',
   description:
     'Partner with KAIROS 2027, a premier 48-hour national college hackathon in Chennai, Tamil Nadu reaching 2,000+ engineering applicants across India.',
   keywords: [

@@ -102,12 +102,14 @@ const nextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+              process.env.NODE_ENV === 'production'
+                ? "script-src 'self' 'unsafe-inline'"
+                : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com data:",
               "img-src 'self' data: blob: https: https://*.supabase.co",
               "media-src 'self' data: blob: https: https://*.supabase.co",
-              "connect-src 'self' https://generativelanguage.googleapis.com https://*.supabase.co",
+              "connect-src 'self' https://generativelanguage.googleapis.com https://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com",
               "frame-src 'self' https://www.loom.com",
               "frame-ancestors 'self'",
               "object-src 'none'",

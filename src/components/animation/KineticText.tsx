@@ -65,9 +65,9 @@ export const KineticText: React.FC<KineticTextProps> = ({
   return (
     <Tag
       ref={ref}
-      aria-label={text}
       className={`inline-flex flex-wrap gap-x-[0.26em] gap-y-0.5 ${className}`}
     >
+      <span className="sr-only">{text}</span>
       {words.map((word, idx) => {
         const cleanWord = word.replace(/[.,/#!$%^&*;:{}=\-_`~()]/g, '');
         const isHighlight = highlightWords.some(

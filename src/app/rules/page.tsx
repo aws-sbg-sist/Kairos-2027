@@ -26,7 +26,7 @@ export default function RulesPage() {
   return (
     <div className="min-h-screen bg-aws-canvas text-slate-100 flex flex-col justify-between">
       <Navbar />
-      <div className="pt-28 pb-24 flex-1">
+      <main id="main-content" className="pt-28 pb-24 flex-1">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
           {/* Breadcrumb */}
@@ -78,9 +78,9 @@ export default function RulesPage() {
                   <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-purple-950/80 text-purple-400 ">
                     Universal IP Guarantee
                   </span>
-                  <h3 className="text-2xl font-black text-white mt-2 mb-2">
+                  <h2 className="text-2xl font-black text-white mt-2 mb-2">
                     You Own 100% of Your Code, Blueprints & Inventions
-                  </h3>
+                  </h2>
                   <p className="text-sm text-slate-300 leading-relaxed max-w-3xl">
                     {EVENT_CONFIG.disclaimer.ip} Neither AWS Student Builder Group SIST, Sathyabama Institute of Science and Technology, nor any corporate sponsor holds any equity claim, licensing stake, or intellectual property rights over code developed during the hackathon.
                   </p>
@@ -294,7 +294,7 @@ export default function RulesPage() {
                     </div>
                   </div>
 
-                  <div className="overflow-x-auto mt-4">
+                  <div tabIndex={0} role="region" aria-label="Evaluation scoring criteria table" className="overflow-x-auto mt-4">
                     <table className="w-full text-left border-collapse border border-slate-800 rounded-xl overflow-hidden text-xs">
                       <caption className="sr-only">KAIROS 2027 Evaluation Rubric Breakdown (200 Points Total)</caption>
                       <thead>
@@ -433,7 +433,7 @@ export default function RulesPage() {
           </div>
 
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );

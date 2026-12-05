@@ -4,9 +4,9 @@ import { getSiteUrl } from '@/lib/site';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: '48-Hour Hackathon Schedule (Jan 22–24, 2027) | KAIROS Chennai & Tamil Nadu',
+  title: '48-Hour Schedule (Jan 22–24, 2027) | KAIROS Tamil Nadu',
   description:
-    'Hour-by-hour 48-hour hackathon schedule for January 22–24, 2027 at Sathyabama IST, Chennai, Tamil Nadu. Includes checkpoints, coding sprints, meals, and shuttle transit.',
+    'Hour-by-hour 48-hour hackathon schedule for Jan 22–24, 2027 at Sathyabama IST, Chennai: coding sprints, checkpoints, meals & shuttle transit.',
   keywords: [
     'January 2027 hackathon schedule',
     '48 hours hackathon timetable Chennai',

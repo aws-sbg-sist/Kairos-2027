@@ -226,7 +226,7 @@ export default function TracksPage() {
               ))}
             </div>
 
-            <div className="overflow-x-auto mt-6">
+            <div tabIndex={0} role="region" aria-label="Common evaluation criteria table" className="overflow-x-auto mt-6">
               <table className="w-full text-left border-collapse border border-slate-700/60 rounded-xl overflow-hidden text-sm">
                 <caption className="sr-only">KAIROS 2027 Hackathon Evaluation Rubric (100 Points Total)</caption>
                 <thead>

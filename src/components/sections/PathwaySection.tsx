@@ -135,7 +135,7 @@ export const PathwaySection: React.FC<PathwaySectionProps> = ({ initialTrack }) 
 
                 <div className="pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-purple-300">
                   <span>Milestone</span>
-                  <span className="text-slate-500">0{i + 1}/05</span>
+                  <span className="text-slate-400">0{i + 1}/05</span>
                 </div>
               </div>
             </ScrollReveal>

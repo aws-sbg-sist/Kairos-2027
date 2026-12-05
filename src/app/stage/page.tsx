@@ -154,7 +154,7 @@ export default function StageScreenMode() {
       </header>
 
       {/* Main Center Display: Mega Countdown & Status */}
-      <main className="relative z-10 py-8 text-center space-y-8 flex-grow flex flex-col justify-center">
+      <main id="main-content" className="relative z-10 py-8 text-center space-y-8 flex-grow flex flex-col justify-center">
 
         {/* Stage Announcement Marquee */}
         <div className="max-w-4xl mx-auto w-full p-3.5 rounded-2xl bg-aws-squidInk/90 border border-purple-500/40 text-purple-300 font-mono text-xs sm:text-sm shadow-xl flex items-center justify-center gap-2.5">

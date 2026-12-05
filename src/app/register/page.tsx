@@ -319,7 +319,7 @@ export default function RegisterPage() {
     <div className="min-h-screen flex flex-col bg-aws-canvas text-aws-snow">
       <Navbar />
 
-      <main className="flex-grow pt-28 sm:pt-32 pb-24">
+      <main id="main-content" className="flex-grow pt-28 sm:pt-32 pb-24">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Page Header */}
           <div className="text-center space-y-3 mb-8 sm:mb-10">
@@ -415,6 +415,7 @@ export default function RegisterPage() {
             </div>
           ) : (
             <div className="space-y-6">
+              <h2 className="sr-only">Registration Progress &amp; Form</h2>
               {/* 3-Step Visual Stepper */}
               <div className="grid grid-cols-3 gap-1.5 sm:gap-4 p-1.5 sm:p-3 rounded-2xl bg-aws-squidInk/95 border border-white/10">
                 {stepsMeta.map((s) => {
@@ -428,7 +429,7 @@ export default function RegisterPage() {
                           ? 'bg-purple-950/80 border border-purple-400/60 shadow-md shadow-purple-950/60'
                           : isCompleted
                           ? 'bg-emerald-950/40 border border-emerald-500/40'
-                          : 'bg-white/[0.02] border border-transparent opacity-60'
+                          : 'bg-white/[0.02] border border-white/5'
                       }`}
                     >
                       <div
@@ -443,7 +444,7 @@ export default function RegisterPage() {
                         {isCompleted ? <Check className="w-4 h-4" /> : s.num}
                       </div>
                       <div className="w-full sm:w-auto min-w-0">
-                        <div className="text-[11px] sm:text-sm font-bold text-white leading-tight sm:truncate">
+                        <div className={`text-[11px] sm:text-sm font-bold leading-tight sm:truncate ${isActive || isCompleted ? 'text-white' : 'text-slate-300'}`}>
                           {s.title}
                         </div>
                         <div className="text-[10px] sm:text-[11px] font-mono text-slate-400 truncate hidden sm:block">

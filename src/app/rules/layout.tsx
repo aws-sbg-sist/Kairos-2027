@@ -5,9 +5,9 @@ import { getSiteUrl } from '@/lib/site';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Rules, Eligibility & 100% IP Charter | KAIROS 2027 Tamil Nadu Hackathon',
+  title: 'Rules & 100% IP Charter | KAIROS 2027 Hackathon Chennai',
   description:
-    'Official eligibility rules, 3–5 builder team size, 100% student IP ownership, campus hospitality, and FAQs for KAIROS 2027 48-hour mega hackathon in Chennai, Tamil Nadu.',
+    'Official rules, 3–5 builder team size, 100% student IP ownership, campus welfare & FAQs for KAIROS 2027 48hr hackathon in Chennai, Tamil Nadu.',
   keywords: [
     'Chennai hackathon rules 2027',
     'Tamil Nadu hackathon eligibility',

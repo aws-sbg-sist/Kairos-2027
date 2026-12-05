@@ -57,8 +57,8 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
         </ScrollReveal>
 
         {/* Animated Horizontal Flow Connector (Desktop Only) */}
-        <div className="hidden md:block relative mb-6 px-12" aria-hidden="true">
-          <div className="h-[2px] w-full bg-white/10 rounded-full relative overflow-hidden">
+        <div className="hidden md:block relative mb-6 px-12">
+          <div className="h-[2px] w-full bg-white/10 rounded-full relative overflow-hidden" aria-hidden="true">
             <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-cyber-magenta to-sky-400 animate-data-packet" />
           </div>
           <div className="grid grid-cols-2 absolute inset-x-12 -top-[5px]">

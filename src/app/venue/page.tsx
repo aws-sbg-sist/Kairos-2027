@@ -9,9 +9,9 @@ import { getSiteUrl } from '@/lib/site';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Venue, Chennai Travel & Campus Guide | KAIROS 2027 Tamil Nadu Hackathon',
+  title: 'Venue & Travel Guide | KAIROS 2027 Chennai Tamil Nadu',
   description:
-    'Location, OMR Chennai directions, chartered campus buses (Chennai Central, Tambaram, Airport, CMBT), meals, and welfare details for KAIROS 2027 48-hour hackathon at Sathyabama IST, Tamil Nadu.',
+    'Sathyabama IST OMR Chennai venue guide, chartered shuttle buses (Central, Airport, CMBT), buffet meals & welfare for KAIROS 2027 48hr hackathon.',
   keywords: [
     'Chennai hackathon venue',
     'Sathyabama University hackathon directions',
