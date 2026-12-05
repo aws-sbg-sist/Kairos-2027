@@ -24,10 +24,10 @@ export const FactsStrip: React.FC = () => {
       tag: 'CAPACITY',
       image: '/assets/teams.png',
       imageGlow: 'rgba(118,48,217,0.35)',
-      numericValue: 100,
+      numericValue: 75,
       suffix: ' Teams',
       label: '3 to 5 Builders Per Team',
-      detail: '300–500 Shortlisted National Finalists',
+      detail: '225–375 Shortlisted National Finalists',
       badge: 'National Cohort',
     },
     {
@@ -71,7 +71,7 @@ export const FactsStrip: React.FC = () => {
       imageGlow: 'rgba(118,48,217,0.35)',
       customValue: 'Dual-Phase',
       label: 'Online Round → Offline 48hr Hackathon',
-      detail: 'Online Screening → Top 100 Offline Hackathon',
+      detail: 'Online Screening → Top 75 Offline Hackathon',
       badge: 'Two-Tier Filter',
     },
   ];

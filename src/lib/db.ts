@@ -63,7 +63,7 @@ const DEFAULT_STORE: StoreSchema = {
       timestamp: '2026-10-25T09:00:00.000Z',
       organizerName: 'System Bootstrap',
       action: 'INIT_STORE',
-      details: 'Initialized KAIROS 2027 store with 100-team dual-phase pipeline and AWS SBGL guidelines.'
+      details: 'Initialized KAIROS 2027 store with 75-team dual-phase pipeline and AWS SBGL guidelines.'
     }
   ],
   teams: [],

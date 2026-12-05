@@ -160,7 +160,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                 </div>
                 <div className="border-x border-white/10">
                   <span className="font-display font-bold text-base sm:text-lg text-white block tabular-nums">
-                    <AnimatedCounter value={100} suffix=" Teams" duration={1.6} />
+                    <AnimatedCounter value={75} suffix=" Teams" duration={1.6} />
                   </span>
                   <span className="text-[11px] font-mono text-slate-400">National Finalists</span>
                 </div>

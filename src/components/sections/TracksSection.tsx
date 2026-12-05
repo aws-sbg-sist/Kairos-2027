@@ -189,7 +189,9 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
                     </span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-display font-black text-white">
-                    {activeTrack.title}
+                    <Link href={`/tracks/${activeTrack.id}`} className="hover:text-purple-200 transition-colors">
+                      {activeTrack.title}
+                    </Link>
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                     {activeTrack.shortDescription}

@@ -95,7 +95,7 @@ export const SponsorshipSection: React.FC<SponsorshipSectionProps> = ({ onOpenPr
 
           <ScrollReveal direction="up" distance={20} delay={0.2}>
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
-              Connect your brand with 400+ shortlisted student engineers, ML practitioners, and founders — screened through a two-tier technical qualifier.
+              Connect your brand with 225–375 shortlisted student engineers, ML practitioners, and founders — screened through a two-tier technical qualifier.
             </p>
           </ScrollReveal>
 

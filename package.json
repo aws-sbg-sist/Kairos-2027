@@ -10,7 +10,8 @@
     "build": "next build && node -e \"try { require('fs').rmSync('.next/cache', { recursive: true, force: true }); console.log('✓ Cleaned .next/cache to conserve PaaS disk space'); } catch(e){}\"",
     "start": "next start",
     "lint": "next lint",
-    "test:cto": "node src/tests/validate_cto_systems.js"
+    "test:cto": "node src/tests/validate_cto_systems.js",
+    "indexnow": "node scripts/ping_indexnow.js"
   },
   "dependencies": {
     "@aws-sdk/client-ses": "^3.1167.0",

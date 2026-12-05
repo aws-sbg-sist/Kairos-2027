@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Calendar } from 'lucide-react';
@@ -20,14 +18,22 @@ export default function SchedulePage() {
               <span>/</span>
               <span className="text-purple-400 font-mono">Offline 48hr Hackathon Schedule</span>
             </div>
-            <Link
-              href="/tracks"
-              className="hidden sm:inline-flex items-center gap-1.5 text-purple-300 hover:text-white font-mono transition-colors"
-            >
-              <Calendar className="w-3.5 h-3.5" />
-              <span>Explore 5 Technical Tracks</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/venue"
+                className="hidden sm:inline-flex items-center gap-1.5 text-sky-300 hover:text-white font-mono transition-colors"
+              >
+                <span>Chennai Venue &amp; Transit</span>
+              </Link>
+              <Link
+                href="/tracks"
+                className="hidden sm:inline-flex items-center gap-1.5 text-purple-300 hover:text-white font-mono transition-colors"
+              >
+                <Calendar className="w-3.5 h-3.5" />
+                <span>Explore 5 Technical Tracks</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
 

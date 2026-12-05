@@ -1,55 +1,26 @@
-'use client';
-
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Navbar } from '@/components/navigation/Navbar';
-import { Footer } from '@/components/navigation/Footer';
 import { HeroSection } from '@/components/hero/HeroSection';
 import { DualPhasePipelineVisualizer } from '@/components/sections/DualPhasePipelineVisualizer';
 import { MissionSection } from '@/components/sections/MissionSection';
 import { TracksSection } from '@/components/sections/TracksSection';
-import { AwardsSection } from '@/components/sections/AwardsSection';
 import { MentorsAndPartnersSection } from '@/components/sections/MentorsAndPartnersSection';
 import { FAQSection } from '@/components/sections/FAQSection';
 import { FinalCTASection } from '@/components/sections/FinalCTASection';
-import { TermsModal } from '@/components/modals/TermsModal';
+import { HomeAwardsSection, HomeFooterWithTerms } from '@/components/home/HomeClientInteractive';
 import { Marquee } from '@/components/animation/Marquee';
 import { FAQS } from '@/lib/config';
 
 export default function HomePage() {
-  const [termsModalOpen, setTermsModalOpen] = useState(false);
-
-  const [flags, setFlags] = useState<{
-    registrationOpen: boolean;
-    prizePoolConfirmed: boolean;
-    demoSandboxMode: boolean;
-    announcementBanner: string;
-  }>({
-    registrationOpen: true,
-    prizePoolConfirmed: true,
-    demoSandboxMode: true,
-    announcementBanner: 'NATIONAL APPLICATIONS OPEN NOW • 48-HOUR IN-PERSON CLOUD HACKATHON • SATHYABAMA CHENNAI',
-  });
-
-  useEffect(() => {
-    fetch('/api/v1/flags')
-      .then(res => (res.ok ? res.json() : null))
-      .then(data => {
-        if (data?.success && data.flags) {
-          setFlags(data.flags);
-        }
-      })
-      .catch(err => console.error('[FeatureFlags Fetch Error]:', err));
-  }, []);
-
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    'mainEntity': FAQS.slice(0, 6).map((faq) => ({
+    mainEntity: FAQS.slice(0, 6).map((faq) => ({
       '@type': 'Question',
-      'name': faq.q,
-      'acceptedAnswer': {
+      name: faq.q,
+      acceptedAnswer: {
         '@type': 'Answer',
-        'text': faq.a,
+        text: faq.a,
       },
     })),
   };
@@ -77,7 +48,7 @@ export default function HomePage() {
               { tag: 'HONORS', val: 'National Trophies & Citations of Merit', dot: 'bg-amber-400' },
               { tag: 'BUILD CLOCK', val: '48 Hours Non-Stop On-Campus', dot: 'bg-cyber-magenta' },
               { tag: 'TRACKS', val: '5 Enterprise Domains · 15 Challenges', dot: 'bg-sky-400' },
-              { tag: 'SQUAD SIZE', val: '3–5 Builders per National Team', dot: 'bg-purple-400' },
+              { tag: 'SQUAD SIZE', val: '3–5 Builders per National Team (Top 75)', dot: 'bg-purple-400' },
               { tag: 'OWNERSHIP', val: '100% Student IP · Zero Equity', dot: 'bg-emerald-400' },
             ].map((item) => (
               <div
@@ -96,18 +67,13 @@ export default function HomePage() {
         <DualPhasePipelineVisualizer />
         <MissionSection />
         <TracksSection />
-        <AwardsSection prizePoolConfirmed={flags.prizePoolConfirmed} />
+        <HomeAwardsSection />
         <MentorsAndPartnersSection />
         <FAQSection />
         <FinalCTASection />
       </main>
 
-      <Footer onOpenTerms={() => setTermsModalOpen(true)} />
-
-      <TermsModal
-        isOpen={termsModalOpen}
-        onClose={() => setTermsModalOpen(false)}
-      />
+      <HomeFooterWithTerms />
     </div>
   );
 }

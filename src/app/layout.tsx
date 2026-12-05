@@ -89,7 +89,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'KAIROS 2027 — Upcoming 48-Hour Mega Hackathon in Chennai, Tamil Nadu (Jan 2027)',
-    description: '48 Hours Non-Stop · January 22–24, 2027 · 100 National Finalist Teams · 5 AWS Cloud & AI Tracks · Sathyabama Indoor Stadium, Chennai, Tamil Nadu.',
+    description: '48 Hours Non-Stop · January 22–24, 2027 · Top 75 National Finalist Teams · 5 AWS Cloud & AI Tracks · Sathyabama Indoor Stadium, Chennai, Tamil Nadu.',
     url: '/',
     siteName: 'KAIROS 2027 Hackathon',
     locale: 'en_IN',
@@ -114,6 +114,12 @@ export const metadata: Metadata = {
     title: 'KAIROS 2027 — Upcoming 48-Hour Mega Hackathon | Chennai, Tamil Nadu (Jan 2027)',
     description: '48 Hours Non-Stop · January 22–24, 2027 · 5 AWS Cloud & AI Tracks · Teams of 3–5 · Sathyabama Indoor Stadium, Chennai.',
     images: ['/assets/kairos-hero-banner.png?v=2027'],
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFICATION }
+      : undefined,
   },
   other: {
     'geo.region': 'IN-TN',

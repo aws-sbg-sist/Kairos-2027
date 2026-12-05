@@ -62,7 +62,7 @@ export const ADMIN_LEADS: AdminLead[] = [
     role: 'Arena Operations, Bay Setup & Venue Logistics',
     department: 'Department of Computer Science & Engineering, SIST',
     pipelineName: 'Arena Logistics, Bay Allocation & On-Campus Check-In',
-    pipelineDescription: 'Physical desk bay allocation across 100 bays, live QR/barcode check-in scanner, and venue transit.',
+    pipelineDescription: 'Physical desk bay allocation across 75 bays, live QR/barcode check-in scanner, and venue transit.',
     allowedTabs: ['checkin', 'teams', 'analytics', 'audit'],
     envVarName: 'LEAD_PASSKEY_VISWA',
     badgeColor: 'border-sky-500/40 text-sky-300 bg-sky-950/40'

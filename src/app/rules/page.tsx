@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -36,6 +34,8 @@ export default function RulesPage() {
             <Link href="/" className="hover:text-slate-200">Home</Link>
             <span>/</span>
             <span className="text-purple-400 font-mono">Rules & Governance</span>
+            <span aria-hidden="true">·</span>
+            <time dateTime="2026-12-05" className="text-slate-400 font-mono">Updated Dec 5, 2026</time>
           </div>
 
           {/* Header */}

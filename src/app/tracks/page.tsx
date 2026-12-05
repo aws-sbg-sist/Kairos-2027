@@ -143,7 +143,16 @@ export default function TracksPage() {
                     aria-labelledby={`track-tab-${t.id}`}
                     className={isSelected ? 'block' : 'hidden'}
                   >
-                    <p className="text-xs font-mono text-purple-300">TRACK {t.number} / 05</p>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-xs font-mono text-purple-300">TRACK {t.number} / 05</p>
+                      <Link
+                        href={`/tracks/${t.id}`}
+                        className="min-h-[36px] inline-flex items-center gap-1 text-xs font-mono text-sky-300 hover:text-white transition-colors"
+                      >
+                        <span>Full Track Guide &amp; AWS Stacks</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
                     <h3 className="text-2xl sm:text-3xl font-display font-bold text-white mt-2">{t.title}</h3>
                     <p className="mt-3 max-w-3xl text-slate-300">{t.shortDescription}</p>
 

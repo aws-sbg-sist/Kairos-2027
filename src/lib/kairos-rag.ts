@@ -151,7 +151,7 @@ export const KAIROS_KNOWLEDGE_BASE: KnowledgeChunk[] = [
     keywords: ['kairos', 'overview', 'about', 'what is', 'sist', 'aws', 'sbgl', 'hackathon', 'mission', 'vision', 'scale', 'edition', 'venue', 'auditorium'],
     content: `KAIROS 2027 (Grand Edition) is India's premier national flagship 48-hour continuous technical hackathon organized by the AWS Student Builder Group (AWS SBG) — SIST Chapter, hosted at Sathyabama Institute of Science and Technology, Chennai.
 Tagline: "National 48-Hour Cloud Hackathon on AWS."
-Scale: 100 elite national finalist teams (300–500 builders), selected from 2,000+ national applications across two competitive technical tiers.
+Scale: 75 elite national finalist teams (225–375 builders), selected from 2,000+ national applications across two competitive technical tiers.
 Selection: Strict technical merit-based screening across working code repositories, cloud architecture blueprints, and virtual technical defense.
 Prize Pool: KAIROS 2027 focuses on technical merit and accolades; there is no monetary cash prize pool or cloud promotional credits. Awards include National Championship Trophies, Medals, Citations of Merit, VC Incubation Fast-Tracking, and official Certificates of Excellence.
 Dates: January 22–24, 2027 (48 hours non-stop hacking).
@@ -164,7 +164,7 @@ Venue: Indoor Stadium (Indoor Auditorium), Sathyabama Institute of Science and T
     keywords: ['dates', 'deadline', 'when', 'schedule', 'timeline', 'registration close', 'freeze', 'january', 'hours', 'starts', 'ends', 'timetable'],
     content: `Key Timelines for KAIROS 2027:
 - Online Round Registration & Submission Closes: January 04, 2027 at 06:00 PM IST (Teams submit project abstract, cloud architecture blueprint, and working GitHub prototype).
-- Finalist Announcement (Top 100 Teams): January 08, 2027.
+- Finalist Announcement (Top 75 Teams): January 08, 2027.
 - Grand Finale Check-In: Friday, January 22, 2027 at 09:30 AM IST (Kit distribution, smart NFC badge, onboarding).
 - Inauguration & Plenary: Jan 22, 2027 at 10:45 AM – 12:00 PM IST (Keynote by AWS Leadership).
 - CLOCK STARTS: Friday, January 22, 2027 at 12:15 PM IST (48-Hour Sprint commences with GitHub webhook lock).
@@ -226,7 +226,7 @@ Track 05: Open Innovation
     content: `The KAIROS 2027 onboarding & selection pipeline:
 - Individual Interest Registration (Opens Dec 05, 2026 at 12:00 AM IST): Interested students submit their individual details (name, year of study, college name, department & course, prior hackathon experience, email, phone), join the AWS SBG SIST chapter on Meetup.com, and create their AWS Builder ID. Completing both steps unlocks access to the official KAIROS 2027 WhatsApp community for announcements. Team formation is not required at this stage.
 - Phase 1 (Online Round, Announced Soon – Jan 04, 2027): Squads of 3–5 builders form teams and submit project abstracts, cloud architecture blueprints, and working GitHub repository prototypes for virtual technical evaluation.
-- Phase 2 (Offline 48hr Hackathon, Jan 22–24, 2027): The Top 100 elite teams receive official on-campus qualification passes to assemble at the Indoor Auditorium, Sathyabama in Chennai for 48 hours of continuous building.`
+- Phase 2 (Offline 48hr Hackathon, Jan 22–24, 2027): The Top 75 elite teams receive official on-campus qualification passes to assemble at the Indoor Auditorium, Sathyabama in Chennai for 48 hours of continuous building.`
   },
   {
     id: 'rules-and-eligibility',
@@ -294,7 +294,7 @@ For all official queries, permissions, team updates, and event questions, please
     content: `Frequently Asked Questions & Special Policies:
 - Where is the venue? Indoor Auditorium, Sathyabama Institute of Science and Technology, Chennai.
 - What are the dates and venue for the Offline 48hr Hackathon? Friday, January 22 to Sunday, January 24, 2027 (48 continuous non-stop hours) at Sathyabama Institute of Science and Technology, Chennai.
-- How does the registration and selection process work? Starting Dec 05, 2026 at 12:00 AM IST, participants submit Individual Interest Registration (personal details, Meetup chapter signup, and AWS Builder ID setup), which unlocks the official WhatsApp announcement group. Online Round registration, 3–5 builder team formation, and project abstract submission will be announced afterward to select the Top 100 squads for the Offline 48hr Hackathon.
+- How does the registration and selection process work? Starting Dec 05, 2026 at 12:00 AM IST, participants submit Individual Interest Registration (personal details, Meetup chapter signup, and AWS Builder ID setup), which unlocks the official WhatsApp announcement group. Online Round registration, 3–5 builder team formation, and project abstract submission will be announced afterward to select the Top 75 squads for the Offline 48hr Hackathon.
 - What deliverables are required in the Online Round? A working GitHub repository with clear commit history, cloud architecture blueprints, and a brief video demonstration.
 - Can members be from different colleges? YES. Cross-college and cross-department teams are fully welcome!
 - Can I participate alone / solo? The competition requires teams of 3 to 5 builders. However, you can register as an individual or 2-person duo and assemble teammates before the Online Round submission deadline.
@@ -337,7 +337,7 @@ For all official queries, permissions, team updates, and event questions, please
     title: 'Corporate Sponsorships & Enterprise Partnerships',
     keywords: ['sponsor', 'sponsors', 'sponsorship', 'partner', 'partnership', 'corporate', 'prospectus', 'tier', 'title partner', 'gold partner', 'bounty', 'in-kind'],
     content: `Corporate Sponsorship & Partnership Opportunities (/sponsors):
-- Reach: Connect directly with 100 vetted national finalist teams (300–500 elite student builders) selected from 2,000+ applicants.
+- Reach: Connect directly with 75 vetted national finalist teams (225–375 elite student builders) selected from 2,000+ applicants.
 - Partnership Tiers: Title Presenting Partner, Co-Powered By Partner, Associate / Gold Partner, Track & Bounty Partner, and In-Kind F&B / Fuel Partner.
 - Referral Policy: KAIROS 2027 does NOT offer any sponsor referral commissions or finder bonuses.
 - Contact: Submit a corporate partnership inquiry at /sponsors or email sistawscc@gmail.com.`
@@ -827,7 +827,7 @@ KAIROS 2027 features 5 core technical tracks:
     return `### KAIROS 2027 Key Dates & Timetable
 
 • **Online Round Submissions Close:** January 04, 2027 at 06:00 PM IST (Abstract, architecture blueprint & working GitHub prototype)
-• **Finalist Announcement (Top 100 Teams):** January 08, 2027
+• **Finalist Announcement (Top 75 Teams):** January 08, 2027
 • **Offline 48hr Hackathon:** January 22–24, 2027 at **Indoor Auditorium, Sathyabama, Chennai**
 • **Hackathon Clock Starts:** Friday, Jan 22, 2027 at 12:15 PM IST
 • **Hard Code Freeze:** Sunday, Jan 24, 2027 at 12:15 PM IST (Exactly 48.0 Hours)

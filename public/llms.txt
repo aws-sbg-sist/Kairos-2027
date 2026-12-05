@@ -20,31 +20,36 @@
 2. **Phase 1: Online Round Qualifier (Dec 2026 – Jan 4, 2027):**
    - Registered squads of 3–5 choose an official challenge (PS01–PS15) and submit a working GitHub POC and architecture blueprint for virtual merit screening.
 3. **Phase 2: Offline 48hr Mega Hackathon Grand Finale (January 22–24, 2027):**
-   - Top 100 shortlisted finalist teams (300–500 builders) assemble on campus at Sathyabama Indoor Stadium, Chennai, Tamil Nadu for 48 hours of non-stop building, mentorship clinics, catered meals, chartered city bus transit, and national trophy jury evaluation.
+   - Top 75 shortlisted finalist teams (225–375 builders) assemble on campus at Sathyabama Indoor Stadium, Chennai, Tamil Nadu for 48 hours of non-stop building, mentorship clinics, catered meals, chartered city bus transit, and national trophy jury evaluation.
 
 ## 5 Technical Tracks & 15 Official Problem Statements
 
 ### Track 01: Agentic AI & Generative Intelligence
+- [Track 01 Guide & AWS Stacks](https://www.kairos2027.in/tracks/agentic-ai)
 - [PS01: Autonomous Multi-Agent Research and Intelligence Assistant](https://www.kairos2027.in/tracks/ps01)
 - [PS02: Autonomous AI-Powered Workflow Automation System](https://www.kairos2027.in/tracks/ps02)
 - [PS03: Multimodal AI Assistant for Contextual Problem Detection](https://www.kairos2027.in/tracks/ps03)
 
 ### Track 02: Cloud-Native, High-Throughput & Distributed Systems
+- [Track 02 Guide & AWS Stacks](https://www.kairos2027.in/tracks/cloud-native)
 - [PS04: Intelligent Cloud Resource Monitoring and Optimization Platform](https://www.kairos2027.in/tracks/ps04)
 - [PS05: Scalable Distributed Real-Time Event Processing System](https://www.kairos2027.in/tracks/ps05)
 - [PS06: Self-Healing and Fault-Tolerant Cloud-Native Application Platform](https://www.kairos2027.in/tracks/ps06)
 
 ### Track 03: Autonomous Edge IoT & Sustainable Green Energy
+- [Track 03 Guide & AWS Stacks](https://www.kairos2027.in/tracks/edge-iot)
 - [PS07: Smart Energy Monitoring and Consumption Optimization System](https://www.kairos2027.in/tracks/ps07)
 - [PS08: Autonomous Environmental Monitoring and Early Warning Network](https://www.kairos2027.in/tracks/ps08)
 - [PS09: Intelligent Renewable Energy Generation and Storage Optimization](https://www.kairos2027.in/tracks/ps09)
 
 ### Track 04: FinTech, Trust & Cryptographic Security
+- [Track 04 Guide & AWS Stacks](https://www.kairos2027.in/tracks/fintech-trust)
 - [PS10: AI-Powered Financial Transaction Fraud Detection System](https://www.kairos2027.in/tracks/ps10)
 - [PS11: Secure Digital Identity and Privacy-Preserving Document Verification](https://www.kairos2027.in/tracks/ps11)
 - [PS12: Cryptographically Verifiable Digital Certificate Management System](https://www.kairos2027.in/tracks/ps12)
 
 ### Track 05: Open Innovation
+- [Track 05 Guide & AWS Stacks](https://www.kairos2027.in/tracks/open-enterprise)
 - [PS13: Smart Campus Resource Allocation and Infrastructure Management](https://www.kairos2027.in/tracks/ps13)
 - [PS14: AI-Powered Student Skill Mapping and Career Opportunity Recommendation](https://www.kairos2027.in/tracks/ps14)
 - [PS15: Smart Campus Issue Reporting and Resolution Management Platform](https://www.kairos2027.in/tracks/ps15)
@@ -54,6 +59,8 @@
 
 - [Homepage](https://www.kairos2027.in/): Overview, competition pipeline, 5 innovation tracks, FAQs, and registration links.
 - [Register Interest](https://www.kairos2027.in/register): Free 3-step individual interest registration, Meetup RSVP, and AWS Builder ID setup.
+- [Venue & Chennai Travel Guide](https://www.kairos2027.in/venue): Sathyabama IST OMR directions, chartered bus pickup hubs, catering, rest facilities, and campus support.
+- [Updates & Milestones](https://www.kairos2027.in/updates): Official timeline releases, Dec 31 problem statement drops, and finalist dates.
 - [Tracks & Problem Statements](https://www.kairos2027.in/tracks): Full listing and downloadable specifications for PS01–PS15.
 - [48-Hour Schedule](https://www.kairos2027.in/schedule): Tentative IST schedule for January 22–24, 2027 and `.ics` calendar export.
 - [Rules & Student IP Charter](https://www.kairos2027.in/rules): Eligibility, teams of 3–5 policy, 100% student IP ownership, campus welfare, and FAQs.

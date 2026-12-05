@@ -20,7 +20,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'coding-pits',
     title: '48-Hour Continuous Engineering Pits',
-    caption: '100 elite student teams authoring, testing, and stress-profiling cloud distributed systems under real conditions.',
+    caption: '75 elite student teams authoring, testing, and stress-profiling cloud distributed systems under real conditions.',
     category: 'Engineering',
     src: '/assets/coding-workspace.png',
   },
@@ -61,8 +61,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'national-cohort',
-    title: '100 Elite National Teams Cohort',
-    caption: 'Over 400 builders representing premier technological institutes across all Indian states.',
+    title: '75 Elite National Teams Cohort',
+    caption: '225–375 builders representing premier technological institutes across all Indian states.',
     category: 'Community',
     src: '/assets/teams.png',
   },

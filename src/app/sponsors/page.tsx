@@ -103,7 +103,7 @@ export default function SponsorsPage() {
               </span>
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
-              Connect directly with 100 shortlisted national engineering teams (400 to 600 elite builders) selected from 2,000+ national applicants through our dual-phase technical crucible.
+              Connect directly with 75 shortlisted national engineering teams (225 to 375 elite builders) selected from 2,000+ national applicants through our dual-phase technical crucible.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -147,7 +147,7 @@ export default function SponsorsPage() {
               <div className="text-3xl font-black text-white font-mono mb-1">Opt-In</div>
               <div className="text-xs text-sky-400 font-semibold  mb-2">Pre-Screened Resumes</div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Instant access to verified GitHub portfolios, AWS certification credentials, and code submissions of all 100 finalist teams.
+                Instant access to verified GitHub portfolios, AWS certification credentials, and code submissions of all 75 finalist teams.
               </p>
             </div>
 
@@ -299,7 +299,7 @@ export default function SponsorsPage() {
                   <td className="px-5 py-4 text-slate-300">5-Min Briefing Address</td>
                   <td className="px-5 py-4 text-slate-300">Physical Standee Corridor</td>
                   <td className="px-5 py-4 text-slate-300">1 Checkpoint Evaluator Slot</td>
-                  <td className="px-5 py-4 text-slate-300">Top 100 Finalists</td>
+                  <td className="px-5 py-4 text-slate-300">Top 75 Finalists</td>
                 </tr>
                 <tr className="hover:bg-purple-950/20 transition-colors">
                   <th scope="row" className="px-5 py-4 font-bold text-white">Technical Track Partner</th>

@@ -54,12 +54,12 @@ export const EVENT_CONFIG = {
     durationHours: 48,
   },
   scale: {
-    maxTeams: 100,
+    maxTeams: 75,
     teamSize: '3 to 5 Builders',
-    estimatedBuilders: '300–500 Contestants',
+    estimatedBuilders: '225–375 Contestants',
     onlineApplications: '2,000+ Online Applications',
     onlineSemiFinalists: '250 Online Semi-Finalists (Top 250 Teams)',
-    onCampusFinalists: '100 Elite On-Campus Teams',
+    onCampusFinalists: '75 Elite On-Campus Teams',
     organizingCadre: '106 Student Organizers, Leads & Volunteers',
     evaluationCriteria: 'Strict Technical Merit & Working Prototype Evaluation',
     cashPrizePool: 'National Trophies & Honors',
@@ -255,9 +255,9 @@ export const DUAL_PHASE_PIPELINE = [
     step: 'Phase 2',
     title: 'Offline 48hr Hackathon',
     dates: '22 – 24 Jan 2027',
-    scale: 'Top 100 Elite National Teams',
-    description: 'The Top 100 teams assemble at Sathyabama Indoor Auditorium, Chennai for 48 hours of continuous hacking, 3 evaluation checkpoints, and national podium honors.',
-    badge: 'Top 100 Physical Stage',
+    scale: 'Top 75 Elite National Teams',
+    description: 'The Top 75 teams assemble at Sathyabama Indoor Auditorium, Chennai for 48 hours of continuous hacking, 3 evaluation checkpoints, and national podium honors.',
+    badge: 'Top 75 Physical Stage',
     status: 'UPCOMING'
   }
 ];
@@ -407,7 +407,7 @@ export const EVENT_SCHEDULE = [
       {
         time: '12:15 PM – 01:15 PM',
         title: 'Grand Celebration Luncheon & Bay Setup',
-        desc: 'Full celebratory buffet luncheon for all 100 squads, mentors, organizers, and jury members. Table-side prototype display setup.',
+        desc: 'Full celebratory buffet luncheon for all 75 squads, mentors, organizers, and jury members. Table-side prototype display setup.',
         category: 'MEALS'
       },
       {
@@ -451,7 +451,7 @@ export const PROPOSED_SPONSOR_TIERS = [
       'Naming rights: "KAIROS 2027 Presented by [Your Brand]"',
       'Prime 20-minute keynote address at inaugural plenary (11:15 AM)',
       'Exclusive 10x10 ft demo booth in Indoor Auditorium foyer',
-      'Prime branding on chest of 106 organizer shirts & all 500 builder lanyards',
+      'Prime branding on chest of 106 organizer shirts & all 375 builder lanyards',
       '2 Grand Jury seats for final stage evaluation & awards conferral',
       'Access to opt-in developer database (2,000+ national applicants)',
       '4 Dedicated social media spotlights tagged to @awsdevelopers'
@@ -487,7 +487,7 @@ export const PROPOSED_SPONSOR_TIERS = [
       'Physical standee placement across venue corridor & entrance',
       '1 Track evaluator slot during Saturday checkpoints',
       'Logo feature on stage backdrop and website sponsor strip',
-      'Access to opt-in resumes of Top 100 finalist builders'
+      'Access to opt-in resumes of Top 75 finalist builders'
     ],
     recommendedFor: 'Growing tech startups, scale-ups, and specialized recruitment partners.'
   },
@@ -590,7 +590,7 @@ export const FAQS = [
   },
   {
     q: 'How does the registration and selection process work?',
-    a: 'Interested students submit individual interest registration at kairos2027.in/register, join the official AWS SBG SIST Meetup chapter, and create an AWS Builder ID. Online Round timelines, 3–5 member team formation, and project submissions will follow to shortlist the Top 100 squads for the January 2027 48-hour Chennai hackathon.'
+    a: 'Interested students submit individual interest registration at kairos2027.in/register, join the official AWS SBG SIST Meetup chapter, and create an AWS Builder ID. Online Round timelines, 3–5 member team formation, and project submissions will follow to shortlist the Top 75 squads for the January 2027 48-hour Chennai hackathon.'
   },
   {
     q: 'What deliverables are required in the Online Round?',

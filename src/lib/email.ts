@@ -601,7 +601,7 @@ export function buildTeamInvitationEmail(data: {
     bodyHtml: `
       <p>Hello${invitee ? ` <strong>${invitee}</strong>` : ''},</p>
       <p><strong>${leader}</strong> has invited you to join squad <strong>${data.teamName}</strong> for the KAIROS 2027 48-Hour National Hackathon.</p>
-      <p>Together, you will compete against 100 elite squads for national championship trophies, medals, and prestigious citations of merit across cloud architecture, AI swarms, and high-throughput systems.</p>
+      <p>Together, you will compete against 75 elite squads for national championship trophies, medals, and prestigious citations of merit across cloud architecture, AI swarms, and high-throughput systems.</p>
     `,
     secondaryInfoBox: `
       <div style="font-size: 13px; color: #94a3b8;">INVITING TEAM: <strong style="color: #ffffff;">${data.teamName} (${data.teamCode})</strong></div>
@@ -697,11 +697,11 @@ export function buildAbstractReviewEmail(data: {
     ? `
       <p>Congratulations <strong>${data.leaderName}</strong> and team <strong>${data.teamName}</strong>!</p>
       <p>Following comprehensive review by the Technical Screening Jury, your project abstract has been <strong>OFFICIALLY SHORTLISTED</strong> for the KAIROS 2027 On-Campus Grand Finale at Sathyabama Indoor Auditorium, Chennai (22–24 January 2027).</p>
-      <p>Your team has been selected among the top 100 national squads from across 2,400+ builder submissions.</p>
+      <p>Your team has been selected among the top 75 national squads from across 2,400+ builder submissions.</p>
     `
     : `
       <p>Hello <strong>${data.leaderName}</strong>,</p>
-      <p>Thank you for submitting your architectural proposal for KAIROS 2027. Following exhaustive technical evaluation, your proposal for squad <strong>${data.teamName}</strong> was not selected for the top 100 on-campus cohort.</p>
+      <p>Thank you for submitting your architectural proposal for KAIROS 2027. Following exhaustive technical evaluation, your proposal for squad <strong>${data.teamName}</strong> was not selected for the top 75 on-campus cohort.</p>
       <p>Due to auditorium capacity limits, selection was exceptionally competitive. We strongly encourage your team to continue building, join our open builder community sessions, and apply for future hackathons.</p>
     `;
 
@@ -730,7 +730,7 @@ export function buildAbstractReviewEmail(data: {
 
   const text = isShortlisted
     ? `Congratulations ${data.leaderName}!\n\nSquad "${data.teamName}" (${data.teamCode}) has been SHORTLISTED for KAIROS 2027 On-Campus Grand Finale!\n\nVenue: Sathyabama Indoor Auditorium, Chennai\nReporting: 22 Jan 2027, 08:00 AM IST\nDesk Bay: ${data.deskBay || 'Assigned on arrival'}\n\nAccess portal: ${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000'}/portal\n\nAWS Student Builder Group (SIST Chapter)`
-    : `Hello ${data.leaderName},\n\nUpdate on squad "${data.teamName}" (${data.teamCode}): Your abstract was not selected for the top 100 on-campus cohort.\n\nRemarks: ${remarks || 'Thank you for your submission.'}\n\nAWS Student Builder Group (SIST Chapter)`;
+    : `Hello ${data.leaderName},\n\nUpdate on squad "${data.teamName}" (${data.teamCode}): Your abstract was not selected for the top 75 on-campus cohort.\n\nRemarks: ${remarks || 'Thank you for your submission.'}\n\nAWS Student Builder Group (SIST Chapter)`;
 
   return {
     to: data.to,

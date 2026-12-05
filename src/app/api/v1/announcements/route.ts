@@ -24,7 +24,7 @@ const OFFICIAL_ANNOUNCEMENTS: Announcement[] = [
   },
   {
     id: 'ann-02',
-    title: 'Top 100 Finalist Declaration: Jan 10, 2027',
+    title: 'Top 75 Finalist Declaration: Jan 10, 2027',
     category: 'EVALUATION',
     urgency: 'MEDIUM',
     date: '2027-01-10T12:00:00+05:30',

@@ -122,6 +122,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li><Link href="/tracks" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">5 Enterprise Tracks</Link></li>
               <li><Link href="/schedule" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">48-Hour Agenda</Link></li>
+              <li><Link href="/venue" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Chennai Venue &amp; Transit</Link></li>
+              <li><Link href="/updates" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Updates &amp; Milestones</Link></li>
               <li><Link href="/stage" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Auditorium Stage Screen</Link></li>
             </ul>
           </div>

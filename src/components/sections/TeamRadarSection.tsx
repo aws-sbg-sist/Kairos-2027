@@ -86,7 +86,7 @@ export function TeamRadarSection() {
 
             <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-slate-300 backdrop-blur-md">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>National Merit Entry • 100 Elite Teams</span>
+              <span>National Merit Entry • 75 Elite Teams</span>
             </div>
           </div>
         </div>

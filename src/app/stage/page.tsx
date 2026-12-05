@@ -135,7 +135,7 @@ export default function StageScreenMode() {
         <div className="flex items-center gap-4">
           <div className="text-right hidden sm:block">
             <span className="text-[11px] font-mono text-slate-400 block ">ARENA SCALE</span>
-            <span className="text-sm font-mono font-bold text-purple-300 block">100 Teams | 450+ Builders | National Finale</span>
+            <span className="text-sm font-mono font-bold text-purple-300 block">75 Teams | 225–375 Builders | National Finale</span>
           </div>
           <button
             onClick={toggleFullscreen}
