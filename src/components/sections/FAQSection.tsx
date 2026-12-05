@@ -23,7 +23,7 @@ export const FAQSection: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="relative py-16 lg:py-24 overflow-hidden bg-[#09090d] border-t border-white/10">
+    <section id="faq" className="relative py-16 lg:py-24 overflow-hidden bg-[#09090d]/55 backdrop-blur-[2px] neon-section-divider">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <ScrollReveal direction="up" distance={16}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -91,17 +91,25 @@ export const FAQSection: React.FC = () => {
                   />
                 </button>
 
-                <div
-                  id={`faq-answer-${idx}`}
-                  role="region"
-                  aria-label={faq.q}
-                  className={`overflow-hidden transition-all duration-300 ease-out ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                    }`}
-                >
-                  <div className="pl-10 pr-4 pb-5 text-sm text-slate-300 leading-relaxed speakable-answer">
-                    {faq.a}
-                  </div>
-                </div>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key={`faq-panel-${idx}`}
+                      id={`faq-answer-${idx}`}
+                      role="region"
+                      aria-label={faq.q}
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pl-10 pr-4 pb-5 text-sm text-slate-300 leading-relaxed speakable-answer">
+                        {faq.a}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

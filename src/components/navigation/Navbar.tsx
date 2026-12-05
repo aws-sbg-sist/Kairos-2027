@@ -54,6 +54,8 @@ export const Navbar: React.FC = () => {
   const navLinks: NavLinkItem[] = [
     { label: 'Tracks', href: '/tracks' },
     { label: 'Schedule', href: '/schedule' },
+    { label: 'Venue', href: '/venue' },
+    { label: 'Updates', href: '/updates' },
     { label: 'Sponsors', href: '/sponsors' },
     { label: 'Rules', href: '/rules' },
   ];

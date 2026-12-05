@@ -19,14 +19,17 @@ import {
 } from 'lucide-react';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
+import { ScrollReveal } from '@/components/animation/ScrollReveal';
+import { KineticText } from '@/components/animation/KineticText';
+import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { EVENT_CONFIG, FAQS } from '@/lib/config';
 import { EVALUATION_CRITERIA } from '@/lib/problem-statements';
 
 export default function RulesPage() {
   return (
-    <div className="min-h-screen bg-aws-canvas text-slate-100 flex flex-col justify-between">
+    <div className="min-h-screen bg-transparent text-slate-100 flex flex-col justify-between relative overflow-x-hidden">
       <Navbar />
-      <main id="main-content" className="pt-28 pb-24 flex-1">
+      <main id="main-content" className="pt-28 pb-24 flex-1 relative z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
           {/* Breadcrumb */}
@@ -52,8 +55,8 @@ export default function RulesPage() {
               <span>Official Governance & Participant Charter</span>
             </div>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white mb-6">
-              Hackathon Rules, Code Integrity & <br />
-              <span className="gradient-text-kairos bg-clip-text text-transparent">
+              <KineticText as="span" immediate={true} text="Hackathon Rules, Code Integrity &" className="block" />
+              <span className="gradient-text-kairos text-glow-kairos bg-clip-text text-transparent">
                 100% Student IP Ownership
               </span>
             </h1>
@@ -63,7 +66,15 @@ export default function RulesPage() {
           </div>
 
           {/* 100% IP Ownership Highlight Callout */}
-          <div className="mb-16 p-8 rounded-3xl bg-gradient-to-r from-purple-950/40 via-slate-900 to-purple-950/30 border-2 border-purple-500/40 shadow-2xl backdrop-blur-md">
+          <ScrollReveal direction="up" distance={18} immediate={true}>
+          <SpotlightCard
+            enableTilt={true}
+            beamBorder={true}
+            maxTilt={2.5}
+            spotlightColor="rgba(238, 5, 242, 0.2)"
+            borderColor="rgba(238, 5, 242, 0.5)"
+            className="mb-16 p-8 rounded-3xl bg-gradient-to-r from-purple-950/50 via-slate-900/90 to-purple-950/40 border border-purple-500/40 shadow-2xl backdrop-blur-xl"
+          >
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex items-start gap-5">
                 <div className="p-3 rounded-2xl bg-purple-950/80 text-purple-400 border border-purple-500/40 shrink-0 relative w-16 h-16 flex items-center justify-center">
@@ -91,13 +102,15 @@ export default function RulesPage() {
                 <div className="text-xs text-slate-400">Equity Claimed</div>
               </div>
             </div>
-          </div>
+          </SpotlightCard>
+          </ScrollReveal>
 
           {/* Comprehensive Rules Sections */}
           <div className="space-y-12 mb-20">
 
             {/* Rule 1: Fresh Code & Commit Telemetry */}
-            <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
+            <ScrollReveal direction="up" distance={20}>
+            <div className="p-8 rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-slate-800 shadow-xl cyber-edge-card">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-3 rounded-xl bg-sky-500/15 text-sky-400">
                   <GitCommit className="w-6 h-6" />
@@ -142,9 +155,11 @@ export default function RulesPage() {
                 </p>
               </div>
             </div>
+            </ScrollReveal>
 
             {/* Rule 2: Eligibility & Dual Registration */}
-            <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
+            <ScrollReveal direction="up" distance={20}>
+            <div className="p-8 rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-slate-800 shadow-xl cyber-edge-card">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-3 rounded-xl bg-purple-950/60 text-purple-400">
                   <Users className="w-6 h-6" />
@@ -199,9 +214,11 @@ export default function RulesPage() {
                 </p>
               </div>
             </div>
+            </ScrollReveal>
 
             {/* Rule 3: Overnight Protocol, Rest & Medical Support */}
-            <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
+            <ScrollReveal direction="up" distance={20}>
+            <div className="p-8 rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-slate-800 shadow-xl cyber-edge-card">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-3 rounded-xl bg-purple-500/15 text-purple-400">
                   <Lock className="w-6 h-6" />
@@ -241,9 +258,11 @@ export default function RulesPage() {
                 </p>
               </div>
             </div>
+            </ScrollReveal>
 
             {/* Rule 4: Judging Ethics & Recusal */}
-            <div id="evaluation" className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl scroll-mt-24">
+            <ScrollReveal direction="up" distance={20}>
+            <div id="evaluation" className="p-8 rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-slate-800 shadow-xl scroll-mt-24 cyber-edge-card">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-3 rounded-xl bg-emerald-500/15 text-emerald-400">
                   <Scale className="w-6 h-6" />
@@ -337,9 +356,11 @@ export default function RulesPage() {
                 </p>
               </div>
             </div>
+            </ScrollReveal>
 
             {/* Rule 5: Code of Conduct & Anti-Harassment */}
-            <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
+            <ScrollReveal direction="up" distance={20}>
+            <div className="p-8 rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-slate-800 shadow-xl cyber-edge-card">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-3 rounded-xl bg-rose-500/15 text-rose-400">
                   <HeartHandshake className="w-6 h-6" />
@@ -381,9 +402,11 @@ export default function RulesPage() {
                 </p>
               </div>
             </div>
+            </ScrollReveal>
 
             {/* Complete Frequently Asked Questions Reference */}
-            <div id="faq" className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
+            <ScrollReveal direction="up" distance={20}>
+            <div id="faq" className="p-8 rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-slate-800 shadow-xl cyber-edge-card">
               <div className="mb-6">
                 <h2 className="text-xl font-bold text-white">6. Complete Participant FAQ</h2>
                 <p className="text-xs text-slate-400 mt-1">Full answers on team composition, qualifier deliverables, venue welfare, and registration</p>
@@ -397,6 +420,7 @@ export default function RulesPage() {
                 ))}
               </div>
             </div>
+            </ScrollReveal>
 
           </div>
 

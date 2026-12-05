@@ -18,7 +18,7 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
   const icons = [Laptop, Users];
 
   return (
-    <section id="pipeline" className="relative py-16 lg:py-24 overflow-hidden bg-[#09090d] border-t border-white/10">
+    <section id="pipeline" className="relative py-16 lg:py-24 overflow-hidden bg-[#09090d]/55 backdrop-blur-[2px] neon-section-divider">
       {/* Subtle Ambient Aura */}
       <div
         aria-hidden="true"
@@ -92,9 +92,10 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
               <ScrollReveal key={stage.step} direction="up" distance={18} delay={idx * 0.08} className="h-full min-w-0">
                 <SpotlightCard
                   enableTilt={true}
+                  beamBorder={isSelected}
                   maxTilt={4}
-                  spotlightColor={isSelected ? 'rgba(238, 5, 242, 0.18)' : 'rgba(118, 48, 217, 0.14)'}
-                  borderColor={isSelected ? 'rgba(238, 5, 242, 0.55)' : 'rgba(255, 255, 255, 0.16)'}
+                  spotlightColor={isSelected ? 'rgba(238, 5, 242, 0.22)' : 'rgba(118, 48, 217, 0.14)'}
+                  borderColor={isSelected ? 'rgba(238, 5, 242, 0.6)' : 'rgba(255, 255, 255, 0.16)'}
                   cursorLabel={isSelected ? 'ACTIVE' : 'SELECT'}
                   contentClassName="flex flex-col justify-between"
                   onClick={() => {
@@ -103,8 +104,8 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                     setActiveStep(idx);
                   }}
                   className={`min-w-0 p-4 sm:p-6 border cursor-pointer flex flex-col justify-between h-full group select-none transition-colors duration-300 ${isSelected
-                      ? 'bg-[#141221] border-purple-500/55 shadow-2xl shadow-purple-950/50'
-                      : 'bg-[#0d0d13] border-white/10 hover:bg-[#101017]'
+                      ? 'bg-[#141221]/90 border-purple-500/55 shadow-2xl shadow-purple-950/60'
+                      : 'bg-[#0d0d13]/85 border-white/10 hover:bg-[#101017]/95'
                     }`}
                 >
                   {isSelected && (

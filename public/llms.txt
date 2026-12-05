@@ -65,7 +65,6 @@
 - [48-Hour Schedule](https://www.kairos2027.in/schedule): Tentative IST schedule for January 22–24, 2027 and `.ics` calendar export.
 - [Rules & Student IP Charter](https://www.kairos2027.in/rules): Eligibility, teams of 3–5 policy, 100% student IP ownership, campus welfare, and FAQs.
 - [Sponsors & Partnerships](https://www.kairos2027.in/sponsors): Corporate sponsorship tiers and prospectus portal.
-- [Live Stage](https://www.kairos2027.in/stage): Event countdown and auditorium stage broadcast view.
 
 ## Organizer & Verification Contact
 

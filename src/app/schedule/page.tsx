@@ -7,10 +7,10 @@ import { ScheduleSection } from '@/components/sections/ScheduleSection';
 
 export default function SchedulePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-aws-canvas text-aws-snow">
+    <div className="min-h-screen flex flex-col bg-transparent text-aws-snow relative overflow-x-hidden">
       <Navbar />
 
-      <main id="main-content" className="flex-grow pt-24 sm:pt-28">
+      <main id="main-content" className="flex-grow pt-24 sm:pt-28 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
           <div className="flex items-center justify-between gap-4 text-xs text-slate-400">
             <div className="flex items-center gap-2">

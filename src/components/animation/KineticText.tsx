@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 
 export interface KineticTextProps {
@@ -27,16 +27,8 @@ export const KineticText: React.FC<KineticTextProps> = ({
   immediate = false,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.15 });
+  const isInView = useInView(ref, { once: true, amount: 0.12 });
   const prefersReducedMotion = useReducedMotion();
-  const [forceVisible, setForceVisible] = useState(immediate);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setForceVisible(true);
-    }, 380 + delay * 400);
-    return () => clearTimeout(timer);
-  }, [delay]);
 
   const words = text.split(' ');
   const Tag = as as React.ElementType;
@@ -60,7 +52,7 @@ export const KineticText: React.FC<KineticTextProps> = ({
     );
   }
 
-  const visible = isInView || forceVisible;
+  const visible = immediate || isInView;
 
   return (
     <Tag
@@ -77,15 +69,15 @@ export const KineticText: React.FC<KineticTextProps> = ({
         return (
           <span key={idx} aria-hidden="true" className="inline-block overflow-hidden py-0.5">
             <motion.span
-              initial={immediate ? false : { opacity: 0, y: '85%' }}
+              initial={{ opacity: 0, y: '92%', filter: 'blur(4px)' }}
               animate={
                 visible
-                  ? { opacity: 1, y: '0%' }
-                  : { opacity: 0, y: '85%' }
+                  ? { opacity: 1, y: '0%', filter: 'blur(0px)' }
+                  : { opacity: 0, y: '92%', filter: 'blur(4px)' }
               }
               transition={{
-                duration: 0.48,
-                delay: immediate ? 0 : delay + idx * stagger,
+                duration: 0.56,
+                delay: delay + idx * stagger,
                 ease: [0.16, 1, 0.3, 1],
               }}
               className={`inline-block transition-transform duration-200 hover:-translate-y-0.5 ${

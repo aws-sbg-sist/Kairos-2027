@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/components/theme/ThemeProvider';
 import { KeyboardShortcutsModal } from '@/components/modals/KeyboardShortcutsModal';
 import { MobileFloatingBar } from '@/components/navigation/MobileFloatingBar';
 import { MagneticGlowCursor } from '@/components/effects/MagneticGlowCursor';
+import { GlobalAmbientBackdrop } from '@/components/animation/GlobalAmbientBackdrop';
 
 import { getSiteUrl } from '@/lib/site';
 
@@ -340,6 +341,8 @@ export default function RootLayout({
       </head>
       <body className="bg-aws-canvas text-aws-snow font-sans antialiased min-h-screen ambient-cosmic-bg selection:bg-cyber-magenta/40 selection:text-white">
         <ThemeProvider>
+          {/* Full-Viewport Interactive Starfield, Nebula Auroras & Cyber HUD Grid */}
+          <GlobalAmbientBackdrop />
           {/* Atmospheric Film Grain Texture */}
           <div className="kairos-grain-overlay" aria-hidden="true" />
           {/* WCAG 2.4.1 Accessible Skip Navigation */}
@@ -350,11 +353,11 @@ export default function RootLayout({
             Skip to main content
           </a>
           {children}
-      {/* Theme interaction cursor and navigation helpers */}
-      <MagneticGlowCursor />
-      <MobileFloatingBar />
-      <KeyboardShortcutsModal />
-      <KairosChatbot />
+          {/* Theme interaction cursor and navigation helpers */}
+          <MagneticGlowCursor />
+          <MobileFloatingBar />
+          <KeyboardShortcutsModal />
+          <KairosChatbot />
         </ThemeProvider>
       </body>
     </html>

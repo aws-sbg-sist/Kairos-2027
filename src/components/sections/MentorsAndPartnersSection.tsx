@@ -12,7 +12,7 @@ import { haptics } from '@/lib/haptics';
 
 export const MentorsAndPartnersSection: React.FC = () => {
   return (
-    <section id="mentors" className="relative py-16 lg:py-24 overflow-hidden bg-[#07070b] border-t border-white/10">
+    <section id="mentors" className="relative py-16 lg:py-24 overflow-hidden bg-[#07070b]/50 backdrop-blur-[2px] neon-section-divider">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
         {/* Header */}
         <ScrollReveal direction="up" distance={16}>
@@ -52,10 +52,11 @@ export const MentorsAndPartnersSection: React.FC = () => {
         <ScrollReveal direction="up" distance={18} delay={0.08}>
           <SpotlightCard
             enableTilt={true}
-            maxTilt={2}
-            spotlightColor="rgba(245, 158, 11, 0.16)"
-            borderColor="rgba(251, 191, 36, 0.4)"
-            className="p-6 sm:p-10 bg-[#0d0d13] border border-white/15 rounded-2xl w-full"
+            beamBorder={true}
+            maxTilt={2.5}
+            spotlightColor="rgba(245, 158, 11, 0.18)"
+            borderColor="rgba(251, 191, 36, 0.45)"
+            className="p-6 sm:p-10 bg-[#0d0d13]/90 border border-white/15 rounded-2xl w-full"
           >
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">

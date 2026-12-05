@@ -10,6 +10,7 @@ export interface SpotlightCardProps {
   spotlightColor?: string;
   borderColor?: string;
   enableTilt?: boolean;
+  beamBorder?: boolean;
   maxTilt?: number;
   onClick?: () => void;
   style?: React.CSSProperties;
@@ -20,9 +21,10 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className = '',
   contentClassName = '',
-  spotlightColor = 'rgba(238, 5, 242, 0.16)',
-  borderColor = 'rgba(238, 5, 242, 0.38)',
+  spotlightColor = 'rgba(238, 5, 242, 0.18)',
+  borderColor = 'rgba(238, 5, 242, 0.45)',
   enableTilt = true,
+  beamBorder = false,
   maxTilt = 6,
   onClick,
   style = {},
@@ -87,7 +89,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
           ? {
               rotateX: isHovered ? tilt.x : 0,
               rotateY: isHovered ? tilt.y : 0,
-              y: isHovered ? -2 : 0,
+              y: isHovered ? -3 : 0,
               transformPerspective: 1000,
             }
           : undefined
@@ -95,11 +97,13 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       whileTap={onClick && !prefersReducedMotion ? { scale: 0.985 } : undefined}
       transition={{
         type: 'spring',
-        stiffness: 320,
-        damping: 26,
+        stiffness: 300,
+        damping: 24,
       }}
       className={`relative rounded-2xl overflow-hidden transition-shadow duration-300 ${
-        isHovered ? 'shadow-2xl shadow-black/80' : 'shadow-lg'
+        beamBorder ? 'cyber-beam-border' : ''
+      } ${
+        isHovered ? 'shadow-2xl shadow-purple-950/70' : 'shadow-lg shadow-black/60'
       } ${className}`}
     >
       {/* Top Laser Edge Sweep on Hover */}
@@ -107,8 +111,8 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
         className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] z-30 transition-all duration-300"
         style={{
           opacity: isHovered ? 1 : 0,
-          transform: isHovered ? 'scaleX(1)' : 'scaleX(0.35)',
-          background: 'linear-gradient(90deg, transparent 0%, #ee05f2 45%, #38bdf8 55%, transparent 100%)',
+          transform: isHovered ? 'scaleX(1)' : 'scaleX(0.25)',
+          background: 'linear-gradient(90deg, transparent 0%, #ee05f2 40%, #38bdf8 60%, transparent 100%)',
         }}
       />
 
@@ -117,7 +121,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
         className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
         style={{
           opacity: isHovered ? 1 : 0,
-          background: `radial-gradient(460px circle at ${mousePos.x}px ${mousePos.y}px, ${spotlightColor}, transparent 74%)`,
+          background: `radial-gradient(520px circle at ${mousePos.x}px ${mousePos.y}px, ${spotlightColor}, rgba(56, 189, 248, 0.06) 45%, transparent 74%)`,
         }}
       />
 
@@ -127,7 +131,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
         style={{
           opacity: isHovered ? 1 : 0,
           border: `1px solid ${borderColor}`,
-          boxShadow: `inset 0 0 24px 0 ${spotlightColor}`,
+          boxShadow: `inset 0 0 28px 0 ${spotlightColor}`,
         }}
       />
 

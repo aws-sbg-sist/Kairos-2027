@@ -21,6 +21,9 @@ import {
 } from 'lucide-react';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
+import { ScrollReveal } from '@/components/animation/ScrollReveal';
+import { KineticText } from '@/components/animation/KineticText';
+import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { EVENT_CONFIG, SPONSOR_TIERS } from '@/lib/config';
 import { CLOUD_ASSETS } from '@/lib/media';
 
@@ -38,8 +41,8 @@ export default function SponsorsPage() {
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const handleTierSelect = (tierName: string, tierAmount: string) => {
-    setSelectedTier(tierName);
+  const handleTierSelect = (tierId: string, tierName: string, tierAmount: string) => {
+    setSelectedTier(tierId);
     setFormData(prev => ({ ...prev, interestedTier: `${tierName} (${tierAmount})` }));
     const formElement = document.getElementById('inquiry-form');
     if (formElement) {
@@ -72,9 +75,9 @@ export default function SponsorsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-aws-canvas text-slate-100 flex flex-col justify-between">
+    <div className="min-h-screen bg-transparent text-slate-100 flex flex-col justify-between relative overflow-x-hidden">
       <Navbar />
-      <main id="main-content" className="pt-28 pb-24 flex-1">
+      <main id="main-content" className="pt-28 pb-24 flex-1 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
           {/* Header Breadcrumb & Tag */}
@@ -98,8 +101,8 @@ export default function SponsorsPage() {
               <span>Strategic Enterprise Collaboration</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-6">
-              Partner with India’s <br />
-              <span className="gradient-text-kairos bg-clip-text text-transparent">
+              <KineticText as="span" immediate={true} text="Partner with India’s" className="block justify-center" />
+              <span className="gradient-text-kairos text-glow-kairos bg-clip-text text-transparent">
                 Flagship 48-Hour Cloud Hackathon
               </span>
             </h1>
@@ -189,22 +192,29 @@ export default function SponsorsPage() {
             {SPONSOR_TIERS.map((tier) => {
               const isSelected = selectedTier === tier.id;
               return (
-                <div
+                <SpotlightCard
                   key={tier.id}
-                  className={`rounded-2xl p-7 transition flex flex-col justify-between border relative cyber-edge-card ${tier.id === 'title'
-                    ? 'bg-gradient-to-b from-purple-950/30 via-slate-900 to-slate-950 border-purple-500 shadow-xl shadow-purple-900/30'
-                    : tier.id === 'powered_by'
-                      ? 'bg-slate-900/90 border-sky-500/50 shadow-xl shadow-sky-950'
-                      : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'
+                  enableTilt={true}
+                  beamBorder={tier.id === 'title' || isSelected}
+                  maxTilt={3.5}
+                  spotlightColor={tier.id === 'title' ? 'rgba(238, 5, 242, 0.22)' : 'rgba(56, 189, 248, 0.16)'}
+                  borderColor={isSelected ? 'rgba(238, 5, 242, 0.7)' : 'rgba(168, 85, 247, 0.45)'}
+                  className={`rounded-2xl p-7 flex flex-col justify-between border relative backdrop-blur-xl ${isSelected
+                    ? 'ring-2 ring-cyber-magenta/60 bg-slate-900/95'
+                    : tier.id === 'title'
+                      ? 'bg-gradient-to-b from-purple-950/40 via-slate-900/90 to-slate-950/90 border-purple-500 shadow-xl shadow-purple-900/30'
+                      : tier.id === 'powered_by'
+                        ? 'bg-slate-900/90 border-sky-500/50 shadow-xl shadow-sky-950'
+                        : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'
                     }`}
                 >
                   {tier.id === 'title' && (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-purple-700 to-purple-900 text-white text-xs font-black   shadow-md">
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-purple-700 to-purple-900 text-white text-xs font-black shadow-md z-30">
                       Lead Tier
                     </div>
                   )}
                   {tier.id === 'powered_by' && (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-sky-500 text-white text-xs font-black   shadow-md">
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-sky-500 text-white text-xs font-black shadow-md z-30">
                       High Impact
                     </div>
                   )}
@@ -214,6 +224,11 @@ export default function SponsorsPage() {
                       <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300">
                         {tier.statusBadge}
                       </span>
+                      {isSelected && (
+                        <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-cyber-magenta/20 text-purple-200 border border-cyber-magenta/50">
+                          Selected
+                        </span>
+                      )}
                     </div>
 
                     <h3 className="text-xl font-bold text-white mb-2">{tier.name}</h3>
@@ -225,8 +240,8 @@ export default function SponsorsPage() {
                     </p>
 
                     <div className="space-y-3 mb-8 border-t border-slate-800/80 pt-6">
-                      <div className="text-xs font-mono  text-slate-400 font-bold mb-2">
-                        Key Deliverables & Access:
+                      <div className="text-xs font-mono text-slate-400 font-bold mb-2">
+                        Key Deliverables &amp; Access:
                       </div>
                       {tier.highlights.map((highlight, idx) => (
                         <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
@@ -241,7 +256,7 @@ export default function SponsorsPage() {
                     <button
                       type="button"
                       data-cursor-label="SELECT"
-                      onClick={() => handleTierSelect(tier.name, tier.amount)}
+                      onClick={() => handleTierSelect(tier.id, tier.name, tier.amount)}
                       className={`w-full min-h-[46px] py-3 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 shine-hover active:scale-[0.96] group ${tier.id === 'title'
                         ? 'btn-primary-themed text-white'
                         : tier.id === 'powered_by'
@@ -256,7 +271,7 @@ export default function SponsorsPage() {
                       Recommended for: {tier.recommendedFor}
                     </p>
                   </div>
-                </div>
+                </SpotlightCard>
               );
             })}
           </div>
@@ -324,7 +339,8 @@ export default function SponsorsPage() {
           </div>
 
           {/* Partnership Inquiry Form */}
-          <div id="inquiry-form" className="max-w-3xl mx-auto rounded-3xl bg-slate-900/90 border border-slate-800 p-8 sm:p-10 shadow-2xl backdrop-blur-xl">
+          <ScrollReveal direction="up" distance={20}>
+          <div id="inquiry-form" className="cyber-beam-border max-w-3xl mx-auto rounded-3xl bg-slate-900/90 border border-purple-500/30 p-8 sm:p-10 shadow-2xl backdrop-blur-xl">
             <div className="flex items-center gap-3 mb-3">
               <div className="p-2.5 rounded-xl bg-purple-950/60 text-purple-400">
                 <Mail className="w-5 h-5" />
@@ -473,6 +489,7 @@ export default function SponsorsPage() {
               </form>
             )}
           </div>
+          </ScrollReveal>
 
           {/* Mandatory AWS SBGL Disclaimer Callout */}
           <div className="mt-16 p-6 rounded-2xl bg-slate-950/60 border border-slate-800/80 text-center max-w-4xl mx-auto">

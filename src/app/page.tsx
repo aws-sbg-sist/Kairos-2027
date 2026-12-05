@@ -26,7 +26,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-aws-canvas text-aws-snow relative overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-transparent text-aws-snow relative overflow-x-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -37,7 +37,7 @@ export default function HomePage() {
         <HeroSection />
 
         {/* Live Hackathon Telemetry Ticker */}
-        <div className="relative border-y border-white/10 bg-[#07070c]/95 py-3 overflow-hidden select-none">
+        <div className="relative border-y border-white/10 bg-[#07070c]/75 backdrop-blur-md py-3 overflow-hidden select-none neon-section-divider">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"

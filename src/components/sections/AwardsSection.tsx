@@ -40,49 +40,51 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
   }, []);
 
   return (
-    <section id="awards" className="relative py-16 lg:py-24 overflow-hidden bg-[#09090d] border-t border-white/10">
+    <section id="awards" className="relative py-16 lg:py-24 overflow-hidden bg-[#09090d]/55 backdrop-blur-[2px] neon-section-divider">
       {/* Floating Interactive Toast Notification */}
       <AnimatePresence>
         {showNotification && (
-          <motion.div
-            initial={{ opacity: 0, y: -20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-            className="fixed top-24 left-1/2 -translate-x-1/2 z-50 w-[92vw] max-w-md pointer-events-auto"
-          >
-            <div className="p-4 rounded-2xl bg-slate-950/95 border-2 border-amber-400/80 text-white shadow-2xl shadow-amber-950/60 backdrop-blur-xl flex items-start gap-3.5">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0 mt-0.5">
-                <Lock className="w-5 h-5 text-amber-300" />
-              </div>
-              <div className="flex-1 min-w-0 pr-2">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
-                    Rewards Locked
-                  </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+          <div className="fixed top-24 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
+            <motion.div
+              initial={{ opacity: 0, y: -20, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 0.95 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+              className="w-[92vw] max-w-md pointer-events-auto"
+            >
+              <div className="p-4 rounded-2xl bg-slate-950/95 border-2 border-amber-400/80 text-white shadow-2xl shadow-amber-950/60 backdrop-blur-xl flex items-start gap-3.5">
+                <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0 mt-0.5">
+                  <Lock className="w-5 h-5 text-amber-300" />
                 </div>
-                <p className="text-xs sm:text-sm font-semibold text-white leading-snug">
-                  Rewards and accolades will unlock once online rounds are over.
-                </p>
-                <p className="text-[11px] text-slate-300 mt-1 leading-normal">
-                  All podium honors, category accolades, and prizes will be officially revealed once Online Round evaluations conclude.
-                </p>
+                <div className="flex-1 min-w-0 pr-2">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
+                      Rewards Locked
+                    </span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                  </div>
+                  <p className="text-xs sm:text-sm font-semibold text-white leading-snug">
+                    Rewards and accolades will unlock once online rounds are over.
+                  </p>
+                  <p className="text-[11px] text-slate-300 mt-1 leading-normal">
+                    All podium honors, category accolades, and prizes will be officially revealed once Online Round evaluations conclude.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    sound?.playClick();
+                    setShowNotification(false);
+                  }}
+                  className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors shrink-0"
+                  aria-label="Dismiss notification"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  sound?.playClick();
-                  setShowNotification(false);
-                }}
-                className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors shrink-0"
-                aria-label="Dismiss notification"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         )}
       </AnimatePresence>
 
@@ -135,11 +137,12 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
           <ScrollReveal direction="left" distance={20} className="lg:col-span-5">
             <SpotlightCard
               enableTilt={true}
+              beamBorder={true}
               maxTilt={5}
-              spotlightColor="rgba(245, 158, 11, 0.22)"
-              borderColor="rgba(251, 191, 36, 0.45)"
+              spotlightColor="rgba(245, 158, 11, 0.24)"
+              borderColor="rgba(251, 191, 36, 0.5)"
               cursorLabel="TROPHY"
-              className="border border-white/15 bg-black group"
+              className="border border-white/15 bg-black/90 group"
             >
               <div className="relative w-full aspect-[4/3] overflow-hidden">
                 <Image

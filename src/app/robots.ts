@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 import { getSiteUrl } from '@/lib/site';
 
-const DISALLOWED_PATHS = ['/api/', '/portal/', '/judging', '/login', '/auth/', '/csat', '/team/'];
+const DISALLOWED_PATHS = ['/api/'];
 
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = getSiteUrl();

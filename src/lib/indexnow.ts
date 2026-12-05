@@ -45,7 +45,6 @@ export function getPublicSeoRoutes(): PublicSeoRoute[] {
     { path: '/schedule', priority: 0.9, changeFrequency: 'weekly', images: [heroImage] },
     { path: '/rules', priority: 0.85, changeFrequency: 'weekly', images: [ogImage] },
     { path: '/sponsors', priority: 0.8, changeFrequency: 'weekly', images: [ogImage] },
-    { path: '/stage', priority: 0.7, changeFrequency: 'daily', images: [ogImage] },
   ];
 }
 

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
 import {
@@ -62,9 +63,15 @@ export default function RegisterPage() {
   const [step1Error, setStep1Error] = useState('');
   const [step1Loading, setStep1Loading] = useState(false);
 
-  // Step 2 Verification Gate Data
-  const [meetupClicked, setMeetupClicked] = useState(false);
-  const [awsBuilderClicked, setAwsBuilderClicked] = useState(false);
+  // Step 2 Verification Gate Data (persist visited links in sessionStorage across reloads)
+  const [meetupClicked, setMeetupClicked] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return sessionStorage.getItem('kairos_step2_meetup_visited') === '1';
+  });
+  const [awsBuilderClicked, setAwsBuilderClicked] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return sessionStorage.getItem('kairos_step2_aws_visited') === '1';
+  });
   const [meetupProfile, setMeetupProfile] = useState('');
   const [awsBuilderId, setAwsBuilderId] = useState('');
   const [confirmedMeetup, setConfirmedMeetup] = useState(false);
@@ -316,10 +323,10 @@ export default function RegisterPage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-aws-canvas text-aws-snow">
+    <div className="min-h-screen flex flex-col bg-transparent text-aws-snow relative overflow-x-hidden">
       <Navbar />
 
-      <main id="main-content" className="flex-grow pt-28 sm:pt-32 pb-24">
+      <main id="main-content" className="flex-grow pt-28 sm:pt-32 pb-24 relative z-10">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Page Header */}
           <div className="text-center space-y-3 mb-8 sm:mb-10">
@@ -459,8 +466,16 @@ export default function RegisterPage() {
               {/* ================================================================= */}
               {/* PAGE 1: INDIVIDUAL DETAILS (7 FIELDS)                              */}
               {/* ================================================================= */}
+              <AnimatePresence mode="wait">
               {step === 1 && (
-                <div className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-aws-card border border-purple-500/30 shadow-2xl space-y-6 animate-fadeIn">
+                <motion.div
+                  key="register-step-1"
+                  initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  className="cyber-beam-border p-5 sm:p-8 lg:p-10 rounded-3xl bg-aws-card/85 backdrop-blur-xl border border-purple-500/30 shadow-2xl space-y-6"
+                >
                   <div className="p-4 rounded-2xl bg-purple-950/40 border border-purple-500/30 flex items-start gap-3">
                     <Sparkles className="w-5 h-5 text-purple-300 shrink-0 mt-0.5" />
                     <div className="text-xs sm:text-sm text-slate-200 leading-relaxed">
@@ -648,14 +663,21 @@ export default function RegisterPage() {
                       </button>
                     </div>
                   </form>
-                </div>
+                </motion.div>
               )}
 
               {/* ================================================================= */}
               {/* PAGE 2: MEETUP.COM + AWS BUILDER ID GATE                          */}
               {/* ================================================================= */}
               {step === 2 && (
-                <div className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-aws-card border border-purple-500/35 shadow-2xl space-y-6 animate-fadeIn">
+                <motion.div
+                  key="register-step-2"
+                  initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  className="cyber-beam-border p-5 sm:p-8 lg:p-10 rounded-3xl bg-aws-card/85 backdrop-blur-xl border border-purple-500/35 shadow-2xl space-y-6"
+                >
                   <div className="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 text-xs sm:text-sm text-emerald-200">
                       <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
@@ -718,6 +740,7 @@ export default function RegisterPage() {
                           onClick={() => {
                             sound?.playClick();
                             setMeetupClicked(true);
+                            try { sessionStorage.setItem('kairos_step2_meetup_visited', '1'); } catch {}
                           }}
                           className={`min-h-[42px] px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0 transition-all ${
                             meetupClicked
@@ -789,6 +812,7 @@ export default function RegisterPage() {
                           onClick={() => {
                             sound?.playClick();
                             setAwsBuilderClicked(true);
+                            try { sessionStorage.setItem('kairos_step2_aws_visited', '1'); } catch {}
                           }}
                           className={`min-h-[42px] px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0 transition-all ${
                             awsBuilderClicked
@@ -856,14 +880,21 @@ export default function RegisterPage() {
                       </button>
                     </div>
                   </form>
-                </div>
+                </motion.div>
               )}
 
               {/* ================================================================= */}
               {/* PAGE 3: FINAL CONFIRMATION & WHATSAPP GROUP INVITE                */}
               {/* ================================================================= */}
               {step === 3 && (
-                <div className="p-6 sm:p-10 rounded-3xl bg-aws-card border-2 border-emerald-500/50 shadow-2xl space-y-8 text-center animate-fadeIn relative overflow-hidden">
+                <motion.div
+                  key="register-step-3"
+                  initial={{ opacity: 0, scale: 0.96, filter: 'blur(4px)' }}
+                  animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="cyber-beam-border p-6 sm:p-10 rounded-3xl bg-aws-card/90 backdrop-blur-xl border-2 border-emerald-500/50 shadow-2xl space-y-8 text-center relative overflow-hidden"
+                >
                   <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl" />
 
                   <div className="relative z-10 space-y-3">
@@ -959,8 +990,9 @@ export default function RegisterPage() {
                       Return to Home
                     </Link>
                   </div>
-                </div>
+                </motion.div>
               )}
+              </AnimatePresence>
             </div>
           )}
         </div>

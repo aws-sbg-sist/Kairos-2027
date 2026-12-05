@@ -8,6 +8,7 @@ import { Calendar, Clock, Download, CheckCircle, AlertCircle, Shield, ChevronLef
 import { sound } from '@/lib/audio';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
+import { KineticText } from '@/components/animation/KineticText';
 
 export const ScheduleSection: React.FC = () => {
   const [selectedDayIdx, setSelectedDayIdx] = useState(0); // Day 1 default
@@ -33,11 +34,11 @@ export const ScheduleSection: React.FC = () => {
   };
 
   return (
-    <section id="schedule" className="relative py-8 lg:py-14 overflow-hidden bg-aws-canvas">
+    <section id="schedule" className="relative py-8 lg:py-14 overflow-hidden bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
-          <ScrollReveal direction="down" distance={16}>
+          <ScrollReveal direction="down" distance={16} immediate={true}>
             <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-mono text-purple-300 bg-aws-squidInk/90 border border-purple-500/30 shadow-md backdrop-blur-md">
               <div className="relative w-5 h-5 rounded overflow-hidden">
                 <Image
@@ -51,25 +52,24 @@ export const ScheduleSection: React.FC = () => {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal direction="up" distance={20} delay={0.1}>
-            <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
-              Offline 48hr <span className="gradient-text-kairos">Hackathon Timetable</span>
-            </h1>
-          </ScrollReveal>
+          <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
+            <KineticText as="span" immediate={true} text="Offline 48hr" className="justify-center mr-2" />
+            <span className="gradient-text-kairos text-glow-kairos">Hackathon Timetable</span>
+          </h1>
 
-          <ScrollReveal direction="up" distance={20} delay={0.2}>
+          <ScrollReveal direction="up" distance={20} delay={0.14} immediate={true}>
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
               All times are in Indian Standard Time (IST): 48 hours of continuous building, 3 table-side evaluation checkpoints, visiting engineer floor walkabouts, and all meals provided.
             </p>
           </ScrollReveal>
 
-          <ScrollReveal direction="up" distance={16} delay={0.25}>
+          <ScrollReveal direction="up" distance={16} delay={0.2} immediate={true}>
             <div className="pt-2 flex items-center justify-center gap-3">
               <a
                 href="/api/calendar"
                 download="KAIROS_2027_Schedule.ics"
                 onClick={() => sound?.playClick()}
-                className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-aws-squidInk hover:bg-slate-800 border border-purple-500/30 text-purple-300 transition-colors shadow-md group"
+                className="cyber-beam-border min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-aws-squidInk/90 hover:bg-slate-800 border border-purple-500/35 text-purple-200 hover:text-white transition-colors shadow-lg group shine-hover"
               >
                 <Download className="w-3.5 h-3.5 text-purple-400 group-hover:translate-y-0.5 transition-transform" />
                 <span>Add to Apple / Google / Outlook Calendar (.ics)</span>
@@ -79,7 +79,7 @@ export const ScheduleSection: React.FC = () => {
         </div>
 
         {/* Tentative Schedule Callout Banner */}
-        <ScrollReveal direction="up" distance={12} delay={0.28}>
+        <ScrollReveal direction="up" distance={12} delay={0.24} immediate={true}>
           <div className="max-w-4xl mx-auto mb-8 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 shadow-lg shadow-amber-950/20 backdrop-blur-md flex items-start sm:items-center gap-3.5 text-amber-200">
             <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
               <AlertCircle className="w-4 h-4 text-amber-300" />
@@ -102,11 +102,18 @@ export const ScheduleSection: React.FC = () => {
                   sound?.playClick();
                   setSelectedDayIdx(idx);
                 }}
-                className={`p-4 sm:p-5 rounded-2xl text-left transition-colors duration-200 relative select-none ${isActive
-                  ? 'bg-aws-squidInk border-2 border-purple-500 shadow-xl shadow-purple-900/30 scale-[1.02]'
+                className={`p-4 sm:p-5 rounded-2xl text-left transition-colors duration-200 relative select-none overflow-hidden ${isActive
+                  ? 'cyber-beam-border bg-aws-squidInk/95 border border-purple-500/60 shadow-xl shadow-purple-900/35 scale-[1.02]'
                   : 'bg-aws-card/80 border border-slate-700/60 hover:border-purple-500/40 hover:bg-slate-900/80'
                   }`}
               >
+                {isActive && (
+                  <motion.span
+                    layoutId="schedule-day-active"
+                    transition={{ type: 'spring', stiffness: 350, damping: 28 }}
+                    className="absolute inset-x-4 top-0 h-[2px] rounded-full bg-gradient-to-r from-cyber-magenta via-purple-400 to-sky-400 pointer-events-none"
+                  />
+                )}
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-xs font-mono text-purple-400 block font-bold">
                     DAY {day.day}

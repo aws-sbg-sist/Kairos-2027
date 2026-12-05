@@ -69,7 +69,7 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
   const diagram = ARCH_DIAGRAMS[activeTrack.id] || ARCH_DIAGRAMS['agentic-ai'];
 
   return (
-    <section id="tracks" className="relative py-16 lg:py-24 overflow-hidden bg-[#07070b] border-t border-white/10">
+    <section id="tracks" className="relative py-16 lg:py-24 overflow-hidden bg-[#07070b]/55 backdrop-blur-[2px] neon-section-divider">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <ScrollReveal direction="up" distance={16}>
@@ -165,9 +165,10 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
           {/* Right: Spotlight Reference AWS Architecture Blueprint + Official Problem Statements */}
           <SpotlightCard
             enableTilt={false}
-            spotlightColor="rgba(118, 48, 217, 0.16)"
-            borderColor="rgba(238, 5, 242, 0.35)"
-            className="min-w-0 lg:col-span-7 border border-white/15 bg-[#0d0d13] p-4 sm:p-8 shadow-2xl shadow-black/60"
+            beamBorder={true}
+            spotlightColor="rgba(118, 48, 217, 0.2)"
+            borderColor="rgba(238, 5, 242, 0.42)"
+            className="min-w-0 lg:col-span-7 border border-white/15 bg-[#0d0d13]/88 backdrop-blur-md p-4 sm:p-8 shadow-2xl shadow-black/60"
           >
             <AnimatePresence mode="wait">
               <motion.div

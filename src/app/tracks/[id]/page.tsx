@@ -3,6 +3,9 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2, Cpu, Layers, Sparkles } from 'lucide-react';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
+import { ScrollReveal } from '@/components/animation/ScrollReveal';
+import { KineticText } from '@/components/animation/KineticText';
+import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { TECHNICAL_TRACKS } from '@/lib/config';
 import { PROBLEM_STATEMENTS } from '@/lib/problem-statements';
 import { getSiteUrl } from '@/lib/site';
@@ -169,7 +172,7 @@ export default async function TrackOrProblemStatementPage({ params }: { params: 
     };
 
     return (
-      <div className="min-h-screen flex flex-col bg-aws-canvas text-aws-snow">
+      <div className="min-h-screen flex flex-col bg-transparent text-aws-snow relative overflow-x-hidden">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
@@ -179,7 +182,7 @@ export default async function TrackOrProblemStatementPage({ params }: { params: 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
         />
         <Navbar />
-        <main id="main-content" className="flex-grow pt-28 sm:pt-32 pb-24 px-4 sm:px-6">
+        <main id="main-content" className="flex-grow pt-28 sm:pt-32 pb-24 px-4 sm:px-6 relative z-10">
           <div className="max-w-5xl mx-auto">
             <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-slate-400">
               <Link href="/" className="hover:text-purple-300 transition-colors">Home</Link>
@@ -189,7 +192,8 @@ export default async function TrackOrProblemStatementPage({ params }: { params: 
               <span className="text-purple-300 font-mono font-semibold">Track {trackHub.number}</span>
             </nav>
 
-            <div className="rounded-3xl border border-slate-700/70 bg-aws-card p-6 sm:p-10 space-y-8">
+            <ScrollReveal direction="up" distance={18} immediate={true}>
+            <div className="cyber-beam-border rounded-3xl border border-purple-500/30 bg-aws-card/85 backdrop-blur-xl p-6 sm:p-10 space-y-8 shadow-2xl shadow-black/60">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
                   <span className="rounded-full bg-purple-500/15 border border-purple-500/35 px-3 py-1 font-bold text-purple-300">
@@ -248,26 +252,35 @@ export default async function TrackOrProblemStatementPage({ params }: { params: 
                 </h2>
                 <div className="grid grid-cols-1 gap-4">
                   {trackProblems.map((ps) => (
-                    <Link
+                    <SpotlightCard
                       key={ps.id}
-                      href={`/tracks/${ps.id.toLowerCase()}`}
-                      className="p-5 rounded-2xl border border-white/10 bg-slate-950/75 hover:border-purple-500/50 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
+                      enableTilt={true}
+                      maxTilt={3}
+                      spotlightColor="rgba(238, 5, 242, 0.16)"
+                      borderColor="rgba(238, 5, 242, 0.45)"
+                      cursorLabel="SPEC"
+                      className="border border-white/10 bg-slate-950/80 group"
                     >
-                      <div className="space-y-1.5">
-                        <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-                          <span className="font-bold text-purple-300">{ps.id}</span>
-                          <span className="text-slate-400">· {ps.category}</span>
+                      <Link
+                        href={`/tracks/${ps.id.toLowerCase()}`}
+                        className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                      >
+                        <div className="space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+                            <span className="font-bold text-purple-300 px-2 py-0.5 rounded bg-purple-950/70 border border-purple-500/35">{ps.id}</span>
+                            <span className="text-slate-400">· {ps.category}</span>
+                          </div>
+                          <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-purple-200 transition-colors">
+                            {ps.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-300 line-clamp-2">{ps.description}</p>
                         </div>
-                        <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-purple-200 transition-colors">
-                          {ps.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-slate-300 line-clamp-2">{ps.description}</p>
-                      </div>
-                      <span className="shrink-0 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-purple-300 group-hover:text-white">
-                        <span>View Brief</span>
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </span>
-                    </Link>
+                        <span className="shrink-0 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-purple-300 group-hover:text-white">
+                          <span>View Brief</span>
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </span>
+                      </Link>
+                    </SpotlightCard>
                   ))}
                 </div>
               </section>
@@ -276,12 +289,13 @@ export default async function TrackOrProblemStatementPage({ params }: { params: 
                 <Link href="/tracks" className="min-h-[44px] inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white">
                   <ArrowLeft className="w-4 h-4" /> All 5 Tracks &amp; 15 Challenges
                 </Link>
-                <Link href="/register" className="min-h-[46px] inline-flex items-center gap-2 rounded-xl btn-primary-themed px-5 py-3 text-sm font-bold text-white">
+                <Link href="/register" className="min-h-[46px] inline-flex items-center gap-2 rounded-xl btn-primary-themed px-5 py-3 text-sm font-bold text-white shine-hover">
                   <span>Register Free Interest</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
+            </ScrollReveal>
           </div>
         </main>
         <Footer />
@@ -346,7 +360,7 @@ export default async function TrackOrProblemStatementPage({ params }: { params: 
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-aws-canvas text-aws-snow">
+    <div className="min-h-screen flex flex-col bg-transparent text-aws-snow relative overflow-x-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
@@ -356,7 +370,7 @@ export default async function TrackOrProblemStatementPage({ params }: { params: 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(challengeLd) }}
       />
       <Navbar />
-      <main id="main-content" className="flex-grow pt-32 pb-24 px-4 sm:px-6">
+      <main id="main-content" className="flex-grow pt-32 pb-24 px-4 sm:px-6 relative z-10">
         <div className="max-w-4xl mx-auto">
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-slate-400">
             <Link href="/" className="hover:text-purple-300 transition-colors">Home</Link>
@@ -367,10 +381,11 @@ export default async function TrackOrProblemStatementPage({ params }: { params: 
             <span aria-hidden="true">/</span>
             <span className="text-purple-300 font-mono font-semibold">{item.id}</span>
           </nav>
-          <Link href={`/tracks/${track.id}`} className="inline-flex items-center gap-2 text-sm text-purple-300 hover:text-white">
+          <Link href={`/tracks/${track.id}`} className="inline-flex items-center gap-2 text-sm text-purple-300 hover:text-white link-underline-sweep">
             <ArrowLeft className="w-4 h-4" /> Explore Track {track.number}: {track.shortTitle}
           </Link>
-          <article className="mt-6 rounded-3xl border border-slate-700/70 bg-aws-card p-6 sm:p-10">
+          <ScrollReveal direction="up" distance={18} immediate={true}>
+          <article className="cyber-beam-border mt-6 rounded-3xl border border-purple-500/35 bg-aws-card/85 backdrop-blur-xl p-6 sm:p-10 shadow-2xl shadow-black/60">
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-purple-300">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="rounded bg-purple-500/15 px-3 py-1.5 font-bold">{item.id}</span>
@@ -410,11 +425,12 @@ export default async function TrackOrProblemStatementPage({ params }: { params: 
             </div>
             <div className="mt-10 pt-7 border-t border-white/10 flex flex-wrap gap-4 items-center justify-between">
               <Link href="/tracks" className="text-sm text-slate-300 hover:text-white">Browse other statements</Link>
-              <Link href="/register" className="inline-flex items-center gap-2 rounded-xl btn-primary-themed px-5 py-3 text-sm font-bold text-white">
+              <Link href="/register" className="inline-flex items-center gap-2 rounded-xl btn-primary-themed px-5 py-3 text-sm font-bold text-white shine-hover">
                 Register interest for this hackathon <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </article>
+          </ScrollReveal>
         </div>
       </main>
       <Footer />

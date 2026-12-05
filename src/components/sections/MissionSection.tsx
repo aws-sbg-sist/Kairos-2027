@@ -20,7 +20,7 @@ export const MissionSection: React.FC = () => {
   ];
 
   return (
-    <section id="mission" className="relative py-16 lg:py-24 overflow-hidden bg-[#07070b] border-t border-white/10">
+    <section id="mission" className="relative py-16 lg:py-24 overflow-hidden bg-[#07070b]/50 backdrop-blur-[2px] neon-section-divider">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Clean Editorial Header */}
         <ScrollReveal direction="up" distance={16}>
@@ -49,11 +49,12 @@ export const MissionSection: React.FC = () => {
           <ScrollReveal direction="left" distance={20} className="lg:col-span-7">
             <SpotlightCard
               enableTilt={true}
-              maxTilt={3}
-              spotlightColor="rgba(238, 5, 242, 0.14)"
-              borderColor="rgba(238, 5, 242, 0.38)"
+              beamBorder={true}
+              maxTilt={3.5}
+              spotlightColor="rgba(238, 5, 242, 0.18)"
+              borderColor="rgba(238, 5, 242, 0.45)"
               cursorLabel="VENUE"
-              className="border border-white/15 bg-black group"
+              className="border border-white/15 bg-black/90 group"
             >
               <div className="relative w-full aspect-[16/10] overflow-hidden">
                 <div className="pointer-events-none absolute top-3 left-3 z-20 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/15 text-[10px] font-mono text-slate-200 flex items-center gap-1.5">

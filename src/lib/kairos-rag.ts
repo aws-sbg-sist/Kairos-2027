@@ -189,8 +189,8 @@ For all official queries, permissions, team updates, and event questions, please
   {
     id: 'portal-tools-and-navigation',
     category: 'Portal',
-    title: 'Portal Navigation, Registration & Stage Updates',
-    keywords: ['portal', 'stage', 'login', 'password', 'reset', 'csat', 'feedback', 'webhook', 'register', 'account', 'pass', 'updates', 'schedule'],
+    title: 'Site Navigation, Registration & Event Updates',
+    keywords: ['portal', 'register', 'updates', 'schedule', 'venue', 'tracks', 'rules', 'sponsors'],
     content: `KAIROS 2027 Web Routes:
 - Registration (/register): Individual Interest registration (personal details, AWS SBG Meetup RSVP, AWS Builder ID, and WhatsApp group onboarding).
 - Tracks & Problem Statements (/tracks, /tracks/ps01 through /tracks/ps15): Explore all 5 tracks and 15 problem statements.
@@ -198,8 +198,7 @@ For all official queries, permissions, team updates, and event questions, please
 - Rules & Rubric (/rules, /rules#evaluation): Eligibility, 100% student IP charter, and 200-point Z-score evaluation breakdown.
 - Venue & Travel (/venue): Sathyabama Indoor Stadium directions, Chennai chartered bus hubs, meals, and support info.
 - Updates & Roadmap (/updates): Latest registration milestones and Dec 31 Track 05 drop schedule.
-- Live Finale Stage (/stage): Finale countdown clock and GitHub push feed.
-- Team Portals (/team/create, /team/join) & Account Recovery (/login, /auth/forgot-password): Open once the Online Round launches.`
+- Sponsors & Partnerships (/sponsors): Corporate sponsorship tiers, prospectus PDF, and partnership inquiry form.`
   },
   {
     id: 'aws-resources-and-kits',
@@ -527,7 +526,7 @@ KAIROS 2027 supports **3 Hybrid (Hardware + Software)** problem statements under
     return `### Team Formation & Finding Teammates
 
 • **Individual Registration First (/register):** Register individually now at [/register](/register) and join the official KAIROS 2027 WhatsApp community in Step 3 to connect with other participants looking for teammates.
-• **Team Portals (/team/create, /team/join):** Team creation and invite-code joining open alongside the Online Round.
+• **Online Round Team Formation:** Team creation and Online Round submission instructions will be shared directly in the official WhatsApp announcement group.
 • **Required Team Size:** **3 to 5 builders** per team (cross-college and cross-department teams are welcome).`;
   }
 
@@ -542,15 +541,15 @@ Explore problem statements and recommended AWS stacks at [/tracks](/tracks) and 
 • **Official Pitch Deck Template:** Download **KAIROS_2027_Pitch_Template.pptx** from [/rules](/rules) or the website footer to structure your 6-slide presentation.`;
   }
 
-  // 0.45 Schedule, Live Stage & Auth Portal
+  // 0.45 Schedule, Updates & Key Public Pages
   if (q.includes('leaderboard') || q.includes('stage') || q.includes('dashboard') || q.includes('login') || q.includes('password') || q.includes('csat') || q.includes('webhook')) {
-    return `### KAIROS 2027 Verified Portal Pages
+    return `### KAIROS 2027 Verified Public Pages
 
 • **Individual Registration ([/register](/register)):** Live now — submit your details, Meetup RSVP, and AWS Builder ID to join the WhatsApp community.
 • **Rules & Evaluation Rubric ([/rules](/rules)):** Full eligibility policy, 100% IP charter, and 200-point Z-score evaluation breakdown.
 • **48-Hour Schedule ([/schedule](/schedule)):** Full Jan 22–24 timetable and calendar (.ics) export.
-• **Live Finale Stage ([/stage](/stage)):** Finale countdown timer and GitHub push feed.
-• **Account Access ([/login](/login)):** Sign in once Online Round team accounts open, or reset access at [/auth/forgot-password](/auth/forgot-password).`;
+• **Updates & Milestones ([/updates](/updates)):** Latest registration status, Dec 31 problem drops, and Top 75 timeline.
+• **Venue & Travel ([/venue](/venue)):** Sathyabama Indoor Stadium directions, chartered Chennai shuttles, and campus care.`;
   }
 
   // 0. Corporate Sponsorship Inquiry & Referral Policy

@@ -14,7 +14,7 @@ import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
 export const FinalCTASection: React.FC = () => {
   const { isOpen: regOpen } = useRegistrationWindow();
   return (
-    <section className="relative py-20 lg:py-28 overflow-hidden bg-[#07070b] select-none border-t border-white/10">
+    <section className="relative py-20 lg:py-28 overflow-hidden bg-[#07070b]/55 backdrop-blur-[2px] select-none neon-section-divider">
       {/* Radial Championship Stage Aura */}
       <div
         aria-hidden="true"
@@ -78,7 +78,7 @@ export const FinalCTASection: React.FC = () => {
                 sound?.playClick();
                 haptics?.heavy();
               }}
-              className="min-h-[48px] px-8 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-white btn-primary-themed shadow-2xl shadow-purple-900/45 flex items-center gap-2 group active:scale-[0.96] shine-hover"
+              className="cyber-beam-border min-h-[48px] px-8 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-white btn-primary-themed shadow-2xl shadow-purple-900/50 flex items-center gap-2 group active:scale-[0.96] shine-hover"
             >
               {regOpen ? (
                 <>

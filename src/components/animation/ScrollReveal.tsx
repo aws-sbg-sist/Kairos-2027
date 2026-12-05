@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 export interface ScrollRevealProps {
@@ -13,33 +13,24 @@ export interface ScrollRevealProps {
   scale?: number;
   threshold?: number;
   once?: boolean;
-  immediate?: boolean; // When true, animates immediately on mount (for above-the-fold hero content)
+  immediate?: boolean;
 }
 
 export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   className = '',
   delay = 0,
-  duration = 0.55,
+  duration = 0.58,
   direction = 'up',
-  distance = 24,
+  distance = 22,
   scale = 1,
-  threshold = 0.05,
+  threshold = 0.06,
   once = true,
   immediate = false,
 }) => {
   const prefersReducedMotion = useReducedMotion();
-  const [forceVisible, setForceVisible] = useState(false);
 
-  // Safety guard: guarantee content is 100% visible even if IntersectionObserver fails or is delayed
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setForceVisible(true);
-    }, 350 + delay * 400);
-    return () => clearTimeout(timer);
-  }, [delay]);
-
-  if (prefersReducedMotion || forceVisible) {
+  if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
   }
 
@@ -61,28 +52,42 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
 
   const initialPos = getInitialPosition();
 
-  // Above-the-fold or immediate entrance: rendered immediately on first paint
   if (immediate) {
     return (
-      <div
-        className={className}
-        style={{
-          animation: 'fadeIn 0.35s cubic-bezier(0.23, 1, 0.32, 1) forwards',
+      <motion.div
+        initial={{
+          opacity: 0,
+          x: initialPos.x,
+          y: initialPos.y,
+          scale,
+          filter: 'blur(4px)',
         }}
+        animate={{
+          opacity: 1,
+          x: 0,
+          y: 0,
+          scale: 1,
+          filter: 'blur(0px)',
+        }}
+        transition={{
+          duration,
+          delay,
+          ease: [0.16, 1, 0.3, 1],
+        }}
+        className={className}
       >
         {children}
-      </div>
+      </motion.div>
     );
   }
 
-  // Below-the-fold components: animate smoothly when scrolled into view
   return (
     <motion.div
       initial={{
         opacity: 0,
         x: initialPos.x,
         y: initialPos.y,
-        scale: scale !== 1 ? scale : 1,
+        scale: scale !== 1 ? scale : 0.985,
       }}
       whileInView={{
         opacity: 1,
@@ -93,12 +98,11 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
       viewport={{
         once,
         amount: threshold,
-        margin: '0px 0px -20px 0px',
       }}
       transition={{
         duration,
         delay,
-        ease: [0.21, 0.47, 0.32, 0.98],
+        ease: [0.16, 1, 0.3, 1],
       }}
       className={className}
     >

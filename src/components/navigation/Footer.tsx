@@ -1,18 +1,29 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Mail, MapPin, Calendar, Download, ShieldCheck, Heart, ExternalLink, Award, Users } from 'lucide-react';
+import { Mail, MapPin, Download, ExternalLink, Award, Users } from 'lucide-react';
 import { EVENT_CONFIG } from '@/lib/config';
+import { TermsModal } from '@/components/modals/TermsModal';
 
 interface FooterProps {
   onOpenTerms?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
+  const [internalTermsOpen, setInternalTermsOpen] = useState(false);
+
+  const handleOpenTerms = () => {
+    if (onOpenTerms) {
+      onOpenTerms();
+    } else {
+      setInternalTermsOpen(true);
+    }
+  };
+
   return (
-    <footer className="relative bg-[#07070b] border-t border-white/10 pt-16 pb-28 sm:pb-36 overflow-hidden text-slate-300">
+    <footer className="relative bg-[#07070b]/95 neon-section-divider pt-16 pb-28 sm:pb-36 overflow-hidden text-slate-300 z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
 
@@ -26,7 +37,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
                   fill
                   sizes="40px"
                   className="object-contain p-0.5"
-                  loading="eager"
                 />
               </div>
               <div className="relative w-10 h-10 shrink-0">
@@ -36,7 +46,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
                   fill
                   sizes="40px"
                   className="object-contain filter drop-shadow-md"
-                  loading="eager"
                 />
               </div>
               <div className="flex flex-col">
@@ -124,7 +133,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               <li><Link href="/schedule" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">48-Hour Agenda</Link></li>
               <li><Link href="/venue" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Chennai Venue &amp; Transit</Link></li>
               <li><Link href="/updates" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Updates &amp; Milestones</Link></li>
-              <li><Link href="/stage" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Stage Screen</Link></li>
+              <li><Link href="/register" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Register Interest</Link></li>
             </ul>
           </div>
 
@@ -161,7 +170,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
 
           {/* Column 4: Community & Leadership */}
           <div>
-            <h3 className="text-xs font-mono  text-purple-300 font-semibold mb-4">
+            <h3 className="text-xs font-mono text-purple-300 font-semibold mb-4">
               AWS SBGL Governance
             </h3>
             <div className="space-y-3">
@@ -173,7 +182,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
                     fill
                     sizes="32px"
                     className="object-cover"
-                    loading="eager"
                   />
                 </div>
                 <span className="text-xs text-slate-200 font-medium">
@@ -187,14 +195,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               <div className="pt-1 flex flex-col gap-2">
                 <Link
                   href="/tracks"
-                  className="min-h-[40px] inline-flex items-center gap-1.5 text-xs text-purple-300 hover:text-white px-3 py-2 rounded bg-purple-950/50 border border-purple-500/30 transition-colors"
+                  className="min-h-[40px] inline-flex items-center gap-1.5 text-xs text-purple-300 hover:text-white px-3 py-2 rounded bg-purple-950/50 border border-purple-500/30 hover:border-purple-400/60 transition-colors"
                 >
                   <Award className="w-3.5 h-3.5" />
                   <span>5 Technical Tracks &amp; Problem Statements</span>
                 </Link>
                 <Link
                   href="/rules"
-                  className="min-h-[40px] inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white px-3 py-2 rounded bg-white/5 border border-white/10 transition-colors"
+                  className="min-h-[40px] inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white px-3 py-2 rounded bg-white/5 border border-white/10 hover:border-purple-500/40 transition-colors"
                 >
                   <Users className="w-3.5 h-3.5" />
                   <span>Competition Rules &amp; Code of Conduct</span>
@@ -208,7 +216,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
         <div className="pt-8 pb-20 md:pb-0 text-[11px] text-slate-400 leading-relaxed space-y-3">
           <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/50">
             <p className="text-slate-300">
-              <strong className="text-purple-400 font-semibold ">Mandatory AWS Co-Branding Disclaimer:</strong>{' '}
+              <strong className="text-purple-400 font-semibold">Mandatory AWS Co-Branding Disclaimer:</strong>{' '}
               {EVENT_CONFIG.disclaimer.aws}
             </p>
           </div>
@@ -217,14 +225,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
             <p className="text-center sm:text-left">© 2026–2027 KAIROS Hackathon. AWS Student Builder Group · SIST Chapter, Sathyabama Institute of Science and Technology.</p>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-slate-400">
               <Link href="/rules" className="min-h-[44px] inline-flex items-center px-1 hover:text-white">IP &amp; Conduct</Link>
-              {onOpenTerms && (
-                <>
-                  <span aria-hidden="true" className="hidden sm:inline">|</span>
-                  <button type="button" onClick={onOpenTerms} className="min-h-[44px] inline-flex items-center px-1 hover:text-white">
-                    Terms &amp; Policy
-                  </button>
-                </>
-              )}
+              <span aria-hidden="true" className="hidden sm:inline">|</span>
+              <button type="button" onClick={handleOpenTerms} className="min-h-[44px] inline-flex items-center px-1 hover:text-white">
+                Terms &amp; Policy
+              </button>
               <span aria-hidden="true" className="hidden sm:inline">|</span>
               <a href="https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/" target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center px-1 hover:text-white">
                 Official Meetup Chapter ↗
@@ -233,6 +237,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
           </div>
         </div>
       </div>
+
+      {!onOpenTerms && (
+        <TermsModal isOpen={internalTermsOpen} onClose={() => setInternalTermsOpen(false)} />
+      )}
     </footer>
   );
 };

@@ -1217,6 +1217,129 @@ a[role="button"]:not(:disabled):active,
 }
 
 /* ==========================================================================
+   ANIMATED BORDER BEAMS, NEBULA AURORAS & LASER SECTION DIVIDERS
+   ========================================================================== */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes beamRotate {
+  from {
+    --beam-angle: 0deg;
+  }
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.cyber-beam-border {
+  position: relative;
+}
+
+.cyber-beam-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 240deg,
+    #7630d9 285deg,
+    #ee05f2 325deg,
+    #38bdf8 350deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.55;
+  animation: beamRotate 5.5s linear infinite;
+  transition: opacity 0.3s ease;
+  z-index: 25;
+}
+
+@media (hover: hover) {
+  .cyber-beam-border:hover::before {
+    opacity: 1;
+  }
+}
+
+@keyframes nebulaDriftA {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 4%, 0) scale(1.08);
+  }
+}
+
+@keyframes nebulaDriftB {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6%, -5%, 0) scale(1.1);
+  }
+}
+
+.cyber-nebula-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(95px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cyber-nebula-1 {
+  top: -12%;
+  left: -8%;
+  width: min(680px, 76vw);
+  height: min(680px, 76vw);
+  background: radial-gradient(circle, rgba(238, 5, 242, 0.24) 0%, rgba(118, 48, 217, 0.12) 45%, transparent 72%);
+  animation: nebulaDriftA 18s ease-in-out infinite;
+}
+
+.cyber-nebula-2 {
+  top: 28%;
+  right: -10%;
+  width: min(620px, 72vw);
+  height: min(620px, 72vw);
+  background: radial-gradient(circle, rgba(5, 17, 242, 0.22) 0%, rgba(56, 189, 248, 0.11) 48%, transparent 74%);
+  animation: nebulaDriftB 22s ease-in-out infinite;
+}
+
+.cyber-nebula-3 {
+  bottom: -14%;
+  left: 22%;
+  width: min(680px, 78vw);
+  height: min(680px, 78vw);
+  background: radial-gradient(circle, rgba(118, 48, 217, 0.22) 0%, rgba(238, 5, 242, 0.1) 45%, transparent 72%);
+  animation: nebulaDriftA 25s ease-in-out infinite reverse;
+}
+
+.neon-section-divider {
+  position: relative;
+}
+
+.neon-section-divider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(118, 48, 217, 0.55) 25%, rgba(238, 5, 242, 0.8) 50%, rgba(56, 189, 248, 0.55) 75%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
    VESTIBULAR SAFETY & WCAG 2.3.3 REDUCED MOTION OVERRIDES
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -1236,7 +1359,9 @@ a[role="button"]:not(:disabled):active,
   .sound-bar-3,
   .animate-data-packet,
   .animate-spin-slow,
-  .gradient-text-kairos {
+  .gradient-text-kairos,
+  .cyber-beam-border::before,
+  .cyber-nebula-orb {
     animation: none !important;
   }
 }
