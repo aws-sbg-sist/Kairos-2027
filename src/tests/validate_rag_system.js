@@ -99,7 +99,7 @@ Format your answer using markdown with clear bullet points.
 AUTHORITATIVE KAIROS CONTEXT:
 ${context}`;
 
-  const candidateModels = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash'];
+  const candidateModels = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest'];
   let liveSuccess = false;
   let responseText = '';
   let successfulModel = '';

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/assets/kairos-hero-banner.png?v=2027',
+        url: '/opengraph-image.png?v=2027',
         width: 1200,
         height: 630,
         alt: 'KAIROS 2027 Venue — Sathyabama IST Indoor Stadium, Chennai, Tamil Nadu',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Venue & Chennai Travel Guide | KAIROS 2027 48-Hour Hackathon',
     description: 'Directions, shuttle hubs, and campus facilities for KAIROS 2027 at Sathyabama IST, Chennai.',
-    images: ['/assets/kairos-hero-banner.png?v=2027'],
+    images: ['/opengraph-image.png?v=2027'],
   },
 };
 

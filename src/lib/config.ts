@@ -1,5 +1,3 @@
-import type { OrganizerAccount } from '@/types';
-
 export const EVENT_CONFIG = {
   name: 'KAIROS 2027',
   edition: 'Grand Edition',
@@ -536,12 +534,6 @@ export const PROPOSED_SPONSOR_TIERS = [
 ];
 
 export const SPONSOR_TIERS = PROPOSED_SPONSOR_TIERS;
-
-export const ORGANIZING_ROSTER: OrganizerAccount[] = [];
-
-export const SPONSOR_REFERRAL_TIERS: any[] = [];
-
-export const HIGHER_MANAGEMENT: any = {};
 
 export const AWS_RESOURCE_LIBRARY = [
   {

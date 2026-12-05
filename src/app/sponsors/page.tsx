@@ -363,19 +363,25 @@ export default function SponsorsPage() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6 mt-6">
                 {errorMsg && (
-                  <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+                  <div
+                    role="alert"
+                    aria-live="assertive"
+                    className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs"
+                  >
                     {errorMsg}
                   </div>
                 )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-mono  text-slate-300 mb-2">
+                    <label htmlFor="sponsor-company" className="block text-xs font-mono  text-slate-300 mb-2">
                       Company / Organization Name *
                     </label>
                     <input
+                      id="sponsor-company"
                       type="text"
                       required
+                      autoComplete="organization"
                       value={formData.companyName}
                       onChange={e => setFormData({ ...formData, companyName: e.target.value })}
                       placeholder="e.g. Acme Cloud Corp"
@@ -384,12 +390,14 @@ export default function SponsorsPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono  text-slate-300 mb-2">
+                    <label htmlFor="sponsor-contact" className="block text-xs font-mono  text-slate-300 mb-2">
                       Contact Person Name *
                     </label>
                     <input
+                      id="sponsor-contact"
                       type="text"
                       required
+                      autoComplete="name"
                       value={formData.contactPerson}
                       onChange={e => setFormData({ ...formData, contactPerson: e.target.value })}
                       placeholder="e.g. Sarah Jenkins"
@@ -400,12 +408,14 @@ export default function SponsorsPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-mono  text-slate-300 mb-2">
+                    <label htmlFor="sponsor-email" className="block text-xs font-mono  text-slate-300 mb-2">
                       Corporate Email Address *
                     </label>
                     <input
+                      id="sponsor-email"
                       type="email"
                       required
+                      autoComplete="email"
                       value={formData.contactEmail}
                       onChange={e => setFormData({ ...formData, contactEmail: e.target.value })}
                       placeholder="s.jenkins@acme.com"
@@ -414,11 +424,13 @@ export default function SponsorsPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono  text-slate-300 mb-2">
+                    <label htmlFor="sponsor-phone" className="block text-xs font-mono  text-slate-300 mb-2">
                       Contact Phone / WhatsApp
                     </label>
                     <input
+                      id="sponsor-phone"
                       type="tel"
+                      autoComplete="tel"
                       value={formData.contactPhone}
                       onChange={e => setFormData({ ...formData, contactPhone: e.target.value })}
                       placeholder="+91 98765 43210"
@@ -448,10 +460,11 @@ export default function SponsorsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono  text-slate-300 mb-2">
+                  <label htmlFor="sponsor-requirements" className="block text-xs font-mono  text-slate-300 mb-2">
                     Custom Requirements, Goals or Questions
                   </label>
                   <textarea
+                    id="sponsor-requirements"
                     rows={3}
                     value={formData.customRequirements}
                     onChange={e => setFormData({ ...formData, customRequirements: e.target.value })}

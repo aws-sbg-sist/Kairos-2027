@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { EVENT_CONFIG, getIndividualRegistrationStatus } from '@/lib/config';
+import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
 
@@ -38,12 +39,19 @@ function formatCountdown(ms: number) {
 }
 
 export default function RegisterPage() {
-  // Server-synchronized midnight gate state
+  // Server-synchronized midnight gate state (shared singleton request via hook)
+  const regWindow = useRegistrationWindow();
   const initialStatus = getIndividualRegistrationStatus();
-  const [isGateOpen, setIsGateOpen] = useState<boolean>(initialStatus.isOpen);
-  const [opensAtIso, setOpensAtIso] = useState<string>(initialStatus.opensAt);
-  const [serverOffsetMs, setServerOffsetMs] = useState<number>(0);
-  const [remainingMs, setRemainingMs] = useState<number>(initialStatus.remainingMs);
+  const [isGateOpen, setIsGateOpen] = useState<boolean>(regWindow.isOpen);
+  const [opensAtIso, setOpensAtIso] = useState<string>(regWindow.opensAt);
+  const [serverOffsetMs, setServerOffsetMs] = useState<number>(regWindow.serverOffsetMs);
+  const [remainingMs, setRemainingMs] = useState<number>(() => {
+    if (regWindow.isOpen) return 0;
+    const targetMs = new Date(regWindow.opensAt).getTime();
+    return Number.isFinite(targetMs)
+      ? Math.max(0, targetMs - (Date.now() + regWindow.serverOffsetMs))
+      : initialStatus.remainingMs;
+  });
 
   // 3-Step Registration Flow state
   const [step, setStep] = useState<RegStep>(1);
@@ -52,7 +60,7 @@ export default function RegisterPage() {
   // Step 1 Form Data (strictly the 7 requested individual interest fields)
   const [formData, setFormData] = useState({
     fullName: '',
-    yearOfStudy: '3rd Year',
+    yearOfStudy: '',
     institution: '',
     departmentAndCourse: '',
     previousHackathonExperience: '' as '' | 'Yes' | 'No',
@@ -82,25 +90,24 @@ export default function RegisterPage() {
   const [whatsappUrl, setWhatsappUrl] = useState('');
   const [copiedLink, setCopiedLink] = useState(false);
 
-  // Fetch authoritative server flags + existing registration session on mount
+  // Sync local gate state from the deduplicated shared flags hook
+  useEffect(() => {
+    setServerOffsetMs(regWindow.serverOffsetMs);
+    if (regWindow.opensAt) setOpensAtIso(regWindow.opensAt);
+    setIsGateOpen(regWindow.isOpen);
+    if (regWindow.isOpen) {
+      setRemainingMs(0);
+    } else {
+      const targetMs = new Date(regWindow.opensAt).getTime();
+      if (Number.isFinite(targetMs)) {
+        setRemainingMs(Math.max(0, targetMs - (Date.now() + regWindow.serverOffsetMs)));
+      }
+    }
+  }, [regWindow.isOpen, regWindow.opensAt, regWindow.serverOffsetMs]);
+
+  // Fetch existing authenticated registration session on mount
   useEffect(() => {
     let active = true;
-
-    fetch('/api/v1/flags', { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!active || !data?.individualRegistration) return;
-        const info = data.individualRegistration;
-        if (typeof info.serverNowMs === 'number') {
-          setServerOffsetMs(info.serverNowMs - Date.now());
-        }
-        if (info.opensAt) setOpensAtIso(info.opensAt);
-        setIsGateOpen(Boolean(info.isOpen));
-        setRemainingMs(Number(info.remainingMs || 0));
-      })
-      .catch(() => {
-        // Fallback cleanly to client config
-      });
 
     fetch('/api/v1/register', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
@@ -177,6 +184,11 @@ export default function RegisterPage() {
   const handleStep1Submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStep1Error('');
+
+    if (!formData.yearOfStudy) {
+      setStep1Error('Please select your current year of study.');
+      return;
+    }
 
     if (!formData.previousHackathonExperience) {
       setStep1Error('Please select Yes or No for previous hackathon experience.');
@@ -486,7 +498,11 @@ export default function RegisterPage() {
                   </div>
 
                   {step1Error && (
-                    <div className="p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs sm:text-sm flex items-center gap-2">
+                    <div
+                      role="alert"
+                      aria-live="assertive"
+                      className="p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs sm:text-sm flex items-center gap-2"
+                    >
                       <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
                       <span>{step1Error}</span>
                     </div>
@@ -574,6 +590,7 @@ export default function RegisterPage() {
                           onChange={(e) => setFormData({ ...formData, yearOfStudy: e.target.value })}
                           className="w-full px-4 py-3 rounded-xl glass-input text-sm bg-slate-900"
                         >
+                          <option value="" disabled>Select your year of study</option>
                           <option value="1st Year">1st Year</option>
                           <option value="2nd Year">2nd Year</option>
                           <option value="3rd Year">3rd Year</option>
@@ -602,16 +619,18 @@ export default function RegisterPage() {
 
                       {/* 7. Previous Hackathon Experience (Yes/No) */}
                       <div className="sm:col-span-2 space-y-2">
-                        <label className="text-xs font-mono text-slate-200 block">
+                        <span id="prev-exp-label" className="text-xs font-mono text-slate-200 block">
                           Previous Hackathon Experience *
-                        </label>
-                        <div className="grid grid-cols-2 gap-3">
+                        </span>
+                        <div role="radiogroup" aria-labelledby="prev-exp-label" className="grid grid-cols-2 gap-3">
                           {(['Yes', 'No'] as const).map((option) => {
                             const selected = formData.previousHackathonExperience === option;
                             return (
                               <button
                                 key={option}
                                 type="button"
+                                role="radio"
+                                aria-checked={selected}
                                 onClick={() => {
                                   sound?.playClick();
                                   setFormData({
@@ -619,7 +638,6 @@ export default function RegisterPage() {
                                     previousHackathonExperience: option,
                                   });
                                 }}
-                                aria-pressed={selected}
                                 className={`min-h-[48px] px-4 py-3 rounded-xl border text-sm font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98] ${
                                   selected
                                     ? 'bg-purple-600/30 border-purple-400 text-white shadow-md shadow-purple-950/50'
@@ -702,7 +720,11 @@ export default function RegisterPage() {
                   </div>
 
                   {step2Error && (
-                    <div className="p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs sm:text-sm flex items-center gap-2">
+                    <div
+                      role="alert"
+                      aria-live="assertive"
+                      className="p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs sm:text-sm flex items-center gap-2"
+                    >
                       <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
                       <span>{step2Error}</span>
                     </div>
@@ -935,7 +957,7 @@ export default function RegisterPage() {
                       </p>
                     </div>
 
-                    {whatsappUrl && (
+                    {whatsappUrl ? (
                       <div className="space-y-3 pt-1">
                         <a
                           href={whatsappUrl}
@@ -974,6 +996,14 @@ export default function RegisterPage() {
                             )}
                           </button>
                         </div>
+                      </div>
+                    ) : (
+                      <div className="p-4 rounded-xl bg-black/35 border border-emerald-500/30 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Your verification is complete. Check your confirmation email or contact{' '}
+                        <a href="mailto:sistawscc@gmail.com" className="text-emerald-300 underline">
+                          sistawscc@gmail.com
+                        </a>{' '}
+                        for the direct community invite link.
                       </div>
                     )}
                   </div>

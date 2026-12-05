@@ -17,9 +17,10 @@ console.log('✓ TEST 1 PASSED: 48-Hour Competition Clock verified (12:15 PM Jan
 
 // 2. Validate Public Asset Links
 const requiredAssets = [
-  'public/assets/kairos-wordmark.png',
+  'public/assets/kairos-logo.png',
   'public/assets/kairos-hourglass.png',
   'public/assets/aws-sbg-logo.png',
+  'public/opengraph-image.png',
   'public/assets/downloads/KAIROS_2027_Pitch_Template.pptx'
 ];
 
@@ -31,10 +32,10 @@ for (const asset of requiredAssets) {
 }
 console.log('✓ TEST 2 PASSED: All official logos and proposal PDFs verified in public directory.');
 
-// 3. Test Admin Cryptographic HMAC Token Creation & Verification
-const SECRET = 'kairos2027-sist-admin';
+// 3. Test Admin Cryptographic HMAC Token Creation & Verification (ephemeral CSPRNG key)
+const SECRET = crypto.randomBytes(32).toString('hex');
 const payload = JSON.stringify({
-  organizerName: 'Thenappan T',
+  organizerName: 'System Administrator',
   organizerRole: 'President',
   authenticatedAt: Date.now()
 });

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/assets/og-image.png',
+        url: '/opengraph-image.png?v=2027',
         width: 1200,
         height: 630,
         alt: 'Rules & Guidelines - KAIROS 2027 Chennai Hackathon',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Rules, Eligibility & FAQs | KAIROS 2027 Chennai 48-Hour Hackathon',
     description: 'Official rules, 100% student IP ownership, and FAQs for KAIROS 2027 in Chennai.',
-    images: ['/assets/og-image.png'],
+    images: ['/opengraph-image.png?v=2027'],
   },
 };
 

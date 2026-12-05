@@ -87,6 +87,7 @@ function startNextServer(port, extraEnv = {}) {
       KAIROS_DB_DRIVER: 'json',
       KAIROS_ALLOW_JSON_IN_PROD: 'true',
       ADMIN_MASTER_SECRET: 'kairos-test-secret-for-automated-suite',
+      KAIROS_WHATSAPP_GROUP_URL: 'https://chat.whatsapp.com/TestInviteCode2027',
       ...extraEnv,
     },
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -193,9 +194,10 @@ async function run() {
     // 2. TEST PRE-MIDNIGHT LOCK ON LIVE SERVER
     // ------------------------------------------------------------------
     const lockedPort = 3291;
+    const futureOpensAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
     lockedServer = startNextServer(lockedPort, {
-      KAIROS_REGISTRATION_OPENS_AT: '2026-12-05T00:00:00+05:30',
-      NEXT_PUBLIC_REGISTRATION_OPENS_AT: '2026-12-05T00:00:00+05:30',
+      KAIROS_REGISTRATION_OPENS_AT: futureOpensAt,
+      NEXT_PUBLIC_REGISTRATION_OPENS_AT: futureOpensAt,
     });
     await waitForServer(`http://127.0.0.1:${lockedPort}`);
 
@@ -320,10 +322,38 @@ async function run() {
       console.error(`[FAIL ${String(total).padStart(2, '0')}] Step 1 flow:`, step1Res.data, driveRequests, e.message);
     }
 
-    // D) Resuming incomplete Step 1 returns nextStep: 2 without error
-    const resumeRes = await httpRequest(`${baseUrl}/api/v1/register`, {
+    // D0) Unauthenticated resume of existing incomplete Step 1 without cookie must return 409
+    const unauthResumeRes = await httpRequest(`${baseUrl}/api/v1/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fullName: 'Unauthorized Spoofer',
+        yearOfStudy: '3rd Year',
+        institution: 'Spoofed College',
+        departmentAndCourse: 'Spoofed Dept',
+        previousHackathonExperience: 'No',
+        email: uniqueEmail,
+        phone: '+91 90000 00000',
+      }),
+    });
+
+    total++;
+    try {
+      assert.strictEqual(unauthResumeRes.statusCode, 409);
+      assert.strictEqual(unauthResumeRes.data?.code, 'EMAIL_ALREADY_REGISTERED');
+      console.log(`[PASS ${String(total).padStart(2, '0')}] Unauthenticated POST against existing email is rejected with 409`);
+      passed++;
+    } catch (e) {
+      console.error(`[FAIL ${String(total).padStart(2, '0')}] Unauth resume guard:`, unauthResumeRes.statusCode, unauthResumeRes.data, e.message);
+    }
+
+    // D) Authorized resume (with signed kairos_reg_session cookie) returns nextStep: 2
+    const resumeRes = await httpRequest(`${baseUrl}/api/v1/register`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Cookie: regCookie,
+      },
       body: JSON.stringify({
         fullName: 'Ananya Sundaram',
         yearOfStudy: '3rd Year',
@@ -398,7 +428,7 @@ async function run() {
       assert.strictEqual(step2Res.data?.nextStep, 3);
       assert.strictEqual(
         step2Res.data?.whatsappUrl,
-        'https://chat.whatsapp.com/BNpMl8JMTnGBtNpHKinfIH?s=cl&p=a&iam=2'
+        'https://chat.whatsapp.com/TestInviteCode2027'
       );
       const lastDrive = driveRequests[driveRequests.length - 1];
       assert.strictEqual(lastDrive.action, 'step2_complete_folder');

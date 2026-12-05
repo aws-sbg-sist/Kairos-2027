@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { checkRateLimit, createRateLimitResponse } from '@/lib/ratelimit';
+import { checkRateLimit, createRateLimitResponse, enforceDistributedRateLimit, extractClientIp } from '@/lib/ratelimit';
 import { safeParseJson } from '@/lib/http';
 import { syncRegistrationToGoogleSheets } from '@/lib/google_sheets';
 import { getIndividualRegistrationStatus } from '@/lib/config';
 import {
   createRegistrationSessionToken,
   getRegistrationSession,
+  getWhatsappGroupInviteUrl,
   REGISTRATION_COOKIE_NAME,
-  WHATSAPP_GROUP_INVITE_URL,
 } from '@/lib/registration_session';
 
 export const dynamic = 'force-dynamic';
@@ -68,7 +68,7 @@ export async function GET() {
       departmentAndCourse: record.departmentAndCourse || record.department,
       yearOfStudy: record.yearOfStudy,
       previousHackathonExperience: record.previousHackathonExperience,
-      whatsappUrl: WHATSAPP_GROUP_INVITE_URL,
+      whatsappUrl: getWhatsappGroupInviteUrl(),
     });
   }
 
@@ -91,6 +91,10 @@ export async function POST(req: NextRequest) {
   const rateLimitResult = checkRateLimit(req, { limit: 15, windowMs: 60_000, identifier: 'register_step1' });
   if (!rateLimitResult.allowed) {
     return createRateLimitResponse(rateLimitResult.resetAt, rateLimitResult.limit);
+  }
+  const distLimit = await enforceDistributedRateLimit(req, 'register_step1', 15, 60_000);
+  if (!distLimit.allowed) {
+    return createRateLimitResponse(distLimit.resetAt, distLimit.limit);
   }
 
   // 1. Enforce Midnight Registration Gate & Deadline
@@ -212,26 +216,34 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || '127.0.0.1';
+    const ip = extractClientIp(req);
     const userAgent = req.headers.get('user-agent') || 'Unknown';
 
     // Check existing entry by email
     const existing = await db.getStudentWaitlist(email);
     if (existing) {
-      // Already completed Step 2 — do not leak WhatsApp link via anonymous email guess
-      if (existing.step2Completed || existing.teamStatus === 'STEP2_VERIFIED') {
+      const currentSession = await getRegistrationSession();
+      const ownsIncompleteSession = Boolean(
+        currentSession &&
+        currentSession.email === email &&
+        !existing.step2Completed &&
+        existing.teamStatus !== 'STEP2_VERIFIED'
+      );
+
+      // Reject unauthenticated collisions uniformly to prevent Stage-1/Stage-2 enumeration and unauth overwrites
+      if (!ownsIncompleteSession) {
         return NextResponse.json(
           {
             success: false,
             error:
-              'This email has already completed KAIROS 2027 Individual Interest Registration. For support, email sistawscc@gmail.com.',
+              'This email is already registered for KAIROS 2027 Individual Interest Registration. For support, email sistawscc@gmail.com.',
             code: 'EMAIL_ALREADY_REGISTERED',
           },
           { status: 409 }
         );
       }
 
-      // Incomplete registration (finished Step 1 previously, left before Step 2): update & resume cleanly
+      // Authorized same-browser Step 1 session resuming before Step 2: update cleanly
       const updated = await db.updateWaitlistStep1(email, {
         fullName,
         phone,

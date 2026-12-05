@@ -45,7 +45,8 @@ const {
   setMaintenanceMode,
   resetDailyBudgetCounter,
   resetRateLimitStoresForTesting,
-  chatbotTelemetry
+  chatbotTelemetry,
+  createSignedChatSessionCookieValue
 } = require('../lib/ratelimit.ts');
 
 const {
@@ -67,11 +68,14 @@ console.log('================================================================');
 console.log('  KAIROS 2027 — PRODUCTION RATE LIMITING & GUARDRAILS SUITE   ');
 console.log('================================================================\n');
 
-function createMockReq({ ip = '127.0.0.1', sessionId = null, headers = {} } = {}) {
+function createMockReq({ ip = '127.0.0.1', sessionId = null, headers = {}, signSession = true } = {}) {
   const headerMap = new Map();
   Object.entries(headers).forEach(([k, v]) => headerMap.set(k.toLowerCase(), v));
   if (ip) headerMap.set('x-forwarded-for', ip);
-  if (sessionId) headerMap.set('x-kairos-session', sessionId);
+
+  const cookieVal = sessionId
+    ? (signSession ? createSignedChatSessionCookieValue(sessionId) : sessionId)
+    : null;
 
   return {
     headers: {
@@ -79,8 +83,8 @@ function createMockReq({ ip = '127.0.0.1', sessionId = null, headers = {} } = {}
     },
     cookies: {
       get: (k) => {
-        if (k === 'kairos_chat_session' && sessionId) {
-          return { value: sessionId };
+        if (k === 'kairos_chat_session' && cookieVal) {
+          return { value: cookieVal };
         }
         return null;
       }
@@ -584,7 +588,7 @@ runTest('Confidential Judge Rosters & Evaluator Identities', () => {
     const res = evaluateUnpostedAndConfidentialGuardrail(q);
     assert.strictEqual(res.isBlocked, true, `Query "${q}" must be blocked`);
     assert.strictEqual(res.category, 'JUDGE_ROSTER');
-    assert.match(res.response, /25\+ industry leaders/i);
+    assert.match(res.response, /external industry leaders/i);
     assert.match(res.response, /remain strictly confidential/i);
   }
 });
@@ -646,9 +650,34 @@ runTest('Private WhatsApp Group Invite Link Guardrail & Scrubber', () => {
   }
 
   const scrubbed = inspectAndSanitizeModelOutput(
-    'Join here: https://chat.whatsapp.com/BNpMl8JMTnGBtNpHKinfIH?s=cl&p=a&iam=2'
+    'Join here: https://chat.whatsapp.com/TestSyntheticInviteCode2027'
   );
   assert.ok(!scrubbed.includes('chat.whatsapp.com'), 'Scrubber must redact accidental WhatsApp invite links');
+});
+
+// -------------------------------------------------------------
+// TEST 32: Session Cookie Signature & Spoofed Header Rejection
+// -------------------------------------------------------------
+runTest('Session Cookie Signature & Spoofed Header Rejection', () => {
+  const spoofReq = createMockReq({
+    ip: '198.51.100.77',
+    sessionId: null,
+    headers: { 'x-kairos-session': 'ksess_attacker_spoof' },
+  });
+  const spoofRes = evaluateChatbotRateLimit(spoofReq, 'Hello', false);
+  assert.strictEqual(spoofRes.allowed, true);
+  assert.notStrictEqual(spoofRes.sessionId, 'ksess_attacker_spoof', 'Spoofed x-kairos-session header must be ignored');
+  releaseSessionLock(spoofRes.sessionId);
+
+  const badCookieReq = createMockReq({
+    ip: '198.51.100.78',
+    sessionId: 'ksess_tampered.000000000000000000000000',
+    signSession: false,
+  });
+  const badCookieRes = evaluateChatbotRateLimit(badCookieReq, 'Hello', false);
+  assert.strictEqual(badCookieRes.allowed, true);
+  assert.notStrictEqual(badCookieRes.sessionId, 'ksess_tampered', 'Unsigned/tampered chat cookie must be rejected');
+  releaseSessionLock(badCookieRes.sessionId);
 });
 
 console.log('\n================================================================');

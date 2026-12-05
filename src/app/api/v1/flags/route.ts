@@ -9,38 +9,44 @@ export async function GET() {
 
   try {
     const flags = await db.getFeatureFlags();
-    return NextResponse.json({
-      success: true,
-      flags: {
-        ...flags,
-        demoSandboxMode: false,
-        registrationDeadline: EVENT_CONFIG.dates.onlineRoundDeadline,
-        announcementBanner: individualRegistration.isOpen
-          ? 'INDIVIDUAL REGISTRATIONS OPEN NOW • 48-HOUR AWS CLOUD HACKATHON • SATHYABAMA CHENNAI'
-          : EVENT_CONFIG.notificationBar,
-        individualRegistrationOpen: individualRegistration.isOpen,
-        individualRegistrationOpensAt: individualRegistration.opensAt,
-        teamRegistrationsOpen: EVENT_CONFIG.registrationsOpen,
+    return NextResponse.json(
+      {
+        success: true,
+        flags: {
+          ...flags,
+          demoSandboxMode: false,
+          registrationDeadline: EVENT_CONFIG.dates.onlineRoundDeadline,
+          announcementBanner: individualRegistration.isOpen
+            ? EVENT_CONFIG.notificationBar
+            : 'INDIVIDUAL INTEREST REGISTRATIONS OPEN TONIGHT AT 12:00 AM IST • KAIROS 2027 CHENNAI',
+          individualRegistrationOpen: individualRegistration.isOpen,
+          individualRegistrationOpensAt: individualRegistration.opensAt,
+          teamRegistrationsOpen: EVENT_CONFIG.registrationsOpen,
+        },
+        individualRegistration,
       },
-      individualRegistration,
-    });
+      { headers: { 'Cache-Control': 'no-store' } }
+    );
   } catch {
-    return NextResponse.json({
-      success: true,
-      flags: {
-        registrationOpen: true,
-        prizePoolConfirmed: true,
-        demoSandboxMode: false,
-        announcementBanner: individualRegistration.isOpen
-          ? 'INDIVIDUAL REGISTRATIONS OPEN NOW • 48-HOUR AWS CLOUD HACKATHON • SATHYABAMA CHENNAI'
-          : EVENT_CONFIG.notificationBar,
-        registrationDeadline: EVENT_CONFIG.dates.onlineRoundDeadline,
-        leaderboardPublished: true,
-        individualRegistrationOpen: individualRegistration.isOpen,
-        individualRegistrationOpensAt: individualRegistration.opensAt,
-        teamRegistrationsOpen: EVENT_CONFIG.registrationsOpen,
+    return NextResponse.json(
+      {
+        success: true,
+        flags: {
+          registrationOpen: individualRegistration.isOpen,
+          prizePoolConfirmed: true,
+          demoSandboxMode: false,
+          announcementBanner: individualRegistration.isOpen
+            ? EVENT_CONFIG.notificationBar
+            : 'INDIVIDUAL INTEREST REGISTRATIONS OPEN TONIGHT AT 12:00 AM IST • KAIROS 2027 CHENNAI',
+          registrationDeadline: EVENT_CONFIG.dates.onlineRoundDeadline,
+          leaderboardPublished: false,
+          individualRegistrationOpen: individualRegistration.isOpen,
+          individualRegistrationOpensAt: individualRegistration.opensAt,
+          teamRegistrationsOpen: EVENT_CONFIG.registrationsOpen,
+        },
+        individualRegistration,
       },
-      individualRegistration,
-    });
+      { headers: { 'Cache-Control': 'no-store' } }
+    );
   }
 }

@@ -2,11 +2,13 @@
 
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import Image from 'next/image';
+import { useReducedMotion } from 'framer-motion';
 import { HourglassLiveSand } from './HourglassLiveSand';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
 
 export const Logo25DAnimation: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const shadowRef = useRef<HTMLDivElement>(null);
@@ -139,7 +141,7 @@ export const Logo25DAnimation: React.FC = () => {
       {/* 2.5D Rotating & Tilting Stage */}
       <div
         ref={stageRef}
-        className="relative w-full h-full flex items-center justify-center reticle-frame animate-float-slow will-change-transform"
+        className={`relative w-full h-full flex items-center justify-center reticle-frame will-change-transform ${prefersReducedMotion ? '' : 'animate-float-slow'}`}
         style={{
           transformStyle: 'preserve-3d',
           transform: 'rotateX(0deg) rotateY(0deg)',
@@ -160,7 +162,7 @@ export const Logo25DAnimation: React.FC = () => {
 
         {/* LAYER 1: Astrolabe Degree Dial & Technical Caliper Grid */}
         <div
-          className="absolute w-64 h-64 sm:w-80 sm:h-80 pointer-events-none animate-[spin_50s_linear_infinite] will-change-transform"
+          className={`absolute w-64 h-64 sm:w-80 sm:h-80 pointer-events-none will-change-transform ${prefersReducedMotion ? '' : 'animate-[spin_50s_linear_infinite]'}`}
           style={{
             transform: 'translateZ(-30px)',
           }}
@@ -184,8 +186,8 @@ export const Logo25DAnimation: React.FC = () => {
             transformStyle: 'preserve-3d',
           }}
         >
-          <div className="w-full h-full rounded-full border border-purple-500/40 shadow-[0_0_20px_rgba(118,48,217,0.35)] relative animate-orbit-spin will-change-transform">
-            <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-aws-orange shadow-[0_0_14px_var(--aws-orange)] flex items-center justify-center animate-pulse">
+          <div className={`w-full h-full rounded-full border border-purple-500/40 shadow-[0_0_20px_rgba(118,48,217,0.35)] relative will-change-transform ${prefersReducedMotion ? '' : 'animate-orbit-spin'}`}>
+            <div className={`absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-aws-orange shadow-[0_0_14px_var(--aws-orange)] flex items-center justify-center ${prefersReducedMotion ? '' : 'animate-pulse'}`}>
               <div className="w-1.5 h-1.5 rounded-full bg-white" />
             </div>
             <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#0511f2] shadow-[0_0_14px_#0511f2] flex items-center justify-center">
@@ -197,9 +199,18 @@ export const Logo25DAnimation: React.FC = () => {
 
         {/* LAYER 3: Center Kairos Emblem (Live 2.5D Hourglass) */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-label="Flip KAIROS 2027 48-hour hourglass emblem 180 degrees"
           onClick={handleFlip}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleFlip();
+            }
+          }}
           data-cursor-label="FLIP 180°"
-          className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center cursor-pointer group select-none"
+          className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center cursor-pointer group select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 rounded-full"
           style={{ transform: 'translateZ(45px)' }}
           title="KAIROS 48H Hourglass — click to flip"
         >
@@ -244,19 +255,11 @@ export const Logo25DAnimation: React.FC = () => {
               sizes="(max-width: 768px) 256px, 320px"
               className="object-contain group-hover:scale-105 transition-transform"
             />
-            <Image
-              src="/assets/kairos-hourglass.png"
-              alt="KAIROS Hourglass Static Reference"
-              width={1}
-              height={1}
-              className="hidden opacity-0 pointer-events-none"
-              aria-hidden="true"
-            />
           </div>
 
           {/* Central Quantum Constriction Ring */}
           <div
-            className="absolute w-12 h-3 rounded-full border border-sky-400 bg-sky-400/20 shadow-[0_0_12px_#38bdf8] pointer-events-none animate-pulse"
+            className={`absolute w-12 h-3 rounded-full border border-sky-400 bg-sky-400/20 shadow-[0_0_12px_#38bdf8] pointer-events-none ${prefersReducedMotion ? '' : 'animate-pulse'}`}
             style={{ transform: 'translateZ(20px)' }}
           />
         </div>
@@ -266,7 +269,7 @@ export const Logo25DAnimation: React.FC = () => {
           className="absolute top-2 right-4 sm:right-6 px-2.5 py-1 rounded-lg text-[10px] font-mono bg-slate-950/95 border border-purple-500/40 text-purple-200 shadow-lg shadow-black/60 flex items-center gap-1.5 pointer-events-none"
           style={{ transform: 'translateZ(75px)' }}
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-aws-orange animate-ping" />
+          <span className={`w-1.5 h-1.5 rounded-full bg-aws-orange ${prefersReducedMotion ? '' : 'animate-ping'}`} />
           <span className="font-bold tracking-wider text-white">48H CLOCK</span>
         </div>
 
@@ -274,7 +277,7 @@ export const Logo25DAnimation: React.FC = () => {
           className="absolute pointer-events-none flex items-center justify-center"
           style={{ transform: 'translateZ(60px)' }}
         >
-          <div className="w-2 h-2 rounded-full bg-purple-300 shadow-[0_0_10px_rgba(238,5,242,0.9)] animate-pulse" />
+          <div className={`w-2 h-2 rounded-full bg-purple-300 shadow-[0_0_10px_rgba(238,5,242,0.9)] ${prefersReducedMotion ? '' : 'animate-pulse'}`} />
         </div>
       </div>
     </div>

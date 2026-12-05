@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         type: 'website',
         images: [
           {
-            url: '/assets/og-image.png',
+            url: '/opengraph-image.png?v=2027',
             width: 1200,
             height: 630,
             alt: `${track.title} - KAIROS 2027 Chennai Hackathon`,
@@ -71,7 +71,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         card: 'summary_large_image',
         title: pageTitle,
         description: pageDesc,
-        images: ['/assets/og-image.png'],
+        images: ['/opengraph-image.png?v=2027'],
       },
     };
   }
@@ -117,7 +117,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       type: 'article',
       images: [
         {
-          url: '/assets/og-image.png',
+          url: '/opengraph-image.png?v=2027',
           width: 1200,
           height: 630,
           alt: `${item.id}: ${item.title} - KAIROS 2027`,
@@ -128,7 +128,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       card: 'summary_large_image',
       title: pageTitle,
       description: pageDesc,
-      images: ['/assets/og-image.png'],
+      images: ['/opengraph-image.png?v=2027'],
     },
   };
 }

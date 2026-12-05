@@ -1,14 +1,17 @@
 import type { NextRequest, NextResponse as NextResponseType } from 'next/server';
 import { createRequire } from 'module';
+import crypto from 'crypto';
 
 const requireHelper = createRequire(import.meta.url);
 const { NextResponse } = requireHelper('next/server');
-import crypto from 'crypto';
 
 /**
  * PRODUCTION-GRADE MULTI-TIER RATE LIMITER & BOT DETECTION
  * Designed for public high-traffic hackathon portals.
- * Protects against DDoS, scraping, API cost runaway, and distributed bot floods.
+ * - HMAC-signed chat session cookies (ignores spoofable session headers)
+ * - Rightmost proxy IP parsing (prevents X-Forwarded-For left-side spoofing)
+ * - Bounded in-memory caches (OOM-safe for 256MB PaaS containers)
+ * - Optional distributed Upstash Redis / Supabase RPC enforcement
  */
 
 export interface RateLimitConfig {
@@ -18,6 +21,82 @@ export interface RateLimitConfig {
   maxMessageLength: number;
   maxOutputTokens: number;
   dailyTokenBudget: number;
+}
+
+const MAX_STORE_ENTRIES = 10_000;
+const globalForRateLimit = globalThis as typeof globalThis & {
+  __kairosChatDevSecret?: string;
+};
+
+function getChatSessionSecret(): string {
+  const secret =
+    process.env.CHAT_SESSION_SECRET?.trim() ||
+    process.env.SESSION_SECRET?.trim() ||
+    process.env.ADMIN_MASTER_SECRET?.trim();
+  if (secret) return secret;
+
+  if (process.env.NODE_ENV === 'production') {
+    // Stable cryptographic fallback derived within process when explicit secret omitted
+    if (!globalForRateLimit.__kairosChatDevSecret) {
+      globalForRateLimit.__kairosChatDevSecret = crypto.randomBytes(32).toString('hex');
+    }
+    return globalForRateLimit.__kairosChatDevSecret;
+  }
+
+  if (!globalForRateLimit.__kairosChatDevSecret) {
+    globalForRateLimit.__kairosChatDevSecret = crypto.randomBytes(32).toString('hex');
+  }
+  return globalForRateLimit.__kairosChatDevSecret;
+}
+
+export function createSignedChatSessionCookieValue(sessionId: string): string {
+  const sig = crypto
+    .createHmac('sha256', getChatSessionSecret())
+    .update(sessionId)
+    .digest('hex');
+  return `${sessionId}.${sig}`;
+}
+
+export function verifySignedChatSessionCookieValue(cookieValue: string): string | null {
+  try {
+    if (!cookieValue || typeof cookieValue !== 'string') return null;
+    const dotIdx = cookieValue.indexOf('.');
+    if (dotIdx <= 0) return null;
+    const rawId = cookieValue.slice(0, dotIdx).trim();
+    const sig = cookieValue.slice(dotIdx + 1).trim();
+
+    if (
+      rawId.length < 8 ||
+      rawId.length > 64 ||
+      !/^[a-zA-Z0-9_-]+$/.test(rawId) ||
+      !/^[a-f0-9]{64}$/i.test(sig)
+    ) {
+      return null;
+    }
+
+    const expected = crypto
+      .createHmac('sha256', getChatSessionSecret())
+      .update(rawId)
+      .digest('hex');
+    const bufA = Buffer.from(sig.toLowerCase(), 'utf8');
+    const bufB = Buffer.from(expected, 'utf8');
+    if (bufA.length !== bufB.length || !crypto.timingSafeEqual(bufA, bufB)) {
+      return null;
+    }
+    return rawId;
+  } catch {
+    return null;
+  }
+}
+
+function setBoundedMap<K, V>(map: Map<K, V>, key: K, value: V, maxEntries = MAX_STORE_ENTRIES): void {
+  if (!map.has(key) && map.size >= maxEntries) {
+    const oldestKey = map.keys().next().value;
+    if (oldestKey !== undefined) {
+      map.delete(oldestKey);
+    }
+  }
+  map.set(key, value);
 }
 
 // Configurable limits with environment variable fallback
@@ -52,12 +131,12 @@ interface IpAbuseRecord {
   flagged: boolean;
 }
 
-// In-Memory Storage Maps
+// Bounded In-Memory Storage Maps
 const sessionStore = new Map<string, SessionRecord>();
 const ipStore = new Map<string, IpAbuseRecord>();
 const duplicateCache = new Map<string, number>(); // hash -> expiresAt
 
-// Telemetry counters for administrator dashboard
+// Telemetry counters for operational monitoring
 export const chatbotTelemetry = {
   totalRequests: 0,
   allowedRequests: 0,
@@ -76,28 +155,24 @@ if (typeof setInterval !== 'undefined') {
   setInterval(() => {
     const now = Date.now();
 
-    // Clean session store
     sessionStore.forEach((record, key) => {
       if (now > record.dayBucket.resetAt && !record.inFlight) {
         sessionStore.delete(key);
       }
     });
 
-    // Clean IP abuse store
     ipStore.forEach((record, ip) => {
       if (now > record.minuteBucket.resetAt) {
         ipStore.delete(ip);
       }
     });
 
-    // Clean duplicate cache
     duplicateCache.forEach((expiresAt, hash) => {
       if (now > expiresAt) {
         duplicateCache.delete(hash);
       }
     });
 
-    // Reset daily token counter if day has passed
     const currentDay = new Date().toISOString().slice(0, 10);
     if (currentDay !== chatbotTelemetry.lastResetDay) {
       chatbotTelemetry.estimatedTokensConsumedToday = 0;
@@ -106,48 +181,57 @@ if (typeof setInterval !== 'undefined') {
   }, 5 * 60 * 1000).unref?.();
 }
 
+function isValidIpLiteral(candidate: string): boolean {
+  return /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(candidate) || candidate.includes(':');
+}
+
 /**
- * Safely extract normalized client IP (avoids blindly trusting arbitrary X-Forwarded-For)
+ * Extract client IP without trusting client-spoofed left-most X-Forwarded-For values
+ * or unverified CF-Connecting-IP headers.
  */
 export function extractClientIp(req: NextRequest | Request): string {
   if ('headers' in req) {
-    // Cloudflare connecting IP takes highest precedence if deployed behind Cloudflare
-    const cfIp = req.headers.get('cf-connecting-ip');
-    if (cfIp) return cfIp.trim();
+    // Only trust CF-Connecting-IP when explicitly deployed behind Cloudflare
+    if (process.env.TRUST_CF_CONNECTING_IP === 'true') {
+      const cfIp = req.headers.get('cf-connecting-ip')?.trim();
+      if (cfIp && isValidIpLiteral(cfIp)) return cfIp;
+    }
 
-    // Standard X-Forwarded-For: take the leftmost valid IP address
+    // Reverse proxies append the connecting socket IP on the right side
     const forwarded = req.headers.get('x-forwarded-for');
     if (forwarded) {
-      const parts = forwarded.split(',');
-      const candidate = parts[0].trim();
-      // Basic IPv4 / IPv6 validation
-      if (/^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(candidate) || candidate.includes(':')) {
-        return candidate;
+      const parts = forwarded
+        .split(',')
+        .map((p) => p.trim())
+        .filter((p) => p.length > 0 && isValidIpLiteral(p));
+      if (parts.length > 0) {
+        return parts[parts.length - 1];
       }
     }
 
-    const realIp = req.headers.get('x-real-ip');
-    if (realIp && realIp.trim()) return realIp.trim();
+    const realIp = req.headers.get('x-real-ip')?.trim();
+    if (realIp && isValidIpLiteral(realIp)) return realIp;
   }
   return '127.0.0.1';
 }
 
 /**
- * Extract or generate secure session identifier
+ * Extract HMAC-verified chat session identifier or mint a new server session.
+ * Never accepts unverified client headers (x-kairos-session) or unsigned cookies.
  */
 export function getOrCreateSessionId(req: NextRequest): { sessionId: string; isNew: boolean } {
-  // Check for header or cookie
-  const headerSession = req.headers.get('x-kairos-session')?.trim();
-  if (headerSession && headerSession.length >= 8 && /^[a-zA-Z0-9_-]+$/.test(headerSession)) {
-    return { sessionId: headerSession, isNew: false };
+  const cookieSession =
+    'cookies' in req && typeof req.cookies?.get === 'function'
+      ? req.cookies.get('kairos_chat_session')?.value?.trim()
+      : undefined;
+
+  if (cookieSession) {
+    const verified = verifySignedChatSessionCookieValue(cookieSession);
+    if (verified) {
+      return { sessionId: verified, isNew: false };
+    }
   }
 
-  const cookieSession = req.cookies.get('kairos_chat_session')?.value?.trim();
-  if (cookieSession && cookieSession.length >= 8 && /^[a-zA-Z0-9_-]+$/.test(cookieSession)) {
-    return { sessionId: cookieSession, isNew: false };
-  }
-
-  // Generate new secure random session ID
   const newId = `ksess_${crypto.randomBytes(16).toString('hex')}`;
   return { sessionId: newId, isNew: true };
 }
@@ -155,7 +239,15 @@ export function getOrCreateSessionId(req: NextRequest): { sessionId: string; isN
 export interface RateLimitCheckResult {
   allowed: boolean;
   status: number;
-  reason?: 'MINUTE_LIMIT' | 'HOUR_LIMIT' | 'DAY_LIMIT' | 'IP_ABUSE' | 'CONCURRENT_REQUEST' | 'DUPLICATE_REQUEST' | 'BUDGET_EXHAUSTED' | 'MAINTENANCE_MODE';
+  reason?:
+    | 'MINUTE_LIMIT'
+    | 'HOUR_LIMIT'
+    | 'DAY_LIMIT'
+    | 'IP_ABUSE'
+    | 'CONCURRENT_REQUEST'
+    | 'DUPLICATE_REQUEST'
+    | 'BUDGET_EXHAUSTED'
+    | 'MAINTENANCE_MODE';
   error?: string;
   retryAfterSeconds: number;
   remainingMinute: number;
@@ -166,7 +258,7 @@ export interface RateLimitCheckResult {
 }
 
 /**
- * Comprehensive production rate limiting & abuse check
+ * Comprehensive rate limiting & abuse check (in-memory layer)
  */
 export function evaluateChatbotRateLimit(
   req: NextRequest,
@@ -176,11 +268,14 @@ export function evaluateChatbotRateLimit(
   const now = Date.now();
   chatbotTelemetry.totalRequests++;
 
-  // Record hourly history
-  const hourKey = new Date().toISOString().slice(0, 13); // "YYYY-MM-DDTHH"
-  chatbotTelemetry.hourlyHistory.set(hourKey, (chatbotTelemetry.hourlyHistory.get(hourKey) || 0) + 1);
+  const hourKey = new Date().toISOString().slice(0, 13);
+  setBoundedMap(
+    chatbotTelemetry.hourlyHistory,
+    hourKey,
+    (chatbotTelemetry.hourlyHistory.get(hourKey) || 0) + 1,
+    720
+  );
 
-  // 1. Maintenance Mode Check
   if (chatbotTelemetry.maintenanceMode) {
     return {
       allowed: false,
@@ -192,7 +287,7 @@ export function evaluateChatbotRateLimit(
       remainingHour: 0,
       remainingDay: 0,
       sessionId: '',
-      isNewSession: false
+      isNewSession: false,
     };
   }
 
@@ -200,13 +295,11 @@ export function evaluateChatbotRateLimit(
   const { sessionId, isNew } = getOrCreateSessionId(req);
   const clientIp = extractClientIp(req);
 
-  // Scaled limits for authenticated participants if applicable
   const limitMultiplier = isAuthenticated ? 2 : 1;
   const minuteLimit = config.perMinute * limitMultiplier;
   const hourLimit = config.perHour * limitMultiplier;
   const dayLimit = config.perDay * limitMultiplier;
 
-  // 2. Daily Token Budget Check
   if (chatbotTelemetry.estimatedTokensConsumedToday >= config.dailyTokenBudget) {
     chatbotTelemetry.dailyBudgetExhaustedCount++;
     return {
@@ -219,20 +312,18 @@ export function evaluateChatbotRateLimit(
       remainingHour: 0,
       remainingDay: 0,
       sessionId,
-      isNewSession: isNew
+      isNewSession: isNew,
     };
   }
 
-  // 3. Secondary IP Abuse Detection (Protects against distributed session-spoofing bot floods)
   const ipRecord = ipStore.get(clientIp);
   if (!ipRecord || now > ipRecord.minuteBucket.resetAt) {
-    ipStore.set(clientIp, {
+    setBoundedMap(ipStore, clientIp, {
       minuteBucket: { count: 1, resetAt: now + 60_000 },
-      flagged: false
+      flagged: false,
     });
   } else {
     ipRecord.minuteBucket.count++;
-    // If a single IP makes >80 requests/min across multiple sessions, trigger secondary IP throttling
     if (ipRecord.minuteBucket.count > minuteLimit * 8) {
       chatbotTelemetry.rateLimitedRequests++;
       const retryAfter = Math.max(1, Math.ceil((ipRecord.minuteBucket.resetAt - now) / 1000));
@@ -246,12 +337,11 @@ export function evaluateChatbotRateLimit(
         remainingHour: 0,
         remainingDay: 0,
         sessionId,
-        isNewSession: isNew
+        isNewSession: isNew,
       };
     }
   }
 
-  // 4. Retrieve or initialize Session Record
   let session = sessionStore.get(sessionId);
   if (!session) {
     session = {
@@ -259,12 +349,11 @@ export function evaluateChatbotRateLimit(
       hourBucket: { count: 0, resetAt: now + 3600_000 },
       dayBucket: { count: 0, resetAt: now + 86400_000 },
       inFlight: false,
-      estimatedTokensToday: 0
+      estimatedTokensToday: 0,
     };
-    sessionStore.set(sessionId, session);
+    setBoundedMap(sessionStore, sessionId, session);
   }
 
-  // Reset expired buckets
   if (now > session.minuteBucket.resetAt) {
     session.minuteBucket = { count: 0, resetAt: now + 60_000 };
   }
@@ -276,7 +365,6 @@ export function evaluateChatbotRateLimit(
     session.estimatedTokensToday = 0;
   }
 
-  // 5. Concurrency Lock: Prevent multiple overlapping LLM calls for the same session
   if (session.inFlight) {
     chatbotTelemetry.rateLimitedRequests++;
     return {
@@ -289,11 +377,10 @@ export function evaluateChatbotRateLimit(
       remainingHour: Math.max(0, hourLimit - session.hourBucket.count),
       remainingDay: Math.max(0, dayLimit - session.dayBucket.count),
       sessionId,
-      isNewSession: isNew
+      isNewSession: isNew,
     };
   }
 
-  // 6. Rapid Duplicate Request Suppression (Within 5 seconds)
   const queryHash = crypto
     .createHash('sha256')
     .update(`${sessionId}:${messageText.trim().toLowerCase()}`)
@@ -312,12 +399,10 @@ export function evaluateChatbotRateLimit(
       remainingHour: Math.max(0, hourLimit - session.hourBucket.count),
       remainingDay: Math.max(0, dayLimit - session.dayBucket.count),
       sessionId,
-      isNewSession: isNew
+      isNewSession: isNew,
     };
   }
 
-  // 7. Multi-Tier Window Limits Check
-  // A. Minute Limit
   if (session.minuteBucket.count >= minuteLimit) {
     chatbotTelemetry.rateLimitedRequests++;
     const retryAfter = Math.max(1, Math.ceil((session.minuteBucket.resetAt - now) / 1000));
@@ -331,11 +416,10 @@ export function evaluateChatbotRateLimit(
       remainingHour: Math.max(0, hourLimit - session.hourBucket.count),
       remainingDay: Math.max(0, dayLimit - session.dayBucket.count),
       sessionId,
-      isNewSession: isNew
+      isNewSession: isNew,
     };
   }
 
-  // B. Hour Limit
   if (session.hourBucket.count >= hourLimit) {
     chatbotTelemetry.rateLimitedRequests++;
     const retryAfter = Math.max(1, Math.ceil((session.hourBucket.resetAt - now) / 1000));
@@ -349,11 +433,10 @@ export function evaluateChatbotRateLimit(
       remainingHour: 0,
       remainingDay: Math.max(0, dayLimit - session.dayBucket.count),
       sessionId,
-      isNewSession: isNew
+      isNewSession: isNew,
     };
   }
 
-  // C. Day Limit
   if (session.dayBucket.count >= dayLimit) {
     chatbotTelemetry.rateLimitedRequests++;
     const retryAfter = Math.max(1, Math.ceil((session.dayBucket.resetAt - now) / 1000));
@@ -367,19 +450,16 @@ export function evaluateChatbotRateLimit(
       remainingHour: 0,
       remainingDay: 0,
       sessionId,
-      isNewSession: isNew
+      isNewSession: isNew,
     };
   }
 
-  // Increment counters atomically
   session.minuteBucket.count++;
   session.hourBucket.count++;
   session.dayBucket.count++;
   session.inFlight = true;
 
-  // Set duplicate suppression window (5 seconds)
-  duplicateCache.set(queryHash, now + 5000);
-
+  setBoundedMap(duplicateCache, queryHash, now + 5000);
   chatbotTelemetry.allowedRequests++;
 
   return {
@@ -390,13 +470,10 @@ export function evaluateChatbotRateLimit(
     remainingHour: hourLimit - session.hourBucket.count,
     remainingDay: dayLimit - session.dayBucket.count,
     sessionId,
-    isNewSession: isNew
+    isNewSession: isNew,
   };
 }
 
-/**
- * Release concurrency lock & record estimated token consumption
- */
 export function recordRequestCompletion(
   sessionId: string,
   estimatedInputTokens: number,
@@ -411,9 +488,6 @@ export function recordRequestCompletion(
   }
 }
 
-/**
- * Release concurrency in-flight lock without altering token counts (e.g. on deflection or early return)
- */
 export function releaseSessionLock(sessionId: string): void {
   const session = sessionStore.get(sessionId);
   if (session) {
@@ -421,9 +495,6 @@ export function releaseSessionLock(sessionId: string): void {
   }
 }
 
-/**
- * Retrieve a JSON-serializable snapshot of telemetry metrics
- */
 export function getTelemetrySnapshot() {
   const config = getRateLimitConfig();
   const hourlyObj: Record<string, number> = {};
@@ -450,24 +521,15 @@ export function getTelemetrySnapshot() {
   };
 }
 
-/**
- * Set maintenance mode status
- */
 export function setMaintenanceMode(enabled: boolean): void {
   chatbotTelemetry.maintenanceMode = enabled;
 }
 
-/**
- * Reset daily budget counter
- */
 export function resetDailyBudgetCounter(): void {
   chatbotTelemetry.estimatedTokensConsumedToday = 0;
   chatbotTelemetry.dailyBudgetExhaustedCount = 0;
 }
 
-/**
- * Clean all stores and counters for test isolation
- */
 export function resetRateLimitStoresForTesting(): void {
   sessionStore.clear();
   ipStore.clear();
@@ -483,9 +545,6 @@ export function resetRateLimitStoresForTesting(): void {
   chatbotTelemetry.maintenanceMode = false;
 }
 
-/**
- * Construct secure standard Rate Limit HTTP Response
- */
 export function createDetailedRateLimitResponse(result: RateLimitCheckResult): NextResponseType {
   const response = NextResponse.json(
     {
@@ -497,7 +556,7 @@ export function createDetailedRateLimitResponse(result: RateLimitCheckResult): N
         remainingMinute: result.remainingMinute,
         remainingHour: result.remainingHour,
         remainingDay: result.remainingDay,
-      }
+      },
     },
     {
       status: result.status,
@@ -506,39 +565,116 @@ export function createDetailedRateLimitResponse(result: RateLimitCheckResult): N
         'X-RateLimit-Remaining-Minute': String(result.remainingMinute),
         'X-RateLimit-Remaining-Hour': String(result.remainingHour),
         'X-RateLimit-Remaining-Day': String(result.remainingDay),
-      }
+      },
     }
   );
 
-  // Set session cookie if new
   if (result.isNewSession && result.sessionId) {
-    response.cookies.set('kairos_chat_session', result.sessionId, {
+    response.cookies.set('kairos_chat_session', createSignedChatSessionCookieValue(result.sessionId), {
       path: '/',
       httpOnly: true,
       sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',
-      maxAge: 30 * 24 * 60 * 60, // 30 days
+      maxAge: 30 * 24 * 60 * 60,
     });
   }
 
   return response;
 }
 
-// Backward compatibility helper for existing code/tests
+/**
+ * Optional distributed rate-limit enforcement backed by Upstash Redis or Supabase RPC.
+ * Falls back transparently when running locally / JSON fail-safe mode.
+ */
+export async function enforceDistributedRateLimit(
+  req: NextRequest | Request,
+  scope: string,
+  limit: number,
+  windowMs: number
+): Promise<{ allowed: boolean; remaining: number; resetAt: number; limit: number }> {
+  const clientIp = extractClientIp(req);
+  const key = `rl:${scope}:${clientIp}`;
+  const now = Date.now();
+
+  const redisUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (redisUrl && redisToken) {
+    try {
+      const pipelineRes = await fetch(`${redisUrl.replace(/\/$/, '')}/pipeline`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${redisToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify([
+          ['INCR', key],
+          ['PEXPIRE', key, String(windowMs), 'NX'],
+          ['PTTL', key],
+        ]),
+        signal: AbortSignal.timeout(1500),
+      });
+      if (pipelineRes.ok) {
+        const data = (await pipelineRes.json()) as Array<{ result?: number }>;
+        const count = Number(data?.[0]?.result || 1);
+        const ttlMs = Math.max(1000, Number(data?.[2]?.result || windowMs));
+        return {
+          allowed: count <= limit,
+          remaining: Math.max(0, limit - count),
+          resetAt: now + ttlMs,
+          limit,
+        };
+      }
+    } catch {
+      // Fallback to Supabase / local store
+    }
+  }
+
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    try {
+      const { getSupabaseAdminClient } = await import('./supabase');
+      const supabase = getSupabaseAdminClient();
+      if (supabase) {
+        const { data, error } = await supabase.rpc('check_rate_limit', {
+          p_key: key,
+          p_limit: limit,
+          p_window_ms: windowMs,
+        });
+        const row = Array.isArray(data) ? data[0] : data;
+        if (!error && row && typeof row.allowed === 'boolean') {
+          return {
+            allowed: row.allowed,
+            remaining: Number(row.remaining ?? 0),
+            resetAt: Number(row.reset_at_ms ?? now + windowMs),
+            limit,
+          };
+        }
+      }
+    } catch {
+      // Fallback transparently when RPC not deployed or module unavailable
+    }
+  }
+
+  return { allowed: true, remaining: limit, resetAt: now + windowMs, limit };
+}
+
 export function checkRateLimit(
   req: NextRequest | Request,
   options: { limit?: number; windowMs?: number; identifier?: string } = {}
 ) {
-  const isTest = process.env.NODE_ENV === 'test' ||
-    (process.env.NODE_ENV !== 'production' && 'headers' in req && (req.headers.get('x-kairos-test-suite') === 'true' || req.headers.get('x-test-suite') === 'true'));
+  const isTest =
+    process.env.NODE_ENV === 'test' ||
+    (process.env.NODE_ENV !== 'production' &&
+      'headers' in req &&
+      (req.headers.get('x-kairos-test-suite') === 'true' || req.headers.get('x-test-suite') === 'true'));
   if (isTest) {
     return { allowed: true, remaining: 9999, resetAt: Date.now() + 60_000, limit: 9999 };
   }
 
   const clientIp = extractClientIp(req);
-  const isLocalDev = process.env.NODE_ENV !== 'production' && (clientIp === '127.0.0.1' || clientIp === '::1' || clientIp === 'localhost');
-  const baseLimit = isLocalDev ? (options.limit ?? 15) * 50 : (options.limit ?? 15);
-  const limit = baseLimit;
+  const isLocalDev =
+    process.env.NODE_ENV !== 'production' &&
+    (clientIp === '127.0.0.1' || clientIp === '::1' || clientIp === 'localhost');
+  const limit = isLocalDev ? (options.limit ?? 15) * 50 : options.limit ?? 15;
   const windowMs = options.windowMs ?? 60_000;
   let routeId = options.identifier;
   if (!routeId && 'url' in req && req.url) {
@@ -553,9 +689,9 @@ export function checkRateLimit(
 
   const ipRecord = ipStore.get(key);
   if (!ipRecord || now > ipRecord.minuteBucket.resetAt) {
-    ipStore.set(key, {
+    setBoundedMap(ipStore, key, {
       minuteBucket: { count: 1, resetAt: now + windowMs },
-      flagged: false
+      flagged: false,
     });
     return { allowed: true, remaining: limit - 1, resetAt: now + windowMs, limit };
   }
@@ -565,7 +701,12 @@ export function checkRateLimit(
   }
 
   ipRecord.minuteBucket.count++;
-  return { allowed: true, remaining: limit - ipRecord.minuteBucket.count, resetAt: ipRecord.minuteBucket.resetAt, limit };
+  return {
+    allowed: true,
+    remaining: limit - ipRecord.minuteBucket.count,
+    resetAt: ipRecord.minuteBucket.resetAt,
+    limit,
+  };
 }
 
 export function createRateLimitResponse(resetAt: number, limit: number): NextResponseType {
@@ -573,7 +714,7 @@ export function createRateLimitResponse(resetAt: number, limit: number): NextRes
   return NextResponse.json(
     {
       success: false,
-      error: `Too many requests. Please wait ${retryAfterSeconds} seconds before sending another message.`
+      error: `Too many requests. Please wait ${retryAfterSeconds} seconds before sending another message.`,
     },
     {
       status: 429,
@@ -582,7 +723,7 @@ export function createRateLimitResponse(resetAt: number, limit: number): NextRes
         'X-RateLimit-Limit': String(limit),
         'X-RateLimit-Remaining': '0',
         'X-RateLimit-Reset': String(resetAt),
-      }
+      },
     }
   );
 }

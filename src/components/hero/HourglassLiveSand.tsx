@@ -106,8 +106,9 @@ export const HourglassLiveSand: React.FC<HourglassLiveSandProps> = ({
       // Flip warm-up factor: smoothly fade in the stream over first 650ms while glass rotates 180°
       const flipWarmup = Math.min(1.0, Math.max(0.05, rawElapsed / 650));
 
-      // Trigger cycle flip when sand finishes
-      if (progress >= 1.0 && !hasTriggeredCompleteRef.current) {
+      // Trigger cycle flip when sand finishes (suppressed when reduced motion is enabled)
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedMotion && progress >= 1.0 && !hasTriggeredCompleteRef.current) {
         hasTriggeredCompleteRef.current = true;
         if (onCycleCompleteRef.current) {
           onCycleCompleteRef.current();
@@ -391,8 +392,22 @@ export const HourglassLiveSand: React.FC<HourglassLiveSandProps> = ({
       ctx.fill();
       ctx.restore();
 
+      // Render static snapshot once when prefers-reduced-motion is enabled (WCAG 2.3.3)
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+
       animFrameRef.current = requestAnimationFrame(render);
     };
+
+    const reducedMotionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (reducedMotionQuery?.matches) {
+      startTimeRef.current = performance.now() - CYCLE_DURATION * 0.35;
+      animFrameRef.current = requestAnimationFrame(render);
+      return () => {
+        if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+      };
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {

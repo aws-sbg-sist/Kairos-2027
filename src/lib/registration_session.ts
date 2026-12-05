@@ -10,10 +10,22 @@ import crypto from 'crypto';
 
 export const REGISTRATION_COOKIE_NAME = 'kairos_reg_session';
 
-// Server-only secret/gated link — never import this file in 'use client' modules
-export const WHATSAPP_GROUP_INVITE_URL =
-  process.env.KAIROS_WHATSAPP_GROUP_URL ||
-  'https://chat.whatsapp.com/BNpMl8JMTnGBtNpHKinfIH?s=cl&p=a&iam=2';
+const globalForSecrets = globalThis as typeof globalThis & {
+  __kairosRegDevSecret?: string;
+};
+
+/**
+ * Returns the configured WhatsApp group invite URL strictly from server env.
+ * Never embeds invite tokens in source code or client bundles.
+ */
+export function getWhatsappGroupInviteUrl(): string | null {
+  const url = process.env.KAIROS_WHATSAPP_GROUP_URL?.trim();
+  if (!url) return null;
+  if (/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+/i.test(url)) {
+    return url;
+  }
+  return null;
+}
 
 export interface RegistrationSession {
   registrationId: string;
@@ -25,16 +37,19 @@ export interface RegistrationSession {
 
 function getRegistrationSecret(): string {
   const secret =
-    process.env.REGISTRATION_SESSION_SECRET ||
-    process.env.STUDENT_AUTH_SECRET ||
-    process.env.SESSION_SECRET ||
-    process.env.ADMIN_MASTER_SECRET;
+    process.env.REGISTRATION_SESSION_SECRET?.trim() ||
+    process.env.STUDENT_AUTH_SECRET?.trim() ||
+    process.env.SESSION_SECRET?.trim() ||
+    process.env.ADMIN_MASTER_SECRET?.trim();
 
   if (!secret) {
     if (process.env.NODE_ENV === 'production') {
       throw new Error('ADMIN_MASTER_SECRET (or SESSION_SECRET) is required in production');
     }
-    return 'kairos-local-reg-session-secret-do-not-use-in-prod';
+    if (!globalForSecrets.__kairosRegDevSecret) {
+      globalForSecrets.__kairosRegDevSecret = crypto.randomBytes(32).toString('hex');
+    }
+    return globalForSecrets.__kairosRegDevSecret;
   }
   return secret;
 }

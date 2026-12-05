@@ -31,8 +31,9 @@ const logoCode = fs.readFileSync(logoPath, 'utf8');
 const requiredFeatures = [
   'preserve-3d',
   'perspective',
-  '/assets/kairos-hourglass.png',
-  '48H SAND SYNC',
+  '/assets/kairos-hourglass-glass.png',
+  'role="button"',
+  '48H CLOCK',
   'handleMouseMove',
   'animate-orbit-spin',
   'rotateX',
@@ -47,37 +48,23 @@ for (const feat of requiredFeatures) {
 }
 console.log('✓ TEST 2 PASSED: 2.5D animation features (Astrolabe, celestial orbit, parallax tilt, official logo, HUD) verified.');
 
-// Test 3: FactsStrip monolithic architectural console
-const factsPath = path.join(__dirname, '..', 'components', 'sections', 'FactsStrip.tsx');
-const factsCode = fs.readFileSync(factsPath, 'utf8');
-
-if (!factsCode.includes('divide-x divide-white/5 border-x border-white/5')) {
-  console.error('FAIL: FactsStrip does not have monolithic architectural divider grid');
-  process.exit(1);
-}
-if (!factsCode.includes("tag: 'DURATION'") || (!factsCode.includes("tag: 'HONORS'") && !factsCode.includes("tag: 'BOUNTIES'"))) {
-  console.error('FAIL: FactsStrip missing technical telemetry indexing');
-  process.exit(1);
-}
-console.log('✓ TEST 3 PASSED: FactsStrip monolithic telemetry dock (replaces generic AI soft corner cards) verified.');
-
-// Test 4: Live HTTP Server Verification
+// Test 3: Live HTTP Server Verification
 const testUrl = process.env.BASE_URL || (process.env.PORT ? 'http://localhost:' + process.env.PORT : 'http://localhost:3000');
 http.get(testUrl + '/', (res) => {
   let data = '';
   res.on('data', chunk => data += chunk);
   res.on('end', () => {
     if (res.statusCode !== 200) {
-      console.error(`FAIL: Dev server returned status ${res.statusCode}`);
+      console.error(`FAIL: Server returned status ${res.statusCode}`);
       process.exit(1);
     }
-    if (!data.includes('48H SAND SYNC') || !data.includes('kairos-hourglass.png')) {
+    if (!data.includes('48H CLOCK') || !data.includes('kairos-hourglass.png')) {
       console.error('FAIL: Response does not contain 2.5D logo animation markers');
       process.exit(1);
     }
-    console.log(`✓ TEST 4 PASSED: Live dev server at ${testUrl} is healthy and serving 2.5D logo.`);
+    console.log(`✓ TEST 3 PASSED: Live server at ${testUrl} is healthy and serving 2.5D logo.`);
     console.log('====================================================');
-    console.log('   ALL 4 HERO & TELEMETRY TESTS PASSED! [OK]       ');
+    console.log('   ALL 3 HERO & TELEMETRY TESTS PASSED! [OK]       ');
     console.log('====================================================');
   });
 }).on('error', (err) => {

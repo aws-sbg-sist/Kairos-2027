@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { EVENT_SCHEDULE } from '@/lib/config';
-import { Calendar, Clock, Download, CheckCircle, AlertCircle, Shield, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Calendar, Clock, Download, AlertCircle, Shield } from 'lucide-react';
 import { sound } from '@/lib/audio';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
@@ -92,12 +92,21 @@ export const ScheduleSection: React.FC = () => {
         </ScrollReveal>
 
         {/* Day Tabs */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-10 max-w-4xl mx-auto">
+        <div
+          role="tablist"
+          aria-label="Hackathon Schedule Days"
+          className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-10 max-w-4xl mx-auto"
+        >
           {EVENT_SCHEDULE.map((day, idx) => {
             const isActive = idx === selectedDayIdx;
             return (
               <button
                 key={day.day}
+                id={`schedule-tab-${day.day}`}
+                role="tab"
+                aria-selected={isActive}
+                aria-controls={`schedule-panel-${day.day}`}
+                type="button"
                 onClick={() => {
                   sound?.playClick();
                   setSelectedDayIdx(idx);
@@ -138,6 +147,9 @@ export const ScheduleSection: React.FC = () => {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeDay.day}
+            id={`schedule-panel-${activeDay.day}`}
+            role="tabpanel"
+            aria-labelledby={`schedule-tab-${activeDay.day}`}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
@@ -245,7 +257,7 @@ export const ScheduleSection: React.FC = () => {
               {EVENT_SCHEDULE.flatMap((day) =>
                 day.events.map((evt, idx) => (
                   <tr key={`${day.day}-${idx}`} className="hover:bg-purple-950/20 transition-colors">
-                    <td className="px-4 py-3 font-mono font-semibold text-slate-300">{day.dayName.split(' ')[0]}</td>
+                    <td className="px-4 py-3 font-mono font-semibold text-slate-300 whitespace-nowrap">{day.dayName.split(':')[0]}</td>
                     <td className="px-4 py-3 font-mono text-purple-300 font-bold whitespace-nowrap">{evt.time}</td>
                     <td className="px-4 py-3 font-semibold text-white">{evt.title}</td>
                     <td className="px-4 py-3">

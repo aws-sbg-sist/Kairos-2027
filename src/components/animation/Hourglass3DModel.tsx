@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
 
 interface Hourglass3DModelProps {
   className?: string;
@@ -11,6 +11,7 @@ interface Hourglass3DModelProps {
 export const Hourglass3DModel: React.FC<Hourglass3DModelProps> = ({ className = '' }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   // Raw mouse coordinates relative to container center
   const mouseX = useMotionValue(0);
@@ -28,7 +29,7 @@ export const Hourglass3DModel: React.FC<Hourglass3DModelProps> = ({ className = 
   const ringRotateY = useTransform(smoothX, [-180, 180], [18, -18]);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || prefersReducedMotion) return;
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     if (!finePointer.matches) return;
 
@@ -57,10 +58,10 @@ export const Hourglass3DModel: React.FC<Hourglass3DModelProps> = ({ className = 
       window.removeEventListener('mousemove', handleGlobalMouseMove);
       window.removeEventListener('blur', handleWindowBlur);
     };
-  }, [mouseX, mouseY]);
+  }, [mouseX, mouseY, prefersReducedMotion]);
 
   const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (!containerRef.current || e.touches.length === 0) return;
+    if (prefersReducedMotion || !containerRef.current || e.touches.length === 0) return;
     const touch = e.touches[0];
     const rect = containerRef.current.getBoundingClientRect();
     const distX = Math.max(-220, Math.min(220, touch.clientX - (rect.left + rect.width / 2)));
@@ -96,7 +97,7 @@ export const Hourglass3DModel: React.FC<Hourglass3DModelProps> = ({ className = 
         }}
         className="absolute w-44 h-44 sm:w-56 sm:h-56 pointer-events-none opacity-40 z-0"
       >
-        <svg viewBox="0 0 200 200" className="w-full h-full text-purple-400 animate-orbit-spin">
+        <svg viewBox="0 0 200 200" className={`w-full h-full text-purple-400 ${prefersReducedMotion ? '' : 'animate-orbit-spin'}`}>
           <circle
             cx="100"
             cy="100"
@@ -128,23 +129,35 @@ export const Hourglass3DModel: React.FC<Hourglass3DModelProps> = ({ className = 
 
       {/* Main 3D Floating Hourglass Body with Mouse Tracking */}
       <motion.div
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: 'preserve-3d',
-        }}
-        animate={{
-          y: isHovered ? -8 : [0, -6, 0],
-        }}
-        transition={{
-          y: isHovered
-            ? { duration: 0.2 }
-            : { duration: 4, repeat: Infinity, ease: 'easeInOut' },
-        }}
+        style={
+          prefersReducedMotion
+            ? undefined
+            : {
+                rotateX,
+                rotateY,
+                transformStyle: 'preserve-3d',
+              }
+        }
+        animate={
+          prefersReducedMotion
+            ? { y: 0 }
+            : {
+                y: isHovered ? -8 : [0, -6, 0],
+              }
+        }
+        transition={
+          prefersReducedMotion
+            ? { duration: 0 }
+            : {
+                y: isHovered
+                  ? { duration: 0.2 }
+                  : { duration: 4, repeat: Infinity, ease: 'easeInOut' },
+              }
+        }
         className="relative w-32 h-32 sm:w-40 sm:h-40 z-10 filter drop-shadow-2xl cursor-grab active:cursor-grabbing"
       >
         {/* Dynamic Specular Glare Glow */}
-        <div className="absolute inset-0 rounded-full bg-purple-950/70 blur-2xl animate-pulse pointer-events-none" />
+        <div className={`absolute inset-0 rounded-full bg-purple-950/70 blur-2xl pointer-events-none ${prefersReducedMotion ? '' : 'animate-pulse'}`} />
         <div
           className="absolute inset-0 rounded-full opacity-30 pointer-events-none"
           style={{
@@ -174,15 +187,23 @@ export const Hourglass3DModel: React.FC<Hourglass3DModelProps> = ({ className = 
 
       {/* Dynamic Ground Shadow */}
       <motion.div
-        animate={{
-          scale: isHovered ? 1.15 : [1, 0.9, 1],
-          opacity: isHovered ? 0.6 : [0.4, 0.25, 0.4],
-        }}
-        transition={{
-          duration: 4,
-          repeat: isHovered ? 0 : Infinity,
-          ease: 'easeInOut',
-        }}
+        animate={
+          prefersReducedMotion
+            ? { scale: 1, opacity: 0.35 }
+            : {
+                scale: isHovered ? 1.15 : [1, 0.9, 1],
+                opacity: isHovered ? 0.6 : [0.4, 0.25, 0.4],
+              }
+        }
+        transition={
+          prefersReducedMotion
+            ? { duration: 0 }
+            : {
+                duration: 4,
+                repeat: isHovered ? 0 : Infinity,
+                ease: 'easeInOut',
+              }
+        }
         className="absolute -bottom-4 w-28 h-6 rounded-full bg-purple-950/80 blur-xl pointer-events-none z-0"
       />
     </div>

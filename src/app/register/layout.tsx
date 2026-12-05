@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/assets/og-image.png',
+        url: '/opengraph-image.png?v=2027',
         width: 1200,
         height: 630,
         alt: 'Register Interest - KAIROS 2027 Chennai 48-Hour Hackathon',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title: 'Register Free — KAIROS 2027 January 48-Hour Hackathon Chennai',
     description:
       'Individual interest registration for KAIROS 2027 at Sathyabama IST, Chennai, Tamil Nadu.',
-    images: ['/assets/og-image.png'],
+    images: ['/opengraph-image.png?v=2027'],
   },
 };
 

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/assets/og-image.png',
+        url: '/opengraph-image.png?v=2027',
         width: 1200,
         height: 630,
         alt: 'Sponsorship Opportunities - KAIROS 2027 Chennai Hackathon',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Sponsor KAIROS 2027 — 48-Hour Mega Hackathon Chennai',
     description: 'Download the official KAIROS 2027 Sponsorship Prospectus for Chennai & Tamil Nadu.',
-    images: ['/assets/og-image.png'],
+    images: ['/opengraph-image.png?v=2027'],
   },
 };
 

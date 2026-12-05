@@ -1,17 +1,18 @@
 /*
 ================================================================================
    KAIROS 2027 — CONSOLIDATED STAGING POSTGRESQL MIGRATION BUNDLE
-   Generated on: 2026-11-29T18:55:32.263Z
+   Generated on: 2026-12-05T15:28:06.374Z
    Target: Supabase PostgreSQL (Staging / Production)
    Execution Mode: Single Atomic Transaction (BEGIN ... COMMIT)
 ================================================================================
    Execution order:
      1. 20261112000001_initial_kairos_schema.sql (SHA-256: 54b15fac782326fdcfd8f00c20529076a7e9a669e959fbace57ff91c2d59372a)
-     2. 20261112000002_row_level_security_policies.sql (SHA-256: 48833b27fe44f8fd86f27560e8cf56848fc10fb724175f3af3012d5d12cd2c56)
+     2. 20261112000002_row_level_security_policies.sql (SHA-256: f9ac05d43e5b3f90344e6801da164a8cbb7a2829314c5066ed4f88d015185965)
      3. 20261112000004_student_auth.sql (SHA-256: 8e001c101d212a20fde82c33f30b5b1018bd950d38b0da5f12db70eca5f87f83)
      4. 20261112000005_rbac_schema.sql (SHA-256: 0d7707fadcad0e9fdfe3e38f12aa08979374cffb8d0faecba9aad5a4731cc7d9)
      5. 20261112000006_teams_admin_and_notifications.sql (SHA-256: 80f86cf4c3e7ab8c6712d0f3bb46cab57f2b1f308f620ebc81cfa87fc640d009)
      6. 20261119000007_github_commit_telemetry.sql (SHA-256: 6af0f63aa3f87c5ba04963f38dde033a5885fdacb8457e045c299615b4a17428)
+     7. 20261205000001_harden_rls_and_waitlist.sql (SHA-256: 21bf983d120d0a779281c31d904927cb97e7ace2d6f005eddff5e07b0e15da7b)
 ================================================================================
 */
 
@@ -54,7 +55,8 @@ BEGIN
     '20261112000004_student_auth.sql',
     '20261112000005_rbac_schema.sql',
     '20261112000006_teams_admin_and_notifications.sql',
-    '20261119000007_github_commit_telemetry.sql'
+    '20261119000007_github_commit_telemetry.sql',
+    '20261205000001_harden_rls_and_waitlist.sql'
   );
 
   IF v_applied_count > 0 THEN
@@ -65,11 +67,12 @@ BEGIN
   FOR v_rec IN SELECT version, checksum FROM public._schema_migrations LOOP
     v_expected_checksum := CASE v_rec.version
       WHEN '20261112000001_initial_kairos_schema.sql' THEN '54b15fac782326fdcfd8f00c20529076a7e9a669e959fbace57ff91c2d59372a'
-      WHEN '20261112000002_row_level_security_policies.sql' THEN '48833b27fe44f8fd86f27560e8cf56848fc10fb724175f3af3012d5d12cd2c56'
+      WHEN '20261112000002_row_level_security_policies.sql' THEN 'f9ac05d43e5b3f90344e6801da164a8cbb7a2829314c5066ed4f88d015185965'
       WHEN '20261112000004_student_auth.sql' THEN '8e001c101d212a20fde82c33f30b5b1018bd950d38b0da5f12db70eca5f87f83'
       WHEN '20261112000005_rbac_schema.sql' THEN '0d7707fadcad0e9fdfe3e38f12aa08979374cffb8d0faecba9aad5a4731cc7d9'
       WHEN '20261112000006_teams_admin_and_notifications.sql' THEN '80f86cf4c3e7ab8c6712d0f3bb46cab57f2b1f308f620ebc81cfa87fc640d009'
       WHEN '20261119000007_github_commit_telemetry.sql' THEN '6af0f63aa3f87c5ba04963f38dde033a5885fdacb8457e045c299615b4a17428'
+      WHEN '20261205000001_harden_rls_and_waitlist.sql' THEN '21bf983d120d0a779281c31d904927cb97e7ace2d6f005eddff5e07b0e15da7b'
       ELSE NULL
     END;
 
@@ -470,7 +473,8 @@ ON CONFLICT (version) DO NOTHING;
 -- KAIROS 2027: SUPABASE POSTGRESQL ROW LEVEL SECURITY (RLS) POLICIES
 -- Migration: 20261112000002_row_level_security_policies.sql
 -- Description: Strict least-privilege security policies protecting participant,
---              judge, financial, and evaluation data.
+--              judge, sponsor, and operational data. All public writes route
+--              through server-side API endpoints using service_role.
 -- ==============================================================================
 
 -- ------------------------------------------------------------------------------
@@ -510,8 +514,7 @@ CREATE POLICY "service_role_all_org_members" ON public.org_members FOR ALL TO se
 
 -- ------------------------------------------------------------------------------
 -- 3. PROFILES POLICIES
--- Anonymous: No access
--- Authenticated: Can select and update their own profile only
+-- Authenticated users may select/update their own profile only.
 -- ------------------------------------------------------------------------------
 CREATE POLICY "profiles_select_own" ON public.profiles FOR SELECT TO authenticated
     USING (auth.uid()::text = id OR auth.jwt() ->> 'email' = email);
@@ -521,33 +524,19 @@ CREATE POLICY "profiles_update_own" ON public.profiles FOR UPDATE TO authenticat
     WITH CHECK (auth.uid()::text = id OR auth.jwt() ->> 'email' = email);
 
 -- ------------------------------------------------------------------------------
--- 4. WAITLIST POLICIES
--- Anonymous / Authenticated: Can INSERT a new registration
--- Viewing waitlist registrations is strictly restricted to service_role / admin
+-- 4. WAITLIST POLICIES (Server-mediated INSERT via service_role only)
 -- ------------------------------------------------------------------------------
-CREATE POLICY "waitlist_anon_insert" ON public.waitlist FOR INSERT TO anon, authenticated
-    WITH CHECK (true);
-
 CREATE POLICY "waitlist_select_own" ON public.waitlist FOR SELECT TO authenticated
     USING (auth.jwt() ->> 'email' = email);
 
 -- ------------------------------------------------------------------------------
 -- 5. TEAMS & TEAM MEMBERS POLICIES
--- Anonymous: Can select public presentation info for qualified teams
--- Authenticated: Can select full team details if they are a member
 -- ------------------------------------------------------------------------------
-CREATE POLICY "teams_public_select_qualified" ON public.teams FOR SELECT TO anon, authenticated
-    USING (selection_stage IN ('ONLINE_SEMI_FINALIST', 'ON_CAMPUS_QUALIFIED'));
-
 CREATE POLICY "teams_select_own" ON public.teams FOR SELECT TO authenticated
     USING (
         leader_email = (auth.jwt() ->> 'email') OR
         id IN (SELECT team_id FROM public.team_members WHERE email = (auth.jwt() ->> 'email'))
     );
-
-CREATE POLICY "teams_update_leader" ON public.teams FOR UPDATE TO authenticated
-    USING (leader_email = (auth.jwt() ->> 'email'))
-    WITH CHECK (leader_email = (auth.jwt() ->> 'email'));
 
 CREATE POLICY "team_members_select_own_team" ON public.team_members FOR SELECT TO authenticated
     USING (
@@ -556,76 +545,18 @@ CREATE POLICY "team_members_select_own_team" ON public.team_members FOR SELECT T
     );
 
 -- ------------------------------------------------------------------------------
--- 6. SPONSORS POLICIES
--- Anonymous: Can submit sponsor inquiry (INSERT)
--- Reading sponsor leads is restricted to service_role / admin
--- ------------------------------------------------------------------------------
-CREATE POLICY "sponsors_anon_insert" ON public.sponsors FOR INSERT TO anon, authenticated
-    WITH CHECK (true);
-
--- ------------------------------------------------------------------------------
--- 7. REFERRALS (RAINMAKER) POLICIES
--- Anonymous: Can submit referral lead (INSERT)
--- Authenticated: Can view their own submitted referral leads
--- ------------------------------------------------------------------------------
-CREATE POLICY "referrals_anon_insert" ON public.referrals FOR INSERT TO anon, authenticated
-    WITH CHECK (true);
-
-CREATE POLICY "referrals_select_own" ON public.referrals FOR SELECT TO authenticated
-    USING (referrer_email = (auth.jwt() ->> 'email'));
-
--- ------------------------------------------------------------------------------
--- 8. FEATURE FLAGS POLICIES
--- Public: Anyone can read operational feature flags
--- Write: Restricted to service_role / admin
+-- 6. FEATURE FLAGS POLICIES (Read-only public flags)
 -- ------------------------------------------------------------------------------
 CREATE POLICY "feature_flags_public_read" ON public.feature_flags FOR SELECT TO anon, authenticated
     USING (true);
 
--- ------------------------------------------------------------------------------
--- 9. AUDIT LOGS POLICIES
--- Completely hidden from anonymous and regular authenticated users
--- Only service_role / admin has access (governed by policy above)
--- ------------------------------------------------------------------------------
--- (No public or authenticated policies added - strict default DENY)
-
--- ------------------------------------------------------------------------------
--- 10. RADAR SIGNALS POLICIES
--- Public: Anyone can read active builder beacons and post a beacon
--- ------------------------------------------------------------------------------
-CREATE POLICY "radar_signals_public_read" ON public.radar_signals FOR SELECT TO anon, authenticated
-    USING (true);
-
-CREATE POLICY "radar_signals_public_insert" ON public.radar_signals FOR INSERT TO anon, authenticated
-    WITH CHECK (true);
-
--- ------------------------------------------------------------------------------
--- 11. JUDGES & EVALUATIONS POLICIES
--- Completely hidden from anonymous users.
--- Rubric scores, evaluations, and judge feedback are confidential
--- ------------------------------------------------------------------------------
-CREATE POLICY "judges_authenticated_select" ON public.judges FOR SELECT TO authenticated
-    USING (is_active = true);
-
--- ------------------------------------------------------------------------------
--- 12. CSAT RESPONSES POLICIES
--- Anonymous: Can submit survey feedback (INSERT)
--- Reading feedback is strictly restricted to service_role / admin (contains private sentiment)
--- ------------------------------------------------------------------------------
-CREATE POLICY "csat_anon_insert" ON public.csat_responses FOR INSERT TO anon, authenticated
-    WITH CHECK (true);
-
--- ------------------------------------------------------------------------------
--- 13. ORG MEMBERS POLICIES
--- Public: Anyone can view the organizing committee roster and credentials
--- ------------------------------------------------------------------------------
-CREATE POLICY "org_members_public_read" ON public.org_members FOR SELECT TO anon, authenticated
-    USING (true);
+-- All other tables (sponsors, referrals, audit_logs, radar_signals, judges,
+-- evaluations, csat_responses, org_members) are strictly service_role only.
 
 
 -- Record migration in tracking table (Idempotent: prevents duplicate records)
 INSERT INTO public._schema_migrations (version, checksum)
-VALUES ('20261112000002_row_level_security_policies.sql', '48833b27fe44f8fd86f27560e8cf56848fc10fb724175f3af3012d5d12cd2c56')
+VALUES ('20261112000002_row_level_security_policies.sql', 'f9ac05d43e5b3f90344e6801da164a8cbb7a2829314c5066ed4f88d015185965')
 ON CONFLICT (version) DO NOTHING;
 
 -- ============================================================================
@@ -891,6 +822,131 @@ COMMENT ON TABLE public.github_commit_events IS
 -- Record migration in tracking table (Idempotent: prevents duplicate records)
 INSERT INTO public._schema_migrations (version, checksum)
 VALUES ('20261119000007_github_commit_telemetry.sql', '6af0f63aa3f87c5ba04963f38dde033a5885fdacb8457e045c299615b4a17428')
+ON CONFLICT (version) DO NOTHING;
+
+-- ============================================================================
+-- MIGRATION: 20261205000001_harden_rls_and_waitlist.sql
+-- ============================================================================
+-- ==============================================================================
+-- KAIROS 2027: SECURITY, RLS, WAITLIST UNIQUENESS & DISTRIBUTED RATE LIMITING
+-- Migration: 20261205000001_harden_rls_and_waitlist.sql
+-- ==============================================================================
+
+-- ------------------------------------------------------------------------------
+-- 1. DROP PERMISSIVE ANON/AUTHENTICATED RLS POLICIES ON SENSITIVE TABLES
+-- ------------------------------------------------------------------------------
+DROP POLICY IF EXISTS "waitlist_anon_insert" ON public.waitlist;
+DROP POLICY IF EXISTS "sponsors_anon_insert" ON public.sponsors;
+DROP POLICY IF EXISTS "referrals_anon_insert" ON public.referrals;
+DROP POLICY IF EXISTS "radar_signals_public_read" ON public.radar_signals;
+DROP POLICY IF EXISTS "radar_signals_public_insert" ON public.radar_signals;
+DROP POLICY IF EXISTS "judges_authenticated_select" ON public.judges;
+DROP POLICY IF EXISTS "csat_anon_insert" ON public.csat_responses;
+DROP POLICY IF EXISTS "org_members_public_read" ON public.org_members;
+DROP POLICY IF EXISTS "teams_public_select_qualified" ON public.teams;
+DROP POLICY IF EXISTS "teams_update_leader" ON public.teams;
+
+-- ------------------------------------------------------------------------------
+-- 2. NORMALIZE WAITLIST SCHEMA (DEDICATED COLUMNS + EMAIL UNIQUENESS)
+-- ------------------------------------------------------------------------------
+ALTER TABLE public.waitlist
+    ADD COLUMN IF NOT EXISTS drive_folder_id TEXT,
+    ADD COLUMN IF NOT EXISTS drive_folder_url TEXT,
+    ADD COLUMN IF NOT EXISTS previous_hackathon_experience TEXT;
+
+-- Backfill legacy overloaded motivation/portfolio_url values if present
+UPDATE public.waitlist
+SET
+    drive_folder_id = COALESCE(
+        drive_folder_id,
+        CASE WHEN motivation LIKE 'gdrive_folder_id:%' THEN replace(motivation, 'gdrive_folder_id:', '') ELSE NULL END
+    ),
+    drive_folder_url = COALESCE(
+        drive_folder_url,
+        CASE WHEN portfolio_url LIKE '%drive.google.com%' THEN portfolio_url ELSE NULL END
+    ),
+    previous_hackathon_experience = COALESCE(
+        previous_hackathon_experience,
+        CASE WHEN experience_level IN ('Yes', 'No') THEN experience_level ELSE NULL END
+    )
+WHERE drive_folder_id IS NULL OR drive_folder_url IS NULL OR previous_hackathon_experience IS NULL;
+
+-- Normalize email casing & deduplicate keeping newest record before adding UNIQUE index
+UPDATE public.waitlist
+SET email = lower(trim(email))
+WHERE email <> lower(trim(email));
+
+WITH ranked AS (
+    SELECT id,
+           ROW_NUMBER() OVER (PARTITION BY lower(email) ORDER BY created_at DESC, id DESC) AS rn
+    FROM public.waitlist
+)
+DELETE FROM public.waitlist w
+USING ranked r
+WHERE w.id = r.id AND r.rn > 1;
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_waitlist_email_lower ON public.waitlist (lower(email));
+
+-- ------------------------------------------------------------------------------
+-- 3. DISTRIBUTED RATE LIMITING TABLE & ATOMIC RPC
+-- ------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.rate_limits (
+    rate_key TEXT PRIMARY KEY,
+    hit_count INTEGER NOT NULL DEFAULT 1,
+    reset_at TIMESTAMPTZ NOT NULL
+);
+
+ALTER TABLE public.rate_limits ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "service_role_all_rate_limits" ON public.rate_limits;
+CREATE POLICY "service_role_all_rate_limits"
+    ON public.rate_limits FOR ALL TO service_role USING (true) WITH CHECK (true);
+
+CREATE OR REPLACE FUNCTION public.check_rate_limit(
+    p_key TEXT,
+    p_limit INTEGER,
+    p_window_ms BIGINT
+)
+RETURNS TABLE(allowed BOOLEAN, remaining INTEGER, reset_at_ms BIGINT)
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+    v_now TIMESTAMPTZ := clock_timestamp();
+    v_next_reset TIMESTAMPTZ := v_now + (p_window_ms || ' milliseconds')::INTERVAL;
+    v_count INTEGER;
+    v_reset TIMESTAMPTZ;
+BEGIN
+    INSERT INTO public.rate_limits (rate_key, hit_count, reset_at)
+    VALUES (p_key, 1, v_next_reset)
+    ON CONFLICT (rate_key) DO UPDATE
+    SET
+        hit_count = CASE
+            WHEN public.rate_limits.reset_at <= v_now THEN 1
+            ELSE public.rate_limits.hit_count + 1
+        END,
+        reset_at = CASE
+            WHEN public.rate_limits.reset_at <= v_now THEN v_next_reset
+            ELSE public.rate_limits.reset_at
+        END
+    RETURNING public.rate_limits.hit_count, public.rate_limits.reset_at
+    INTO v_count, v_reset;
+
+    allowed := v_count <= p_limit;
+    remaining := GREATEST(0, p_limit - v_count);
+    reset_at_ms := FLOOR(EXTRACT(EPOCH FROM v_reset) * 1000)::BIGINT;
+    RETURN NEXT;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.check_rate_limit(TEXT, INTEGER, BIGINT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.check_rate_limit(TEXT, INTEGER, BIGINT) TO service_role;
+
+
+-- Record migration in tracking table (Idempotent: prevents duplicate records)
+INSERT INTO public._schema_migrations (version, checksum)
+VALUES ('20261205000001_harden_rls_and_waitlist.sql', '21bf983d120d0a779281c31d904927cb97e7ace2d6f005eddff5e07b0e15da7b')
 ON CONFLICT (version) DO NOTHING;
 
 COMMIT;

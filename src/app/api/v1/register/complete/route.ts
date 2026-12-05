@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { checkRateLimit, createRateLimitResponse } from '@/lib/ratelimit';
+import { checkRateLimit, createRateLimitResponse, enforceDistributedRateLimit } from '@/lib/ratelimit';
 import { safeParseJson } from '@/lib/http';
 import { syncRegistrationToGoogleSheets } from '@/lib/google_sheets';
 import { getIndividualRegistrationStatus } from '@/lib/config';
@@ -8,8 +8,8 @@ import { sendTransactionalEmail, buildRegistrationConfirmationEmail } from '@/li
 import {
   createRegistrationSessionToken,
   getRegistrationSession,
+  getWhatsappGroupInviteUrl,
   REGISTRATION_COOKIE_NAME,
-  WHATSAPP_GROUP_INVITE_URL,
 } from '@/lib/registration_session';
 
 export const dynamic = 'force-dynamic';
@@ -27,6 +27,10 @@ export async function POST(req: NextRequest) {
   });
   if (!rateLimitResult.allowed) {
     return createRateLimitResponse(rateLimitResult.resetAt, rateLimitResult.limit);
+  }
+  const distLimit = await enforceDistributedRateLimit(req, 'register_step2', 15, 60_000);
+  if (!distLimit.allowed) {
+    return createRateLimitResponse(distLimit.resetAt, distLimit.limit);
   }
 
   // Enforce Midnight Registration Gate
@@ -210,7 +214,7 @@ export async function POST(req: NextRequest) {
         registrationId,
         fullName: existing?.fullName || session.fullName,
         email: session.email,
-        whatsappUrl: WHATSAPP_GROUP_INVITE_URL,
+        whatsappUrl: getWhatsappGroupInviteUrl(),
         message: 'Meetup & AWS Builder ID confirmed! You can now join the official KAIROS 2027 WhatsApp group.',
       },
       { status: 200 }

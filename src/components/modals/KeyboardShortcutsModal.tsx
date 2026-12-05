@@ -1,20 +1,50 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Command, X, Volume2, Layers, Calendar, ArrowRight, MapPin, Bell } from 'lucide-react';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
 
+const SHORTCUTS_STORAGE_KEY = 'kairos_single_key_shortcuts_enabled';
+
 export const KeyboardShortcutsModal: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [singleKeyEnabled, setSingleKeyEnabled] = useState(true);
   const router = useRouter();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(SHORTCUTS_STORAGE_KEY);
+      if (saved === 'false') {
+        setSingleKeyEnabled(false);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  const toggleSingleKeyMode = useCallback(() => {
+    setSingleKeyEnabled((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(SHORTCUTS_STORAGE_KEY, String(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  }, []);
 
   const handleToggle = useCallback(() => {
     setIsOpen((prev) => {
       const next = !prev;
       if (next) {
+        previousFocusRef.current = document.activeElement as HTMLElement | null;
         sound?.playClick();
         haptics?.light();
       }
@@ -24,35 +54,77 @@ export const KeyboardShortcutsModal: React.FC = () => {
 
   const close = useCallback(() => {
     setIsOpen(false);
+    setTimeout(() => {
+      previousFocusRef.current?.focus();
+    }, 0);
   }, []);
 
   useEffect(() => {
+    if (!isOpen) return;
+    const focusTimer = setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 10);
+
+    const handleTrap = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => !el.hasAttribute('disabled'));
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleTrap);
+    return () => {
+      clearTimeout(focusTimer);
+      window.removeEventListener('keydown', handleTrap);
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement;
+      const target = e.target as HTMLElement | null;
       const isInput =
-        target.tagName === 'INPUT' ||
-        target.tagName === 'TEXTAREA' ||
-        target.tagName === 'SELECT' ||
-        target.isContentEditable;
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
 
       if (isInput) return;
 
-      // '?' opens shortcuts modal
-      if (e.key === '?' || (e.shiftKey && e.key === '/')) {
+      // Alt+/ or '?' (when single-key shortcuts are enabled) toggles the shortcuts menu
+      if ((e.key === '?' && singleKeyEnabled) || (e.altKey && e.key === '/')) {
         e.preventDefault();
         handleToggle();
         return;
       }
 
-      // If modal is open, Escape closes it
       if (isOpen && e.key === 'Escape') {
         e.preventDefault();
         close();
         return;
       }
 
-      // Quick key actions if no modal is trapping
-      if (!isOpen && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      // WCAG 2.2 SC 2.1.4: Honor disable toggle OR require Alt modifier when disabled
+      const canTriggerNavigation =
+        !isOpen &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        ((singleKeyEnabled && !e.altKey) || (!singleKeyEnabled && e.altKey));
+
+      if (canTriggerNavigation) {
         const lower = e.key.toLowerCase();
         if (lower === 'm') {
           e.preventDefault();
@@ -79,16 +151,17 @@ export const KeyboardShortcutsModal: React.FC = () => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, handleToggle, close, router]);
+  }, [isOpen, singleKeyEnabled, handleToggle, close, router]);
 
+  const prefix = singleKeyEnabled ? '' : 'Alt+';
   const shortcuts = [
-    { key: '?', label: 'Open or close shortcuts menu', icon: Command },
-    { key: 'M', label: 'Toggle UI sound effects', icon: Volume2 },
-    { key: 'R', label: 'Go to Registration', icon: ArrowRight },
-    { key: 'K', label: 'Go to 5 Hackathon Tracks', icon: Layers },
-    { key: 'S', label: 'Go to 48-Hour Schedule', icon: Calendar },
-    { key: 'V', label: 'Go to Chennai Venue Guide', icon: MapPin },
-    { key: 'U', label: 'Go to Updates & Roadmap', icon: Bell },
+    { key: singleKeyEnabled ? '?' : 'Alt+/', label: 'Open or close shortcuts menu', icon: Command },
+    { key: `${prefix}M`, label: 'Toggle UI sound effects', icon: Volume2 },
+    { key: `${prefix}R`, label: 'Go to Registration', icon: ArrowRight },
+    { key: `${prefix}K`, label: 'Go to 5 Hackathon Tracks', icon: Layers },
+    { key: `${prefix}S`, label: 'Go to 48-Hour Schedule', icon: Calendar },
+    { key: `${prefix}V`, label: 'Go to Chennai Venue Guide', icon: MapPin },
+    { key: `${prefix}U`, label: 'Go to Updates & Roadmap', icon: Bell },
     { key: 'Esc', label: 'Dismiss active dialog', icon: X },
   ];
 
@@ -107,6 +180,7 @@ export const KeyboardShortcutsModal: React.FC = () => {
           onClick={close}
         >
           <motion.div
+            ref={dialogRef}
             initial={{ opacity: 0, scale: 0.94, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
@@ -129,9 +203,11 @@ export const KeyboardShortcutsModal: React.FC = () => {
                 </div>
               </div>
               <button
+                ref={closeButtonRef}
+                type="button"
                 onClick={close}
                 aria-label="Close shortcuts dialog"
-                className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition border border-white/10"
+                className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition border border-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-400"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -154,8 +230,16 @@ export const KeyboardShortcutsModal: React.FC = () => {
               ))}
             </div>
 
-            <div className="pt-2 text-center text-[11px] font-mono text-slate-400 border-t border-white/5 flex items-center justify-between">
-              <span>Press any key above to trigger instantly</span>
+            <div className="pt-2 text-center text-[11px] font-mono text-slate-400 border-t border-white/5 flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={singleKeyEnabled}
+                onClick={toggleSingleKeyMode}
+                className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-400"
+              >
+                Single-key mode: {singleKeyEnabled ? 'On (click to require Alt+)' : 'Off (Alt+ active)'}
+              </button>
               <span className="text-purple-400">Esc to Exit</span>
             </div>
           </motion.div>

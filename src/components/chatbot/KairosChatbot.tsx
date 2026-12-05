@@ -128,6 +128,9 @@ export const KairosChatbot: React.FC = () => {
   const [dockDismissed, setDockDismissed] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const triggerBtnRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const wasOpenRef = useRef(false);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -152,8 +155,46 @@ export const KairosChatbot: React.FC = () => {
 
   useEffect(() => {
     if (isOpen) {
+      wasOpenRef.current = true;
       scrollToBottom();
       inputRef.current?.focus();
+
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          setIsOpen(false);
+          return;
+        }
+        if (e.key === 'Tab' && dialogRef.current) {
+          const focusable = Array.from(
+            dialogRef.current.querySelectorAll<HTMLElement>(
+              'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+          );
+          if (focusable.length === 0) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      };
+
+      window.addEventListener('keydown', onKeyDown);
+      return () => window.removeEventListener('keydown', onKeyDown);
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      triggerBtnRef.current?.focus();
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen) {
+      scrollToBottom();
     }
   }, [isOpen, messages, isLoading]);
 
@@ -237,6 +278,8 @@ export const KairosChatbot: React.FC = () => {
       {/* Floating Trigger Button: Compact circular FAB cleanly cleared above mobile dock */}
       {!isOpen && (
         <button
+          ref={triggerBtnRef}
+          type="button"
           data-cursor-label="ASK AI"
           onClick={() => {
             sound?.playClick();
@@ -265,7 +308,13 @@ export const KairosChatbot: React.FC = () => {
 
       {/* Floating Chat Modal */}
       {isOpen && (
-        <div className="relative w-full sm:w-[480px] md:w-[500px] h-[82dvh] max-h-[640px] rounded-2xl sm:rounded-3xl glass-panel-glow border border-purple-500/30 shadow-2xl shadow-black/80 flex flex-col overflow-hidden bg-aws-squidInk/95 origin-bottom-right animate-popover-in backdrop-blur-xl font-ai">
+        <div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="kairos-chat-title"
+          className="relative w-full sm:w-[480px] md:w-[500px] h-[82dvh] max-h-[640px] rounded-2xl sm:rounded-3xl glass-panel-glow border border-purple-500/30 shadow-2xl shadow-black/80 flex flex-col overflow-hidden bg-aws-squidInk/95 origin-bottom-right animate-popover-in backdrop-blur-xl font-ai"
+        >
           {/* Header */}
           <div className="p-4 border-b border-purple-500/20 bg-aws-canvas/90 flex items-center justify-between font-ai">
             <div className="flex items-center gap-3">
@@ -279,7 +328,7 @@ export const KairosChatbot: React.FC = () => {
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-base sm:text-lg text-white font-ai tracking-normal">
+                  <span id="kairos-chat-title" className="font-bold text-base sm:text-lg text-white font-ai tracking-normal">
                     Kairos Assistant
                   </span>
                   <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-purple-950/60 text-purple-300 border border-purple-500/40 font-ai">
@@ -295,18 +344,22 @@ export const KairosChatbot: React.FC = () => {
 
             <div className="flex items-center gap-1.5">
               <button
+                type="button"
                 onClick={handleClearHistory}
                 className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-xl text-slate-300 hover:text-purple-300 hover:bg-purple-950/50 transition-colors"
+                aria-label="Restart conversation"
                 title="Restart conversation"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
               <button
+                type="button"
                 onClick={() => {
                   sound?.playClick();
                   setIsOpen(false);
                 }}
                 className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-xl text-slate-300 hover:text-purple-300 hover:bg-purple-950/50 transition-colors"
+                aria-label="Close chat"
                 title="Close chat"
               >
                 <X className="w-4 h-4" />
@@ -315,7 +368,12 @@ export const KairosChatbot: React.FC = () => {
           </div>
 
           {/* Messages Scroll Area */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-aws-canvas/30 font-ai text-[15px] sm:text-base">
+          <div
+            role="log"
+            aria-live="polite"
+            aria-label="Kairos Assistant messages"
+            className="flex-1 overflow-y-auto p-4 space-y-4 bg-aws-canvas/30 font-ai text-[15px] sm:text-base"
+          >
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -389,9 +447,14 @@ export const KairosChatbot: React.FC = () => {
 
           {/* Input Box */}
           <div className="p-3.5 border-t border-purple-500/20 bg-aws-canvas/95 flex items-center gap-2.5 font-ai">
+            <label htmlFor="kairos-chat-input" className="sr-only">
+              Ask Kairos AI a question
+            </label>
             <input
+              id="kairos-chat-input"
               ref={inputRef}
               type="text"
+              aria-label="Ask Kairos AI a question"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
@@ -401,9 +464,11 @@ export const KairosChatbot: React.FC = () => {
               className="flex-1 bg-aws-card border border-purple-500/30 focus:border-purple-400 rounded-xl px-4 py-3 text-base font-ai text-white placeholder-slate-400 outline-none focus:ring-1 focus:ring-purple-400 transition-colors"
             />
             <button
+              type="button"
               onClick={() => handleSendMessage()}
               disabled={!inputValue.trim() || isLoading}
               className="p-3 rounded-xl btn-primary-themed text-white hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed transition-colors font-bold shadow-md shadow-purple-900/40 flex-shrink-0"
+              aria-label="Send message"
               title="Send message"
             >
               <Send className="w-4 h-4" />

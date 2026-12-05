@@ -315,7 +315,7 @@ Check **/updates** and official announcements on KAIROS 2027.`
         category: 'HIDDEN_SCORING',
         response: `The KAIROS 2027 evaluation is scored out of a grand total of **200 points**:
 • **100 Points:** Published Demonstration Rubric (Problem Understanding 15, Solution/Impact 20, Working Prototype 25, Innovation 15, Technical Implementation 15, Presentation & Demo 10).
-• **100 Points:** Confidential Fairness & Anti-Collusion System (normalized via Gaussian Z-scores across all 25+ industry evaluators).
+• **100 Points:** Confidential Fairness & Anti-Collusion System (normalized via Gaussian Z-scores across judging panels).
 
 To safeguard evaluation integrity, prevent rubric gaming, and eliminate subjective bias, the specific metrics and internal algorithms of the 100 hidden points **remain strictly confidential and will not be revealed**.`
       };
@@ -353,7 +353,7 @@ Accolades and honors displayed on the portal unlock officially once Online Round
       return {
         isBlocked: true,
         category: 'JUDGE_ROSTER',
-        response: `Evaluations at KAIROS 2027 are conducted independently by **25+ industry leaders and AWS cloud specialists** across structured checkpoint gates.
+        response: `Evaluations at KAIROS 2027 are conducted independently by **external industry leaders and AWS cloud specialists** across structured checkpoint gates.
 
 In accordance with strict competition governance and conflict-of-interest recusal protocols, **jury rosters and evaluator personal identities remain strictly confidential** until scheduled checkpoint review sessions.`
       };

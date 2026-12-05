@@ -107,13 +107,21 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
         {/* Clean 2-Pane Developer Workbench */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left: Sliding Track Selector List (5 cols) */}
-          <div className="lg:col-span-5 divide-y divide-white/10 border-y border-white/10">
+          <div
+            role="tablist"
+            aria-label="Innovation tracks"
+            className="lg:col-span-5 divide-y divide-white/10 border-y border-white/10"
+          >
             {TECHNICAL_TRACKS.map((track) => {
               const Icon = getIcon(track.iconName);
               const isSelected = track.id === activeId;
               return (
                 <button
                   key={track.id}
+                  id={`home-track-tab-${track.id}`}
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-controls={`home-track-panel-${track.id}`}
                   type="button"
                   onClick={() => {
                     sound?.playClick();
@@ -172,6 +180,9 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTrack.id}
+                id={`home-track-panel-${activeTrack.id}`}
+                role="tabpanel"
+                aria-labelledby={`home-track-tab-${activeTrack.id}`}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}

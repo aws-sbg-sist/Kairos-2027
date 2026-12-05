@@ -1,24 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { AwardsSection } from '@/components/sections/AwardsSection';
 import { Footer } from '@/components/navigation/Footer';
 import { TermsModal } from '@/components/modals/TermsModal';
+import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
 
 export function HomeAwardsSection() {
-  const [prizePoolConfirmed, setPrizePoolConfirmed] = useState(true);
-
-  useEffect(() => {
-    fetch('/api/v1/flags')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data?.success && typeof data.flags?.prizePoolConfirmed === 'boolean') {
-          setPrizePoolConfirmed(data.flags.prizePoolConfirmed);
-        }
-      })
-      .catch((err) => console.error('[FeatureFlags Fetch Error]:', err));
-  }, []);
-
+  const { prizePoolConfirmed } = useRegistrationWindow();
   return <AwardsSection prizePoolConfirmed={prizePoolConfirmed} />;
 }
 

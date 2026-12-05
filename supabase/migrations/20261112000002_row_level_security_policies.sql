@@ -2,7 +2,8 @@
 -- KAIROS 2027: SUPABASE POSTGRESQL ROW LEVEL SECURITY (RLS) POLICIES
 -- Migration: 20261112000002_row_level_security_policies.sql
 -- Description: Strict least-privilege security policies protecting participant,
---              judge, financial, and evaluation data.
+--              judge, sponsor, and operational data. All public writes route
+--              through server-side API endpoints using service_role.
 -- ==============================================================================
 
 -- ------------------------------------------------------------------------------
@@ -42,8 +43,7 @@ CREATE POLICY "service_role_all_org_members" ON public.org_members FOR ALL TO se
 
 -- ------------------------------------------------------------------------------
 -- 3. PROFILES POLICIES
--- Anonymous: No access
--- Authenticated: Can select and update their own profile only
+-- Authenticated users may select/update their own profile only.
 -- ------------------------------------------------------------------------------
 CREATE POLICY "profiles_select_own" ON public.profiles FOR SELECT TO authenticated
     USING (auth.uid()::text = id OR auth.jwt() ->> 'email' = email);
@@ -53,33 +53,19 @@ CREATE POLICY "profiles_update_own" ON public.profiles FOR UPDATE TO authenticat
     WITH CHECK (auth.uid()::text = id OR auth.jwt() ->> 'email' = email);
 
 -- ------------------------------------------------------------------------------
--- 4. WAITLIST POLICIES
--- Anonymous / Authenticated: Can INSERT a new registration
--- Viewing waitlist registrations is strictly restricted to service_role / admin
+-- 4. WAITLIST POLICIES (Server-mediated INSERT via service_role only)
 -- ------------------------------------------------------------------------------
-CREATE POLICY "waitlist_anon_insert" ON public.waitlist FOR INSERT TO anon, authenticated
-    WITH CHECK (true);
-
 CREATE POLICY "waitlist_select_own" ON public.waitlist FOR SELECT TO authenticated
     USING (auth.jwt() ->> 'email' = email);
 
 -- ------------------------------------------------------------------------------
 -- 5. TEAMS & TEAM MEMBERS POLICIES
--- Anonymous: Can select public presentation info for qualified teams
--- Authenticated: Can select full team details if they are a member
 -- ------------------------------------------------------------------------------
-CREATE POLICY "teams_public_select_qualified" ON public.teams FOR SELECT TO anon, authenticated
-    USING (selection_stage IN ('ONLINE_SEMI_FINALIST', 'ON_CAMPUS_QUALIFIED'));
-
 CREATE POLICY "teams_select_own" ON public.teams FOR SELECT TO authenticated
     USING (
         leader_email = (auth.jwt() ->> 'email') OR
         id IN (SELECT team_id FROM public.team_members WHERE email = (auth.jwt() ->> 'email'))
     );
-
-CREATE POLICY "teams_update_leader" ON public.teams FOR UPDATE TO authenticated
-    USING (leader_email = (auth.jwt() ->> 'email'))
-    WITH CHECK (leader_email = (auth.jwt() ->> 'email'));
 
 CREATE POLICY "team_members_select_own_team" ON public.team_members FOR SELECT TO authenticated
     USING (
@@ -88,68 +74,10 @@ CREATE POLICY "team_members_select_own_team" ON public.team_members FOR SELECT T
     );
 
 -- ------------------------------------------------------------------------------
--- 6. SPONSORS POLICIES
--- Anonymous: Can submit sponsor inquiry (INSERT)
--- Reading sponsor leads is restricted to service_role / admin
--- ------------------------------------------------------------------------------
-CREATE POLICY "sponsors_anon_insert" ON public.sponsors FOR INSERT TO anon, authenticated
-    WITH CHECK (true);
-
--- ------------------------------------------------------------------------------
--- 7. REFERRALS (RAINMAKER) POLICIES
--- Anonymous: Can submit referral lead (INSERT)
--- Authenticated: Can view their own submitted referral leads
--- ------------------------------------------------------------------------------
-CREATE POLICY "referrals_anon_insert" ON public.referrals FOR INSERT TO anon, authenticated
-    WITH CHECK (true);
-
-CREATE POLICY "referrals_select_own" ON public.referrals FOR SELECT TO authenticated
-    USING (referrer_email = (auth.jwt() ->> 'email'));
-
--- ------------------------------------------------------------------------------
--- 8. FEATURE FLAGS POLICIES
--- Public: Anyone can read operational feature flags
--- Write: Restricted to service_role / admin
+-- 6. FEATURE FLAGS POLICIES (Read-only public flags)
 -- ------------------------------------------------------------------------------
 CREATE POLICY "feature_flags_public_read" ON public.feature_flags FOR SELECT TO anon, authenticated
     USING (true);
 
--- ------------------------------------------------------------------------------
--- 9. AUDIT LOGS POLICIES
--- Completely hidden from anonymous and regular authenticated users
--- Only service_role / admin has access (governed by policy above)
--- ------------------------------------------------------------------------------
--- (No public or authenticated policies added - strict default DENY)
-
--- ------------------------------------------------------------------------------
--- 10. RADAR SIGNALS POLICIES
--- Public: Anyone can read active builder beacons and post a beacon
--- ------------------------------------------------------------------------------
-CREATE POLICY "radar_signals_public_read" ON public.radar_signals FOR SELECT TO anon, authenticated
-    USING (true);
-
-CREATE POLICY "radar_signals_public_insert" ON public.radar_signals FOR INSERT TO anon, authenticated
-    WITH CHECK (true);
-
--- ------------------------------------------------------------------------------
--- 11. JUDGES & EVALUATIONS POLICIES
--- Completely hidden from anonymous users.
--- Rubric scores, evaluations, and judge feedback are confidential
--- ------------------------------------------------------------------------------
-CREATE POLICY "judges_authenticated_select" ON public.judges FOR SELECT TO authenticated
-    USING (is_active = true);
-
--- ------------------------------------------------------------------------------
--- 12. CSAT RESPONSES POLICIES
--- Anonymous: Can submit survey feedback (INSERT)
--- Reading feedback is strictly restricted to service_role / admin (contains private sentiment)
--- ------------------------------------------------------------------------------
-CREATE POLICY "csat_anon_insert" ON public.csat_responses FOR INSERT TO anon, authenticated
-    WITH CHECK (true);
-
--- ------------------------------------------------------------------------------
--- 13. ORG MEMBERS POLICIES
--- Public: Anyone can view the organizing committee roster and credentials
--- ------------------------------------------------------------------------------
-CREATE POLICY "org_members_public_read" ON public.org_members FOR SELECT TO anon, authenticated
-    USING (true);
+-- All other tables (sponsors, referrals, audit_logs, radar_signals, judges,
+-- evaluations, csat_responses, org_members) are strictly service_role only.

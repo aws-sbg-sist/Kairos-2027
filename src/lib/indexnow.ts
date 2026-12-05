@@ -21,8 +21,8 @@ export function getIndexNowKey(): string {
  */
 export function getPublicSeoRoutes(): PublicSeoRoute[] {
   const baseUrl = getSiteUrl();
-  const heroImage = `${baseUrl}/assets/kairos-hero-banner.png?v=2027`;
-  const ogImage = `${baseUrl}/assets/og-image.png`;
+  const heroImage = `${baseUrl}/opengraph-image.png?v=2027`;
+  const ogImage = `${baseUrl}/opengraph-image.png?v=2027`;
 
   return [
     { path: '', priority: 1.0, changeFrequency: 'daily', images: [heroImage, ogImage] },

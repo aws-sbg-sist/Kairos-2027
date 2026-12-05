@@ -91,10 +91,6 @@ const nextConfig = {
             value: 'camera=(), microphone=(), geolocation=()',
           },
           {
-            key: 'X-XSS-Protection',
-            value: '1; mode=block',
-          },
-          {
             key: 'Strict-Transport-Security',
             value: 'max-age=63072000; includeSubDomains; preload',
           },
@@ -105,15 +101,17 @@ const nextConfig = {
               process.env.NODE_ENV === 'production'
                 ? "script-src 'self' 'unsafe-inline'"
                 : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-              "font-src 'self' https://fonts.gstatic.com data:",
-              "img-src 'self' data: blob: https: https://*.supabase.co",
-              "media-src 'self' data: blob: https: https://*.supabase.co",
-              "connect-src 'self' https://generativelanguage.googleapis.com https://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com",
+              "style-src 'self' 'unsafe-inline'",
+              "font-src 'self' data:",
+              "img-src 'self' data: blob: https://*.supabase.co",
+              "media-src 'self' data: blob: https://*.supabase.co",
+              "connect-src 'self' https://generativelanguage.googleapis.com https://*.supabase.co",
               "frame-src 'self' https://www.loom.com",
               "frame-ancestors 'self'",
+              "form-action 'self'",
               "object-src 'none'",
-              "base-uri 'self'"
+              "base-uri 'self'",
+              ...(process.env.NODE_ENV === 'production' ? ['upgrade-insecure-requests'] : []),
             ].join('; '),
           },
         ],

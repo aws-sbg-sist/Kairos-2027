@@ -149,7 +149,7 @@ Track 05: Open Innovation
 The overall evaluation is scored out of 200 points:
 - 100 Points (Published Demonstration Rubric): Problem Understanding (15 pts), Solution / Impact (20 pts), Working Prototype (25 pts), Innovation (15 pts), Technical Implementation (15 pts), and Presentation & Demo (10 pts).
 - 100 Points (Confidential Fairness & Anti-Collusion System): A hidden scoring check measuring commit cadence, code originality, and table-side defense consistency. These parameters remain unrevealed to keep judging fair and prevent rubric gaming.
-All 200 points are normalized via Gaussian Z-Scores across 25+ judges.
+All 200 points are normalized via Gaussian Z-Scores across judging panels.
 Checkpoints on Campus:
 - Checkpoint 1 (Friday): Architecture & Cloud Review
 - Checkpoint 2 (Saturday): Progress & API Check
@@ -637,7 +637,7 @@ KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judg
   - Evaluates authentic commit progression, cloud architecture integrity, anti-collusion signals, and table-side defense consistency.
   - To prevent rubric manipulation and preserve competitive integrity, these specific metrics remain strictly confidential.
 • **Gaussian Z-Score Normalization:**
-  - All scores across 25+ industry evaluators are normalized using standard Gaussian Z-scores $(Z = (X - \mu) / \sigma)$ to eliminate lenient/strict judge variances.
+  - All scores across external judging panels are normalized using standard Gaussian Z-scores $(Z = (X - \mu) / \sigma)$ to eliminate lenient/strict judge variances.
 • **Checkpoints on Campus:** Checkpoint 1 (Friday - Architecture), Checkpoint 2 (Saturday - Velocity & APIs), and Checkpoint 3 (Sunday - Grand Finale Demos).`;
   }
 
@@ -646,7 +646,7 @@ KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judg
     return `### KAIROS 2027 Official Templates & Downloads
 
 • **Official Pitch Deck Template:** Teams can download the official 6-slide PowerPoint template (**KAIROS_2027_Pitch_Template.pptx**) directly from the homepage Mission section, [/rules](/rules), or the site footer.
-• **Brochure Notice:** Detailed guidelines, tracks, and FAQs are maintained live across the official web portal. Standalone brochure PDFs have been retired in favor of the real-time knowledge base.
+• **Brochure Notice:** Participant guidelines, tracks, and FAQs are maintained live across the official web portal, while corporate partners can download the **Sponsorship Prospectus PDF** directly on [/sponsors](/sponsors).
 • **Support:** Reach out to the organizing team at **sistawscc@gmail.com** or on Instagram ([@aws_sbg_sist](https://www.instagram.com/aws_sbg_sist)).`;
   }
 
@@ -702,7 +702,7 @@ KAIROS 2027 features 5 core technical tracks:
     return `### KAIROS 2027 Key Dates & Timetable
 
 • **Online Round Submissions Close:** January 04, 2027 at 06:00 PM IST (Abstract, architecture blueprint & working GitHub prototype)
-• **Finalist Announcement (Top 75 Teams):** January 08, 2027
+• **Finalist Announcement (Top 75 Teams):** January 8–10, 2027
 • **Offline 48hr Hackathon:** January 22–24, 2027 at **Sathyabama Indoor Stadium, Chennai**
 • **Hackathon Clock Starts:** Friday, Jan 22, 2027 at 12:15 PM IST
 • **Hard Code Freeze:** Sunday, Jan 24, 2027 at 12:15 PM IST (48 hours)

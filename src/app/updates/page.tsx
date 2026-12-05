@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/assets/og-image.png',
+        url: '/opengraph-image.png?v=2027',
         width: 1200,
         height: 630,
         alt: 'KAIROS 2027 Updates & Milestones',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Updates & Milestones | KAIROS 2027 Hackathon Chennai',
     description: 'Official milestone releases for KAIROS 2027 in Chennai, Tamil Nadu.',
-    images: ['/assets/og-image.png'],
+    images: ['/opengraph-image.png?v=2027'],
   },
 };
 

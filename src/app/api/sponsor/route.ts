@@ -1,13 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { getCurrentAdminSession } from '@/lib/auth';
-import { checkRateLimit, createRateLimitResponse } from '@/lib/ratelimit';
+import { verifyAdminRequest } from '@/lib/auth';
+import { checkRateLimit, createRateLimitResponse, enforceDistributedRateLimit } from '@/lib/ratelimit';
 import { safeParseJson } from '@/lib/http';
 
 export async function POST(req: NextRequest) {
-  const rateLimitResult = checkRateLimit(req, { limit: 10, windowMs: 60_000 });
+  const rateLimitResult = checkRateLimit(req, { limit: 10, windowMs: 60_000, identifier: 'sponsor_inquiry' });
   if (!rateLimitResult.allowed) {
     return createRateLimitResponse(rateLimitResult.resetAt, rateLimitResult.limit);
+  }
+  const distLimit = await enforceDistributedRateLimit(req, 'sponsor_inquiry', 10, 60_000);
+  if (!distLimit.allowed) {
+    return createRateLimitResponse(distLimit.resetAt, distLimit.limit);
   }
 
   const parsed = await safeParseJson(req);
@@ -85,7 +89,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  const session = await getCurrentAdminSession();
+  const session = await verifyAdminRequest(req);
   if (!session) {
     return NextResponse.json({ success: false, error: 'Unauthorized admin access' }, { status: 401 });
   }

@@ -1,4 +1,9 @@
-import type { CheckpointEvaluation } from '@/types';
+export interface CheckpointEvaluationInput {
+  judgeId: string;
+  checkpointGate: 0 | 1 | 2 | 3;
+  rawTotalScore: number;
+  normalizedZScore?: number;
+}
 
 export function calculatePopulationZScores(scores: number[]): number[] {
   if (scores.length < 2) return scores.map(() => 0);
@@ -15,9 +20,9 @@ export function calculatePopulationZScores(scores: number[]): number[] {
 }
 
 export function recalculateJudgeCheckpointScores(
-  evaluations: CheckpointEvaluation[],
+  evaluations: CheckpointEvaluationInput[],
   judgeId: string,
-  checkpointGate: CheckpointEvaluation['checkpointGate']
+  checkpointGate: CheckpointEvaluationInput['checkpointGate']
 ): void {
   const comparable = evaluations.filter(
     (evaluation) => evaluation.judgeId === judgeId && evaluation.checkpointGate === checkpointGate

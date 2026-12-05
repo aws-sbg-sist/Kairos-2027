@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/assets/kairos-hero-banner.png?v=2027',
+        url: '/opengraph-image.png?v=2027',
         width: 1200,
         height: 630,
         alt: 'Offline 48hr Hackathon Schedule - KAIROS 2027 Chennai',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: '48-Hour Hackathon Schedule (Jan 22–24, 2027) | KAIROS Chennai',
     description: 'Tentative 48-hour timetable and evaluation checkpoints for KAIROS 2027 in Chennai, Tamil Nadu.',
-    images: ['/assets/kairos-hero-banner.png?v=2027'],
+    images: ['/opengraph-image.png?v=2027'],
   },
 };
 
