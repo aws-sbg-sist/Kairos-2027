@@ -103,8 +103,8 @@ export default function StageScreenMode() {
       <div className="absolute inset-0 tech-grid-pattern opacity-40 pointer-events-none" />
 
       {/* Top Header Bar */}
-      <header className="relative z-10 flex items-center justify-between border-b border-white/15 pb-6">
-        <div className="flex items-center gap-4">
+      <header className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-6">
+        <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
           <div className="relative w-12 h-12 flex-shrink-0">
             <Image
               src="/assets/kairos-hourglass.png"
@@ -168,18 +168,18 @@ export default function StageScreenMode() {
             COUNTDOWN TO HARD CODE FREEZE (12:15 PM IST)
           </span>
 
-          <div className="flex items-center justify-center gap-3 sm:gap-6 font-mono font-black text-6xl sm:text-8xl lg:text-9xl text-white ">
-            <div className="p-4 sm:p-8 rounded-3xl bg-slate-950/90 border-2 border-purple-500/40 shadow-2xl shadow-purple-900/30 min-w-[130px] sm:min-w-[200px]">
+          <div className="flex items-center justify-center gap-1.5 min-[400px]:gap-3 sm:gap-6 font-mono font-black text-2xl min-[400px]:text-4xl sm:text-7xl lg:text-9xl text-white ">
+            <div className="p-2.5 min-[400px]:p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-slate-950/90 border-2 border-purple-500/40 shadow-2xl shadow-purple-900/30 min-w-[78px] min-[400px]:min-w-[100px] sm:min-w-[200px]">
               <span className="block text-purple-400">{String(timeLeft.hours).padStart(2, '0')}</span>
               <span className="text-xs sm:text-sm text-slate-500 font-sans  block font-bold mt-2">HOURS</span>
             </div>
             <span className="text-purple-400/60 animate-pulse">:</span>
-            <div className="p-4 sm:p-8 rounded-3xl bg-slate-950/90 border-2 border-purple-500/40 shadow-2xl shadow-purple-900/30 min-w-[130px] sm:min-w-[200px]">
+            <div className="p-2.5 min-[400px]:p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-slate-950/90 border-2 border-purple-500/40 shadow-2xl shadow-purple-900/30 min-w-[78px] min-[400px]:min-w-[100px] sm:min-w-[200px]">
               <span className="block text-white">{String(timeLeft.minutes).padStart(2, '0')}</span>
               <span className="text-xs sm:text-sm text-slate-500 font-sans  block font-bold mt-2">MINUTES</span>
             </div>
             <span className="text-purple-400/60 animate-pulse">:</span>
-            <div className="p-4 sm:p-8 rounded-3xl bg-slate-950/90 border-2 border-purple-500/40 shadow-2xl shadow-purple-900/30 min-w-[130px] sm:min-w-[200px]">
+            <div className="p-2.5 min-[400px]:p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-slate-950/90 border-2 border-purple-500/40 shadow-2xl shadow-purple-900/30 min-w-[78px] min-[400px]:min-w-[100px] sm:min-w-[200px]">
               <span className="block text-purple-300">{String(timeLeft.seconds).padStart(2, '0')}</span>
               <span className="text-xs sm:text-sm text-slate-500 font-sans  block font-bold mt-2">SECONDS</span>
             </div>
@@ -206,10 +206,10 @@ export default function StageScreenMode() {
 
       {/* Bottom Footer: Live Git Commit Telemetry Ticker */}
       <footer className="relative z-10 border-t border-white/15 pt-4 space-y-2">
-        <div className="flex items-center justify-between text-xs font-mono text-slate-400">
-          <span className="flex items-center gap-1.5 text-sky-400">
-            <GitCommit className="w-4 h-4" />
-            <strong className="text-white">LIVE COMMIT TELEMETRY</strong> (Automated Webhook Ingestion)
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono text-slate-400">
+          <span className="flex flex-wrap items-center gap-1.5 text-sky-400">
+            <GitCommit className="w-4 h-4 shrink-0" />
+            <strong className="text-white">LIVE COMMIT TELEMETRY</strong> <span>(Automated Webhook Ingestion)</span>
           </span>
           <span>{telemetry.activeTeams} teams reporting • {telemetry.totalCommits} verified commits</span>
         </div>

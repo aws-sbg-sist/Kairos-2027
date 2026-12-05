@@ -18,7 +18,7 @@ export const FinalCTASection: React.FC = () => {
       {/* Radial Championship Stage Aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full opacity-35"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(560px,100%)] h-[min(560px,100%)] rounded-full opacity-35"
         style={{
           background: 'radial-gradient(circle, rgba(238, 5, 242, 0.25) 0%, rgba(118, 48, 217, 0.14) 45%, transparent 72%)',
         }}

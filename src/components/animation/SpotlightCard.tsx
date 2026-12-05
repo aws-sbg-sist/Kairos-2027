@@ -132,7 +132,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       />
 
       {/* Card Body Content */}
-      <div className={`relative z-20 h-full ${contentClassName}`}>{children}</div>
+      <div className={`relative z-20 h-full min-w-0 ${contentClassName}`}>{children}</div>
     </motion.div>
   );
 };

@@ -167,7 +167,7 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
             enableTilt={false}
             spotlightColor="rgba(118, 48, 217, 0.16)"
             borderColor="rgba(238, 5, 242, 0.35)"
-            className="lg:col-span-7 border border-white/15 bg-[#0d0d13] p-6 sm:p-8 shadow-2xl shadow-black/60"
+            className="min-w-0 lg:col-span-7 border border-white/15 bg-[#0d0d13] p-4 sm:p-8 shadow-2xl shadow-black/60"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -272,7 +272,7 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
                           <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-purple-950/60 border border-purple-500/30 text-purple-300 group-hover:border-purple-400 transition-colors shrink-0">
                             {ps.id}
                           </span>
-                          <span className="text-sm font-medium text-white group-hover:text-purple-200 truncate transition-colors">
+                          <span className="text-sm font-medium text-white group-hover:text-purple-200 line-clamp-2 sm:truncate leading-snug transition-colors">
                             {ps.title}
                           </span>
                         </div>
@@ -303,24 +303,24 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
             </div>
             <Link
               href="/tracks"
-              className="text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1 transition-colors link-underline-sweep"
+              className="min-h-[44px] py-2 text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1 transition-colors link-underline-sweep"
             >
               <span>View Full Problem Specifications</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+          <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
             {PROBLEM_STATEMENTS.map((ps) => (
               <Link
                 key={ps.id}
                 href={`/tracks/${ps.id.toLowerCase()}`}
-                className="p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-purple-500/40 transition-colors group block"
+                className="min-w-0 min-h-[44px] p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-purple-500/40 transition-colors group block"
               >
                 <div className="flex items-center justify-between gap-1 mb-1">
                   <span className="text-xs font-mono font-bold text-purple-300">{ps.id}</span>
-                  <span className="text-[10px] font-mono text-slate-400">{ps.category === 'Software' ? 'SW' : 'Hybrid'}</span>
+                  <span className="text-[10px] font-mono text-slate-400 shrink-0">{ps.category === 'Software' ? 'SW' : 'Hybrid'}</span>
                 </div>
-                <div className="text-xs font-medium text-slate-200 group-hover:text-white truncate">
+                <div className="text-xs font-medium text-slate-200 group-hover:text-white line-clamp-2 leading-snug">
                   {ps.title}
                 </div>
               </Link>

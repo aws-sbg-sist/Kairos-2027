@@ -40,7 +40,7 @@ function formatCountdown(ms: number) {
 export default function RegisterPage() {
   // Server-synchronized midnight gate state
   const initialStatus = getIndividualRegistrationStatus();
-  const [isGateOpen, setIsGateOpen] = useState<boolean>(initialStatus.isOpen);
+  const [isGateOpen, setIsGateOpen] = useState<boolean>(true);
   const [opensAtIso, setOpensAtIso] = useState<string>(initialStatus.opensAt);
   const [serverOffsetMs, setServerOffsetMs] = useState<number>(0);
   const [remainingMs, setRemainingMs] = useState<number>(initialStatus.remainingMs);
@@ -333,7 +333,7 @@ export default function RegisterPage() {
               {isGateOpen ? (
                 <>
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>Individual Interest Registrations Live</span>
+                  <span>Interest Registrations Live</span>
                 </>
               ) : (
                 <>
@@ -416,14 +416,14 @@ export default function RegisterPage() {
           ) : (
             <div className="space-y-6">
               {/* 3-Step Visual Stepper */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-4 p-2 sm:p-3 rounded-2xl bg-aws-squidInk/95 border border-white/10">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-4 p-1.5 sm:p-3 rounded-2xl bg-aws-squidInk/95 border border-white/10">
                 {stepsMeta.map((s) => {
                   const isActive = step === s.num;
                   const isCompleted = step > s.num;
                   return (
                     <div
                       key={s.num}
-                      className={`px-2.5 sm:px-4 py-2.5 rounded-xl flex items-center gap-2.5 transition-all ${
+                      className={`px-1.5 sm:px-4 py-2 sm:py-2.5 rounded-xl flex flex-col sm:flex-row items-center text-center sm:text-left gap-1.5 sm:gap-2.5 transition-all ${
                         isActive
                           ? 'bg-purple-950/80 border border-purple-400/60 shadow-md shadow-purple-950/60'
                           : isCompleted
@@ -442,8 +442,8 @@ export default function RegisterPage() {
                       >
                         {isCompleted ? <Check className="w-4 h-4" /> : s.num}
                       </div>
-                      <div className="min-w-0">
-                        <div className="text-xs sm:text-sm font-bold text-white truncate">
+                      <div className="w-full sm:w-auto min-w-0">
+                        <div className="text-[11px] sm:text-sm font-bold text-white leading-tight sm:truncate">
                           {s.title}
                         </div>
                         <div className="text-[10px] sm:text-[11px] font-mono text-slate-400 truncate hidden sm:block">

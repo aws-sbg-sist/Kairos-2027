@@ -54,15 +54,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
             <div className="pt-1 text-xs text-slate-300 space-y-2">
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-purple-400 flex-shrink-0 mt-0.5" />
-                <div>
-                  <span>
+                <div className="flex flex-col items-start gap-1">
+                  <span className="leading-relaxed">
                     {EVENT_CONFIG.venue.name}, {EVENT_CONFIG.venue.campus}, Chennai
                   </span>
                   <a
                     href={EVENT_CONFIG.venue.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ml-2 text-[11px] font-mono text-sky-400 hover:text-sky-300 underline inline-flex items-center gap-0.5"
+                    className="min-h-[36px] py-1 text-[11px] font-mono text-sky-400 hover:text-sky-300 underline inline-flex items-center gap-1"
                   >
                     Map <ExternalLink className="w-2.5 h-2.5" />
                   </a>
@@ -70,7 +70,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-purple-400 flex-shrink-0" />
-                <a href={`mailto:${EVENT_CONFIG.organizer.contactEmail}`} className="hover:text-purple-300 underline decoration-purple-500/40">
+                <a href={`mailto:${EVENT_CONFIG.organizer.contactEmail}`} className="min-h-[36px] inline-flex items-center hover:text-purple-300 underline decoration-purple-500/40">
                   {EVENT_CONFIG.organizer.contactEmail}
                 </a>
               </div>
@@ -120,9 +120,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               <span>Main Journey</span>
             </h4>
             <ul className="space-y-2.5 text-sm text-slate-300">
-              <li><Link href="/tracks" className="hover:text-white transition-colors link-underline-sweep inline-block">5 Enterprise Tracks</Link></li>
-              <li><Link href="/schedule" className="hover:text-white transition-colors link-underline-sweep inline-block">48-Hour Agenda</Link></li>
-              <li><Link href="/stage" className="hover:text-white transition-colors link-underline-sweep inline-block">Auditorium Stage Screen</Link></li>
+              <li><Link href="/tracks" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">5 Enterprise Tracks</Link></li>
+              <li><Link href="/schedule" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">48-Hour Agenda</Link></li>
+              <li><Link href="/stage" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Auditorium Stage Screen</Link></li>
             </ul>
           </div>
 
@@ -132,13 +132,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               Resources &amp; Partnerships
             </h4>
             <ul className="space-y-2.5 text-sm text-slate-300">
-              <li><Link href="/sponsors" className="hover:text-white transition-colors link-underline-sweep inline-block">Sponsorship Prospectus</Link></li>
-              <li><Link href="/rules" className="hover:text-white transition-colors link-underline-sweep inline-block">100% Student IP &amp; Rules</Link></li>
+              <li><Link href="/sponsors" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Sponsorship Prospectus</Link></li>
+              <li><Link href="/rules" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">100% Student IP &amp; Rules</Link></li>
               <li>
                 <a
                   href={EVENT_CONFIG.downloads.pitchTemplatePptx}
                   download="KAIROS_2027_Pitch_Template.pptx"
-                  className="hover:text-white transition-colors flex items-center gap-1.5 text-slate-300"
+                  className="min-h-[36px] hover:text-white transition-colors inline-flex items-center gap-1.5 text-slate-300"
                 >
                   <Download className="w-3.5 h-3.5 text-sky-400" />
                   <span>Official Pitch Deck (.pptx)</span>
@@ -148,7 +148,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
                 <a
                   href="/api/calendar"
                   download="KAIROS_2027_Schedule.ics"
-                  className="hover:text-white transition-colors flex items-center gap-1.5 text-slate-400"
+                  className="min-h-[36px] hover:text-white transition-colors inline-flex items-center gap-1.5 text-slate-400"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download .ICS Calendar</span>
@@ -203,7 +203,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
         </div>
 
         {/* Mandatory Legal & Co-Branding Disclaimers */}
-        <div className="pt-8 text-[11px] text-slate-400 leading-relaxed space-y-3">
+        <div className="pt-8 pb-20 md:pb-0 text-[11px] text-slate-400 leading-relaxed space-y-3">
           <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/50">
             <p className="text-slate-300">
               <strong className="text-purple-400 font-semibold ">Mandatory AWS Co-Branding Disclaimer:</strong>{' '}
@@ -212,19 +212,19 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-800 text-xs">
-            <p>© 2026–2027 KAIROS Hackathon. AWS Student Builder Group · SIST Chapter, Sathyabama Institute of Science and Technology.</p>
-            <div className="flex flex-wrap items-center justify-center gap-4 text-slate-400">
-              <Link href="/rules" className="hover:text-white">IP &amp; Conduct</Link>
+            <p className="text-center sm:text-left">© 2026–2027 KAIROS Hackathon. AWS Student Builder Group · SIST Chapter, Sathyabama Institute of Science and Technology.</p>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-slate-400">
+              <Link href="/rules" className="min-h-[44px] inline-flex items-center px-1 hover:text-white">IP &amp; Conduct</Link>
               {onOpenTerms && (
                 <>
-                  <span>|</span>
-                  <button type="button" onClick={onOpenTerms} className="hover:text-white">
+                  <span aria-hidden="true" className="hidden sm:inline">|</span>
+                  <button type="button" onClick={onOpenTerms} className="min-h-[44px] inline-flex items-center px-1 hover:text-white">
                     Terms &amp; Policy
                   </button>
                 </>
               )}
-              <span>|</span>
-              <a href="https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/" target="_blank" rel="noopener noreferrer" className="hover:text-white">
+              <span aria-hidden="true" className="hidden sm:inline">|</span>
+              <a href="https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/" target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center px-1 hover:text-white">
                 Official Meetup Chapter ↗
               </a>
             </div>

@@ -33,7 +33,7 @@ What would you like to know?`,
 const SUGGESTED_PROMPTS = [
   'Awards & trophies?',
   'What are the 5 tracks?',
-  'How does team registration work?',
+  'How does registration work?',
   'Full 48-hour schedule?',
   'Where is the venue?',
   'Meals & transit buses?',
@@ -229,8 +229,8 @@ export const KairosChatbot: React.FC = () => {
         isOpen
           ? 'fixed inset-x-2 sm:inset-x-auto sm:right-5 bottom-[max(0.5rem,env(safe-area-inset-bottom))] sm:bottom-5 z-[65] select-none font-ai flex justify-center sm:justify-end'
           : `fixed ${mobileDockActive && !dockDismissed
-            ? 'bottom-[max(5.5rem,calc(4.85rem+env(safe-area-inset-bottom)))]'
-            : 'bottom-[max(0.85rem,env(safe-area-inset-bottom))]'
+            ? 'bottom-[max(6.25rem,calc(5.6rem+env(safe-area-inset-bottom)))]'
+            : 'bottom-[max(1rem,env(safe-area-inset-bottom))]'
           } md:bottom-5 right-3 sm:right-5 z-[55] select-none font-ai transition-[bottom] duration-300 ease-out`
       }
     >

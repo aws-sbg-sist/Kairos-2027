@@ -166,16 +166,6 @@ export default function StudentLoginPage() {
           </div>
         </div>
 
-        {/* Staff / Admin link */}
-        <div className="text-center mt-6">
-          <Link
-            href="/admin/login"
-            className="text-[11px] font-mono text-slate-500 hover:text-slate-400 transition-colors"
-          >
-            Looking for Organizer / Faculty Portal? →
-          </Link>
-        </div>
-
       </div>
     </div>
   );

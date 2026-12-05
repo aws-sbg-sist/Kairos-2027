@@ -89,7 +89,7 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
             const isLive = stage.status === 'ACTIVE_NOW';
 
             return (
-              <ScrollReveal key={stage.step} direction="up" distance={18} delay={idx * 0.08} className="h-full">
+              <ScrollReveal key={stage.step} direction="up" distance={18} delay={idx * 0.08} className="h-full min-w-0">
                 <SpotlightCard
                   enableTilt={true}
                   maxTilt={4}
@@ -102,7 +102,7 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                     haptics?.light();
                     setActiveStep(idx);
                   }}
-                  className={`p-6 border cursor-pointer flex flex-col justify-between h-full group select-none transition-colors duration-300 ${isSelected
+                  className={`min-w-0 p-4 sm:p-6 border cursor-pointer flex flex-col justify-between h-full group select-none transition-colors duration-300 ${isSelected
                       ? 'bg-[#141221] border-purple-500/55 shadow-2xl shadow-purple-950/50'
                       : 'bg-[#0d0d13] border-white/10 hover:bg-[#101017]'
                     }`}
@@ -116,18 +116,18 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                   )}
 
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-start sm:items-center justify-between gap-2.5 sm:gap-3">
+                      <div className="flex items-center gap-3 min-w-0 flex-1">
                         <div
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-all duration-300 ${isSelected
+                          className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center border transition-all duration-300 ${isSelected
                               ? 'bg-gradient-to-br from-white to-purple-100 text-slate-950 border-white shadow-md shadow-purple-500/30'
                               : 'bg-white/[0.04] text-slate-300 border-white/10 group-hover:text-white group-hover:border-purple-500/40'
                             }`}
                         >
                           <Icon className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
                         </div>
-                        <div>
-                          <span className="text-[11px] font-mono text-purple-300/90 block">
+                        <div className="min-w-0 flex-1">
+                          <span className="text-[11px] font-mono text-purple-300/90 block break-words">
                             {stage.step} · {stage.dates}
                           </span>
                           <h3 className="text-base font-bold text-white leading-tight group-hover:text-purple-100 transition-colors">
@@ -149,10 +149,10 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="pt-4 mt-5 border-t border-white/10 flex items-center justify-between gap-2 text-xs font-mono">
-                    <span className="min-w-0 text-slate-400 group-hover:text-slate-300 transition-colors">{stage.scale}</span>
+                  <div className="pt-4 mt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-2 text-xs font-mono">
+                    <span className="text-slate-400 group-hover:text-slate-300 transition-colors">{stage.scale}</span>
                     {idx === 0 && (
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                         <Link
                           href="/tracks"
                           data-cursor-label="CHALLENGES"
@@ -160,7 +160,7 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                             e.stopPropagation();
                             sound?.playClick();
                           }}
-                          className="min-h-[44px] px-2 shrink-0 whitespace-nowrap text-slate-200 font-semibold hover:text-white inline-flex items-center gap-1 group/btn link-underline-sweep"
+                          className="min-h-[44px] pr-2 sm:px-2 shrink-0 whitespace-nowrap text-slate-200 font-semibold hover:text-white inline-flex items-center gap-1 group/btn link-underline-sweep"
                         >
                           <span>Explore Challenges</span>
                           <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
@@ -172,7 +172,7 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                             e.stopPropagation();
                             sound?.playClick();
                           }}
-                          className="min-h-[44px] px-2 shrink-0 whitespace-nowrap text-purple-300 font-semibold hover:text-white inline-flex items-center gap-1.5 group/btn"
+                          className="min-h-[44px] pr-2 sm:px-2 shrink-0 whitespace-nowrap text-purple-300 font-semibold hover:text-white inline-flex items-center gap-1.5 group/btn"
                         >
                           {regOpen ? (
                             <>
