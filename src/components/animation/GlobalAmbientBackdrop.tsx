@@ -21,6 +21,8 @@ interface ShootingComet {
   y: number;
   vx: number;
   vy: number;
+  ux: number;
+  uy: number;
   length: number;
   life: number;
   maxLife: number;
@@ -44,17 +46,12 @@ export const GlobalAmbientBackdrop: React.FC = () => {
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = width;
+      canvas.height = height;
     };
     resize();
 
@@ -101,6 +98,8 @@ export const GlobalAmbientBackdrop: React.FC = () => {
 
     let rafId = 0;
     let lastTime = performance.now();
+    let lastRender = lastTime;
+    const FRAME_INTERVAL_MS = 32; // Smooth ~30fps starfield preserves GPU headroom for 60-120fps scrolling & hover
 
     const spawnComet = () => {
       const fromTop = Math.random() > 0.35;
@@ -108,11 +107,16 @@ export const GlobalAmbientBackdrop: React.FC = () => {
       const startY = fromTop ? -20 : Math.random() * height * 0.45;
       const speed = 7 + Math.random() * 4;
       const angle = (22 + Math.random() * 18) * (Math.PI / 180);
+      const vx = Math.cos(angle) * speed;
+      const vy = Math.sin(angle) * speed;
+      const norm = Math.hypot(vx, vy) || 1;
       comets.push({
         x: startX,
         y: startY,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
+        vx,
+        vy,
+        ux: vx / norm,
+        uy: vy / norm,
         length: 75 + Math.random() * 70,
         life: 0,
         maxLife: 1.15 + Math.random() * 0.5,
@@ -123,6 +127,12 @@ export const GlobalAmbientBackdrop: React.FC = () => {
     const render = (now: number) => {
       rafId = 0;
       if (document.hidden) return;
+
+      if (now - lastRender < FRAME_INTERVAL_MS) {
+        rafId = requestAnimationFrame(render);
+        return;
+      }
+      lastRender = now;
 
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
@@ -216,9 +226,8 @@ export const GlobalAmbientBackdrop: React.FC = () => {
         c.x += c.vx * frameStep;
         c.y += c.vy * frameStep;
         const fade = Math.sin((c.life / c.maxLife) * Math.PI);
-        const norm = Math.hypot(c.vx, c.vy) || 1;
-        const tailX = c.x - (c.vx / norm) * c.length;
-        const tailY = c.y - (c.vy / norm) * c.length;
+        const tailX = c.x - c.ux * c.length;
+        const tailY = c.y - c.uy * c.length;
 
         const grad = ctx.createLinearGradient(c.x, c.y, tailX, tailY);
         grad.addColorStop(0, `rgba(255, 255, 255, ${0.85 * fade})`);
@@ -267,17 +276,13 @@ export const GlobalAmbientBackdrop: React.FC = () => {
       aria-hidden="true"
       className="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none"
     >
-      {/* Volumetric Cyber Nebula Orbs (Pure Soft Radial Gradients — zero per-frame GPU blur) */}
-      <div className="cyber-nebula-orb cyber-nebula-1" />
-      <div className="cyber-nebula-orb cyber-nebula-2" />
-      <div className="cyber-nebula-orb cyber-nebula-3" />
-
-      {/* Subtle Masked Engineering Tech Grid */}
+      {/* Volumetric Cyber Nebula Glows + Engineering Grid (Single static composited layer) */}
       <div
-        className="absolute inset-0 tech-grid-pattern opacity-45"
+        className="absolute inset-0 tech-grid-pattern opacity-70"
         style={{
-          maskImage: 'radial-gradient(ellipse 85% 75% at 50% 35%, black 25%, transparent 100%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 85% 75% at 50% 35%, black 25%, transparent 100%)',
+          backgroundImage:
+            'radial-gradient(circle at 12% 10%, rgba(238, 5, 242, 0.14) 0%, transparent 45%), radial-gradient(circle at 88% 48%, rgba(5, 17, 242, 0.14) 0%, transparent 48%), radial-gradient(circle at 46% 92%, rgba(118, 48, 217, 0.14) 0%, transparent 46%), linear-gradient(to right, rgba(168, 85, 247, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(168, 85, 247, 0.035) 1px, transparent 1px)',
+          backgroundSize: '100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px',
         }}
       />
 

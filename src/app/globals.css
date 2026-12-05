@@ -193,7 +193,6 @@ body {
   letter-spacing: 0.012em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   overflow-x: clip;
   min-height: 100vh;
   min-height: 100dvh;
@@ -356,11 +355,9 @@ h6,
     var(--gradient-kairos-mid2) 92%,
     var(--gradient-kairos-end) 100%
   );
-  background-size: 220% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: gradientFlow 8s ease-in-out infinite;
 }
 
 .text-glow-kairos {
@@ -752,11 +749,9 @@ a[role="button"]:not(:disabled):active,
 /* Aerospace Telemetry Card with Machined Corner Notches */
 .hud-frame {
   position: relative;
-  background: rgba(var(--aws-squid-ink-rgb) / 0.85);
+  background: rgba(var(--aws-squid-ink-rgb) / 0.94);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1rem;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   transition: border-color 0.25s var(--ease-out-lux), box-shadow 0.25s var(--ease-out-lux);
 }
 
@@ -770,14 +765,11 @@ a[role="button"]:not(:disabled):active,
 /* Majestic Hackathon Surface Elevation Card (Desktop & Mobile) */
 .majestic-card {
   position: relative;
-  background: rgba(var(--aws-card-rgb) / 0.88);
+  background: rgba(var(--aws-card-rgb) / 0.94);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1.25rem;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1),
     border-color 0.25s cubic-bezier(0.23, 1, 0.32, 1),
-    box-shadow 0.25s cubic-bezier(0.23, 1, 0.32, 1),
     background-color 0.2s ease;
 }
 
@@ -806,13 +798,11 @@ a[role="button"]:not(:disabled):active,
   100% {
     opacity: 1;
     transform: scale(1);
-    filter: drop-shadow(0 0 2px rgba(16, 185, 129, 0.8));
   }
 
   50% {
-    opacity: 0.6;
-    transform: scale(1.15);
-    filter: drop-shadow(0 0 8px rgba(16, 185, 129, 1));
+    opacity: 0.55;
+    transform: scale(1.18);
   }
 }
 
@@ -1113,10 +1103,9 @@ a[role="button"]:not(:disabled):active,
   inset: 0;
   z-index: 65;
   pointer-events: none;
-  opacity: 0.028;
-  transform: translateZ(0);
-  background-size: 180px 180px;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  background-size: 4px 4px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.45) 0.5px, transparent 0.5px);
 }
 
 .cyber-edge-card {
@@ -1261,9 +1250,9 @@ a[role="button"]:not(:disabled):active,
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-  opacity: 0.6;
+  opacity: 0;
   animation: beamRotate 6.5s linear infinite paused;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.25s ease;
   z-index: 25;
 }
 
@@ -1305,7 +1294,6 @@ a[role="button"]:not(:disabled):active,
   width: min(760px, 84vw);
   height: min(760px, 84vw);
   background: radial-gradient(circle, rgba(238, 5, 242, 0.16) 0%, rgba(118, 48, 217, 0.08) 40%, transparent 70%);
-  animation: nebulaDriftA 20s ease-in-out infinite;
 }
 
 .cyber-nebula-2 {
@@ -1314,7 +1302,6 @@ a[role="button"]:not(:disabled):active,
   width: min(700px, 80vw);
   height: min(700px, 80vw);
   background: radial-gradient(circle, rgba(5, 17, 242, 0.16) 0%, rgba(56, 189, 248, 0.07) 44%, transparent 72%);
-  animation: nebulaDriftB 24s ease-in-out infinite;
 }
 
 .cyber-nebula-3 {
@@ -1323,7 +1310,6 @@ a[role="button"]:not(:disabled):active,
   width: min(760px, 86vw);
   height: min(760px, 86vw);
   background: radial-gradient(circle, rgba(118, 48, 217, 0.16) 0%, rgba(238, 5, 242, 0.07) 42%, transparent 70%);
-  animation: nebulaDriftA 27s ease-in-out infinite reverse;
 }
 
 .neon-section-divider {

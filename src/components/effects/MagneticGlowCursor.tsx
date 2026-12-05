@@ -38,17 +38,11 @@ export function MagneticGlowCursor() {
 
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const resizeCanvas = () => {
       if (!canvas) return;
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
-      canvas.style.width = `${window.innerWidth}px`;
-      canvas.style.height = `${window.innerHeight}px`;
-      if (ctx) {
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     };
     resizeCanvas();
 
@@ -77,13 +71,22 @@ export function MagneticGlowCursor() {
     let currentScale = 1;
     let targetScale = 1;
     let activeCursorMode: 'default' | 'pointer' | 'text' | 'canvas' = 'default';
+    let appliedCursorMode: string = '';
+    let appliedPressed: string = '';
+    let lastHoverTarget: EventTarget | null = null;
     let isPressed = false;
     let isVisible = false;
     let classApplied = false;
     let currentLabel = '';
+    let lastLabelText = '';
     let rafId = 0;
     let lastFrameTime = performance.now();
     let hasActiveParticles = false;
+    let dirtyMinX = 0;
+    let dirtyMinY = 0;
+    let dirtyMaxX = 0;
+    let dirtyMaxY = 0;
+    let hadDirtyRect = false;
 
     const spawnParticle = (px: number, py: number) => {
       const p = pool[poolHead];
@@ -103,6 +106,8 @@ export function MagneticGlowCursor() {
     };
 
     const resolveTargetContext = (el: EventTarget | null) => {
+      if (el === lastHoverTarget) return;
+      lastHoverTarget = el;
       if (!(el instanceof Element)) {
         activeCursorMode = 'default';
         currentLabel = '';
@@ -158,13 +163,23 @@ export function MagneticGlowCursor() {
       const inner = innerDotRef.current;
       const label = labelRef.current;
 
-      outer.dataset.mode = activeCursorMode;
-      outer.dataset.pressed = String(isPressed);
-      inner.dataset.mode = activeCursorMode;
-      inner.dataset.pressed = String(isPressed);
+      if (appliedCursorMode !== activeCursorMode) {
+        appliedCursorMode = activeCursorMode;
+        outer.dataset.mode = activeCursorMode;
+        inner.dataset.mode = activeCursorMode;
+      }
+      const pressedStr = String(isPressed);
+      if (appliedPressed !== pressedStr) {
+        appliedPressed = pressedStr;
+        outer.dataset.pressed = pressedStr;
+        inner.dataset.pressed = pressedStr;
+      }
 
       if (currentLabel && isVisible && !isPressed) {
-        if (label.textContent !== currentLabel) label.textContent = currentLabel;
+        if (lastLabelText !== currentLabel) {
+          lastLabelText = currentLabel;
+          label.textContent = currentLabel;
+        }
         label.style.opacity = '1';
         label.style.transform = `translate3d(${(ringX + 20).toFixed(1)}px, ${(ringY + 20).toFixed(1)}px, 0) scale(1)`;
       } else {
@@ -200,11 +215,23 @@ export function MagneticGlowCursor() {
 
       applyCursorModeVisuals();
 
-      // Update distance particle trail canvas
+      // Update distance particle trail canvas using dirty bounding rect (avoids full-viewport clearRect)
       let stillAlive = false;
-      if (ctx && canvas) {
-        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      if (ctx && canvas && (hasActiveParticles || hadDirtyRect)) {
+        if (hadDirtyRect) {
+          ctx.clearRect(
+            Math.max(0, dirtyMinX - 8),
+            Math.max(0, dirtyMinY - 8),
+            dirtyMaxX - dirtyMinX + 16,
+            dirtyMaxY - dirtyMinY + 16
+          );
+          hadDirtyRect = false;
+        }
         if (hasActiveParticles) {
+          let minX = Infinity;
+          let minY = Infinity;
+          let maxX = -Infinity;
+          let maxY = -Infinity;
           for (let i = 0; i < POOL_SIZE; i++) {
             const p = pool[i];
             if (p.life < p.maxLife) {
@@ -214,16 +241,28 @@ export function MagneticGlowCursor() {
               const progress = p.life / p.maxLife;
               p.x += p.vx;
               p.y += p.vy;
-              const a = (1 - progress) * p.alpha;
-              ctx.globalAlpha = a;
+              const r = p.size * (1 - progress * 0.45);
+              if (p.x - r < minX) minX = p.x - r;
+              if (p.y - r < minY) minY = p.y - r;
+              if (p.x + r > maxX) maxX = p.x + r;
+              if (p.y + r > maxY) maxY = p.y + r;
+
+              ctx.globalAlpha = (1 - progress) * p.alpha;
               ctx.fillStyle = p.color;
               ctx.beginPath();
-              ctx.arc(p.x, p.y, p.size * (1 - progress * 0.45), 0, Math.PI * 2);
+              ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
               ctx.fill();
             }
           }
           ctx.globalAlpha = 1;
           hasActiveParticles = stillAlive;
+          if (stillAlive && minX < Infinity) {
+            dirtyMinX = minX;
+            dirtyMinY = minY;
+            dirtyMaxX = maxX;
+            dirtyMaxY = maxY;
+            hadDirtyRect = true;
+          }
         }
       }
 
@@ -289,9 +328,7 @@ export function MagneticGlowCursor() {
         rip.style.left = `${e.clientX}px`;
         rip.style.top = `${e.clientY}px`;
         rip.classList.remove('kairos-cursor-ripple-active');
-        // Force style restart for crisp consecutive click bursts
-        void rip.offsetWidth;
-        rip.classList.add('kairos-cursor-ripple-active');
+        requestAnimationFrame(() => rip.classList.add('kairos-cursor-ripple-active'));
       }
       scheduleLoop();
     };

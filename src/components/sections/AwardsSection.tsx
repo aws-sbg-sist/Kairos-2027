@@ -191,8 +191,8 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               }}
               className="relative rounded-2xl border border-white/15 bg-black/60 p-4 sm:p-6 overflow-hidden cursor-pointer group/rewards focus:outline-none focus:ring-2 focus:ring-amber-400/50 transition-all duration-300 hover:border-amber-400/40"
             >
-              {/* Blurred Content */}
-              <div aria-hidden="true" className="filter blur-md opacity-35 select-none pointer-events-none transition-all duration-300 group-hover/rewards:blur-lg group-hover/rewards:opacity-25">
+              {/* Redacted Content Preview */}
+              <div aria-hidden="true" className="opacity-25 select-none pointer-events-none transition-opacity duration-300 group-hover/rewards:opacity-15">
                 <div className="divide-y divide-white/10 border-y border-white/10">
                   {PRIZE_POOL_CARDS.slice(0, 3).map((item, idx) => {
                     const isFirst = idx === 0;

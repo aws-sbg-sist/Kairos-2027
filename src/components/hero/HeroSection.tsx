@@ -35,7 +35,7 @@ export const HeroSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-7 min-w-0 space-y-5 text-center lg:text-left">
             <ScrollReveal direction="down" distance={14} immediate={true}>
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-purple-950/70 border border-purple-400/40 text-xs font-mono text-purple-200 shadow-lg shadow-purple-950/60 backdrop-blur-md">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-purple-950/92 border border-purple-400/40 text-xs font-mono text-purple-200 shadow-lg shadow-purple-950/60">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-beacon" />
                 <span>AWS Student Builder Group, SIST · Chennai</span>
                 <Sparkles className="w-3.5 h-3.5 text-cyber-magenta" />
@@ -50,7 +50,7 @@ export const HeroSection: React.FC = () => {
                   fill
                   sizes="(min-width: 768px) 320px, (min-width: 640px) 280px, 220px"
                   priority
-                  className="object-contain object-center lg:object-left filter drop-shadow-[0_0_28px_rgba(238,5,242,0.55)]"
+                  className="object-contain object-center lg:object-left"
                 />
               </div>
             </ScrollReveal>

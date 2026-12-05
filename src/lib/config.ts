@@ -64,7 +64,7 @@ export const EVENT_CONFIG = {
     evaluationCriteria: 'Working Code, Cloud Architecture & Technical Defense',
     cashPrizePool: 'Championship Trophies & Honors',
     totalPrizesWithCredits: 'Championship Trophies, Medals & Citations of Merit',
-    mealsProvided: '7 Buffet Meals, Midnight Coffee & Snacks, Swag & Rest Areas',
+    mealsProvided: '7 Meals, Midnight Coffee & Snacks, Swag & Rest Areas',
     travelSupport: 'Chartered Chennai Shuttle Buses & Campus EV Shuttles',
   },
   disclaimer: {

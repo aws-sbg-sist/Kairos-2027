@@ -51,10 +51,12 @@ export const LayeredParallax: React.FC = () => {
 
     const handleScroll = () => {
       scrollY = window.scrollY;
+      if (scrollY > window.innerHeight * 1.2) return;
       schedule();
     };
 
     const handleMouseMove = (e: MouseEvent) => {
+      if (scrollY > window.innerHeight * 1.2) return;
       mouseX = (e.clientX / window.innerWidth) * 2 - 1;
       mouseY = (e.clientY / window.innerHeight) * 2 - 1;
       schedule();

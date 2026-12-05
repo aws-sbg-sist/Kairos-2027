@@ -54,7 +54,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       const py = e.clientY - rect.top;
 
       if (spotlightRef.current) {
-        spotlightRef.current.style.background = `radial-gradient(520px circle at ${px}px ${py}px, ${spotlightColor}, rgba(56, 189, 248, 0.06) 45%, transparent 74%)`;
+        spotlightRef.current.style.transform = `translate3d(${px - 260}px, ${py - 260}px, 0)`;
       }
 
       if (enableTilt && !prefersReducedMotion) {
@@ -64,7 +64,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
         rawRotateY.set(normX * maxTilt);
       }
     },
-    [enableTilt, maxTilt, prefersReducedMotion, rawRotateX, rawRotateY, spotlightColor]
+    [enableTilt, maxTilt, prefersReducedMotion, rawRotateX, rawRotateY]
   );
 
   const handlePointerEnter = useCallback(
@@ -117,14 +117,14 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
           : {}),
       }}
       whileTap={onClick && !prefersReducedMotion ? { scale: 0.985 } : undefined}
-      className={`relative rounded-2xl overflow-hidden transition-shadow duration-300 shadow-lg shadow-black/60 hover:shadow-2xl hover:shadow-purple-950/70 ${
+      className={`relative rounded-2xl overflow-hidden transition-colors duration-300 shadow-lg shadow-black/60 ${
         beamBorder ? 'cyber-beam-border' : ''
       } ${className}`}
     >
       {/* Top Laser Edge Sweep on Hover */}
       <div
         ref={topSweepRef}
-        className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] z-30 transition-all duration-300"
+        className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] z-30 transition-transform duration-300"
         style={{
           opacity: 0,
           transform: 'scaleX(0.25)',
@@ -132,11 +132,14 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
         }}
       />
 
-      {/* Radial Mouse Spotlight Effect (direct DOM update, zero React re-renders) */}
+      {/* Radial Mouse Spotlight Effect (pure translate3d — zero gradient re-rasterization) */}
       <div
         ref={spotlightRef}
-        className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
-        style={{ opacity: 0 }}
+        className="pointer-events-none absolute top-0 left-0 w-[520px] h-[520px] z-0 transition-opacity duration-300 will-change-transform"
+        style={{
+          opacity: 0,
+          background: `radial-gradient(circle, ${spotlightColor}, rgba(56, 189, 248, 0.06) 45%, transparent 74%)`,
+        }}
       />
 
       {/* Reactive Border Glow */}

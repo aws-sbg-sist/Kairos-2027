@@ -15,7 +15,7 @@ export const MissionSection: React.FC = () => {
     { key: '02 · Venue', val: 'Sathyabama Indoor Stadium, Chennai' },
     { key: '03 · Team Size', val: 'Top 75 Teams · 3 to 5 Builders Each' },
     { key: '04 · Screening', val: 'Online Abstract & GitHub Prototype Review' },
-    { key: '05 · Campus Care', val: '7 Buffet Meals, Midnight Snacks & Shuttle Buses' },
+    { key: '05 · Campus Care', val: '7 Meals, Midnight Snacks & Shuttle Buses' },
     { key: '06 · IP Ownership', val: '100% Student Owned · Zero Equity Claimed' },
   ];
 

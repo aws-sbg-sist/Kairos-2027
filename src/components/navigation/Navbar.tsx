@@ -32,8 +32,14 @@ export const Navbar: React.FC = () => {
   });
 
   useEffect(() => {
+    let lastScrolled = window.scrollY > 20;
+    setScrolled(lastScrolled);
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const next = window.scrollY > 20;
+      if (next !== lastScrolled) {
+        lastScrolled = next;
+        setScrolled(next);
+      }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -63,8 +69,8 @@ export const Navbar: React.FC = () => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-[70] pointer-events-auto transition-colors duration-300 pt-[env(safe-area-inset-top,0px)] ${scrolled
-          ? 'bg-[#09090d]/95 backdrop-blur-md border-b border-white/10 py-2.5 sm:py-3 shadow-xl shadow-black/70'
-          : 'bg-[#09090d]/85 backdrop-blur-sm border-b border-white/5 py-3 sm:py-3.5'
+          ? 'bg-[#09090d]/96 border-b border-white/10 py-2.5 sm:py-3 shadow-xl shadow-black/70'
+          : 'bg-[#09090d]/90 border-b border-white/5 py-3 sm:py-3.5'
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -85,7 +91,7 @@ export const Navbar: React.FC = () => {
                 alt="KAIROS 2027 Logo"
                 fill
                 sizes="36px"
-                className="object-contain filter drop-shadow-md group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300"
+                className="object-contain group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300"
                 priority
               />
             </div>

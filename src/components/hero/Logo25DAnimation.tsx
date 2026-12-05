@@ -170,7 +170,7 @@ export const Logo25DAnimation: React.FC = () => {
           {/* Interactive Specular Prism Glint tied to 2.5D Tilt */}
           <div
             ref={glintRef}
-            className="absolute inset-4 rounded-full pointer-events-none opacity-0 transition-opacity duration-300 mix-blend-screen"
+            className="absolute inset-4 rounded-full pointer-events-none opacity-0 transition-opacity duration-300"
           />
 
           {/* Live Dynamic Sand Simulation */}
@@ -192,7 +192,7 @@ export const Logo25DAnimation: React.FC = () => {
               fill
               priority
               sizes="(max-width: 768px) 256px, 320px"
-              className="object-contain filter drop-shadow-[0_12px_30px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform"
+              className="object-contain group-hover:scale-105 transition-transform"
             />
             <Image
               src="/assets/kairos-hourglass.png"
@@ -213,7 +213,7 @@ export const Logo25DAnimation: React.FC = () => {
 
         {/* LAYER 4: Foreground Holographic Telemetry HUD */}
         <div
-          className="absolute top-2 right-4 sm:right-6 px-2.5 py-1 rounded-lg text-[10px] font-mono bg-slate-950/90 border border-purple-500/40 text-purple-200 shadow-lg shadow-black/60 backdrop-blur-md flex items-center gap-1.5 pointer-events-none"
+          className="absolute top-2 right-4 sm:right-6 px-2.5 py-1 rounded-lg text-[10px] font-mono bg-slate-950/95 border border-purple-500/40 text-purple-200 shadow-lg shadow-black/60 flex items-center gap-1.5 pointer-events-none"
           style={{ transform: 'translateZ(75px)' }}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-aws-orange animate-ping" />
