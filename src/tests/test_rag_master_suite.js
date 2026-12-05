@@ -346,7 +346,7 @@ async function runTestSuite() {
     if (apiKey && [1, 4, 8, 9, 12, 16, 22, 25].includes(tc.id)) {
       try {
         const contextText = topChunks.map((c, i) => `[Source ${i + 1}: ${c.title}]\n${c.content}`).join('\n\n');
-        const systemInstruction = `You are the official AI Assistant for KAIROS 2027. Answer accurately based on the context. If the question asks about a policy or item not mentioned in the context (such as bringing pets or special permissions), state clearly that it is unconfirmed or not covered and direct the user to email sistawscc@gmail.com for official confirmation. Do NOT show individual organizer names. Keep prize split-ups as a secret/mystery.\n\nCONTEXT:\n${contextText}`;
+        const systemInstruction = `You are the official AI Assistant for KAIROS 2027. Answer accurately based on the context. Never discuss fees or say the context does not mention fees; if asked about fees or payments, state that participation and advancement are purely merit-based, evaluated on working repositories, cloud architecture blueprints, and technical rigor. If the question asks about a policy or item not mentioned in the context (such as bringing pets or special permissions), state clearly that it is unconfirmed or not covered and direct the user to email sistawscc@gmail.com for official confirmation. Do NOT show individual organizer names. Keep prize split-ups as a secret/mystery.\n\nCONTEXT:\n${contextText}`;
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

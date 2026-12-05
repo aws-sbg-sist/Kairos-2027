@@ -65,11 +65,38 @@ function renderFormattedMessage(content: string) {
     const isBullet = trimmed.startsWith('•') || trimmed.startsWith('* ') || trimmed.startsWith('- ');
     const cleanLine = isBullet ? trimmed.replace(/^[•*-]\s*/, '') : line;
 
-    // Format bold segments
-    const parts = cleanLine.split(/(\?\?\?[^*]+\?\?\?|\*\*[^*]+\*\*)/g);
+    // Format bold, markdown links [label](url), and inline code `code`
+    const parts = cleanLine.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|`[^`]+`)/g);
     const renderedParts = parts.map((part, pIdx) => {
       if (part.startsWith('**') && part.endsWith('**')) {
         return <strong key={pIdx} className="font-bold text-white font-ai">{part.slice(2, -2)}</strong>;
+      }
+      const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (linkMatch) {
+        const [, label, href] = linkMatch;
+        const isSafeHref = href.startsWith('/') || href.startsWith('https://') || href.startsWith('mailto:');
+        if (isSafeHref) {
+          const isExternal = href.startsWith('https://');
+          return (
+            <a
+              key={pIdx}
+              href={href}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener noreferrer' : undefined}
+              className="text-purple-300 underline decoration-purple-400/60 hover:text-white transition-colors font-medium"
+            >
+              {label}
+            </a>
+          );
+        }
+        return label;
+      }
+      if (part.startsWith('`') && part.endsWith('`')) {
+        return (
+          <code key={pIdx} className="px-1.5 py-0.5 rounded bg-white/10 text-purple-200 text-[13px] font-mono">
+            {part.slice(1, -1)}
+          </code>
+        );
       }
       return part;
     });
