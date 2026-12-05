@@ -11,7 +11,6 @@ import {
   ExternalLink,
   AlertCircle,
   Clock,
-  Sparkles,
   Users,
   MessageCircle,
   Copy,
@@ -477,7 +476,7 @@ export default function RegisterPage() {
                   className="cyber-beam-border p-5 sm:p-8 lg:p-10 rounded-3xl bg-aws-card/95 border border-purple-500/30 shadow-2xl space-y-6"
                 >
                   <div className="p-4 rounded-2xl bg-purple-950/40 border border-purple-500/30 flex items-start gap-3">
-                    <Sparkles className="w-5 h-5 text-purple-300 shrink-0 mt-0.5" />
+                    <ShieldCheck className="w-5 h-5 text-purple-300 shrink-0 mt-0.5" />
                     <div className="text-xs sm:text-sm text-slate-200 leading-relaxed">
                       <strong className="text-white block mb-0.5">
                         Step 1 of 3: Individual Interest Registration

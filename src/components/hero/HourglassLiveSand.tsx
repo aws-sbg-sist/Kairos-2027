@@ -94,8 +94,10 @@ export const HourglassLiveSand: React.FC<HourglassLiveSandProps> = ({
       }
       if (pausedAt) {
         startTimeRef.current += time - pausedAt;
+        prevTime = time;
         pausedAt = 0;
       }
+      const frameScale = Math.min((time - prevTime) / 16.6667, 2.2);
       prevTime = time;
 
       // Calculate progress (0.0 to 1.0)
@@ -304,10 +306,10 @@ export const HourglassLiveSand: React.FC<HourglassLiveSandProps> = ({
         for (let i = 0; i < currentParticles.length; i++) {
           const p = currentParticles[i];
 
-          // Gravity acceleration (ALWAYS DOWNWARDS +Y)
-          p.vy += 0.22;
-          p.y += p.vy;
-          p.x += p.vx + Math.sin(time * 0.005 + i) * 0.15;
+          // Gravity acceleration normalized to elapsed frame delta
+          p.vy += 0.22 * frameScale;
+          p.y += p.vy * frameScale;
+          p.x += (p.vx + Math.sin(time * 0.005 + i) * 0.15) * frameScale;
 
           // Impact with bottom sand mound
           if (p.y >= moundApexY) {
@@ -352,10 +354,10 @@ export const HourglassLiveSand: React.FC<HourglassLiveSandProps> = ({
         const activeSplashes = splashesRef.current;
         for (let i = activeSplashes.length - 1; i >= 0; i--) {
           const s = activeSplashes[i];
-          s.life++;
-          s.x += s.vx;
-          s.y += s.vy;
-          s.vy += 0.15; // Gravity on splash
+          s.life += frameScale;
+          s.x += s.vx * frameScale;
+          s.y += s.vy * frameScale;
+          s.vy += 0.15 * frameScale; // Gravity on splash
 
           if (s.life >= s.maxLife || s.y > 394) {
             activeSplashes.splice(i, 1);

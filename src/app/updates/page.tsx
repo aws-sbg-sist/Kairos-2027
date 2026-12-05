@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Bell, Calendar, CheckCircle2, Sparkles } from 'lucide-react';
+import { ArrowRight, Bell, Calendar, CheckCircle2 } from 'lucide-react';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
@@ -223,7 +223,6 @@ export default function UpdatesPage() {
                             href={item.ctaHref}
                             className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-semibold text-purple-300 hover:text-white transition-colors group link-underline-sweep"
                           >
-                            <Sparkles className="w-3.5 h-3.5 text-purple-400" />
                             <span>{item.ctaLabel}</span>
                             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                           </Link>

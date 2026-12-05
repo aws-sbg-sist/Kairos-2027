@@ -56,6 +56,7 @@ export const GlobalAmbientBackdrop: React.FC = () => {
     resize();
 
     const starCount = width < 768 ? 36 : 56;
+    const drawYArr = new Float32Array(starCount);
     const stars: StarMote[] = Array.from({ length: starCount }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -98,8 +99,6 @@ export const GlobalAmbientBackdrop: React.FC = () => {
 
     let rafId = 0;
     let lastTime = performance.now();
-    let lastRender = lastTime;
-    const FRAME_INTERVAL_MS = 32; // Smooth ~30fps starfield preserves GPU headroom for 60-120fps scrolling & hover
 
     const spawnComet = () => {
       const fromTop = Math.random() > 0.35;
@@ -128,12 +127,6 @@ export const GlobalAmbientBackdrop: React.FC = () => {
       rafId = 0;
       if (document.hidden) return;
 
-      if (now - lastRender < FRAME_INTERVAL_MS) {
-        rafId = requestAnimationFrame(render);
-        return;
-      }
-      lastRender = now;
-
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
       const t = now * 0.001;
@@ -141,8 +134,7 @@ export const GlobalAmbientBackdrop: React.FC = () => {
 
       ctx.clearRect(0, 0, width, height);
 
-      // Update positions & precompute wrapped Y once per frame
-      const drawYArr = new Float32Array(stars.length);
+      // Update positions & precompute wrapped Y into reused Float32Array
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
         s.x += s.vx * s.z * frameStep;

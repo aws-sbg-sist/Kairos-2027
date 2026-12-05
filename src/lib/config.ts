@@ -171,7 +171,7 @@ export const TECHNICAL_TRACKS = [
       'Accessible multilingual civic tech platforms'
     ],
     recommendedStacks: ['Amazon S3', 'Amazon Textract', 'Amazon SageMaker', 'API Gateway', 'Next.js', 'PyTorch'],
-    iconName: 'Sparkles'
+    iconName: 'Layers'
   }
 ];
 

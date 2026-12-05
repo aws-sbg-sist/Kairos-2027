@@ -20,14 +20,14 @@ export const KineticText: React.FC<KineticTextProps> = ({
   className = '',
   wordClassName = '',
   delay = 0,
-  stagger = 0.04,
+  stagger = 0.028,
   highlightWords = [],
   highlightClassName = 'gradient-text-kairos text-glow-kairos',
   as = 'h2',
   immediate = false,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.12 });
+  const isInView = useInView(ref, { once: true, amount: 0.06, margin: '0px 0px 40px 0px' });
   const prefersReducedMotion = useReducedMotion();
 
   const words = text.split(' ');
@@ -72,11 +72,11 @@ export const KineticText: React.FC<KineticTextProps> = ({
               initial={{ opacity: 0, y: '90%' }}
               animate={visible ? { opacity: 1, y: '0%' } : { opacity: 0, y: '90%' }}
               transition={{
-                duration: 0.52,
+                duration: 0.44,
                 delay: delay + idx * stagger,
-                ease: [0.16, 1, 0.3, 1],
+                ease: [0.22, 1, 0.36, 1],
               }}
-              className={`inline-block transition-transform duration-200 hover:-translate-y-0.5 ${
+              className={`inline-block ${
                 isHighlight ? highlightClassName : ''
               } ${wordClassName}`}
             >

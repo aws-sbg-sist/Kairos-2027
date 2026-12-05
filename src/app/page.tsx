@@ -26,7 +26,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-aws-snow relative overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-transparent text-aws-snow relative overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

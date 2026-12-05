@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Calendar, MapPin, Clock, Sparkles } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, Clock } from 'lucide-react';
 import { Logo25DAnimation } from './Logo25DAnimation';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
@@ -38,7 +38,6 @@ export const HeroSection: React.FC = () => {
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-purple-950/92 border border-purple-400/40 text-xs font-mono text-purple-200 shadow-lg shadow-purple-950/60">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-beacon" />
                 <span>AWS Student Builder Group, SIST · Chennai</span>
-                <Sparkles className="w-3.5 h-3.5 text-cyber-magenta" />
               </div>
             </ScrollReveal>
 

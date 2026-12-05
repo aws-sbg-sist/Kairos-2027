@@ -20,11 +20,11 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   className = '',
   delay = 0,
-  duration = 0.56,
+  duration = 0.48,
   direction = 'up',
-  distance = 22,
-  scale = 0.985,
-  threshold = 0.06,
+  distance = 14,
+  scale = 0.99,
+  threshold = 0.04,
   once = true,
   immediate = false,
 }) => {
@@ -68,7 +68,7 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   const transition = {
     duration,
     delay,
-    ease: [0.16, 1, 0.3, 1] as const,
+    ease: [0.22, 1, 0.36, 1] as const,
   };
 
   if (immediate) {
@@ -91,7 +91,7 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
       viewport={{
         once,
         amount: threshold,
-        margin: '0px 0px -24px 0px',
+        margin: '0px 0px 48px 0px',
       }}
       transition={transition}
       className={className}

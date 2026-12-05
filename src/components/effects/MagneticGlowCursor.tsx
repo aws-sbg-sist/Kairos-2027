@@ -193,12 +193,18 @@ export function MagneticGlowCursor() {
       const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
       lastFrameTime = now;
 
-      dotX += (targetX - dotX) * 0.85;
-      dotY += (targetY - dotY) * 0.85;
-      ringX += (targetX - ringX) * 0.18;
-      ringY += (targetY - ringY) * 0.18;
+      // Frame-rate independent exponential smoothing (silky across 60Hz/120Hz/144Hz)
+      const dotLerp = 1 - Math.exp(-44 * dt);
+      const ringLerp = 1 - Math.exp(-16 * dt);
+      const scaleLerp = 1 - Math.exp(-18 * dt);
+      const frameStep = dt * 60;
+
+      dotX += (targetX - dotX) * dotLerp;
+      dotY += (targetY - dotY) * dotLerp;
+      ringX += (targetX - ringX) * ringLerp;
+      ringY += (targetY - ringY) * ringLerp;
       const pressedMul = isPressed ? 0.78 : 1;
-      currentScale += (targetScale * pressedMul - currentScale) * 0.22;
+      currentScale += (targetScale * pressedMul - currentScale) * scaleLerp;
 
       if (containerRef.current) {
         containerRef.current.style.opacity = isVisible ? '1' : '0';
@@ -239,8 +245,8 @@ export function MagneticGlowCursor() {
               if (p.life >= p.maxLife) continue;
               stillAlive = true;
               const progress = p.life / p.maxLife;
-              p.x += p.vx;
-              p.y += p.vy;
+              p.x += p.vx * frameStep;
+              p.y += p.vy * frameStep;
               const r = p.size * (1 - progress * 0.45);
               if (p.x - r < minX) minX = p.x - r;
               if (p.y - r < minY) minY = p.y - r;

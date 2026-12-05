@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PRIZE_POOL_CARDS } from '@/lib/config';
-import { CheckCircle2, Lock, Sparkles, X, ArrowRight, Clock } from 'lucide-react';
+import { CheckCircle2, Lock, X, ArrowRight, Clock } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';

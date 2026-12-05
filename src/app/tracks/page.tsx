@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react';
+import { ArrowRight, Calendar, ChevronDown } from 'lucide-react';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
 import { KineticText } from '@/components/animation/KineticText';
@@ -160,7 +160,7 @@ export default function TracksPage() {
                   {track.id === 'open-enterprise' && (
                     <div className="mt-5 p-3.5 rounded-xl bg-gradient-to-r from-amber-500/20 via-purple-500/15 to-slate-950/85 border border-amber-500/35 text-xs flex items-center gap-3 text-slate-200 max-w-2xl shadow-md shadow-amber-950/20">
                       <div className="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-pulse" />
+                        <Calendar className="w-3.5 h-3.5 text-amber-300" />
                       </div>
                       <div className="leading-snug">
                         <span className="font-mono font-bold text-amber-300 mr-1.5 uppercase text-[11px] tracking-wider">Special Notice:</span>

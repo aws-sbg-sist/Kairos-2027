@@ -17,7 +17,7 @@ export interface SpotlightCardProps {
   cursorLabel?: string;
 }
 
-const SPRING_CONFIG = { stiffness: 280, damping: 24, mass: 0.5 };
+const SPRING_CONFIG = { stiffness: 240, damping: 24, mass: 0.45 };
 
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,

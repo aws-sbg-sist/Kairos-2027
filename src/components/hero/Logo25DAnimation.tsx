@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import Image from 'next/image';
 import { HourglassLiveSand } from './HourglassLiveSand';
 import { sound } from '@/lib/audio';
@@ -13,6 +13,16 @@ export const Logo25DAnimation: React.FC = () => {
   const glintRef = useRef<HTMLDivElement>(null);
   const [flipAngle, setFlipAngle] = useState(0);
 
+  const tiltStateRef = useRef({
+    targetX: 0,
+    targetY: 0,
+    curX: 0,
+    curY: 0,
+    hovering: false,
+    rafId: 0,
+    lastTime: 0,
+  });
+
   const isFlipped = (flipAngle / 180) % 2 !== 0;
 
   const handleFlip = useCallback(() => {
@@ -23,29 +33,65 @@ export const Logo25DAnimation: React.FC = () => {
     }
   }, []);
 
-  const applyTilt = useCallback((tiltX: number, tiltY: number, hovering: boolean) => {
+  const stepTilt = useCallback((now: number) => {
+    const s = tiltStateRef.current;
+    s.rafId = 0;
+    const dt = Math.min((now - (s.lastTime || now)) / 1000, 0.05);
+    s.lastTime = now;
+    const alpha = 1 - Math.exp(-14 * dt);
+
+    s.curX += (s.targetX - s.curX) * alpha;
+    s.curY += (s.targetY - s.curY) * alpha;
+
     if (stageRef.current) {
-      if (hovering) {
-        stageRef.current.classList.remove('animate-float-slow');
-        stageRef.current.style.transform = `rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
-      } else {
-        stageRef.current.classList.add('animate-float-slow');
-        stageRef.current.style.transform = 'rotateX(0deg) rotateY(0deg)';
-      }
+      stageRef.current.style.transform = `rotateX(${s.curX.toFixed(2)}deg) rotateY(${s.curY.toFixed(2)}deg)`;
     }
     if (shadowRef.current) {
-      const sx = hovering ? -tiltY * 1.5 : 0;
-      const sy = hovering ? tiltX * 1.5 + 20 : 20;
+      const sx = -s.curY * 1.5;
+      const sy = s.curX * 1.5 + 20;
       shadowRef.current.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scale(0.92)`;
     }
     if (glintRef.current) {
-      if (hovering) {
-        glintRef.current.style.opacity = '0.65';
-        glintRef.current.style.background = `radial-gradient(circle at ${(50 + tiltY * 1.4).toFixed(1)}% ${(50 - tiltX * 1.4).toFixed(1)}%, rgba(255, 255, 255, 0.38) 0%, rgba(56, 189, 248, 0.14) 35%, transparent 70%)`;
+      if (s.hovering) {
+        glintRef.current.style.opacity = '0.55';
+        glintRef.current.style.transform = `translate3d(${(s.curY * 2.2).toFixed(1)}px, ${(-s.curX * 2.2).toFixed(1)}px, 0)`;
       } else {
         glintRef.current.style.opacity = '0';
       }
     }
+
+    const unsettled =
+      Math.abs(s.targetX - s.curX) > 0.05 || Math.abs(s.targetY - s.curY) > 0.05;
+    if (unsettled) {
+      s.rafId = requestAnimationFrame(stepTilt);
+    } else if (!s.hovering && stageRef.current) {
+      stageRef.current.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      stageRef.current.classList.add('animate-float-slow');
+    }
+  }, []);
+
+  const applyTilt = useCallback(
+    (tiltX: number, tiltY: number, hovering: boolean) => {
+      const s = tiltStateRef.current;
+      s.targetX = tiltX;
+      s.targetY = tiltY;
+      s.hovering = hovering;
+      if (hovering && stageRef.current) {
+        stageRef.current.classList.remove('animate-float-slow');
+      }
+      if (!s.rafId) {
+        s.lastTime = performance.now();
+        s.rafId = requestAnimationFrame(stepTilt);
+      }
+    },
+    [stepTilt]
+  );
+
+  useEffect(() => {
+    const state = tiltStateRef.current;
+    return () => {
+      if (state.rafId) cancelAnimationFrame(state.rafId);
+    };
   }, []);
 
   const handleMouseMove = useCallback(
@@ -93,7 +139,7 @@ export const Logo25DAnimation: React.FC = () => {
       {/* 2.5D Rotating & Tilting Stage */}
       <div
         ref={stageRef}
-        className="relative w-full h-full flex items-center justify-center transition-transform duration-200 ease-out reticle-frame animate-float-slow will-change-transform"
+        className="relative w-full h-full flex items-center justify-center reticle-frame animate-float-slow will-change-transform"
         style={{
           transformStyle: 'preserve-3d',
           transform: 'rotateX(0deg) rotateY(0deg)',
@@ -167,10 +213,14 @@ export const Logo25DAnimation: React.FC = () => {
             }}
           />
 
-          {/* Interactive Specular Prism Glint tied to 2.5D Tilt */}
+          {/* Interactive Specular Prism Glint tied to 2.5D Tilt (static radial, translate3d only) */}
           <div
             ref={glintRef}
             className="absolute inset-4 rounded-full pointer-events-none opacity-0 transition-opacity duration-300"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.36) 0%, rgba(56, 189, 248, 0.14) 35%, transparent 70%)',
+            }}
           />
 
           {/* Live Dynamic Sand Simulation */}

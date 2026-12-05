@@ -15,7 +15,7 @@ export interface MagneticButtonProps {
   soundFeedback?: boolean;
 }
 
-const SPRING_CONFIG = { stiffness: 320, damping: 22, mass: 0.4 };
+const SPRING_CONFIG = { stiffness: 280, damping: 24, mass: 0.45 };
 
 export const MagneticButton: React.FC<MagneticButtonProps> = ({
   children,

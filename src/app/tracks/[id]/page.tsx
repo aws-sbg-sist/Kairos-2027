@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, CheckCircle2, Cpu, Layers, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Cpu, Layers } from 'lucide-react';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
@@ -247,7 +247,7 @@ export default async function TrackOrProblemStatementPage({ params }: { params: 
 
               <section className="space-y-4">
                 <h2 className="text-xl sm:text-2xl font-display font-bold text-white flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-purple-400" />
+                  <Layers className="w-5 h-5 text-purple-400" />
                   <span>Official Problem Statements in Track {trackHub.number}</span>
                 </h2>
                 <div className="grid grid-cols-1 gap-4">
