@@ -1,31 +1,63 @@
 'use client';
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
 export const LayeredParallax: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
-  const [scrollY, setScrollY] = useState(0);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const rafId = useRef<number | null>(null);
+  const layer1Ref = useRef<HTMLDivElement>(null);
+  const layer2Ref = useRef<HTMLDivElement>(null);
+  const layer3ARef = useRef<HTMLDivElement>(null);
+  const layer3BRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setMounted(true);
     if (prefersReducedMotion) return;
 
+    let scrollY = window.scrollY;
+    let mouseX = 0;
+    let mouseY = 0;
+    let rafId = 0;
+
+    const applyTransforms = () => {
+      rafId = 0;
+      const l1Y = scrollY * 0.08;
+      const l1MX = mouseX * 8;
+      const l1MY = mouseY * 8;
+      if (layer1Ref.current) {
+        layer1Ref.current.style.transform = `translate3d(${l1MX.toFixed(1)}px, ${(l1Y + l1MY).toFixed(1)}px, 0)`;
+      }
+
+      const l2Y = scrollY * 0.18;
+      const l2MX = mouseX * 16;
+      const l2MY = mouseY * 16;
+      if (layer2Ref.current) {
+        layer2Ref.current.style.transform = `translate3d(${(-l2MX).toFixed(1)}px, ${(l2Y - l2MY).toFixed(1)}px, 0)`;
+      }
+
+      const l3Y = scrollY * 0.32;
+      const l3MX = mouseX * 24;
+      const l3MY = mouseY * 24;
+      if (layer3ARef.current) {
+        layer3ARef.current.style.transform = `translate3d(${l3MX.toFixed(1)}px, ${(l3Y + l3MY).toFixed(1)}px, 0)`;
+      }
+      if (layer3BRef.current) {
+        layer3BRef.current.style.transform = `translate3d(${(-l3MX).toFixed(1)}px, ${(l3Y * 0.8).toFixed(1)}px, 0)`;
+      }
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = requestAnimationFrame(applyTransforms);
+    };
+
     const handleScroll = () => {
-      if (rafId.current) return;
-      rafId.current = requestAnimationFrame(() => {
-        setScrollY(window.scrollY);
-        rafId.current = null;
-      });
+      scrollY = window.scrollY;
+      schedule();
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-      const nx = (e.clientX / window.innerWidth) * 2 - 1;
-      const ny = (e.clientY / window.innerHeight) * 2 - 1;
-      setMousePos({ x: nx, y: ny });
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+      schedule();
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -34,24 +66,9 @@ export const LayeredParallax: React.FC = () => {
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('mousemove', handleMouseMove);
-      if (rafId.current) cancelAnimationFrame(rafId.current);
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, [prefersReducedMotion]);
-
-  // If reduced motion is requested or before hydration, render stable initial state
-  const isParallaxActive = mounted && !prefersReducedMotion;
-
-  const layer1Y = isParallaxActive ? scrollY * 0.08 : 0;
-  const layer1MX = isParallaxActive ? mousePos.x * 8 : 0;
-  const layer1MY = isParallaxActive ? mousePos.y * 8 : 0;
-
-  const layer2Y = isParallaxActive ? scrollY * 0.18 : 0;
-  const layer2MX = isParallaxActive ? mousePos.x * 16 : 0;
-  const layer2MY = isParallaxActive ? mousePos.y * 16 : 0;
-
-  const layer3Y = isParallaxActive ? scrollY * 0.32 : 0;
-  const layer3MX = isParallaxActive ? mousePos.x * 24 : 0;
-  const layer3MY = isParallaxActive ? mousePos.y * 24 : 0;
 
   return (
     <div
@@ -60,9 +77,9 @@ export const LayeredParallax: React.FC = () => {
     >
       {/* LAYER 1 (Deep Space: Hex Grid & Distant Stars) */}
       <div
+        ref={layer1Ref}
         className="absolute inset-0 opacity-25 will-change-transform"
         style={{
-          transform: `translate3d(${layer1MX}px, ${layer1Y + layer1MY}px, 0)`,
           backgroundImage: `radial-gradient(rgba(118, 48, 217, 0.18) 1px, transparent 1px)`,
           backgroundSize: '40px 40px',
         }}
@@ -70,10 +87,8 @@ export const LayeredParallax: React.FC = () => {
 
       {/* LAYER 2 (Mid-Ground: Astrolabe Vector Rings & Coordinates) */}
       <div
+        ref={layer2Ref}
         className="absolute top-1/4 right-5 sm:right-20 w-[420px] h-[420px] opacity-20 will-change-transform"
-        style={{
-          transform: `translate3d(${-layer2MX}px, ${layer2Y - layer2MY}px, 0)`,
-        }}
       >
         <svg viewBox="0 0 400 400" className="w-full h-full text-purple-400 animate-orbit-spin">
           <circle
@@ -113,18 +128,22 @@ export const LayeredParallax: React.FC = () => {
         </svg>
       </div>
 
-      {/* LAYER 3 (Foreground: Ambient Relativistic Fog Clusters) */}
+      {/* LAYER 3 (Foreground: Pure Soft Radial Nebula Clusters — zero GPU blur pass) */}
       <div
-        className="absolute -top-20 left-10 w-[550px] h-[550px] rounded-full bg-gradient-to-br from-aws-orange/15 via-purple-900/20 to-transparent blur-3xl opacity-60 will-change-transform"
+        ref={layer3ARef}
+        className="absolute -top-20 left-10 w-[550px] h-[550px] rounded-full opacity-70 will-change-transform"
         style={{
-          transform: `translate3d(${layer3MX}px, ${layer3Y + layer3MY}px, 0)`,
+          background:
+            'radial-gradient(circle, rgba(238, 5, 242, 0.16) 0%, rgba(118, 48, 217, 0.1) 42%, transparent 72%)',
         }}
       />
 
       <div
-        className="absolute bottom-10 right-1/3 w-[450px] h-[450px] rounded-full bg-gradient-to-tr from-purple-950/30 via-sky-500/10 to-transparent blur-3xl opacity-50 will-change-transform"
+        ref={layer3BRef}
+        className="absolute bottom-10 right-1/3 w-[450px] h-[450px] rounded-full opacity-60 will-change-transform"
         style={{
-          transform: `translate3d(${-layer3MX}px, ${layer3Y * 0.8}px, 0)`,
+          background:
+            'radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(118, 48, 217, 0.1) 45%, transparent 72%)',
         }}
       />
     </div>

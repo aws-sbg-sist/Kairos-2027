@@ -20,7 +20,7 @@ export const KineticText: React.FC<KineticTextProps> = ({
   className = '',
   wordClassName = '',
   delay = 0,
-  stagger = 0.045,
+  stagger = 0.04,
   highlightWords = [],
   highlightClassName = 'gradient-text-kairos text-glow-kairos',
   as = 'h2',
@@ -69,14 +69,10 @@ export const KineticText: React.FC<KineticTextProps> = ({
         return (
           <span key={idx} aria-hidden="true" className="inline-block overflow-hidden py-0.5">
             <motion.span
-              initial={{ opacity: 0, y: '92%', filter: 'blur(4px)' }}
-              animate={
-                visible
-                  ? { opacity: 1, y: '0%', filter: 'blur(0px)' }
-                  : { opacity: 0, y: '92%', filter: 'blur(4px)' }
-              }
+              initial={{ opacity: 0, y: '90%' }}
+              animate={visible ? { opacity: 1, y: '0%' } : { opacity: 0, y: '90%' }}
               transition={{
-                duration: 0.56,
+                duration: 0.52,
                 delay: delay + idx * stagger,
                 ease: [0.16, 1, 0.3, 1],
               }}

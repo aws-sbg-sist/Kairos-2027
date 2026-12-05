@@ -1114,7 +1114,9 @@ a[role="button"]:not(:disabled):active,
   z-index: 65;
   pointer-events: none;
   opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  transform: translateZ(0);
+  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .cyber-edge-card {
@@ -1259,8 +1261,8 @@ a[role="button"]:not(:disabled):active,
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-  opacity: 0.55;
-  animation: beamRotate 5.5s linear infinite;
+  opacity: 0.6;
+  animation: beamRotate 6.5s linear infinite paused;
   transition: opacity 0.3s ease;
   z-index: 25;
 }
@@ -1268,6 +1270,7 @@ a[role="button"]:not(:disabled):active,
 @media (hover: hover) {
   .cyber-beam-border:hover::before {
     opacity: 1;
+    animation-play-state: running;
   }
 }
 
@@ -1292,7 +1295,6 @@ a[role="button"]:not(:disabled):active,
 .cyber-nebula-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(95px);
   pointer-events: none;
   will-change: transform;
 }
@@ -1300,28 +1302,28 @@ a[role="button"]:not(:disabled):active,
 .cyber-nebula-1 {
   top: -12%;
   left: -8%;
-  width: min(680px, 76vw);
-  height: min(680px, 76vw);
-  background: radial-gradient(circle, rgba(238, 5, 242, 0.24) 0%, rgba(118, 48, 217, 0.12) 45%, transparent 72%);
-  animation: nebulaDriftA 18s ease-in-out infinite;
+  width: min(760px, 84vw);
+  height: min(760px, 84vw);
+  background: radial-gradient(circle, rgba(238, 5, 242, 0.16) 0%, rgba(118, 48, 217, 0.08) 40%, transparent 70%);
+  animation: nebulaDriftA 20s ease-in-out infinite;
 }
 
 .cyber-nebula-2 {
   top: 28%;
   right: -10%;
-  width: min(620px, 72vw);
-  height: min(620px, 72vw);
-  background: radial-gradient(circle, rgba(5, 17, 242, 0.22) 0%, rgba(56, 189, 248, 0.11) 48%, transparent 74%);
-  animation: nebulaDriftB 22s ease-in-out infinite;
+  width: min(700px, 80vw);
+  height: min(700px, 80vw);
+  background: radial-gradient(circle, rgba(5, 17, 242, 0.16) 0%, rgba(56, 189, 248, 0.07) 44%, transparent 72%);
+  animation: nebulaDriftB 24s ease-in-out infinite;
 }
 
 .cyber-nebula-3 {
   bottom: -14%;
   left: 22%;
-  width: min(680px, 78vw);
-  height: min(680px, 78vw);
-  background: radial-gradient(circle, rgba(118, 48, 217, 0.22) 0%, rgba(238, 5, 242, 0.1) 45%, transparent 72%);
-  animation: nebulaDriftA 25s ease-in-out infinite reverse;
+  width: min(760px, 86vw);
+  height: min(760px, 86vw);
+  background: radial-gradient(circle, rgba(118, 48, 217, 0.16) 0%, rgba(238, 5, 242, 0.07) 42%, transparent 70%);
+  animation: nebulaDriftA 27s ease-in-out infinite reverse;
 }
 
 .neon-section-divider {

@@ -180,9 +180,10 @@ export const HourglassLiveSand: React.FC<HourglassLiveSandProps> = ({
         upperGrad.addColorStop(1.0, '#581c87'); // Deep violet shadow at throat
 
         ctx.fillStyle = upperGrad;
-        ctx.shadowColor = 'rgba(168, 85, 247, 0.4)';
-        ctx.shadowBlur = 10;
         ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = 'rgba(168, 85, 247, 0.25)';
+        ctx.stroke();
         ctx.restore();
 
         // Subtle sliding grain texture along upper funnel
@@ -244,18 +245,21 @@ export const HourglassLiveSand: React.FC<HourglassLiveSandProps> = ({
         moundGrad.addColorStop(1.0, '#4c1d95'); // Deep foundation violet
 
         ctx.fillStyle = moundGrad;
-        ctx.shadowColor = 'rgba(192, 132, 252, 0.5)';
-        ctx.shadowBlur = 12;
         ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(192, 132, 252, 0.28)';
+        ctx.stroke();
         ctx.restore();
 
-        // Glowing Apex Core Bead (like in the original logo)
+        // Glowing Apex Core Bead (soft radial halo instead of shadowBlur)
         ctx.save();
+        ctx.beginPath();
+        ctx.arc(250, moundApexY + 2, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+        ctx.fill();
         ctx.beginPath();
         ctx.arc(250, moundApexY + 2, 2.5, 0, Math.PI * 2);
         ctx.fillStyle = '#ffffff';
-        ctx.shadowColor = '#38bdf8';
-        ctx.shadowBlur = 8;
         ctx.fill();
         ctx.restore();
       }
@@ -273,6 +277,17 @@ export const HourglassLiveSand: React.FC<HourglassLiveSandProps> = ({
         streamGrad.addColorStop(0.8, 'rgba(168, 85, 247, 0.9)');
         streamGrad.addColorStop(1.0, 'rgba(56, 189, 248, 1.0)');
 
+        // Outer soft neon aura for stream (no shadowBlur)
+        ctx.beginPath();
+        ctx.moveTo(247.5, 246);
+        ctx.lineTo(252.5, 246);
+        ctx.lineTo(252.2, moundApexY);
+        ctx.lineTo(247.8, moundApexY);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(168, 85, 247, 0.28)';
+        ctx.fill();
+
+        // Stream core
         ctx.beginPath();
         ctx.moveTo(249, 246);
         ctx.lineTo(251, 246);
@@ -281,12 +296,10 @@ export const HourglassLiveSand: React.FC<HourglassLiveSandProps> = ({
         ctx.closePath();
 
         ctx.fillStyle = streamGrad;
-        ctx.shadowColor = '#a855f7';
-        ctx.shadowBlur = 8;
         ctx.fill();
         ctx.restore();
 
-        // Update & Render Discrete Granular Sand Particles
+        // Update & Render Discrete Granular Sand Particles (no save/restore/shadowBlur per grain)
         const currentParticles = particlesRef.current;
         for (let i = 0; i < currentParticles.length; i++) {
           const p = currentParticles[i];
@@ -321,17 +334,19 @@ export const HourglassLiveSand: React.FC<HourglassLiveSandProps> = ({
             p.vx = (Math.random() - 0.5) * 0.4;
           }
 
-          // Draw Particle (Always flows from UP to DOWN)
-          ctx.save();
+          // Soft halo + bright core without Canvas shadowBlur stall
+          ctx.globalAlpha = p.alpha * flipWarmup * 0.35;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 1.9, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalAlpha = p.alpha * flipWarmup;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = p.alpha * flipWarmup;
-          ctx.shadowColor = p.color;
-          ctx.shadowBlur = 4;
           ctx.fill();
-          ctx.restore();
         }
+        ctx.globalAlpha = 1;
 
         // Render Impact Splash & Rolling Avalanche Grains
         const activeSplashes = splashesRef.current;
@@ -348,14 +363,13 @@ export const HourglassLiveSand: React.FC<HourglassLiveSandProps> = ({
           }
 
           const splashAlpha = (1 - s.life / s.maxLife) * flipWarmup;
-          ctx.save();
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
           ctx.fillStyle = s.color;
           ctx.globalAlpha = splashAlpha;
           ctx.fill();
-          ctx.restore();
         }
+        ctx.globalAlpha = 1;
       }
 
       // -------------------------------------------------------------

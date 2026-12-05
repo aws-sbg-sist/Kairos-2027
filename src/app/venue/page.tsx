@@ -153,7 +153,7 @@ export default function VenuePage() {
               maxTilt={2.5}
               spotlightColor="rgba(56, 189, 248, 0.16)"
               borderColor="rgba(238, 5, 242, 0.45)"
-              className="rounded-3xl border border-white/15 bg-[#0d0d13]/90 backdrop-blur-xl p-6 sm:p-8"
+              className="rounded-3xl border border-white/15 bg-[#0d0d13]/94 p-6 sm:p-8"
             >
               <section className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="space-y-2">
@@ -208,7 +208,7 @@ export default function VenuePage() {
                 maxTilt={3.5}
                 spotlightColor="rgba(56, 189, 248, 0.14)"
                 borderColor="rgba(56, 189, 248, 0.4)"
-                className="rounded-3xl border border-slate-800 bg-slate-900/80 backdrop-blur-md p-6 h-full"
+                className="rounded-3xl border border-slate-800 bg-slate-900/92 p-6 h-full"
               >
                 <section className="space-y-4">
                   <div className="flex items-center gap-3">
@@ -248,7 +248,7 @@ export default function VenuePage() {
                 maxTilt={3.5}
                 spotlightColor="rgba(238, 5, 242, 0.14)"
                 borderColor="rgba(238, 5, 242, 0.4)"
-                className="rounded-3xl border border-slate-800 bg-slate-900/80 backdrop-blur-md p-6 h-full"
+                className="rounded-3xl border border-slate-800 bg-slate-900/92 p-6 h-full"
               >
                 <section className="space-y-4">
                   <div className="flex items-center gap-3">
@@ -285,7 +285,7 @@ export default function VenuePage() {
 
           {/* Venue FAQs */}
           <ScrollReveal direction="up" distance={18}>
-            <section className="rounded-3xl border border-slate-800 bg-slate-900/75 backdrop-blur-md p-6 sm:p-8 space-y-5 cyber-edge-card">
+            <section className="rounded-3xl border border-slate-800 bg-slate-900/92 p-6 sm:p-8 space-y-5 cyber-edge-card">
               <h2 className="text-xl sm:text-2xl font-display font-bold text-white">Venue &amp; Travel Questions</h2>
               <div className="space-y-4">
                 {venueFaqs.map((item) => (

@@ -69,7 +69,7 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
   const diagram = ARCH_DIAGRAMS[activeTrack.id] || ARCH_DIAGRAMS['agentic-ai'];
 
   return (
-    <section id="tracks" className="relative py-16 lg:py-24 overflow-hidden bg-[#07070b]/55 backdrop-blur-[2px] neon-section-divider">
+    <section id="tracks" className="relative py-16 lg:py-24 overflow-hidden bg-[#07070b]/70 neon-section-divider">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <ScrollReveal direction="up" distance={16}>
@@ -168,7 +168,7 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
             beamBorder={true}
             spotlightColor="rgba(118, 48, 217, 0.2)"
             borderColor="rgba(238, 5, 242, 0.42)"
-            className="min-w-0 lg:col-span-7 border border-white/15 bg-[#0d0d13]/88 backdrop-blur-md p-4 sm:p-8 shadow-2xl shadow-black/60"
+            className="min-w-0 lg:col-span-7 border border-white/15 bg-[#0d0d13]/94 p-4 sm:p-8 shadow-2xl shadow-black/60"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -243,7 +243,7 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
 
                 {/* Sleek Special PS Announcement for Open Innovation */}
                 {activeTrack.id === 'open-enterprise' && (
-                  <div className="p-3 sm:p-3.5 rounded-xl bg-gradient-to-r from-amber-500/15 via-purple-500/10 to-transparent border border-amber-500/35 text-xs flex items-center gap-3 backdrop-blur-md shadow-md shadow-amber-950/20">
+                  <div className="p-3 sm:p-3.5 rounded-xl bg-gradient-to-r from-amber-500/20 via-purple-500/15 to-slate-950/85 border border-amber-500/35 text-xs flex items-center gap-3 shadow-md shadow-amber-950/20">
                     <div className="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
                       <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-pulse" />
                     </div>

@@ -18,7 +18,7 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
   const icons = [Laptop, Users];
 
   return (
-    <section id="pipeline" className="relative py-16 lg:py-24 overflow-hidden bg-[#09090d]/55 backdrop-blur-[2px] neon-section-divider">
+    <section id="pipeline" className="relative py-16 lg:py-24 overflow-hidden bg-[#09090d]/72 neon-section-divider">
       {/* Subtle Ambient Aura */}
       <div
         aria-hidden="true"

@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useRef, useState, useCallback } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useRef, useCallback } from 'react';
+import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 
 export interface SpotlightCardProps {
   children: React.ReactNode;
@@ -17,6 +17,8 @@ export interface SpotlightCardProps {
   cursorLabel?: string;
 }
 
+const SPRING_CONFIG = { stiffness: 280, damping: 24, mass: 0.5 };
+
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className = '',
@@ -31,45 +33,67 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   cursorLabel,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [mousePos, setMousePos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-  const [tilt, setTilt] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const spotlightRef = useRef<HTMLDivElement>(null);
+  const topSweepRef = useRef<HTMLDivElement>(null);
+  const glowBorderRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const canHoverPointer = () =>
-    typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const rawRotateX = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const rawY = useMotionValue(0);
+
+  const rotateX = useSpring(rawRotateX, SPRING_CONFIG);
+  const rotateY = useSpring(rawRotateY, SPRING_CONFIG);
+  const y = useSpring(rawY, SPRING_CONFIG);
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
       if (e.pointerType !== 'mouse' || !cardRef.current) return;
       const rect = cardRef.current.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
 
-      setMousePos({ x, y });
+      if (spotlightRef.current) {
+        spotlightRef.current.style.background = `radial-gradient(520px circle at ${px}px ${py}px, ${spotlightColor}, rgba(56, 189, 248, 0.06) 45%, transparent 74%)`;
+      }
 
       if (enableTilt && !prefersReducedMotion) {
-        const normX = (x / rect.width - 0.5) * 2;
-        const normY = (y / rect.height - 0.5) * 2;
-        setTilt({
-          x: -normY * maxTilt,
-          y: normX * maxTilt,
-        });
+        const normX = (px / rect.width - 0.5) * 2;
+        const normY = (py / rect.height - 0.5) * 2;
+        rawRotateX.set(-normY * maxTilt);
+        rawRotateY.set(normX * maxTilt);
       }
     },
-    [enableTilt, maxTilt, prefersReducedMotion]
+    [enableTilt, maxTilt, prefersReducedMotion, rawRotateX, rawRotateY, spotlightColor]
   );
 
-  const handlePointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'mouse' && canHoverPointer()) {
-      setIsHovered(true);
-    }
-  };
+  const handlePointerEnter = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (e.pointerType !== 'mouse') return;
+      if (spotlightRef.current) spotlightRef.current.style.opacity = '1';
+      if (glowBorderRef.current) glowBorderRef.current.style.opacity = '1';
+      if (topSweepRef.current) {
+        topSweepRef.current.style.opacity = '1';
+        topSweepRef.current.style.transform = 'scaleX(1)';
+      }
+      if (enableTilt && !prefersReducedMotion) {
+        rawY.set(-3);
+      }
+    },
+    [enableTilt, prefersReducedMotion, rawY]
+  );
 
-  const handlePointerLeave = () => {
-    setIsHovered(false);
-    setTilt({ x: 0, y: 0 });
-  };
+  const handlePointerLeave = useCallback(() => {
+    if (spotlightRef.current) spotlightRef.current.style.opacity = '0';
+    if (glowBorderRef.current) glowBorderRef.current.style.opacity = '0';
+    if (topSweepRef.current) {
+      topSweepRef.current.style.opacity = '0';
+      topSweepRef.current.style.transform = 'scaleX(0.25)';
+    }
+    rawRotateX.set(0);
+    rawRotateY.set(0);
+    rawY.set(0);
+  }, [rawRotateX, rawRotateY, rawY]);
 
   return (
     <motion.div
@@ -82,54 +106,45 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       data-cursor-label={cursorLabel}
       style={{
         ...style,
-        transformStyle: isHovered && enableTilt && !prefersReducedMotion ? 'preserve-3d' : undefined,
-      }}
-      animate={
-        enableTilt && !prefersReducedMotion
+        ...(enableTilt && !prefersReducedMotion
           ? {
-              rotateX: isHovered ? tilt.x : 0,
-              rotateY: isHovered ? tilt.y : 0,
-              y: isHovered ? -3 : 0,
+              rotateX,
+              rotateY,
+              y,
               transformPerspective: 1000,
+              transformStyle: 'preserve-3d',
             }
-          : undefined
-      }
-      whileTap={onClick && !prefersReducedMotion ? { scale: 0.985 } : undefined}
-      transition={{
-        type: 'spring',
-        stiffness: 300,
-        damping: 24,
+          : {}),
       }}
-      className={`relative rounded-2xl overflow-hidden transition-shadow duration-300 ${
+      whileTap={onClick && !prefersReducedMotion ? { scale: 0.985 } : undefined}
+      className={`relative rounded-2xl overflow-hidden transition-shadow duration-300 shadow-lg shadow-black/60 hover:shadow-2xl hover:shadow-purple-950/70 ${
         beamBorder ? 'cyber-beam-border' : ''
-      } ${
-        isHovered ? 'shadow-2xl shadow-purple-950/70' : 'shadow-lg shadow-black/60'
       } ${className}`}
     >
       {/* Top Laser Edge Sweep on Hover */}
       <div
+        ref={topSweepRef}
         className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] z-30 transition-all duration-300"
         style={{
-          opacity: isHovered ? 1 : 0,
-          transform: isHovered ? 'scaleX(1)' : 'scaleX(0.25)',
+          opacity: 0,
+          transform: 'scaleX(0.25)',
           background: 'linear-gradient(90deg, transparent 0%, #ee05f2 40%, #38bdf8 60%, transparent 100%)',
         }}
       />
 
-      {/* Radial Mouse Spotlight Effect */}
+      {/* Radial Mouse Spotlight Effect (direct DOM update, zero React re-renders) */}
       <div
+        ref={spotlightRef}
         className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
-        style={{
-          opacity: isHovered ? 1 : 0,
-          background: `radial-gradient(520px circle at ${mousePos.x}px ${mousePos.y}px, ${spotlightColor}, rgba(56, 189, 248, 0.06) 45%, transparent 74%)`,
-        }}
+        style={{ opacity: 0 }}
       />
 
       {/* Reactive Border Glow */}
       <div
+        ref={glowBorderRef}
         className="pointer-events-none absolute inset-0 z-10 rounded-2xl transition-opacity duration-300"
         style={{
-          opacity: isHovered ? 1 : 0,
+          opacity: 0,
           border: `1px solid ${borderColor}`,
           boxShadow: `inset 0 0 28px 0 ${spotlightColor}`,
         }}

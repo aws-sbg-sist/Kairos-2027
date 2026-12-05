@@ -193,7 +193,7 @@ export default async function TrackOrProblemStatementPage({ params }: { params: 
             </nav>
 
             <ScrollReveal direction="up" distance={18} immediate={true}>
-            <div className="cyber-beam-border rounded-3xl border border-purple-500/30 bg-aws-card/85 backdrop-blur-xl p-6 sm:p-10 space-y-8 shadow-2xl shadow-black/60">
+            <div className="cyber-beam-border rounded-3xl border border-purple-500/30 bg-aws-card/95 p-6 sm:p-10 space-y-8 shadow-2xl shadow-black/60">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
                   <span className="rounded-full bg-purple-500/15 border border-purple-500/35 px-3 py-1 font-bold text-purple-300">
@@ -385,7 +385,7 @@ export default async function TrackOrProblemStatementPage({ params }: { params: 
             <ArrowLeft className="w-4 h-4" /> Explore Track {track.number}: {track.shortTitle}
           </Link>
           <ScrollReveal direction="up" distance={18} immediate={true}>
-          <article className="cyber-beam-border mt-6 rounded-3xl border border-purple-500/35 bg-aws-card/85 backdrop-blur-xl p-6 sm:p-10 shadow-2xl shadow-black/60">
+          <article className="cyber-beam-border mt-6 rounded-3xl border border-purple-500/35 bg-aws-card/95 p-6 sm:p-10 shadow-2xl shadow-black/60">
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-purple-300">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="rounded bg-purple-500/15 px-3 py-1.5 font-bold">{item.id}</span>

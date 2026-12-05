@@ -80,7 +80,7 @@ export const ScheduleSection: React.FC = () => {
 
         {/* Tentative Schedule Callout Banner */}
         <ScrollReveal direction="up" distance={12} delay={0.24} immediate={true}>
-          <div className="max-w-4xl mx-auto mb-8 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 shadow-lg shadow-amber-950/20 backdrop-blur-md flex items-start sm:items-center gap-3.5 text-amber-200">
+          <div className="max-w-4xl mx-auto mb-8 p-4 rounded-2xl bg-amber-950/40 border border-amber-500/30 shadow-lg shadow-amber-950/20 flex items-start sm:items-center gap-3.5 text-amber-200">
             <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
               <AlertCircle className="w-4 h-4 text-amber-300" />
             </div>
@@ -145,7 +145,7 @@ export const ScheduleSection: React.FC = () => {
             className="space-y-6"
           >
             {/* Timeline Progress Bar / Header Banner */}
-            <div className="p-4 rounded-2xl bg-aws-card/60 border border-purple-500/20 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono">
+            <div className="p-4 rounded-2xl bg-aws-card/90 border border-purple-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono">
               <div className="flex flex-wrap items-center gap-2 text-slate-200">
                 <Calendar className="w-4 h-4 text-purple-400 shrink-0" />
                 <span className="font-bold text-white">{activeDay.dayName}</span>

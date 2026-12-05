@@ -38,7 +38,7 @@ export function MagneticGlowCursor() {
 
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const resizeCanvas = () => {
       if (!canvas) return;
@@ -315,16 +315,9 @@ export function MagneticGlowCursor() {
       }
     };
 
-    const handleWindowScroll = () => {
-      if (!isVisible || targetX < 0 || targetY < 0) return;
-      resolveTargetContext(document.elementFromPoint(targetX, targetY));
-      scheduleLoop();
-    };
-
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     window.addEventListener('pointerdown', handlePointerDown, { passive: true });
     window.addEventListener('pointerup', handlePointerUp, { passive: true });
-    window.addEventListener('scroll', handleWindowScroll, { passive: true });
     document.addEventListener('mouseleave', handlePointerLeave);
     window.addEventListener('blur', handlePointerLeave);
     window.addEventListener('resize', resizeCanvas, { passive: true });
@@ -335,7 +328,6 @@ export function MagneticGlowCursor() {
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('pointerup', handlePointerUp);
-      window.removeEventListener('scroll', handleWindowScroll);
       document.removeEventListener('mouseleave', handlePointerLeave);
       window.removeEventListener('blur', handlePointerLeave);
       window.removeEventListener('resize', resizeCanvas);
@@ -353,13 +345,13 @@ export function MagneticGlowCursor() {
       {/* Distance-emitted quantum plasma trail canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" />
 
-      {/* Subtle Ambient Magnetic Luminescence */}
+      {/* Subtle Ambient Magnetic Luminescence (Pure radial gradient — zero runtime blur filter) */}
       <div
         ref={ambientRef}
-        className="absolute top-0 left-0 w-80 h-80 rounded-full opacity-[0.14] blur-3xl will-change-transform"
+        className="absolute top-0 left-0 w-80 h-80 rounded-full opacity-[0.22] will-change-transform"
         style={{
           background:
-            'radial-gradient(circle, rgba(238, 5, 242, 0.5) 0%, rgba(118, 48, 217, 0.25) 45%, transparent 72%)',
+            'radial-gradient(circle, rgba(238, 5, 242, 0.36) 0%, rgba(118, 48, 217, 0.16) 42%, transparent 72%)',
         }}
       />
 

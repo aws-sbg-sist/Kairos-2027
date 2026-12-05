@@ -73,7 +73,7 @@ export default function RulesPage() {
             maxTilt={2.5}
             spotlightColor="rgba(238, 5, 242, 0.2)"
             borderColor="rgba(238, 5, 242, 0.5)"
-            className="mb-16 p-8 rounded-3xl bg-gradient-to-r from-purple-950/50 via-slate-900/90 to-purple-950/40 border border-purple-500/40 shadow-2xl backdrop-blur-xl"
+            className="mb-16 p-8 rounded-3xl bg-gradient-to-r from-purple-950/65 via-slate-900/95 to-purple-950/55 border border-purple-500/40 shadow-2xl"
           >
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex items-start gap-5">
@@ -110,7 +110,7 @@ export default function RulesPage() {
 
             {/* Rule 1: Fresh Code & Commit Telemetry */}
             <ScrollReveal direction="up" distance={20}>
-            <div className="p-8 rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-slate-800 shadow-xl cyber-edge-card">
+            <div className="p-8 rounded-3xl bg-slate-900/92 border border-slate-800 shadow-xl cyber-edge-card">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-3 rounded-xl bg-sky-500/15 text-sky-400">
                   <GitCommit className="w-6 h-6" />
@@ -159,7 +159,7 @@ export default function RulesPage() {
 
             {/* Rule 2: Eligibility & Dual Registration */}
             <ScrollReveal direction="up" distance={20}>
-            <div className="p-8 rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-slate-800 shadow-xl cyber-edge-card">
+            <div className="p-8 rounded-3xl bg-slate-900/92 border border-slate-800 shadow-xl cyber-edge-card">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-3 rounded-xl bg-purple-950/60 text-purple-400">
                   <Users className="w-6 h-6" />
@@ -218,7 +218,7 @@ export default function RulesPage() {
 
             {/* Rule 3: Overnight Protocol, Rest & Medical Support */}
             <ScrollReveal direction="up" distance={20}>
-            <div className="p-8 rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-slate-800 shadow-xl cyber-edge-card">
+            <div className="p-8 rounded-3xl bg-slate-900/92 border border-slate-800 shadow-xl cyber-edge-card">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-3 rounded-xl bg-purple-500/15 text-purple-400">
                   <Lock className="w-6 h-6" />
@@ -262,7 +262,7 @@ export default function RulesPage() {
 
             {/* Rule 4: Judging Ethics & Recusal */}
             <ScrollReveal direction="up" distance={20}>
-            <div id="evaluation" className="p-8 rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-slate-800 shadow-xl scroll-mt-24 cyber-edge-card">
+            <div id="evaluation" className="p-8 rounded-3xl bg-slate-900/92 border border-slate-800 shadow-xl scroll-mt-24 cyber-edge-card">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-3 rounded-xl bg-emerald-500/15 text-emerald-400">
                   <Scale className="w-6 h-6" />
@@ -335,7 +335,7 @@ export default function RulesPage() {
                   </div>
 
                   {/* Hidden Points System & Anti-Collusion Safeguard Box */}
-                  <div className="mt-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-purple-950/50 via-purple-900/20 to-slate-950/80 border border-purple-500/35 text-xs text-slate-200 space-y-2 backdrop-blur-md shadow-lg shadow-purple-950/25">
+                  <div className="mt-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-purple-950/60 via-purple-900/30 to-slate-950/90 border border-purple-500/35 text-xs text-slate-200 space-y-2 shadow-lg shadow-purple-950/25">
                     <div className="flex items-center gap-2 font-mono font-bold text-purple-300 uppercase tracking-wider text-xs sm:text-sm">
                       <ShieldCheck className="w-4 h-4 text-purple-400 shrink-0" />
                       <span>200-Point Composite Evaluation &amp; Confidential Fairness Safeguard</span>
@@ -360,7 +360,7 @@ export default function RulesPage() {
 
             {/* Rule 5: Code of Conduct & Anti-Harassment */}
             <ScrollReveal direction="up" distance={20}>
-            <div className="p-8 rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-slate-800 shadow-xl cyber-edge-card">
+            <div className="p-8 rounded-3xl bg-slate-900/92 border border-slate-800 shadow-xl cyber-edge-card">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-3 rounded-xl bg-rose-500/15 text-rose-400">
                   <HeartHandshake className="w-6 h-6" />
@@ -406,7 +406,7 @@ export default function RulesPage() {
 
             {/* Complete Frequently Asked Questions Reference */}
             <ScrollReveal direction="up" distance={20}>
-            <div id="faq" className="p-8 rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-slate-800 shadow-xl cyber-edge-card">
+            <div id="faq" className="p-8 rounded-3xl bg-slate-900/92 border border-slate-800 shadow-xl cyber-edge-card">
               <div className="mb-6">
                 <h2 className="text-xl font-bold text-white">6. Complete Participant FAQ</h2>
                 <p className="text-xs text-slate-400 mt-1">Full answers on team composition, qualifier deliverables, venue welfare, and registration</p>

@@ -195,7 +195,7 @@ export default function UpdatesPage() {
                       maxTilt={2.5}
                       spotlightColor={isLive ? 'rgba(16, 185, 129, 0.16)' : 'rgba(238, 5, 242, 0.14)'}
                       borderColor={isLive ? 'rgba(52, 211, 153, 0.5)' : 'rgba(238, 5, 242, 0.4)'}
-                      className="rounded-3xl border border-slate-800 bg-[#0d0d13]/90 backdrop-blur-md p-6 sm:p-8"
+                      className="rounded-3xl border border-slate-800 bg-[#0d0d13]/94 p-6 sm:p-8"
                     >
                       <article className="space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
@@ -237,7 +237,7 @@ export default function UpdatesPage() {
           </div>
 
           <ScrollReveal direction="up" distance={16}>
-            <section className="cyber-beam-border rounded-2xl border border-purple-500/30 bg-purple-950/35 backdrop-blur-md p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <section className="cyber-beam-border rounded-2xl border border-purple-500/30 bg-purple-950/55 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                 <p className="text-xs sm:text-sm text-slate-200">

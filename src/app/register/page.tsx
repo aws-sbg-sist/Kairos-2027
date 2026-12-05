@@ -470,11 +470,11 @@ export default function RegisterPage() {
               {step === 1 && (
                 <motion.div
                   key="register-step-1"
-                  initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className="cyber-beam-border p-5 sm:p-8 lg:p-10 rounded-3xl bg-aws-card/85 backdrop-blur-xl border border-purple-500/30 shadow-2xl space-y-6"
+                  className="cyber-beam-border p-5 sm:p-8 lg:p-10 rounded-3xl bg-aws-card/95 border border-purple-500/30 shadow-2xl space-y-6"
                 >
                   <div className="p-4 rounded-2xl bg-purple-950/40 border border-purple-500/30 flex items-start gap-3">
                     <Sparkles className="w-5 h-5 text-purple-300 shrink-0 mt-0.5" />
@@ -672,11 +672,11 @@ export default function RegisterPage() {
               {step === 2 && (
                 <motion.div
                   key="register-step-2"
-                  initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className="cyber-beam-border p-5 sm:p-8 lg:p-10 rounded-3xl bg-aws-card/85 backdrop-blur-xl border border-purple-500/35 shadow-2xl space-y-6"
+                  className="cyber-beam-border p-5 sm:p-8 lg:p-10 rounded-3xl bg-aws-card/95 border border-purple-500/35 shadow-2xl space-y-6"
                 >
                   <div className="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 text-xs sm:text-sm text-emerald-200">
@@ -889,13 +889,16 @@ export default function RegisterPage() {
               {step === 3 && (
                 <motion.div
                   key="register-step-3"
-                  initial={{ opacity: 0, scale: 0.96, filter: 'blur(4px)' }}
-                  animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="cyber-beam-border p-6 sm:p-10 rounded-3xl bg-aws-card/90 backdrop-blur-xl border-2 border-emerald-500/50 shadow-2xl space-y-8 text-center relative overflow-hidden"
+                  className="cyber-beam-border p-6 sm:p-10 rounded-3xl bg-aws-card/95 border-2 border-emerald-500/50 shadow-2xl space-y-8 text-center relative overflow-hidden"
                 >
-                  <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl" />
+                  <div
+                    className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full"
+                    style={{ background: 'radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, transparent 70%)' }}
+                  />
 
                   <div className="relative z-10 space-y-3">
                     <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center border border-emerald-500/40 shadow-lg">

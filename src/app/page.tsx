@@ -37,7 +37,7 @@ export default function HomePage() {
         <HeroSection />
 
         {/* Live Hackathon Telemetry Ticker */}
-        <div className="relative border-y border-white/10 bg-[#07070c]/75 backdrop-blur-md py-3 overflow-hidden select-none neon-section-divider">
+        <div className="relative border-y border-white/10 bg-[#07070c]/92 py-3 overflow-hidden select-none neon-section-divider">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"

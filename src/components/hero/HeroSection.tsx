@@ -21,13 +21,13 @@ export const HeroSection: React.FC = () => {
     <section className="relative pt-24 sm:pt-28 pb-12 sm:pb-20 overflow-hidden">
       <LayeredParallax />
 
-      {/* Intense Hero Volumetric Stage Halo */}
+      {/* Intense Hero Volumetric Stage Halo (Pure Soft Gradient) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[min(900px,95vw)] h-[420px] rounded-full blur-[120px] opacity-40"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[min(1000px,98vw)] h-[460px] rounded-full opacity-55"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(238, 5, 242, 0.35) 0%, rgba(118, 48, 217, 0.25) 45%, rgba(5, 17, 242, 0.14) 75%, transparent 100%)',
+            'radial-gradient(ellipse at center, rgba(238, 5, 242, 0.22) 0%, rgba(118, 48, 217, 0.15) 42%, rgba(5, 17, 242, 0.08) 68%, transparent 80%)',
         }}
       />
 
@@ -64,8 +64,8 @@ export const HeroSection: React.FC = () => {
                 className="block justify-center lg:justify-start"
               />
               <motion.span
-                initial={{ opacity: 0, y: 16, filter: 'blur(6px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
                 className="gradient-text-kairos text-glow-kairos block mt-1"
               >

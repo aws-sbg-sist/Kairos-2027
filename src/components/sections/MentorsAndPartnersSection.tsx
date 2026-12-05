@@ -12,7 +12,7 @@ import { haptics } from '@/lib/haptics';
 
 export const MentorsAndPartnersSection: React.FC = () => {
   return (
-    <section id="mentors" className="relative py-16 lg:py-24 overflow-hidden bg-[#07070b]/50 backdrop-blur-[2px] neon-section-divider">
+    <section id="mentors" className="relative py-16 lg:py-24 overflow-hidden bg-[#07070b]/68 neon-section-divider">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
         {/* Header */}
         <ScrollReveal direction="up" distance={16}>

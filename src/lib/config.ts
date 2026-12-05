@@ -456,7 +456,7 @@ export const PROPOSED_SPONSOR_TIERS = [
   {
     id: 'title',
     name: 'Title Presenting Partner',
-    amount: '₹2,00,000',
+    amount: '₹50,000',
     statusBadge: 'Title Tier',
     description: 'Lead event co-branding across digital pages, stage backdrop, kit items, and opening keynote.',
     highlights: [
@@ -473,7 +473,7 @@ export const PROPOSED_SPONSOR_TIERS = [
   {
     id: 'powered_by',
     name: 'Co-Powered By Partner',
-    amount: '₹1,00,000',
+    amount: '₹25,000',
     statusBadge: 'Platform Partner',
     description: 'Co-branding with a technical demo slot on stage to drive hands-on API or SDK adoption.',
     highlights: [
@@ -490,7 +490,7 @@ export const PROPOSED_SPONSOR_TIERS = [
   {
     id: 'gold',
     name: 'Associate / Gold Partner',
-    amount: '₹50,000',
+    amount: '₹10,000',
     statusBadge: 'Gold Partner',
     description: 'Campus visibility, evaluation participation, and direct finalist resume access.',
     highlights: [
@@ -506,7 +506,7 @@ export const PROPOSED_SPONSOR_TIERS = [
   {
     id: 'track',
     name: 'Technical Track Partner',
-    amount: '₹25,000',
+    amount: '₹5,000',
     statusBadge: 'Track Sponsor',
     description: 'Sponsor one of the five KAIROS 2027 engineering tracks.',
     highlights: [

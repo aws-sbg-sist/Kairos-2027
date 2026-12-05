@@ -28,6 +28,8 @@ interface ShootingComet {
 }
 
 const COLORS = ['#ee05f2', '#a855f7', '#38bdf8', '#c084fc', '#ffffff'];
+const MAX_LINK_DIST_SQ = 110 * 110;
+const POINTER_DIST_SQ = 170 * 170;
 
 export const GlobalAmbientBackdrop: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -37,17 +39,17 @@ export const GlobalAmbientBackdrop: React.FC = () => {
     if (prefersReducedMotion) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -56,16 +58,16 @@ export const GlobalAmbientBackdrop: React.FC = () => {
     };
     resize();
 
-    const starCount = width < 768 ? 48 : 84;
+    const starCount = width < 768 ? 36 : 56;
     const stars: StarMote[] = Array.from({ length: starCount }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      z: 0.3 + Math.random() * 0.9,
-      size: 0.7 + Math.random() * 1.9,
+      z: 0.35 + Math.random() * 0.85,
+      size: 0.8 + Math.random() * 1.8,
       vx: (Math.random() - 0.5) * 0.16,
       vy: (Math.random() - 0.5) * 0.16 - 0.04,
-      alpha: 0.25 + Math.random() * 0.6,
-      twinkleSpeed: 0.8 + Math.random() * 2.2,
+      alpha: 0.28 + Math.random() * 0.58,
+      twinkleSpeed: 0.8 + Math.random() * 2.0,
       phase: Math.random() * Math.PI * 2,
       color: COLORS[i % COLORS.length],
     }));
@@ -75,7 +77,7 @@ export const GlobalAmbientBackdrop: React.FC = () => {
 
     let mouseX = -9999;
     let mouseY = -9999;
-    let scrollFactor = 0;
+    let scrollFactor = window.scrollY * 0.04;
 
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType && e.pointerType !== 'mouse') return;
@@ -125,61 +127,75 @@ export const GlobalAmbientBackdrop: React.FC = () => {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
       const t = now * 0.001;
+      const frameStep = dt * 60;
 
       ctx.clearRect(0, 0, width, height);
 
-      // Update & draw stars + subtle constellation filaments
+      // Update positions & precompute wrapped Y once per frame
+      const drawYArr = new Float32Array(stars.length);
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
-        s.x += s.vx * s.z;
-        s.y += s.vy * s.z;
+        s.x += s.vx * s.z * frameStep;
+        s.y += s.vy * s.z * frameStep;
 
         if (s.x < -10) s.x = width + 10;
-        if (s.x > width + 10) s.x = -10;
+        else if (s.x > width + 10) s.x = -10;
         if (s.y < -10) s.y = height + 10;
-        if (s.y > height + 10) s.y = -10;
+        else if (s.y > height + 10) s.y = -10;
 
-        const drawY = ((s.y - scrollFactor * s.z) % height + height) % height;
+        drawYArr[i] = ((s.y - scrollFactor * s.z) % height + height) % height;
+      }
 
-        // Interactive cursor tether & gentle repulsion
-        if (mouseX > -999) {
-          const dx = mouseX - s.x;
-          const dy = mouseY - drawY;
-          const dist = Math.hypot(dx, dy);
-          if (dist > 0 && dist < 175) {
-            const strength = 1 - dist / 175;
-            ctx.beginPath();
-            ctx.moveTo(s.x, drawY);
-            ctx.lineTo(mouseX, mouseY);
-            ctx.strokeStyle = `rgba(238, 5, 242, ${strength * 0.18})`;
-            ctx.lineWidth = 0.7;
-            ctx.stroke();
-          }
-        }
-
-        // Nearby star constellation lines
+      // Single batched path for constellation filaments
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(118, 48, 217, 0.11)';
+      ctx.lineWidth = 0.6;
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const dy1 = drawYArr[i];
+        let links = 0;
         for (let j = i + 1; j < stars.length; j++) {
-          const s2 = stars[j];
-          const drawY2 = ((s2.y - scrollFactor * s2.z) % height + height) % height;
-          const dx = s2.x - s.x;
-          const dy = drawY2 - drawY;
-          const distSq = dx * dx + dy * dy;
-          if (distSq < 110 * 110) {
-            const alpha = (1 - Math.sqrt(distSq) / 110) * 0.11;
-            ctx.beginPath();
-            ctx.moveTo(s.x, drawY);
-            ctx.lineTo(s2.x, drawY2);
-            ctx.strokeStyle = `rgba(118, 48, 217, ${alpha})`;
-            ctx.lineWidth = 0.55;
-            ctx.stroke();
+          const dx = stars[j].x - s.x;
+          if (dx > 110 || dx < -110) continue;
+          const dy = drawYArr[j] - dy1;
+          if (dy > 110 || dy < -110) continue;
+          if (dx * dx + dy * dy < MAX_LINK_DIST_SQ) {
+            ctx.moveTo(s.x, dy1);
+            ctx.lineTo(stars[j].x, drawYArr[j]);
+            links++;
+            if (links >= 2) break;
           }
         }
+      }
+      ctx.stroke();
 
+      // Pointer tethers (only when cursor is inside viewport)
+      if (mouseX > -999) {
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(238, 5, 242, 0.16)';
+        ctx.lineWidth = 0.75;
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const dx = mouseX - s.x;
+          if (dx > 170 || dx < -170) continue;
+          const dy = mouseY - drawYArr[i];
+          if (dy > 170 || dy < -170) continue;
+          if (dx * dx + dy * dy < POINTER_DIST_SQ) {
+            ctx.moveTo(s.x, drawYArr[i]);
+            ctx.lineTo(mouseX, mouseY);
+          }
+        }
+        ctx.stroke();
+      }
+
+      // Render star dots
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
         const twinkle = s.alpha * (0.55 + 0.45 * Math.sin(t * s.twinkleSpeed + s.phase));
         ctx.globalAlpha = twinkle;
         ctx.fillStyle = s.color;
         ctx.beginPath();
-        ctx.arc(s.x, drawY, s.size, 0, Math.PI * 2);
+        ctx.arc(s.x, drawYArr[i], s.size, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -197,8 +213,8 @@ export const GlobalAmbientBackdrop: React.FC = () => {
           comets.splice(i, 1);
           continue;
         }
-        c.x += c.vx * (dt * 60);
-        c.y += c.vy * (dt * 60);
+        c.x += c.vx * frameStep;
+        c.y += c.vy * frameStep;
         const fade = Math.sin((c.life / c.maxLife) * Math.PI);
         const norm = Math.hypot(c.vx, c.vy) || 1;
         const tailX = c.x - (c.vx / norm) * c.length;
@@ -206,7 +222,10 @@ export const GlobalAmbientBackdrop: React.FC = () => {
 
         const grad = ctx.createLinearGradient(c.x, c.y, tailX, tailY);
         grad.addColorStop(0, `rgba(255, 255, 255, ${0.85 * fade})`);
-        grad.addColorStop(0.25, c.color === '#ee05f2' ? `rgba(238, 5, 242, ${0.55 * fade})` : `rgba(56, 189, 248, ${0.55 * fade})`);
+        grad.addColorStop(
+          0.25,
+          c.color === '#ee05f2' ? `rgba(238, 5, 242, ${0.55 * fade})` : `rgba(56, 189, 248, ${0.55 * fade})`
+        );
         grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
         ctx.strokeStyle = grad;
@@ -248,10 +267,10 @@ export const GlobalAmbientBackdrop: React.FC = () => {
       aria-hidden="true"
       className="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none"
     >
-      {/* Volumetric Cyber Nebula Orbs */}
-      <div className="cyber-nebula-orb cyber-nebula-1 opacity-100" />
-      <div className="cyber-nebula-orb cyber-nebula-2 opacity-100" />
-      <div className="cyber-nebula-orb cyber-nebula-3 opacity-100" />
+      {/* Volumetric Cyber Nebula Orbs (Pure Soft Radial Gradients — zero per-frame GPU blur) */}
+      <div className="cyber-nebula-orb cyber-nebula-1" />
+      <div className="cyber-nebula-orb cyber-nebula-2" />
+      <div className="cyber-nebula-orb cyber-nebula-3" />
 
       {/* Subtle Masked Engineering Tech Grid */}
       <div

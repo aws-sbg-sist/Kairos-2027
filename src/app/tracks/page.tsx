@@ -76,7 +76,7 @@ export default function TracksPage() {
         </section>
 
         <section className="max-w-6xl mx-auto px-4 sm:px-6" aria-labelledby="track-selector-heading">
-          <div className="cyber-beam-border rounded-3xl border border-slate-700/70 bg-aws-card/90 backdrop-blur-xl p-5 sm:p-8 shadow-2xl shadow-purple-950/40">
+          <div className="cyber-beam-border rounded-3xl border border-slate-700/70 bg-aws-card/95 p-5 sm:p-8 shadow-2xl shadow-purple-950/40">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-7">
               <div>
                 <h2 id="track-selector-heading" className="text-2xl font-display font-bold text-white">Select a track</h2>
@@ -139,9 +139,9 @@ export default function TracksPage() {
                   id={`track-panel-${track.id}`}
                   role="tabpanel"
                   aria-labelledby={`track-tab-${track.id}`}
-                  initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -158,7 +158,7 @@ export default function TracksPage() {
                   <p className="mt-3 max-w-3xl text-slate-300">{track.shortDescription}</p>
 
                   {track.id === 'open-enterprise' && (
-                    <div className="mt-5 p-3.5 rounded-xl bg-gradient-to-r from-amber-500/15 via-purple-500/10 to-transparent border border-amber-500/35 text-xs flex items-center gap-3 text-slate-200 max-w-2xl backdrop-blur-md shadow-md shadow-amber-950/20">
+                    <div className="mt-5 p-3.5 rounded-xl bg-gradient-to-r from-amber-500/20 via-purple-500/15 to-slate-950/85 border border-amber-500/35 text-xs flex items-center gap-3 text-slate-200 max-w-2xl shadow-md shadow-amber-950/20">
                       <div className="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
                         <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-pulse" />
                       </div>
@@ -222,7 +222,7 @@ export default function TracksPage() {
         {/* Full Crawlable Challenge Directory */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-10">
           <ScrollReveal direction="up" distance={16}>
-            <div className="rounded-2xl border border-white/10 bg-[#0d0d13]/85 backdrop-blur-md p-6 sm:p-8">
+            <div className="rounded-2xl border border-white/10 bg-[#0d0d13]/94 p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <h2 className="text-lg font-display font-bold text-white">All 15 Official Challenges (PS01–PS15)</h2>
                 <span className="text-xs font-mono text-purple-300">Direct Quick Links</span>
@@ -248,7 +248,7 @@ export default function TracksPage() {
 
         <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-10">
           <ScrollReveal direction="up" distance={18}>
-            <div className="rounded-2xl border border-slate-700/70 bg-aws-card/90 backdrop-blur-md p-6 sm:p-8 cyber-edge-card">
+            <div className="rounded-2xl border border-slate-700/70 bg-aws-card/94 p-6 sm:p-8 cyber-edge-card">
               <h2 className="text-xl font-display font-bold text-white">Common evaluation criteria</h2>
               <p className="text-sm text-slate-400 mt-2">Applies to all 15 statements · 100 published demo marks (+ 100 confidential fairness &amp; anti-collusion marks = 200 total points)</p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">

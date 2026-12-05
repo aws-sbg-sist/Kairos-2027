@@ -20,10 +20,10 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   className = '',
   delay = 0,
-  duration = 0.58,
+  duration = 0.56,
   direction = 'up',
   distance = 22,
-  scale = 1,
+  scale = 0.985,
   threshold = 0.06,
   once = true,
   immediate = false,
@@ -34,12 +34,12 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
     return <div className={className}>{children}</div>;
   }
 
-  const getInitialPosition = () => {
+  const getInitialOffset = () => {
     switch (direction) {
       case 'up':
-        return { y: distance, x: 0 };
+        return { x: 0, y: distance };
       case 'down':
-        return { y: -distance, x: 0 };
+        return { x: 0, y: -distance };
       case 'left':
         return { x: distance, y: 0 };
       case 'right':
@@ -50,30 +50,33 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
     }
   };
 
-  const initialPos = getInitialPosition();
+  const offset = getInitialOffset();
+  const initialState = {
+    opacity: 0,
+    x: offset.x,
+    y: offset.y,
+    scale,
+  };
+
+  const visibleState = {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    scale: 1,
+  };
+
+  const transition = {
+    duration,
+    delay,
+    ease: [0.16, 1, 0.3, 1] as const,
+  };
 
   if (immediate) {
     return (
       <motion.div
-        initial={{
-          opacity: 0,
-          x: initialPos.x,
-          y: initialPos.y,
-          scale,
-          filter: 'blur(4px)',
-        }}
-        animate={{
-          opacity: 1,
-          x: 0,
-          y: 0,
-          scale: 1,
-          filter: 'blur(0px)',
-        }}
-        transition={{
-          duration,
-          delay,
-          ease: [0.16, 1, 0.3, 1],
-        }}
+        initial={initialState}
+        animate={visibleState}
+        transition={transition}
         className={className}
       >
         {children}
@@ -83,27 +86,14 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
 
   return (
     <motion.div
-      initial={{
-        opacity: 0,
-        x: initialPos.x,
-        y: initialPos.y,
-        scale: scale !== 1 ? scale : 0.985,
-      }}
-      whileInView={{
-        opacity: 1,
-        x: 0,
-        y: 0,
-        scale: 1,
-      }}
+      initial={initialState}
+      whileInView={visibleState}
       viewport={{
         once,
         amount: threshold,
+        margin: '0px 0px -24px 0px',
       }}
-      transition={{
-        duration,
-        delay,
-        ease: [0.16, 1, 0.3, 1],
-      }}
+      transition={transition}
       className={className}
     >
       {children}

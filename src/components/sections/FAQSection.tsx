@@ -23,7 +23,7 @@ export const FAQSection: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="relative py-16 lg:py-24 overflow-hidden bg-[#09090d]/55 backdrop-blur-[2px] neon-section-divider">
+    <section id="faq" className="relative py-16 lg:py-24 overflow-hidden bg-[#09090d]/72 neon-section-divider">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <ScrollReveal direction="up" distance={16}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">

@@ -40,7 +40,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
   }, []);
 
   return (
-    <section id="awards" className="relative py-16 lg:py-24 overflow-hidden bg-[#09090d]/55 backdrop-blur-[2px] neon-section-divider">
+    <section id="awards" className="relative py-16 lg:py-24 overflow-hidden bg-[#09090d]/72 neon-section-divider">
       {/* Floating Interactive Toast Notification */}
       <AnimatePresence>
         {showNotification && (
@@ -242,8 +242,8 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                 </div>
               </div>
 
-              {/* Locked Glassmorphism Overlay with Unlock CTA */}
-              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center bg-black/60 backdrop-blur-[3px] transition-colors group-hover/rewards:bg-black/70">
+              {/* Locked Overlay with Unlock CTA */}
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center bg-[#090910]/84 transition-colors group-hover/rewards:bg-[#090910]/90">
                 <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center mb-3.5 shadow-xl shadow-amber-950/70 group-hover/rewards:scale-110 transition-transform">
                   <Lock className="w-6 h-6 text-amber-300" />
                 </div>

@@ -14,7 +14,7 @@ import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
 export const FinalCTASection: React.FC = () => {
   const { isOpen: regOpen } = useRegistrationWindow();
   return (
-    <section className="relative py-20 lg:py-28 overflow-hidden bg-[#07070b]/55 backdrop-blur-[2px] select-none neon-section-divider">
+    <section className="relative py-20 lg:py-28 overflow-hidden bg-[#07070b]/70 select-none neon-section-divider">
       {/* Radial Championship Stage Aura */}
       <div
         aria-hidden="true"
@@ -101,7 +101,7 @@ export const FinalCTASection: React.FC = () => {
               sound?.playClick();
               haptics?.light();
             }}
-            className="min-h-[48px] px-5 py-3.5 rounded-2xl text-sm font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/15 hover:border-purple-500/45 transition-colors backdrop-blur-md active:scale-[0.96] flex items-center justify-center shine-hover"
+            className="min-h-[48px] px-5 py-3.5 rounded-2xl text-sm font-semibold text-white bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 hover:border-purple-500/45 transition-colors active:scale-[0.96] flex items-center justify-center shine-hover"
           >
             48-Hour Schedule
           </Link>
@@ -113,7 +113,7 @@ export const FinalCTASection: React.FC = () => {
               sound?.playClick();
               haptics?.light();
             }}
-            className="min-h-[48px] px-5 py-3.5 rounded-2xl text-sm font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-purple-500/45 transition-colors backdrop-blur-md active:scale-[0.96] flex items-center justify-center shine-hover"
+            className="min-h-[48px] px-5 py-3.5 rounded-2xl text-sm font-semibold text-slate-300 hover:text-white bg-white/[0.06] hover:bg-white/[0.11] border border-white/10 hover:border-purple-500/45 transition-colors active:scale-[0.96] flex items-center justify-center shine-hover"
           >
             Competition Rules &amp; Conduct
           </Link>

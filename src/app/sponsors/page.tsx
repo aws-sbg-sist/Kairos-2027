@@ -34,7 +34,7 @@ export default function SponsorsPage() {
     contactPerson: '',
     contactEmail: '',
     contactPhone: '',
-    interestedTier: 'Co-Powered By Partner (₹1,00,000)',
+    interestedTier: 'Co-Powered By Partner (₹25,000)',
     customRequirements: ''
   });
   const [submitting, setSubmitting] = useState(false);
@@ -199,13 +199,13 @@ export default function SponsorsPage() {
                   maxTilt={3.5}
                   spotlightColor={tier.id === 'title' ? 'rgba(238, 5, 242, 0.22)' : 'rgba(56, 189, 248, 0.16)'}
                   borderColor={isSelected ? 'rgba(238, 5, 242, 0.7)' : 'rgba(168, 85, 247, 0.45)'}
-                  className={`rounded-2xl p-7 flex flex-col justify-between border relative backdrop-blur-xl ${isSelected
+                  className={`rounded-2xl p-7 flex flex-col justify-between border relative ${isSelected
                     ? 'ring-2 ring-cyber-magenta/60 bg-slate-900/95'
                     : tier.id === 'title'
-                      ? 'bg-gradient-to-b from-purple-950/40 via-slate-900/90 to-slate-950/90 border-purple-500 shadow-xl shadow-purple-900/30'
+                      ? 'bg-gradient-to-b from-purple-950/55 via-slate-900/94 to-slate-950/94 border-purple-500 shadow-xl shadow-purple-900/30'
                       : tier.id === 'powered_by'
-                        ? 'bg-slate-900/90 border-sky-500/50 shadow-xl shadow-sky-950'
-                        : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'
+                        ? 'bg-slate-900/94 border-sky-500/50 shadow-xl shadow-sky-950'
+                        : 'bg-slate-900/92 border-slate-800 hover:border-slate-700'
                     }`}
                 >
                   {tier.id === 'title' && (
@@ -288,7 +288,6 @@ export default function SponsorsPage() {
                   <th scope="col" className="px-5 py-4">Sponsorship Tier</th>
                   <th scope="col" className="px-5 py-4">Investment</th>
                   <th scope="col" className="px-5 py-4">Stage Keynote</th>
-                  <th scope="col" className="px-5 py-4">Foyer Booth</th>
                   <th scope="col" className="px-5 py-4">Jury Seats</th>
                   <th scope="col" className="px-5 py-4">Talent &amp; Resume Access</th>
                 </tr>
@@ -296,33 +295,29 @@ export default function SponsorsPage() {
               <tbody className="divide-y divide-slate-800/80 bg-slate-900/60">
                 <tr className="hover:bg-purple-950/20 transition-colors">
                   <th scope="row" className="px-5 py-4 font-bold text-white">Title Presenting Partner</th>
-                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹2,00,000</td>
+                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹50,000</td>
                   <td className="px-5 py-4 text-slate-300">20-Min Opening Keynote</td>
-                  <td className="px-5 py-4 text-slate-300">Exclusive 10x10 ft Demo Booth</td>
                   <td className="px-5 py-4 text-slate-300">2 Grand Jury Seats</td>
                   <td className="px-5 py-4 text-slate-300">Opt-in Shortlisted Resumes</td>
                 </tr>
                 <tr className="hover:bg-purple-950/20 transition-colors">
                   <th scope="row" className="px-5 py-4 font-bold text-white">Co-Powered By Partner</th>
-                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹1,00,000</td>
+                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹25,000</td>
                   <td className="px-5 py-4 text-slate-300">10-Min Technical Session</td>
-                  <td className="px-5 py-4 text-slate-300">Dedicated 6x6 ft Foyer Booth</td>
                   <td className="px-5 py-4 text-slate-300">1 Grand Jury Seat</td>
                   <td className="px-5 py-4 text-slate-300">Top 250 Semi-Finalists</td>
                 </tr>
                 <tr className="hover:bg-purple-950/20 transition-colors">
                   <th scope="row" className="px-5 py-4 font-bold text-white">Associate / Gold Partner</th>
-                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹50,000</td>
+                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹10,000</td>
                   <td className="px-5 py-4 text-slate-300">5-Min Briefing Address</td>
-                  <td className="px-5 py-4 text-slate-300">Physical Standee Corridor</td>
                   <td className="px-5 py-4 text-slate-300">1 Checkpoint Evaluator Slot</td>
                   <td className="px-5 py-4 text-slate-300">Top 75 Finalists</td>
                 </tr>
                 <tr className="hover:bg-purple-950/20 transition-colors">
                   <th scope="row" className="px-5 py-4 font-bold text-white">Technical Track Partner</th>
-                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹25,000</td>
+                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹5,000</td>
                   <td className="px-5 py-4 text-slate-300">Track Inaugural Briefing</td>
-                  <td className="px-5 py-4 text-slate-300">Track Banner Branding</td>
                   <td className="px-5 py-4 text-slate-300">Track Domain Evaluator</td>
                   <td className="px-5 py-4 text-slate-300">Domain Track Finalists</td>
                 </tr>
@@ -330,7 +325,6 @@ export default function SponsorsPage() {
                   <th scope="row" className="px-5 py-4 font-bold text-white">In-Kind / Swag / F&amp;B Partner</th>
                   <td className="px-5 py-4 font-mono text-purple-300 font-bold">Meals / Swag</td>
                   <td className="px-5 py-4 text-slate-300">Product Sampling / Welcome</td>
-                  <td className="px-5 py-4 text-slate-300">Activation Zone</td>
                   <td className="px-5 py-4 text-slate-300">—</td>
                   <td className="px-5 py-4 text-slate-300">Digital Reach &amp; Swag Insertion</td>
                 </tr>
@@ -340,7 +334,7 @@ export default function SponsorsPage() {
 
           {/* Partnership Inquiry Form */}
           <ScrollReveal direction="up" distance={20}>
-          <div id="inquiry-form" className="cyber-beam-border max-w-3xl mx-auto rounded-3xl bg-slate-900/90 border border-purple-500/30 p-8 sm:p-10 shadow-2xl backdrop-blur-xl">
+          <div id="inquiry-form" className="cyber-beam-border max-w-3xl mx-auto rounded-3xl bg-slate-900/95 border border-purple-500/30 p-8 sm:p-10 shadow-2xl">
             <div className="flex items-center gap-3 mb-3">
               <div className="p-2.5 rounded-xl bg-purple-950/60 text-purple-400">
                 <Mail className="w-5 h-5" />
@@ -444,10 +438,10 @@ export default function SponsorsPage() {
                     onChange={e => setFormData({ ...formData, interestedTier: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-purple-500 text-sm text-white outline-none transition"
                   >
-                    <option value="Title Presenting Partner (₹2,00,000)">Title Presenting Partner (₹2,00,000)</option>
-                    <option value="Co-Powered By Partner (₹1,00,000)">Co-Powered By Partner (₹1,00,000)</option>
-                    <option value="Associate / Gold Partner (₹50,000)">Associate / Gold Partner (₹50,000)</option>
-                    <option value="Technical Track Partner (₹25,000)">Technical Track Partner (₹25,000)</option>
+                    <option value="Title Presenting Partner (₹50,000)">Title Presenting Partner (₹50,000)</option>
+                    <option value="Co-Powered By Partner (₹25,000)">Co-Powered By Partner (₹25,000)</option>
+                    <option value="Associate / Gold Partner (₹10,000)">Associate / Gold Partner (₹10,000)</option>
+                    <option value="Technical Track Partner (₹5,000)">Technical Track Partner (₹5,000)</option>
                     <option value="In-Kind F&B / Refreshments / Swag">In-Kind F&amp;B / Refreshments / Swag</option>
                     <option value="Custom Partnership">Custom Partnership</option>
                   </select>
