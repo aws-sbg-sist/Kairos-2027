@@ -11,6 +11,7 @@ import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { TECHNICAL_TRACKS } from '@/lib/config';
 import { EVALUATION_CRITERIA, PROBLEM_STATEMENTS } from '@/lib/problem-statements';
+import { getSiteUrl } from '@/lib/site';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
 
@@ -18,9 +19,41 @@ export default function TracksPage() {
   const [trackId, setTrackId] = useState(TECHNICAL_TRACKS[0].id);
   const track = TECHNICAL_TRACKS.find((item) => item.id === trackId) || TECHNICAL_TRACKS[0];
   const statements = PROBLEM_STATEMENTS.filter((item) => item.trackId === track.id);
+  const siteUrl = getSiteUrl();
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Tracks & Problem Statements', item: `${siteUrl}/tracks` },
+    ],
+  };
+
+  const problemListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'KAIROS 2027 Official 48-Hour Hackathon Problem Statements (PS01–PS15)',
+    description: 'Official technical problem statements across 5 innovation tracks at KAIROS 2027 in Chennai, Tamil Nadu.',
+    numberOfItems: PROBLEM_STATEMENTS.length,
+    itemListElement: PROBLEM_STATEMENTS.map((ps, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: `${ps.id}: ${ps.title}`,
+      url: `${siteUrl}/tracks/${ps.id.toLowerCase()}`,
+    })),
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-aws-canvas text-aws-snow relative overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(problemListSchema) }}
+      />
       <Navbar />
       <main id="main-content" className="flex-grow pt-32 pb-24 relative z-10">
         <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-12">

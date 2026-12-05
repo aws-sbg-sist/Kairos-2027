@@ -1,27 +1,32 @@
 import type { Metadata } from 'next';
+import { getSiteUrl } from '@/lib/site';
+
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Live Stage & Non-Stop Schedule | KAIROS 2027',
-  description: 'Live arena telemetry, non-stop hackathon schedule, real-time code commits, and stage broadcasts for KAIROS 2027.',
-  alternates: { canonical: '/stage' },
+  title: 'Live Stage & Countdown | KAIROS 2027 48-Hour Chennai Hackathon',
+  description:
+    'Live countdown, arena announcements, and real-time GitHub commit telemetry for KAIROS 2027 (Jan 22–24, 2027) at Sathyabama IST, Chennai, Tamil Nadu.',
+  alternates: { canonical: `${siteUrl}/stage` },
   openGraph: {
-    title: 'Live Stage & Non-Stop Schedule | KAIROS 2027',
-    description: 'Watch live broadcasts, real-time arena telemetry, checkpoint announcements, and team presentations at KAIROS 2027.',
-    url: '/stage',
+    title: 'Live Stage & Countdown | KAIROS 2027 Chennai Hackathon',
+    description:
+      'Watch live stage telemetry and the 48-hour hackathon countdown for KAIROS 2027 in Chennai, Tamil Nadu.',
+    url: `${siteUrl}/stage`,
     type: 'website',
     images: [
       {
         url: '/assets/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Live Stage Broadcast - KAIROS 2027',
+        alt: 'Live Stage Broadcast - KAIROS 2027 Chennai',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Live Stage & Non-Stop Schedule | KAIROS 2027',
-    description: 'Live arena telemetry and stage broadcasts for KAIROS 2027.',
+    title: 'Live Stage & Countdown | KAIROS 2027 Chennai Hackathon',
+    description: 'Live countdown and arena telemetry for KAIROS 2027 in Chennai.',
     images: ['/assets/og-image.png'],
   },
 };
@@ -30,18 +35,18 @@ export default function StageLayout({ children }: { children: React.ReactNode })
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    'itemListElement': [
+    itemListElement: [
       {
         '@type': 'ListItem',
-        'position': 1,
-        'name': 'Home',
-        'item': 'https://www.kairos2027.in',
+        position: 1,
+        name: 'Home',
+        item: siteUrl,
       },
       {
         '@type': 'ListItem',
-        'position': 2,
-        'name': 'Live Stage',
-        'item': 'https://www.kairos2027.in/stage',
+        position: 2,
+        name: 'Live Stage',
+        item: `${siteUrl}/stage`,
       },
     ],
   };

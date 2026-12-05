@@ -21,24 +21,24 @@ export const HeroSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 min-w-0 space-y-4 text-center lg:text-left">
             <p className="text-xs sm:text-sm font-mono text-purple-300">
-              AWS Student Builder Group SIST · National Hackathon
+              AWS Student Builder Group SIST · Upcoming National Mega Hackathon
             </p>
             <div className="relative w-[220px] sm:w-[280px] md:w-[320px] aspect-[1.618/1] mx-auto lg:mx-0 my-1">
               <Image
                 src="/assets/kairos-logo.png"
-                alt="KAIROS 2027 — A 48-Hour Hackathon"
+                alt="KAIROS 2027 — Upcoming 48-Hour Mega Hackathon in Chennai, Tamil Nadu"
                 fill
                 sizes="(min-width: 768px) 320px, (min-width: 640px) 280px, 220px"
                 priority
                 className="object-contain object-center lg:object-left filter drop-shadow-[0_0_25px_rgba(168,85,247,0.45)]"
               />
             </div>
-            <h1 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-white leading-[1.1]">
+            <h1 id="hero-headline" className="text-3xl sm:text-5xl font-display font-black tracking-tight text-white leading-[1.1]">
               Build your next big idea.<br />
               <span className="gradient-text-kairos">Live on AWS.</span>
             </h1>
-            <p className="text-base sm:text-lg text-slate-200 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              A 48-hour cloud hackathon. Five innovation tracks. Your team, building what comes next.
+            <p id="hero-description" className="text-base sm:text-lg text-slate-200 max-w-xl mx-auto lg:mx-0 leading-relaxed speakable-answer">
+              KAIROS 2027 is an upcoming 48-hour national mega hackathon in Chennai, Tamil Nadu on January 22–24, 2027 at Sathyabama IST. Five AWS Cloud &amp; AI tracks, teams of 3–5, free registration.
             </p>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-1">
               <Link
@@ -66,11 +66,11 @@ export const HeroSection: React.FC = () => {
             <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-4 text-xs sm:text-sm text-slate-300">
               <span className="inline-flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-purple-400 shrink-0" />
-                January 22–24, 2027
+                January 22–24, 2027 · 48 Hours Non-Stop
               </span>
               <span className="inline-flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-sky-400 shrink-0" />
-                Sathyabama, Chennai
+                Sathyabama IST, Chennai, Tamil Nadu
               </span>
             </div>
           </div>

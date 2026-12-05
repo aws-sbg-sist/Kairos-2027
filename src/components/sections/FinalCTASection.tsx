@@ -45,7 +45,7 @@ export const FinalCTASection: React.FC = () => {
 
           <ScrollReveal direction="up" distance={14} delay={0.12}>
             <p className="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
-              Submit your individual interest details, join our Meetup &amp; AWS Builder ID community, and get ready for the Online Round announcement.
+              Submit your individual interest registration for this upcoming January 2027 48-hour Chennai mega hackathon, complete Meetup &amp; AWS Builder ID setup, and prepare for the Online Round.
             </p>
           </ScrollReveal>
         </div>
@@ -57,7 +57,7 @@ export const FinalCTASection: React.FC = () => {
           </span>
           <span className="px-3 py-1.5 rounded-full bg-slate-900/90 border border-white/10 hover:border-sky-400/50 transition-all hover:-translate-y-0.5 flex items-center gap-1.5 shadow-sm">
             <MapPin className="w-3.5 h-3.5 text-sky-400" />
-            <span>Sathyabama Campus, Chennai</span>
+            <span>Sathyabama Campus, Chennai, Tamil Nadu</span>
           </span>
           <span className="px-3 py-1.5 rounded-full bg-purple-950/70 border border-purple-500/40 hover:border-purple-400/70 text-purple-300 font-bold flex items-center gap-1.5 shadow-sm transition-all hover:-translate-y-0.5">
             <ShieldCheck className="w-3.5 h-3.5" />

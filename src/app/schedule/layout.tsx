@@ -1,27 +1,39 @@
 import type { Metadata } from 'next';
+import { getSiteUrl } from '@/lib/site';
+
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Offline 48hr Hackathon Schedule & Checkpoints | KAIROS 2027',
-  description: 'Tentative hour-by-hour timetable, evaluation checkpoints, meals, and bus transit schedules for KAIROS 2027 at Sathyabama Indoor Stadium. Schedule is tentative and subject to change.',
-  alternates: { canonical: '/schedule' },
+  title: '48-Hour Hackathon Schedule (Jan 22–24, 2027) | KAIROS Chennai & Tamil Nadu',
+  description:
+    'Hour-by-hour 48-hour hackathon schedule for January 22–24, 2027 at Sathyabama IST, Chennai, Tamil Nadu. Includes checkpoints, coding sprints, meals, and shuttle transit.',
+  keywords: [
+    'January 2027 hackathon schedule',
+    '48 hours hackathon timetable Chennai',
+    'KAIROS 2027 schedule Jan 22 24',
+    'Tamil Nadu 48hr hackathon agenda',
+    'Sathyabama hackathon timings',
+  ],
+  alternates: { canonical: `${siteUrl}/schedule` },
   openGraph: {
-    title: 'Offline 48hr Hackathon Schedule & Checkpoints | KAIROS 2027',
-    description: 'Tentative 48-hour timetable, submission deadlines, technical evaluation gates, and transit schedules for KAIROS 2027. Subject to change.',
-    url: '/schedule',
+    title: '48-Hour Hackathon Schedule (Jan 22–24, 2027) | KAIROS Chennai',
+    description:
+      'Tentative 48-hour hackathon timetable, Online Round deadlines, evaluation gates, and Chennai bus transit schedules for KAIROS 2027.',
+    url: `${siteUrl}/schedule`,
     type: 'website',
     images: [
       {
         url: '/assets/kairos-hero-banner.png?v=2027',
         width: 1200,
         height: 630,
-        alt: 'Offline 48hr Hackathon Schedule - KAIROS 2027',
+        alt: 'Offline 48hr Hackathon Schedule - KAIROS 2027 Chennai',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Offline 48hr Hackathon Schedule & Checkpoints | KAIROS 2027',
-    description: 'Tentative 48-hour timetable, evaluation checkpoints, and transit schedules for KAIROS 2027.',
+    title: '48-Hour Hackathon Schedule (Jan 22–24, 2027) | KAIROS Chennai',
+    description: 'Tentative 48-hour timetable and evaluation checkpoints for KAIROS 2027 in Chennai, Tamil Nadu.',
     images: ['/assets/kairos-hero-banner.png?v=2027'],
   },
 };
@@ -30,18 +42,18 @@ export default function ScheduleLayout({ children }: { children: React.ReactNode
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    'itemListElement': [
+    itemListElement: [
       {
         '@type': 'ListItem',
-        'position': 1,
-        'name': 'Home',
-        'item': 'https://www.kairos2027.in',
+        position: 1,
+        name: 'Home',
+        item: siteUrl,
       },
       {
         '@type': 'ListItem',
-        'position': 2,
-        'name': 'Schedule & Timeline',
-        'item': 'https://www.kairos2027.in/schedule',
+        position: 2,
+        name: 'Schedule & Timeline',
+        item: `${siteUrl}/schedule`,
       },
     ],
   };

@@ -3,8 +3,8 @@ import type { OrganizerAccount } from '@/types';
 export const EVENT_CONFIG = {
   name: 'KAIROS 2027',
   edition: 'Grand Edition',
-  tagline: 'National 48-Hour Cloud Hackathon on AWS.',
-  subtitle: '48 Hours of Non-Stop Cloud Engineering, Real-Time Architecture Reviews, and Prestigious Cloud Honors.',
+  tagline: 'Upcoming 48-Hour National Mega Hackathon in Chennai, Tamil Nadu (Jan 22–24, 2027).',
+  subtitle: '48 Hours of Non-Stop AWS Cloud & AI Engineering at Sathyabama IST, Chennai — Teams of 3–5 Builders.',
   notificationBar: 'INDIVIDUAL REGISTRATIONS OPENING TONIGHT AT 12:00 AM IST • 48-HOUR AWS CLOUD HACKATHON • SATHYABAMA CHENNAI',
   registrationsOpen: false, // Team/Squad Portal remains locked until Online Round opens
   individualRegistrationForcedOpen:
@@ -586,19 +586,19 @@ export const AWS_RESOURCE_LIBRARY = [
 export const FAQS = [
   {
     q: 'Who can participate and what is the required team size?',
-    a: 'Open to all undergraduate and postgraduate engineering and technology students across India. Teams must comprise 3 to 5 builders. Cross-college, cross-department, and cross-year teams are fully permitted.'
+    a: 'KAIROS 2027 is open to all undergraduate and postgraduate engineering and technology students across Tamil Nadu and India. Teams must comprise 3 to 5 builders. Cross-college, cross-department, and cross-year teams are fully permitted.'
   },
   {
     q: 'How does the registration and selection process work?',
-    a: 'Interested participants start by submitting individual interest details, joining the official AWS SBG SIST Meetup chapter, and creating an AWS Builder ID via our portal. Online Round registration, team formation (3 to 5 builders), and project submission timelines will be announced afterward to shortlist the Top 100 squads for the Offline 48hr Hackathon.'
+    a: 'Interested students submit individual interest registration at kairos2027.in/register, join the official AWS SBG SIST Meetup chapter, and create an AWS Builder ID. Online Round timelines, 3–5 member team formation, and project submissions will follow to shortlist the Top 100 squads for the January 2027 48-hour Chennai hackathon.'
   },
   {
     q: 'What deliverables are required in the Online Round?',
     a: 'Registered squads submit a working GitHub repository with clear commit telemetry, architecture blueprints, and a brief walkthrough demo. Evaluators assess architectural clarity, service boundaries, and prototype functionality to decide qualification for the Offline 48hr Hackathon.'
   },
   {
-    q: 'What are the dates and venue for the Offline 48hr Hackathon?',
-    a: 'The Offline 48hr Hackathon runs from Friday, January 22 to Sunday, January 24, 2027 (48 continuous non-stop hours) at Sathyabama Institute of Science and Technology, Chennai (Indoor Stadium / Indoor Auditorium).'
+    q: 'What are the dates and venue for the January 2027 48-hour Chennai hackathon?',
+    a: 'The Offline 48-hour mega hackathon runs Friday, January 22 to Sunday, January 24, 2027 (48 continuous non-stop hours) at Sathyabama Institute of Science and Technology Indoor Stadium, OMR, Chennai, Tamil Nadu.'
   },
   {
     q: 'Who owns the intellectual property (IP)?',
@@ -607,6 +607,14 @@ export const FAQS = [
   {
     q: 'Do outstation builders get On-Duty (OD) letters, meals & campus travel?',
     a: 'Yes. Seven principal meal services, midnight snacks, and chartered Sathyabama pickup buses from Chennai Central, Tambaram, Airport, and CMBT are arranged for finalists. Use your registered Team Code alongside official confirmation for college OD requests, or email sistawscc@gmail.com for verification.'
+  },
+  {
+    q: 'What is KAIROS 2027 and which upcoming Tamil Nadu hackathon tracks are featured?',
+    a: 'KAIROS 2027 is a national 48-hour AWS Cloud mega hackathon in Chennai, Tamil Nadu taking place January 22–24, 2027 across 5 engineering tracks and 15 official problem statements: Agentic AI & Generative Intelligence, Cloud-Native & Distributed Systems, Autonomous Edge IoT & Green Energy, FinTech & Cryptography, and Open Innovation.'
+  },
+  {
+    q: 'Is the KAIROS 2027 48-hour hackathon free to enter?',
+    a: 'Yes. Individual interest registration and Phase 1 Online Round technical qualification are 100% free (zero entry fee) for engineering and technology students across India.'
   }
 ];
 

@@ -25,48 +25,8 @@ import { EVENT_CONFIG, FAQS } from '@/lib/config';
 import { EVALUATION_CRITERIA } from '@/lib/problem-statements';
 
 export default function RulesPage() {
-  const rulesFaqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': FAQS.map((faq) => ({
-      '@type': 'Question',
-      'name': faq.q,
-      'acceptedAnswer': {
-        '@type': 'Answer',
-        'text': faq.a,
-      },
-    })),
-  };
-
-  const rulesBreadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      {
-        '@type': 'ListItem',
-        'position': 1,
-        'name': 'Home',
-        'item': 'https://www.kairos2027.in',
-      },
-      {
-        '@type': 'ListItem',
-        'position': 2,
-        'name': 'Rules & Governance',
-        'item': 'https://www.kairos2027.in/rules',
-      },
-    ],
-  };
-
   return (
     <div className="min-h-screen bg-aws-canvas text-slate-100 flex flex-col justify-between">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(rulesFaqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(rulesBreadcrumbSchema) }}
-      />
       <Navbar />
       <div className="pt-28 pb-24 flex-1">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

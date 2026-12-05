@@ -5,6 +5,7 @@ import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
 import { TECHNICAL_TRACKS } from '@/lib/config';
 import { PROBLEM_STATEMENTS } from '@/lib/problem-statements';
+import { getSiteUrl } from '@/lib/site';
 
 export function generateStaticParams() {
   return PROBLEM_STATEMENTS.map((item) => ({ id: item.id.toLowerCase() }));
@@ -32,10 +33,21 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     ? `${item.description.substring(0, 152).trim()}...`
     : item.description;
 
+  const siteUrl = getSiteUrl();
   return {
     title: pageTitle,
     description: pageDesc,
-    alternates: { canonical: `/tracks/${id.toLowerCase()}` },
+    keywords: [
+      `${item.id} KAIROS 2027`,
+      item.title,
+      item.domain,
+      'Chennai Hackathon 2027',
+      'Tamil Nadu Hackathon',
+      '48 Hours Hackathon',
+      'January 2027 Hackathon',
+      'AWS Hackathon India',
+    ],
+    alternates: { canonical: `${siteUrl}/tracks/${id.toLowerCase()}` },
     openGraph: {
       title: pageTitle,
       description: pageDesc,
@@ -65,6 +77,7 @@ export default async function ProblemStatementPage({ params }: { params: Promise
   if (!item) notFound();
   const track = TECHNICAL_TRACKS.find((entry) => entry.id === item.trackId)!;
 
+  const siteUrl = getSiteUrl();
   const breadcrumbLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -96,20 +109,20 @@ export default async function ProblemStatementPage({ params }: { params: Promise
     'headline': `${item.id}: ${item.title}`,
     'description': item.description,
     'articleSection': track.title,
-    'keywords': [item.category, item.domain, 'AWS Hackathon', 'KAIROS 2027', 'Problem Statement'],
-    'url': `https://www.kairos2027.in/tracks/${item.id.toLowerCase()}`,
+    'keywords': [item.category, item.domain, 'AWS Hackathon', 'KAIROS 2027', 'Chennai Hackathon', 'Tamil Nadu Hackathon', '48 Hours Hackathon'],
+    'url': `${siteUrl}/tracks/${item.id.toLowerCase()}`,
     'author': {
       '@type': 'Organization',
-      'name': 'AWS Student Builder Group SIST',
-      'url': 'https://www.kairos2027.in',
+      'name': 'AWS Student Builder Group — SIST Chapter',
+      'url': siteUrl,
     },
     'publisher': {
       '@type': 'Organization',
       'name': 'KAIROS 2027',
-      'url': 'https://www.kairos2027.in',
+      'url': siteUrl,
       'logo': {
         '@type': 'ImageObject',
-        'url': 'https://www.kairos2027.in/assets/logo.png',
+        'url': `${siteUrl}/assets/kairos-hourglass.png`,
       },
     },
   };
