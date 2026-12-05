@@ -110,7 +110,7 @@ export default function ParticipantPassPage() {
 
           <div className="pt-2 border-t border-slate-800">
             <Link href="/" className="text-xs text-slate-500 hover:text-slate-400">
-              ← Return to Main Stage
+              ← Return to Home
             </Link>
           </div>
         </div>
@@ -249,7 +249,7 @@ export default function ParticipantPassPage() {
 
         {/* Security Watermark Footnote */}
         <div className="text-[9px] font-mono text-slate-500 text-center leading-tight">
-          Sathyabama Indoor Auditorium · 22 to 24 Jan 2027 · Valid with Physical Student ID
+          Sathyabama Indoor Stadium · 22 to 24 Jan 2027 · Valid with Physical Student ID
         </div>
       </div>
     </div>

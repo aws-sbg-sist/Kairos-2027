@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { Navbar } from '@/components/navigation/Navbar';
+import { Footer } from '@/components/navigation/Footer';
 import {
   Heart,
   Star,
@@ -59,8 +61,10 @@ export default function CSATPage() {
       try {
         const res = await fetch('/api/v1/csat');
         const data = await res.json();
-        if (data.success && data.metrics) {
-          setStats(data.metrics);
+        if (data.success && data.metrics && data.totalResponses > 0) {
+          setStats({ ...data.metrics, totalResponses: data.totalResponses });
+        } else {
+          setStats(null);
         }
       } catch (err) {
         // non-blocking
@@ -102,8 +106,10 @@ export default function CSATPage() {
   };
 
   return (
-    <div className="min-h-screen bg-aws-canvas text-slate-100 pt-28 pb-24">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div className="min-h-screen flex flex-col bg-aws-canvas text-slate-100">
+      <Navbar />
+      <main id="main-content" className="flex-grow pt-28 pb-24">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Breadcrumb */}
         <div className="flex items-center justify-between mb-6 text-xs text-slate-400">
@@ -131,8 +137,8 @@ export default function CSATPage() {
           </p>
         </div>
 
-        {/* Live Metrics Ribbon if Available */}
-        {stats && (
+        {/* Live Metrics Ribbon if Responses Exist */}
+        {stats && stats.totalResponses > 0 && stats.averageSatisfactionScore !== null && (
           <div className="grid grid-cols-3 gap-4 mb-10 p-5 rounded-2xl bg-slate-900/60 border border-slate-800 text-center">
             <div>
               <div className="text-2xl font-black text-emerald-400 font-mono">{stats.netPromoterScore}</div>
@@ -150,7 +156,7 @@ export default function CSATPage() {
         )}
 
         {/* Form Container */}
-        <div className="rounded-3xl bg-slate-900/90 border border-slate-800 p-8 sm:p-12 shadow-2xl backdrop-blur-xl">
+        <div className="rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-10 shadow-2xl backdrop-blur-xl">
           {submitted ? (
             <div className="p-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
               <CheckCircle2 className="w-16 h-16 text-emerald-400 mx-auto mb-4" />
@@ -186,13 +192,13 @@ export default function CSATPage() {
                 <label className="block text-xs font-mono  text-slate-300 font-bold mb-3">
                   1. Overall Event Satisfaction Rating *
                 </label>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       key={star}
                       type="button"
                       onClick={() => setSatisfaction(star)}
-                      className={`p-3 rounded-2xl border transition flex items-center gap-1.5 ${satisfaction >= star
+                      className={`p-2.5 sm:p-3 rounded-2xl border transition flex items-center gap-1.5 ${satisfaction >= star
                           ? 'bg-purple-950/80 border-purple-500 text-purple-400'
                           : 'bg-slate-950 border-slate-800 text-slate-600 hover:border-slate-700'
                         }`}
@@ -201,8 +207,8 @@ export default function CSATPage() {
                       <span className="text-xs font-mono font-bold">{star}</span>
                     </button>
                   ))}
-                  <span className="text-xs text-slate-400 ml-2 font-mono">
-                    {satisfaction === 5 ? '★ World-Class Experience' : satisfaction === 4 ? 'Very Good' : 'Needs Optimization'}
+                  <span className="text-xs text-slate-400 ml-1 sm:ml-2 font-mono">
+                    {satisfaction === 5 ? 'Excellent' : satisfaction === 4 ? 'Very Good' : 'Needs Improvement'}
                   </span>
                 </div>
               </div>
@@ -216,7 +222,7 @@ export default function CSATPage() {
                   How likely are you to recommend KAIROS & the AWS Student Builder Group to a friend or fellow builder? (0 = Not likely, 10 = Extremely likely)
                 </p>
 
-                <div className="grid grid-cols-11 gap-1.5 sm:gap-2">
+                <div className="grid grid-cols-6 sm:grid-cols-11 gap-1.5 sm:gap-2">
                   {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
                     <button
                       key={num}
@@ -301,7 +307,7 @@ export default function CSATPage() {
                   rows={3}
                   value={feedback}
                   onChange={e => setFeedback(e.target.value)}
-                  placeholder="Share what worked exceptionally well (mentors, Wi-Fi mesh, food) or what could be improved for next edition..."
+                  placeholder="Share what worked well (logistics, Wi-Fi, food, venue) or what could be improved for future editions..."
                   className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-400 text-sm text-white placeholder-slate-400 outline-none transition"
                 />
               </div>
@@ -340,7 +346,9 @@ export default function CSATPage() {
           )}
         </div>
 
-      </div>
+        </div>
+      </main>
+      <Footer />
     </div>
   );
 }

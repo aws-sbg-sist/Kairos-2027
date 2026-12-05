@@ -48,7 +48,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
             </div>
 
             <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
-              {EVENT_CONFIG.tagline} {EVENT_CONFIG.subtitle}
+              {EVENT_CONFIG.subtitle}
             </p>
 
             <div className="pt-1 text-xs text-slate-300 space-y-2">
@@ -120,11 +120,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               <span>Main Journey</span>
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
-              <li><Link href="/tracks" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">5 Enterprise Tracks</Link></li>
+              <li><Link href="/tracks" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">5 Competition Tracks</Link></li>
               <li><Link href="/schedule" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">48-Hour Agenda</Link></li>
               <li><Link href="/venue" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Chennai Venue &amp; Transit</Link></li>
               <li><Link href="/updates" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Updates &amp; Milestones</Link></li>
-              <li><Link href="/stage" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Auditorium Stage Screen</Link></li>
+              <li><Link href="/stage" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Stage Screen</Link></li>
             </ul>
           </div>
 
@@ -149,7 +149,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               <li>
                 <a
                   href="/api/calendar"
-                  download="KAIROS_2027_Schedule.ics"
+                  download="KAIROS_2027_Hackathon.ics"
                   className="min-h-[36px] hover:text-white transition-colors inline-flex items-center gap-1.5 text-slate-400"
                 >
                   <Download className="w-3.5 h-3.5" />

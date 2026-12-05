@@ -58,7 +58,7 @@ export default function RulesPage() {
               </span>
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              KAIROS 2027 operates on uncompromising standards of technical merit, hacker safety, and absolute student ownership. Review our full governance framework below.
+              KAIROS 2027 runs on clear technical standards, participant safety, and student code ownership. Review the official rules below.
             </p>
           </div>
 
@@ -103,14 +103,14 @@ export default function RulesPage() {
                   <GitCommit className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-white">1. Fresh Code Standard & Real-Time Commit Telemetry</h2>
-                  <p className="text-xs text-slate-400">Enforcing original engineering inside the 48-hour clock</p>
+                  <h2 className="text-xl font-bold text-white">1. Fresh Code &amp; Git Commit Tracking</h2>
+                  <p className="text-xs text-slate-400">All competition code must be written during the 48-hour sprint</p>
                 </div>
               </div>
 
               <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
                 <p>
-                  <strong>Hacking Window:</strong> The official 48-hour sprint commences at <strong>12:15 PM IST on Friday, January 22, 2027</strong> and terminates strictly at <strong>12:15 PM IST on Sunday, January 24, 2027 (Hard Code Freeze — 48.0 Hours)</strong>.
+                  <strong>Hacking Window:</strong> The official 48-hour sprint begins at <strong>12:15 PM IST on Friday, January 22, 2027</strong> and ends at <strong>12:15 PM IST on Sunday, January 24, 2027 (48-hour hard code freeze)</strong>.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
                   <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/30 text-xs space-y-2">
@@ -138,7 +138,7 @@ export default function RulesPage() {
                   </div>
                 </div>
                 <p className="text-xs text-slate-400 font-mono">
-                  * Note: All finalist repositories are registered with the Kairos Webhook Telemetry Engine. Diffs, commit frequency, and author signatures are monitored by our technical audit committee.
+                  * Note: All finalist repositories are connected to KAIROS GitHub commit tracking. Commit diffs, frequency, and author signatures are checked by the judging committee.
                 </p>
               </div>
             </div>
@@ -243,20 +243,20 @@ export default function RulesPage() {
             </div>
 
             {/* Rule 4: Judging Ethics & Recusal */}
-            <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
+            <div id="evaluation" className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl scroll-mt-24">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-3 rounded-xl bg-emerald-500/15 text-emerald-400">
                   <Scale className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-white">4. Objective Evaluation & Mathematical Z-Score Normalization</h2>
-                  <p className="text-xs text-slate-400">Eliminating judge bias, favoritism, and subjective variances</p>
+                  <h2 className="text-xl font-bold text-white">4. Evaluation Criteria &amp; Z-Score Normalization</h2>
+                  <p className="text-xs text-slate-400">Scoring breakdown and normalization across judging panels</p>
                 </div>
               </div>
 
               <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
                 <p>
-                  <strong>Multi-Checkpoint Evaluation:</strong> Table-side evaluations are conducted across 3 gates on campus:
+                  <strong>Multi-Checkpoint Evaluation:</strong> Table-side evaluations take place across 3 checkpoints on campus:
                 </p>
                 <ul className="list-disc list-inside space-y-1 text-slate-300 text-xs">
                   <li>Checkpoint 1: Architecture &amp; Cloud Feasibility Gate (Friday 04:00 PM – 06:30 PM IST)</li>
@@ -275,26 +275,7 @@ export default function RulesPage() {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {EVALUATION_CRITERIA.map((item) => (
-                      <div
-                        key={item.label}
-                        className="flex items-center justify-between gap-3 rounded-xl bg-slate-950/80 border border-slate-800 px-4 py-2.5 text-xs"
-                      >
-                        <span className="text-slate-200">{item.label}</span>
-                        <strong className="text-purple-300 font-mono">{item.points} pts</strong>
-                      </div>
-                    ))}
-                    <div className="flex items-center justify-between gap-3 rounded-xl bg-purple-950/40 border border-purple-500/40 px-4 py-2.5 text-xs sm:col-span-2 lg:col-span-3">
-                      <div className="flex items-center gap-2">
-                        <Lock className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-                        <span className="text-purple-200 font-semibold">Confidential Fairness &amp; Anti-Collision System (Unrevealed Criteria)</span>
-                      </div>
-                      <strong className="text-purple-300 font-mono">100 pts</strong>
-                    </div>
-                  </div>
-
-                  <div tabIndex={0} role="region" aria-label="Evaluation scoring criteria table" className="overflow-x-auto mt-4">
+                  <div tabIndex={0} role="region" aria-label="Evaluation scoring criteria table" className="overflow-x-auto mt-2">
                     <table className="w-full text-left border-collapse border border-slate-800 rounded-xl overflow-hidden text-xs">
                       <caption className="sr-only">KAIROS 2027 Evaluation Rubric Breakdown (200 Points Total)</caption>
                       <thead>
@@ -320,13 +301,13 @@ export default function RulesPage() {
                         <tr className="bg-purple-950/25 text-purple-200 hover:bg-purple-950/35 transition-colors">
                           <td className="px-3.5 py-2 flex items-center gap-2">
                             <Lock className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-                            <span>Confidential Fairness &amp; Anti-Collision Telemetry (Hidden Parameters)</span>
+                            <span>Confidential Fairness &amp; Anti-Collusion Review (Hidden Criteria)</span>
                           </td>
                           <td className="px-3.5 py-2 text-right font-mono text-purple-300 font-semibold">100 pts</td>
                           <td className="px-3.5 py-2 text-right font-mono text-purple-400 font-semibold">50.0%</td>
                         </tr>
                         <tr className="bg-purple-950/40 font-bold text-white border-t border-purple-500/50">
-                          <td className="px-3.5 py-2">Total Maximum Composite Score (Z-Score Calibrated)</td>
+                          <td className="px-3.5 py-2">Total Maximum Composite Score</td>
                           <td className="px-3.5 py-2 text-right font-mono text-purple-200">200 pts</td>
                           <td className="px-3.5 py-2 text-right font-mono text-purple-200">100%</td>
                         </tr>
@@ -334,28 +315,25 @@ export default function RulesPage() {
                     </table>
                   </div>
 
-                  {/* Hidden Points System & Anti-Collision Safeguard Box */}
+                  {/* Hidden Points System & Anti-Collusion Safeguard Box */}
                   <div className="mt-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-purple-950/50 via-purple-900/20 to-slate-950/80 border border-purple-500/35 text-xs text-slate-200 space-y-2 backdrop-blur-md shadow-lg shadow-purple-950/25">
                     <div className="flex items-center gap-2 font-mono font-bold text-purple-300 uppercase tracking-wider text-xs sm:text-sm">
                       <ShieldCheck className="w-4 h-4 text-purple-400 shrink-0" />
                       <span>200-Point Composite Evaluation &amp; Confidential Fairness Safeguard</span>
                     </div>
                     <p className="leading-relaxed text-slate-300">
-                      The official hackathon evaluation operates on a <strong className="text-white">total of 200 points</strong>: 100 points derived from the published evaluation pillars above, and an additional <strong className="text-purple-300">100 points under a confidential hidden points system</strong>.
+                      The official hackathon evaluation uses a <strong className="text-white">total of 200 points</strong>: 100 points from the six published demonstration criteria above, plus <strong className="text-purple-300">100 points from a confidential anti-collusion and fairness review</strong>.
                     </p>
                     <p className="leading-relaxed text-slate-300">
-                      To maintain absolute fairness, prevent collusion (collision), and prevent teams from gaming the evaluation rubric, the exact criteria of the hidden scoring system will remain confidential. It measures autonomous commit cadence, code originality, live problem-solving authenticity, architectural rigor, and table-side defense consistency.
+                      To protect fairness, prevent collusion, and stop teams from gaming the rubric, the exact hidden criteria remain confidential. They cover commit authenticity, code originality, independent problem solving, architectural rigor, and table-side defense consistency.
                     </p>
                     <p className="leading-relaxed text-slate-300">
-                      All 200 composite points are mathematically calibrated and normalized using <strong className="text-white">Gaussian Z-Scores</strong> (<span className="font-mono text-purple-200">Z = (X - μ) / σ</span>) across all jury panels to eradicate judge variance, leniency bias, and subjective variances.
+                      All 200 points across judging panels are normalized using <strong className="text-white">Gaussian Z-Scores</strong> (<span className="font-mono text-purple-200">Z = (X - μ) / σ</span>) to account for differences between stricter and more lenient panels.
                     </p>
                   </div>
                 </div>
                 <p>
-                  <strong>Gaussian Z-Score Normalization (200 Points Total):</strong> Scores across all 25+ industry evaluators and hidden integrity metrics are compiled into a 200-point composite score and normalized using standard Gaussian Z-scores (<span className="font-mono text-white">Z = (X - μ) / σ</span>) to eliminate deviations between lenient and strict judges.
-                </p>
-                <p>
-                  <strong>Conflict of Interest Recusal:</strong> Any judge who shares an institutional affiliation, mentor relationship, or personal connection with a team is required to declare a recusal, whereupon an independent evaluator evaluates that team.
+                  <strong>Conflict of Interest Recusal:</strong> Any judge who shares an institutional affiliation, advising relationship, or personal connection with a team must declare a recusal so an independent judge evaluates that team.
                 </p>
               </div>
             </div>
@@ -374,7 +352,7 @@ export default function RulesPage() {
 
               <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
                 <p>
-                  KAIROS 2027 is a collaborative space dedicated to safe, inclusive, and high-energy building. We expect all participants, mentors, and partners to treat one another with dignity and professional courtesy.
+                  KAIROS 2027 welcomes all participants, judges, and partners to build in a respectful, supportive environment. Please treat fellow builders, staff, and venue property with courtesy.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-3">

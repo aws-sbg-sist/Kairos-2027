@@ -13,6 +13,11 @@ export async function GET() {
       success: true,
       flags: {
         ...flags,
+        demoSandboxMode: false,
+        registrationDeadline: EVENT_CONFIG.dates.onlineRoundDeadline,
+        announcementBanner: individualRegistration.isOpen
+          ? 'INDIVIDUAL REGISTRATIONS OPEN NOW • 48-HOUR AWS CLOUD HACKATHON • SATHYABAMA CHENNAI'
+          : EVENT_CONFIG.notificationBar,
         individualRegistrationOpen: individualRegistration.isOpen,
         individualRegistrationOpensAt: individualRegistration.opensAt,
         teamRegistrationsOpen: EVENT_CONFIG.registrationsOpen,
@@ -25,11 +30,11 @@ export async function GET() {
       flags: {
         registrationOpen: true,
         prizePoolConfirmed: true,
-        demoSandboxMode: true,
+        demoSandboxMode: false,
         announcementBanner: individualRegistration.isOpen
           ? 'INDIVIDUAL REGISTRATIONS OPEN NOW • 48-HOUR AWS CLOUD HACKATHON • SATHYABAMA CHENNAI'
           : EVENT_CONFIG.notificationBar,
-        registrationDeadline: '2026-12-28T23:59:59+05:30',
+        registrationDeadline: EVENT_CONFIG.dates.onlineRoundDeadline,
         leaderboardPublished: true,
         individualRegistrationOpen: individualRegistration.isOpen,
         individualRegistrationOpensAt: individualRegistration.opensAt,

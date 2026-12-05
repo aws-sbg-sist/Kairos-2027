@@ -111,7 +111,7 @@ export function BroadcastRadarModal({ isOpen, onClose, onSuccess }: BroadcastRad
             </div>
             <h3 className="text-2xl font-bold text-white font-display">Beacon Broadcasted Live!</h3>
             <p className="text-sm text-slate-300 max-w-md mx-auto">
-              Your signal is now pulsing on the KAIROS 2027 Builder Radar. Fellow builders can now connect and invite you to form a squad!
+              Your profile is now listed on the KAIROS 2027 Builder Radar. Fellow builders can now connect and invite you to form a team!
             </p>
           </div>
         ) : (
@@ -216,7 +216,7 @@ export function BroadcastRadarModal({ isOpen, onClose, onSuccess }: BroadcastRad
 
               <div>
                 <label className="block text-xs font-mono text-slate-300 mb-1.5 ">
-                  What are you looking for? (Seeking Squad) *
+                  What are you looking for? (Seeking Team) *
                 </label>
                 <textarea
                   required

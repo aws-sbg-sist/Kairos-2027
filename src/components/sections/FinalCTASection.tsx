@@ -35,17 +35,17 @@ export const FinalCTASection: React.FC = () => {
           <h2 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight leading-[1.1]">
             <KineticText
               as="span"
-              text="The Hourglass Is Turned."
+              text="Ready to Build on AWS?"
               className="block justify-center"
             />
             <span className="gradient-text-kairos text-glow-kairos block mt-1">
-              48 Hours to Build What Endures.
+              48 Hours in Chennai.
             </span>
           </h2>
 
           <ScrollReveal direction="up" distance={14} delay={0.12}>
             <p className="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
-              Submit your individual interest registration for this upcoming January 2027 48-hour Chennai mega hackathon, complete Meetup &amp; AWS Builder ID setup, and prepare for the Online Round.
+              Submit your individual interest registration for KAIROS 2027 (Jan 22–24, 2027), join the AWS SBG Meetup and AWS Builder ID steps, and get updates when team formation opens.
             </p>
           </ScrollReveal>
         </div>

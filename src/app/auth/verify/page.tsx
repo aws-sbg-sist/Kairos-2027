@@ -77,8 +77,8 @@ function VerifyEmailContent() {
         {verifying && (
           <div className="py-8">
             <div className="w-12 h-12 border-3 border-purple-500/20 border-t-purple-500 rounded-full animate-spin mx-auto mb-4" />
-            <h2 className="text-base font-semibold text-white mb-2">Verifying Your Builder Pass...</h2>
-            <p className="text-xs text-slate-400">Confirming your cryptographic token on the server.</p>
+            <h2 className="text-base font-semibold text-white mb-2">Verifying Your Email...</h2>
+            <p className="text-xs text-slate-400">Confirming your verification token with the server.</p>
           </div>
         )}
 
@@ -94,10 +94,10 @@ function VerifyEmailContent() {
             </p>
 
             <Link
-              href="/portal"
+              href="/portal/pass"
               className="w-full py-3 px-4 rounded-xl btn-primary-themed hover:opacity-90 text-white font-semibold text-xs tracking-wide shadow-lg shadow-purple-600/20 transition-opacity flex items-center justify-center gap-2"
             >
-              <span>Enter Builder Portal</span>
+              <span>View Builder Pass</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -123,7 +123,7 @@ function VerifyEmailContent() {
                 href="/register"
                 className="w-full py-2.5 px-4 rounded-xl bg-white/5 border border-slate-700 hover:border-slate-600 text-slate-300 text-xs transition-colors flex items-center justify-center gap-2"
               >
-                <span>Create New Account</span>
+                <span>Register Individual Interest</span>
               </Link>
             </div>
           </div>

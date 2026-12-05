@@ -17,13 +17,13 @@ export default function NotFound() {
 
           <div className="space-y-2">
             <span className="text-xs font-mono uppercase tracking-wider text-purple-400 font-bold">
-              HTTP 404 • Resource Not In Orbit
+              HTTP 404 · Page Not Found
             </span>
             <h1 className="text-3xl font-display font-black text-white">
-              Coordinates Unmapped
+              Page Not Found
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              The requested pathway or team dossier does not exist or has been shifted in the event mesh schedule.
+              The page you requested does not exist or may have moved. Use the links in the header or return home.
             </p>
           </div>
 
@@ -33,7 +33,7 @@ export default function NotFound() {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold btn-primary-themed text-white hover:opacity-90 transition-opacity shadow-lg shadow-purple-900/30"
             >
               <Home className="w-4 h-4" />
-              <span>Back to KAIROS 2027 Mainframe</span>
+              <span>Back to KAIROS 2027 Home</span>
             </Link>
           </div>
         </div>

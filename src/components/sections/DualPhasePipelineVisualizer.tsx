@@ -31,7 +31,7 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="space-y-2.5 max-w-2xl">
               <span className="text-xs font-mono uppercase tracking-widest text-purple-300/90 block">
-                Dual-Phase Merit Pipeline
+                Two-Stage Format
               </span>
               <KineticText
                 text="Online Round → Offline 48hr Hackathon"
@@ -39,7 +39,7 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight"
               />
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Two-tier technical screening: submit your abstract and prototype in the Online Round, then compete on-campus in the Offline 48hr Hackathon.
+                Start with individual interest registration now, submit your team abstract and prototype in the Online Round, and qualify for the 48-hour Chennai finals.
               </p>
             </div>
 
@@ -139,7 +139,7 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                       {isLive && (
                         <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 shrink-0">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-beacon" />
-                          LIVE
+                          INTEREST OPEN
                         </span>
                       )}
                     </div>

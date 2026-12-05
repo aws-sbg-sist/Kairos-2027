@@ -16,11 +16,7 @@ interface NavLinkItem {
   badge?: string;
 }
 
-interface NavbarProps {
-  onOpenWaitlist?: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = () => {
+export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);

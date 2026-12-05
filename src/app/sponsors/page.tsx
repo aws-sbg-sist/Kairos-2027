@@ -22,9 +22,10 @@ import {
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
 import { EVENT_CONFIG, SPONSOR_TIERS } from '@/lib/config';
+import { CLOUD_ASSETS } from '@/lib/media';
 
 export default function SponsorsPage() {
-  const [selectedTier, setSelectedTier] = useState<string>('powered');
+  const [selectedTier, setSelectedTier] = useState<string>('powered_by');
   const [formData, setFormData] = useState({
     companyName: '',
     contactPerson: '',
@@ -103,13 +104,14 @@ export default function SponsorsPage() {
               </span>
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
-              Connect directly with 75 shortlisted national engineering teams (225 to 375 elite builders) selected from 2,000+ national applicants through our dual-phase technical crucible.
+              Connect directly with 75 shortlisted student engineering teams (225 to 375 builders) selected from applicants across India through our two-round selection process.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
               <a
-                href="/docs/KAIROS_2027_Sponsorship_Prospectus.pdf"
-                download="KAIROS_2027_Sponsorship_Prospectus.pdf"
+                href={CLOUD_ASSETS.sponsorshipProspectusPdf}
+                target="_blank"
+                rel="noopener noreferrer"
                 data-cursor-label="PDF"
                 className="min-h-[48px] inline-flex items-center gap-2.5 px-6 py-3 rounded-xl btn-primary-themed text-white font-bold text-sm transition shadow-lg shadow-purple-900/40 shine-hover active:scale-[0.96]"
               >
@@ -133,10 +135,10 @@ export default function SponsorsPage() {
               <div className="w-10 h-10 rounded-xl bg-purple-950/60 flex items-center justify-center text-purple-400 mb-4 group-hover:scale-110 transition-transform">
                 <Users className="w-5 h-5" />
               </div>
-              <div className="text-3xl font-black text-white font-mono mb-1 tabular-nums">400 to 600</div>
-              <div className="text-xs text-purple-400 font-semibold  mb-2">Vetted National Hackers</div>
+              <div className="text-3xl font-black text-white font-mono mb-1 tabular-nums">225 to 375</div>
+              <div className="text-xs text-purple-400 font-semibold  mb-2">Shortlisted Finalists</div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Every contestant on campus has passed rigorous Online Round screening and technical defense with AWS Solutions Architects.
+                Every finalist team on campus submitted their project abstract, cloud architecture diagram, and working prototype for Online Round screening.
               </p>
             </div>
 
@@ -158,7 +160,7 @@ export default function SponsorsPage() {
               <div className="text-3xl font-black text-white font-mono mb-1 tabular-nums">48 Hours</div>
               <div className="text-xs text-emerald-400 font-semibold  mb-2">Direct API Integration</div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Have hundreds of brilliant engineers build, test, and validate proof-of-concepts directly on your SDK, APIs, or cloud platforms.
+                Have student engineering teams build, test, and demo working prototypes using your SDKs, APIs, or cloud services.
               </p>
             </div>
 
@@ -166,10 +168,10 @@ export default function SponsorsPage() {
               <div className="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 mb-4 group-hover:scale-110 transition-transform">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <div className="text-3xl font-black text-white font-mono mb-1">Dual-Tier</div>
+              <div className="text-3xl font-black text-white font-mono mb-1">Two-Stage</div>
               <div className="text-xs text-purple-400 font-semibold  mb-2">Authentic Merit</div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Rigorous two-phase screening eliminates pay-to-play economics, attracting authentic tier-1 engineering talent from every corner of India.
+                Two-stage shortlisting ensures teams earn their finals spot based purely on working software and technical merit.
               </p>
             </div>
           </div>
@@ -178,7 +180,7 @@ export default function SponsorsPage() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl font-bold text-white mb-3">Enterprise Partnership Tiers</h2>
             <p className="text-slate-400 text-sm">
-              Select a package tailored to your branding, recruitment, or developer evangelism objectives.
+              Choose a sponsorship tier aligned with your branding, developer outreach, or campus hiring goals.
             </p>
           </div>
 
@@ -191,17 +193,17 @@ export default function SponsorsPage() {
                   key={tier.id}
                   className={`rounded-2xl p-7 transition flex flex-col justify-between border relative cyber-edge-card ${tier.id === 'title'
                     ? 'bg-gradient-to-b from-purple-950/30 via-slate-900 to-slate-950 border-purple-500 shadow-xl shadow-purple-900/30'
-                    : tier.id === 'powered'
+                    : tier.id === 'powered_by'
                       ? 'bg-slate-900/90 border-sky-500/50 shadow-xl shadow-sky-950'
                       : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'
                     }`}
                 >
                   {tier.id === 'title' && (
                     <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-purple-700 to-purple-900 text-white text-xs font-black   shadow-md">
-                      Most Prestigious
+                      Lead Tier
                     </div>
                   )}
-                  {tier.id === 'powered' && (
+                  {tier.id === 'powered_by' && (
                     <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-sky-500 text-white text-xs font-black   shadow-md">
                       High Impact
                     </div>
@@ -242,7 +244,7 @@ export default function SponsorsPage() {
                       onClick={() => handleTierSelect(tier.name, tier.amount)}
                       className={`w-full min-h-[46px] py-3 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 shine-hover active:scale-[0.96] group ${tier.id === 'title'
                         ? 'btn-primary-themed text-white'
-                        : tier.id === 'powered'
+                        : tier.id === 'powered_by'
                           ? 'bg-sky-500 text-white hover:bg-blue-600'
                           : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
                         }`}
@@ -280,15 +282,15 @@ export default function SponsorsPage() {
                 <tr className="hover:bg-purple-950/20 transition-colors">
                   <th scope="row" className="px-5 py-4 font-bold text-white">Title Presenting Partner</th>
                   <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹2,00,000</td>
-                  <td className="px-5 py-4 text-slate-300">20-Min Plenary Keynote</td>
+                  <td className="px-5 py-4 text-slate-300">20-Min Opening Keynote</td>
                   <td className="px-5 py-4 text-slate-300">Exclusive 10x10 ft Demo Booth</td>
                   <td className="px-5 py-4 text-slate-300">2 Grand Jury Seats</td>
-                  <td className="px-5 py-4 text-slate-300">Full 2,000+ Applicant Pool</td>
+                  <td className="px-5 py-4 text-slate-300">Opt-in Shortlisted Resumes</td>
                 </tr>
                 <tr className="hover:bg-purple-950/20 transition-colors">
                   <th scope="row" className="px-5 py-4 font-bold text-white">Co-Powered By Partner</th>
                   <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹1,00,000</td>
-                  <td className="px-5 py-4 text-slate-300">10-Min Technical Masterclass</td>
+                  <td className="px-5 py-4 text-slate-300">10-Min Technical Session</td>
                   <td className="px-5 py-4 text-slate-300">Dedicated 6x6 ft Foyer Booth</td>
                   <td className="px-5 py-4 text-slate-300">1 Grand Jury Seat</td>
                   <td className="px-5 py-4 text-slate-300">Top 250 Semi-Finalists</td>
@@ -311,7 +313,7 @@ export default function SponsorsPage() {
                 </tr>
                 <tr className="hover:bg-purple-950/20 transition-colors">
                   <th scope="row" className="px-5 py-4 font-bold text-white">In-Kind / Swag / F&amp;B Partner</th>
-                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">Swag / Fuel</td>
+                  <td className="px-5 py-4 font-mono text-purple-300 font-bold">Meals / Swag</td>
                   <td className="px-5 py-4 text-slate-300">Product Sampling / Welcome</td>
                   <td className="px-5 py-4 text-slate-300">Activation Zone</td>
                   <td className="px-5 py-4 text-slate-300">—</td>
@@ -330,7 +332,7 @@ export default function SponsorsPage() {
               <div>
                 <h2 className="text-2xl font-bold text-white">Direct Corporate Partnership Inquiry</h2>
                 <p className="text-xs text-slate-400">
-                  Connect directly with the KAIROS Sponsorship Desk &amp; Institutional Directorate
+                  Reach out directly to the KAIROS 2027 sponsorship team
                 </p>
               </div>
             </div>
@@ -430,8 +432,8 @@ export default function SponsorsPage() {
                     <option value="Co-Powered By Partner (₹1,00,000)">Co-Powered By Partner (₹1,00,000)</option>
                     <option value="Associate / Gold Partner (₹50,000)">Associate / Gold Partner (₹50,000)</option>
                     <option value="Technical Track Partner (₹25,000)">Technical Track Partner (₹25,000)</option>
-                    <option value="In-Kind Fuel / Refreshments / Swag">In-Kind Fuel / Refreshments / Swag</option>
-                    <option value="Custom Bespoke Partnership">Custom Bespoke Partnership</option>
+                    <option value="In-Kind F&B / Refreshments / Swag">In-Kind F&amp;B / Refreshments / Swag</option>
+                    <option value="Custom Partnership">Custom Partnership</option>
                   </select>
                 </div>
 
@@ -454,7 +456,7 @@ export default function SponsorsPage() {
                   className="w-full py-4 rounded-xl bg-gradient-to-r from-purple-600 via-purple-700 to-purple-900 text-white font-bold text-sm hover:brightness-110 transition shadow-lg shadow-purple-900/40 flex items-center justify-center gap-2"
                 >
                   {submitting ? (
-                    <span>Transmitting Proposal...</span>
+                    <span>Sending...</span>
                   ) : (
                     <>
                       <Send className="w-4 h-4" />

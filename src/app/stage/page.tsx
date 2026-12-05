@@ -25,7 +25,7 @@ export default function StageScreenMode() {
   });
 
   const [activeAnnouncement, setActiveAnnouncement] = useState(
-    '★ ONLINE ROUND REGISTRATION OPEN: Register your squad and submit your cloud architecture abstract.'
+    'INDIVIDUAL INTEREST REGISTRATION OPEN: Submit your details and complete Meetup + AWS Builder ID onboarding.'
   );
   const [telemetry, setTelemetry] = useState<{
     totalCommits: number;
@@ -118,24 +118,24 @@ export default function StageScreenMode() {
               <h1 className="font-display font-black text-2xl text-white">
                 KAIROS 2027 Stage Broadcast
               </h1>
-              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-gradient-to-r from-purple-700 to-purple-900 text-black">
+              <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-gradient-to-r from-purple-700 to-purple-900 text-white">
                 GRAND FINALE
               </span>
               <span className="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
                 <Radio className="w-3 h-3 text-emerald-400 animate-pulse" />
-                <span>STAGE LIVE</span>
+                <span>STAGE DISPLAY</span>
               </span>
             </div>
             <p className="text-xs text-slate-400 font-mono">
-              AWS Student Builder Group (SIST Chapter) • Sathyabama Indoor Auditorium
+              AWS Student Builder Group (SIST Chapter) • Sathyabama Indoor Stadium
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-4">
           <div className="text-right hidden sm:block">
-            <span className="text-[11px] font-mono text-slate-400 block ">ARENA SCALE</span>
-            <span className="text-sm font-mono font-bold text-purple-300 block">75 Teams | 225–375 Builders | National Finale</span>
+            <span className="text-[11px] font-mono text-slate-400 block ">FINALE CAPACITY</span>
+            <span className="text-sm font-mono font-bold text-purple-300 block">75 Teams | 225–375 Builders | Chennai</span>
           </div>
           <button
             onClick={toggleFullscreen}
@@ -189,35 +189,35 @@ export default function StageScreenMode() {
         {/* Active Honors Strip */}
         <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono pt-4">
           <div className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800">
-            <span className="text-slate-400">Grand National Champion: </span>
-            <span className="text-purple-400 font-bold">Gold Monolith Trophy &amp; Honors</span>
+            <span className="text-slate-400">Grand Champion: </span>
+            <span className="text-purple-400 font-bold">KAIROS Championship Trophy &amp; Citations</span>
           </div>
           <div className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800">
             <span className="text-slate-400">5 Track Champions: </span>
-            <span className="text-emerald-400 font-bold">Domain Excellence Citations</span>
+            <span className="text-emerald-400 font-bold">Track Excellence Citations</span>
           </div>
           <div className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800">
-            <span className="text-slate-400">Podium Honors: </span>
-            <span className="text-purple-400 font-bold">National Accolades &amp; Trophies</span>
+            <span className="text-slate-400">Podium Finishes: </span>
+            <span className="text-purple-400 font-bold">Trophies, Medals &amp; Mentorship</span>
           </div>
         </div>
 
       </main>
 
-      {/* Bottom Footer: Live Git Commit Telemetry Ticker */}
+      {/* Bottom Footer: GitHub Commit Updates */}
       <footer className="relative z-10 border-t border-white/15 pt-4 space-y-2">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono text-slate-400">
           <span className="flex flex-wrap items-center gap-1.5 text-sky-400">
             <GitCommit className="w-4 h-4 shrink-0" />
-            <strong className="text-white">LIVE COMMIT TELEMETRY</strong> <span>(Automated Webhook Ingestion)</span>
+            <strong className="text-white">GITHUB PUSH FEED</strong> <span>(Signed Webhook Updates)</span>
           </span>
-          <span>{telemetry.activeTeams} teams reporting • {telemetry.totalCommits} verified commits</span>
+          <span>{telemetry.activeTeams} teams active • {telemetry.totalCommits} verified commits</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
           {telemetry.recentCommits.length === 0 && (
             <div className="sm:col-span-2 lg:col-span-5 p-2 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-slate-400 text-center">
-              Awaiting signed GitHub push webhooks. No commit telemetry has been recorded yet.
+              Waiting for signed GitHub webhooks once the 48-hour hackathon starts.
             </div>
           )}
           {telemetry.recentCommits.map((commit, i) => (

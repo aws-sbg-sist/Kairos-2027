@@ -27,7 +27,7 @@ const ARCH_DIAGRAMS: Record<string, { ingress: string; core: string[]; storage: 
     ingress: 'High-Concurrency Traffic',
     core: ['EventBridge / SQS', 'ECS Fargate Workers'],
     storage: 'DynamoDB Global + Aurora',
-    output: 'SLO Telemetry (OTel)',
+    output: 'SLO Alerts (OTel)',
   },
   'edge-iot': {
     ingress: 'ESP32 / Greengrass Edge',
@@ -39,7 +39,7 @@ const ARCH_DIAGRAMS: Record<string, { ingress: string; core: string[]; storage: 
     ingress: 'Encrypted Ledger Payload',
     core: ['WAF + Cognito Auth', 'AWS KMS / Fraud ML'],
     storage: 'Aurora Serverless v2',
-    output: 'Sub-ms Risk Score',
+    output: 'Explainable Risk Score',
   },
   'open-enterprise': {
     ingress: 'Institutional Requests',
@@ -207,7 +207,7 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
                     </div>
                     <span className="text-[10px] text-sky-400/90 flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
-                      STREAM ACTIVE
+                      REFERENCE FLOW
                     </span>
                   </div>
 
@@ -247,8 +247,8 @@ export const TracksSection: React.FC<TracksSectionProps> = () => {
                       <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-pulse" />
                     </div>
                     <div className="leading-snug text-slate-200">
-                      <span className="font-mono font-bold text-amber-300 mr-1.5 uppercase text-[11px] tracking-wider">Special Notice:</span>
-                      <span>More Problem Statements will be introduced on <strong>December 31st</strong> — carrying special evaluation value.</span>
+                      <span className="font-mono font-bold text-amber-300 mr-1.5 uppercase text-[11px] tracking-wider">Dec 31 Drop:</span>
+                      <span>Additional Problem Statements release on <strong>December 31st</strong> with special evaluation weight.</span>
                     </div>
                   </div>
                 )}

@@ -429,7 +429,7 @@ runTest('Chatbot Scope Guardrail: Out-of-Scope Query Redirection', () => {
   }
 
   // In-scope hackathon queries must pass
-  const inScope = evaluateScopeGuardrail('Where is the Indoor Auditorium located?');
+  const inScope = evaluateScopeGuardrail('Where is Sathyabama Indoor Stadium located?');
   assert.strictEqual(inScope.isOutOfScope, false);
 });
 
@@ -463,7 +463,7 @@ runTest('Daily Token Budget Exhaustion & Local Fallback Protection', () => {
   // Verify deterministic local RAG still functions perfectly without LLM
   const retrieval = retrieveKairosKnowledgeWithScore('Where is the venue?', 2);
   const localReply = synthesizeLocalAnswer('Where is the venue?', retrieval.chunks);
-  assert(localReply.includes('Indoor Auditorium'), 'Local RAG must continue serving truthful information');
+  assert(localReply.includes('Indoor Stadium'), 'Local RAG must continue serving truthful information');
 
   // Reset budget
   resetDailyBudgetCounter();

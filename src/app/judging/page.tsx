@@ -75,21 +75,12 @@ export default function JudgingPortalPage() {
   const [scoreSubmitting, setScoreSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [searchTeam, setSearchTeam] = useState('');
-  const [demoSandboxMode, setDemoSandboxMode] = useState(false);
 
   const rawTotal = scores.criterion1 + scores.criterion2 + scores.criterion3 + scores.criterion4;
 
-  // Check existing session & demo flag on mount
+  // Check existing session on mount
   useEffect(() => {
     checkActiveSession();
-    fetch('/api/v1/flags')
-      .then(r => (r.ok ? r.json() : null))
-      .then(d => {
-        if (d?.success && d.flags) {
-          setDemoSandboxMode(Boolean(d.flags.demoSandboxMode));
-        }
-      })
-      .catch(() => {});
   }, []);
 
   const checkActiveSession = async () => {
@@ -209,7 +200,7 @@ export default function JudgingPortalPage() {
           qualitativeFeedback: feedback,
           recusedConflict: conflictRecusal,
           isEdit: isEditMode,
-          editReason: isEditMode ? (editReason || 'Score calibration') : undefined
+          editReason: isEditMode ? (editReason || 'Score update') : undefined
         }),
       });
 
@@ -219,7 +210,7 @@ export default function JudgingPortalPage() {
         // Refresh assigned teams
         checkActiveSession();
       } else if (res.status === 409) {
-        setSubmitError(data.error || 'Team already evaluated for this checkpoint gate. Switch to Edit Mode to recalibrate.');
+        setSubmitError(data.error || 'Team already evaluated for this checkpoint gate. Switch to Edit Mode to update scores.');
         setIsEditMode(true);
       } else {
         setSubmitError(data.error || 'Failed to record evaluation score.');
@@ -254,7 +245,7 @@ export default function JudgingPortalPage() {
               Digital Jury <span className="gradient-text-kairos">Evaluation Portal</span>
             </h1>
             <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
-              Confidential 100-point rubric terminal for industry evaluators, Solutions Architects, and VC partners with automated real-time Z-score calibration.
+              Scoring portal for industry evaluators, Solutions Architects, and partners using Z-score normalization across judging panels.
             </p>
           </div>
 
@@ -295,12 +286,6 @@ export default function JudgingPortalPage() {
                   autoFocus
                 />
 
-                {demoSandboxMode && (
-                  <div className="text-[11px] font-mono text-slate-400">
-                    Sandbox Demo PINs: <code className="text-purple-300 font-bold">202701</code> (Vikrant Roy), <code className="text-purple-300 font-bold">202702</code> (Peak Capital)
-                  </div>
-                )}
-
                 <button
                   type="submit"
                   disabled={authLoading || pin.length < 4}
@@ -323,7 +308,7 @@ export default function JudgingPortalPage() {
                   <div>
                     <span className="font-bold text-white block text-sm">{authenticatedJudge.fullName}</span>
                     <span className="text-slate-400 text-xs">
-                      {authenticatedJudge.organization} • {authenticatedJudge.designation} • <span className="text-purple-300 font-mono">{authenticatedJudge.assignedHall || 'Auditorium'}</span>
+                      {authenticatedJudge.organization} • {authenticatedJudge.designation} • <span className="text-purple-300 font-mono">{authenticatedJudge.assignedHall || 'Indoor Stadium'}</span>
                     </span>
                     <span className="inline-block mt-0.5 px-2 py-0.5 rounded text-[10px] font-mono bg-purple-900/50 text-purple-300 border border-purple-500/30">
                       Track: {authenticatedJudge.trackSpecialization || 'All Tracks'}

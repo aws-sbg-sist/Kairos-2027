@@ -33,7 +33,7 @@ export const MentorsAndPartnersSection: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-3 self-start md:self-auto shrink-0">
               <Link
-                href="/judging"
+                href="/rules#evaluation"
                 data-cursor-label="CRITERIA"
                 onClick={() => {
                   sound?.playClick();

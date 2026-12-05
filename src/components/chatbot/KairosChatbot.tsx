@@ -23,7 +23,7 @@ I am the official AWS Student Builder Group AI Assistant. Ask me anything about:
 • **5 Technical Tracks** (Agentic AI, Cloud-Native, IoT, FinTech, Open Innovation)
 • **Dual-Phase Selection** & Nationwide Registration
 • **Complimentary Meals & Transit Bus Fleet**
-• **Venue:** Indoor Auditorium, Sathyabama, Chennai
+• **Venue:** Sathyabama Indoor Stadium, Chennai
 
 What would you like to know?`,
     time: 'Just now',

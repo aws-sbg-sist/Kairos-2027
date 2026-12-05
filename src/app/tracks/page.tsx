@@ -80,7 +80,7 @@ export default function TracksPage() {
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-7">
               <div>
                 <h2 id="track-selector-heading" className="text-2xl font-display font-bold text-white">Select a track</h2>
-                <p className="text-sm text-slate-400 mt-1">The statements below update smoothly with your selection.</p>
+                <p className="text-sm text-slate-400 mt-1">Pick a track to view its problem statements below.</p>
               </div>
               <div className="relative w-full sm:w-96">
                 <label htmlFor="track-select" className="sr-only">Technical track</label>
@@ -216,7 +216,7 @@ export default function TracksPage() {
         <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-10">
           <div className="rounded-2xl border border-slate-700/70 bg-aws-card p-6 sm:p-8 cyber-edge-card">
             <h2 className="text-xl font-display font-bold text-white">Common evaluation criteria</h2>
-            <p className="text-sm text-slate-400 mt-2">Applies to all 15 statements · 100 marks total</p>
+            <p className="text-sm text-slate-400 mt-2">Applies to all 15 statements · 100 published demo marks (+ 100 confidential fairness &amp; anti-collusion marks = 200 total points)</p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
               {EVALUATION_CRITERIA.map((item) => (
                 <div key={item.label} className="flex justify-between gap-3 rounded-xl bg-slate-950/60 border border-slate-700/60 hover:border-purple-500/40 transition-colors px-4 py-3 text-sm">
@@ -228,7 +228,7 @@ export default function TracksPage() {
 
             <div tabIndex={0} role="region" aria-label="Common evaluation criteria table" className="overflow-x-auto mt-6">
               <table className="w-full text-left border-collapse border border-slate-700/60 rounded-xl overflow-hidden text-sm">
-                <caption className="sr-only">KAIROS 2027 Hackathon Evaluation Rubric (100 Points Total)</caption>
+                <caption className="sr-only">KAIROS 2027 Hackathon Evaluation Rubric (200 Points Total)</caption>
                 <thead>
                   <tr className="bg-slate-950/80 border-b border-slate-700/60 text-xs font-mono text-purple-300 uppercase tracking-wider">
                     <th scope="col" className="px-4 py-3">Evaluation Criterion</th>
@@ -241,12 +241,22 @@ export default function TracksPage() {
                     <tr key={item.label} className="hover:bg-purple-950/20 transition-colors">
                       <td className="px-4 py-3 text-slate-200 font-medium">{item.label}</td>
                       <td className="px-4 py-3 text-right font-mono text-purple-300 font-bold tabular-nums">{item.points}</td>
-                      <td className="px-4 py-3 text-right font-mono text-slate-400 tabular-nums">{item.points}%</td>
+                      <td className="px-4 py-3 text-right font-mono text-slate-400 tabular-nums">{(item.points / 2).toFixed(1)}%</td>
                     </tr>
                   ))}
+                  <tr className="bg-slate-950/60 font-semibold text-slate-300 border-t border-slate-700/60">
+                    <td className="px-4 py-3">Subtotal (Published Demonstration Rubric)</td>
+                    <td className="px-4 py-3 text-right font-mono text-purple-300 tabular-nums">100</td>
+                    <td className="px-4 py-3 text-right font-mono text-slate-400 tabular-nums">50.0%</td>
+                  </tr>
+                  <tr className="bg-purple-950/25 text-purple-200">
+                    <td className="px-4 py-3">Confidential Fairness &amp; Anti-Collusion Review (Hidden Criteria)</td>
+                    <td className="px-4 py-3 text-right font-mono text-purple-300 font-bold tabular-nums">100</td>
+                    <td className="px-4 py-3 text-right font-mono text-purple-300 tabular-nums">50.0%</td>
+                  </tr>
                   <tr className="bg-purple-950/40 font-bold text-white border-t-2 border-purple-500/50">
-                    <td className="px-4 py-3">Total Cumulative Score</td>
-                    <td className="px-4 py-3 text-right font-mono text-purple-200 tabular-nums">100</td>
+                    <td className="px-4 py-3">Total Maximum Composite Score</td>
+                    <td className="px-4 py-3 text-right font-mono text-purple-200 tabular-nums">200</td>
                     <td className="px-4 py-3 text-right font-mono text-purple-200 tabular-nums">100%</td>
                   </tr>
                 </tbody>

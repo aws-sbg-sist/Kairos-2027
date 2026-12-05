@@ -153,7 +153,7 @@ const hackathonJsonLd = {
   ],
   url: siteUrl,
   inLanguage: 'en-IN',
-  description: 'KAIROS 2027 is an upcoming national 48-hour mega hackathon on AWS Cloud held January 22–24, 2027 at Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu. Teams of 3–5 engineering builders qualify via an Online Round across 5 tracks including Agentic AI, Cloud-Native Systems, Edge IoT, FinTech, and Open Innovation.',
+  description: 'KAIROS 2027 is a 48-hour student hackathon on AWS Cloud held January 22–24, 2027 at Sathyabama Indoor Stadium, Chennai, Tamil Nadu. Teams of 3–5 college builders qualify via an Online Round across 5 tracks including Agentic AI, Cloud-Native Systems, Edge IoT, FinTech, and Open Innovation.',
   keywords: 'upcoming hackathon, 2027 hackathon, january hackathon, tamilnadu hackathon, tamil nadu hackathon, chennai hackathon, 48 hours hackathon, mega hackathon, AWS hackathon, Sathyabama hackathon',
   startDate: '2027-01-22T09:30:00+05:30',
   endDate: '2027-01-24T17:00:00+05:30',
@@ -193,7 +193,7 @@ const hackathonJsonLd = {
       '@type': 'Event',
       name: 'Phase 1: Online Round Qualifier (Dec 2026 – Jan 4, 2027)',
       startDate: '2026-12-05T00:00:00+05:30',
-      endDate: '2027-01-04T23:59:59+05:30',
+      endDate: '2027-01-04T18:00:00+05:30',
       eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
       location: {
         '@type': 'VirtualLocation',
@@ -202,13 +202,13 @@ const hackathonJsonLd = {
     },
     {
       '@type': 'Event',
-      name: 'Phase 2: Offline 48-Hour Mega Hackathon Grand Finale in Chennai',
+      name: 'Phase 2: Offline 48-Hour Hackathon Grand Finale in Chennai',
       startDate: '2027-01-22T09:30:00+05:30',
       endDate: '2027-01-24T17:00:00+05:30',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       location: {
         '@type': 'Place',
-        name: 'Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai',
+        name: 'Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Chennai',
@@ -230,7 +230,7 @@ const hackathonJsonLd = {
     priceCurrency: 'INR',
     availability: 'https://schema.org/InStock',
     validFrom: '2026-12-05T00:00:00+05:30',
-    validThrough: '2027-01-04T23:59:59+05:30',
+    validThrough: '2027-01-04T18:00:00+05:30',
     url: `${siteUrl}/register`,
     description: 'Free national individual interest registration and Online Round qualification toward the January 22–24, 2027 Chennai 48-hour finale.',
   },
@@ -350,13 +350,11 @@ export default function RootLayout({
             Skip to main content
           </a>
           {children}
-          {/* Theme-Matched Kairos Chrono-Reticle Custom Cursor & Quantum Trail */}
-          <MagneticGlowCursor />
-          {/* Global Mobile Quick Registration Dock & Keyboard Shortcuts HUD */}
-          <MobileFloatingBar />
-          <KeyboardShortcutsModal />
-          {/* Floating Kairos AI Chatbot */}
-          <KairosChatbot />
+      {/* Theme interaction cursor and navigation helpers */}
+      <MagneticGlowCursor />
+      <MobileFloatingBar />
+      <KeyboardShortcutsModal />
+      <KairosChatbot />
         </ThemeProvider>
       </body>
     </html>

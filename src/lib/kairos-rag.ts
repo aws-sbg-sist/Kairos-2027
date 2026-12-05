@@ -3,125 +3,7 @@
  * Authoritative source of truth for the AWS Student Builder Group SIST flagship hackathon.
  */
 
-type ProblemStatementSummary = {
-  id: string;
-  trackId: string;
-  title: string;
-  category: 'Software' | 'Hybrid (Hardware + Software)';
-  domain: string;
-  description: string;
-  challenge: string;
-  expected: string[];
-  users: string;
-};
-
-const PROBLEM_STATEMENTS: ProblemStatementSummary[] = [
-  {
-    id: 'PS01', trackId: 'agentic-ai', title: 'Autonomous Multi-Agent Research and Intelligence Assistant', category: 'Software', domain: 'Agentic AI, Multi-Agent Systems, Generative AI',
-    description: 'Autonomous research assistant investigating topics across sources, validating evidence, and producing structured reports with citation integrity.',
-    challenge: 'Build an autonomous research assistant that investigates a topic, gathers information from multiple sources, verifies findings, and produces an evidence-backed report.',
-    expected: ['Accept research topics or complex queries', 'Break work into smaller tasks', 'Use specialized agents for research, analysis, and verification', 'Retrieve information from multiple sources', 'Identify conflicting or unreliable information', 'Generate structured reports with source references'],
-    users: 'Researchers, students, business analysts, and academic institutions',
-  },
-  {
-    id: 'PS02', trackId: 'agentic-ai', title: 'Autonomous AI-Powered Workflow Automation System', category: 'Software', domain: 'Agentic AI, Process Automation, Generative AI',
-    description: 'Autonomous AI system planning multi-step enterprise workflows, processing unstructured docs, and executing tasks with human-in-the-loop approvals.',
-    challenge: 'Develop a system that understands natural-language instructions, plans multi-step workflows, and executes approved operations across applications or simulated enterprise environments.',
-    expected: ['Accept natural-language workflow instructions', 'Convert instructions into executable tasks', 'Assign tasks to specialized agents', 'Process documents and structured information', 'Maintain workflow state and execution history', 'Require human approval for sensitive operations', 'Provide logs and error recovery'],
-    users: 'SMEs, administrative teams, process managers, and enterprise employees',
-  },
-  {
-    id: 'PS03', trackId: 'agentic-ai', title: 'Multimodal AI Assistant for Contextual Problem Detection', category: 'Software', domain: 'Multimodal AI, Computer Vision, Generative AI',
-    description: 'Real-world problems are often better explained with images, video, voice, and documents than text alone. Many assistants cannot interpret these formats together.',
-    challenge: 'Build an assistant that combines image, text, and audio inputs to identify real-world problems and offer context-aware recommendations.',
-    expected: ['Accept image, text, and voice inputs', 'Extract information from different modalities', 'Identify relevant objects, conditions, or problems', 'Combine information across inputs', 'Generate contextual explanations and recommendations', 'Support follow-up questions', 'Display confidence indicators and limitations'],
-    users: 'Consumers, technical support teams, educational institutions, and field service professionals',
-  },
-  {
-    id: 'PS04', trackId: 'cloud-native', title: 'Intelligent Cloud Resource Monitoring and Optimization Platform', category: 'Software', domain: 'Cloud Computing, AI/ML, Resource Optimization',
-    description: 'Inefficient cloud allocation raises costs: some applications consume excessive resources while others remain underused.',
-    challenge: 'Develop a monitoring platform that analyzes infrastructure use, detects inefficiencies, and recommends better resource allocation.',
-    expected: ['Monitor CPU, memory, storage, and network utilization', 'Visualize infrastructure performance', 'Identify overprovisioned and underused resources', 'Predict potential bottlenecks', 'Recommend allocation improvements', 'Alert on abnormal utilization', 'Demonstrate with simulated or actual metrics'],
-    users: 'Cloud administrators, DevOps engineers, startups, and enterprise infrastructure teams',
-  },
-  {
-    id: 'PS05', trackId: 'cloud-native', title: 'Scalable Distributed Real-Time Event Processing System', category: 'Software', domain: 'Distributed Systems, Event Streaming, High-Throughput Computing',
-    description: 'Applications generate large streams of events from users, sensors, transactions, and devices. Processing them reliably with low latency is difficult.',
-    challenge: 'Design a distributed platform that ingests, processes, and analyzes high volumes of real-time data while maintaining scalability and reliability.',
-    expected: ['Ingest events from multiple sources', 'Process events in real time', 'Filter and aggregate events', 'Distribute workloads across workers', 'Handle duplicates and processing failures', 'Display throughput and latency', 'Demonstrate performance under simulated high loads'],
-    users: 'FinTech companies, e-commerce platforms, IoT providers, and data engineering teams',
-  },
-  {
-    id: 'PS06', trackId: 'cloud-native', title: 'Self-Healing and Fault-Tolerant Cloud-Native Application Platform', category: 'Software', domain: 'Cloud-Native Computing, DevOps, Distributed Systems',
-    description: 'Failure in one cloud service or container can affect the whole application. Manual detection and recovery increase downtime.',
-    challenge: 'Build a monitoring and recovery system that detects failures, identifies unhealthy services, and performs predefined recovery actions.',
-    expected: ['Monitor the health of multiple services', 'Detect failures and abnormal behavior', 'Identify unhealthy containers or instances', 'Trigger automated recovery actions', 'Support redundancy and service restart', 'Provide centralized monitoring and failure logs', 'Demonstrate controlled failure injection and recovery'],
-    users: 'DevOps engineers, cloud teams, software companies, and platform engineers',
-  },
-  {
-    id: 'PS07', trackId: 'edge-iot', title: 'Smart Energy Monitoring and Consumption Optimization System', category: 'Hybrid (Hardware + Software)', domain: 'IoT, Energy Management, Sustainability',
-    description: 'Homes, campuses, and businesses consume significant electricity without clear equipment-level insight into usage and waste.',
-    challenge: 'Develop an energy monitoring system that tracks consumption, detects abnormal usage, and recommends practical ways to reduce waste.',
-    expected: ['Monitor electricity using sensors or simulated readings', 'Show real-time and historical usage', 'Identify abnormal consumption', 'Estimate electricity expenses', 'Recommend energy savings', 'Alert on unusual consumption', 'Support multiple appliances or monitoring points'],
-    users: 'Households, educational institutions, commercial establishments, and facility managers',
-  },
-  {
-    id: 'PS08', trackId: 'edge-iot', title: 'Autonomous Environmental Monitoring and Early Warning Network', category: 'Hybrid (Hardware + Software)', domain: 'Edge IoT, Environmental Sustainability, Smart Monitoring',
-    description: 'Air quality, temperature, humidity, and harmful gases can change rapidly. Conventional monitoring may lack local and timely information.',
-    challenge: 'Design a local environmental monitoring network that collects data, detects abnormal conditions, and sends early warnings using edge processing.',
-    expected: ['Collect at least two environmental parameters', 'Process readings locally or on a connected platform', 'Detect abnormal conditions', 'Generate threshold-based alerts', 'Show current readings and historical trends', 'Support multiple locations', 'Continue basic monitoring during internet interruptions'],
-    users: 'Communities, educational institutions, environmental organizations, and municipal authorities',
-  },
-  {
-    id: 'PS09', trackId: 'edge-iot', title: 'Intelligent Renewable Energy Generation and Storage Optimization', category: 'Hybrid (Hardware + Software)', domain: 'Green Energy, IoT, Energy Storage, Predictive Analytics',
-    description: 'Solar and wind generation vary over time. Managing generation, battery storage, and demand is essential to increase renewable energy use.',
-    challenge: 'Build a platform that monitors generation and battery levels and optimizes distribution using predicted demand and available supply.',
-    expected: ['Monitor renewable generation', 'Track battery charge and discharge', 'Monitor consumption', 'Estimate future energy availability', 'Recommend charging and discharging schedules', 'Identify shortages and excess generation', 'Provide an energy dashboard'],
-    users: 'Solar-powered households, institutions, renewable operators, and microgrid administrators',
-  },
-  {
-    id: 'PS10', trackId: 'fintech-trust', title: 'AI-Powered Financial Transaction Fraud Detection System', category: 'Software', domain: 'FinTech, AI/ML, Cybersecurity',
-    description: 'Digital transactions create opportunities for suspicious transfers and account misuse. Fixed rules may miss evolving fraud patterns.',
-    challenge: 'Develop a system that analyzes transaction patterns, flags suspicious activity, and assigns explainable fraud risk scores.',
-    expected: ['Process transaction data', 'Identify unusual patterns', 'Assign transaction risk scores', 'Detect suspicious sequences', 'Generate fraud alerts', 'Show transaction history and risk analytics', 'Explain contributing risk factors'],
-    users: 'Banks, financial institutions, payment providers, and FinTech startups',
-  },
-  {
-    id: 'PS11', trackId: 'fintech-trust', title: 'Secure Digital Identity and Privacy-Preserving Document Verification', category: 'Software', domain: 'Cryptographic Security, Digital Identity, Privacy Engineering',
-    description: 'Identity verification often requires complete documents, exposing more personal information than necessary.',
-    challenge: 'Build a secure verification system that checks document authenticity while minimizing exposure of sensitive information.',
-    expected: ['Register and verify digital documents', 'Detect modification or tampering', 'Use cryptographic hashing or signatures', 'Verify without unnecessary personal data exposure', 'Maintain verification records', 'Control access securely', 'Demonstrate authentic versus modified documents'],
-    users: 'Educational institutions, financial providers, government platforms, and digital services',
-  },
-  {
-    id: 'PS12', trackId: 'fintech-trust', title: 'Cryptographically Verifiable Digital Certificate Management System', category: 'Software', domain: 'Blockchain, Cryptography, Digital Trust',
-    description: 'Traditional academic and professional certificate checks can be slow and vulnerable to forged or altered documents.',
-    challenge: 'Develop a platform for authorized organizations to issue and verify certificates using cryptographic authenticity checks.',
-    expected: ['Let authorized organizations issue certificates', 'Generate unique cryptographic identifiers', 'Verify via QR codes or unique IDs', 'Detect modified or forged certificates', 'Maintain issuance and verification history', 'Secure issuer access', 'Verify without manual institutional communication'],
-    users: 'Universities, colleges, employers, recruiters, and certification authorities',
-  },
-  {
-    id: 'PS13', trackId: 'open-enterprise', title: 'Smart Campus Resource Allocation and Infrastructure Management', category: 'Software', domain: 'Enterprise Software, Smart Campus, Resource Optimization',
-    description: 'Manual allocation of classrooms, labs, halls, equipment, and shared facilities causes conflicts and inefficient use.',
-    challenge: 'Build a campus resource platform that shows availability, improves allocation, and simplifies infrastructure management.',
-    expected: ['Maintain a central resource inventory', 'Display availability', 'Support booking and allocation', 'Identify scheduling conflicts', 'Track equipment usage and maintenance', 'Generate utilization reports', 'Provide role-based access'],
-    users: 'College administrators, faculty, lab coordinators, students, and facility managers',
-  },
-  {
-    id: 'PS14', trackId: 'open-enterprise', title: 'AI-Powered Student Skill Mapping and Career Opportunity Recommendation', category: 'Software', domain: 'AI/ML, EdTech, Career Intelligence',
-    description: 'Students often lack personalized insight into skill gaps, industry expectations, and relevant projects or internships.',
-    challenge: 'Develop a career platform that analyzes skills, identifies gaps, and recommends learning paths, projects, and opportunities.',
-    expected: ['Create student skill profiles', 'Analyze resumes, projects, and competencies', 'Identify gaps against chosen roles', 'Recommend learning resources', 'Suggest projects and internships', 'Track development over time', 'Provide personalized career-readiness insights'],
-    users: 'Students, placement departments, faculty mentors, and recruiters',
-  },
-  {
-    id: 'PS15', trackId: 'open-enterprise', title: 'Smart Campus Issue Reporting and Resolution Management Platform', category: 'Software', domain: 'Enterprise Automation, Smart Campus, Service Management',
-    description: 'Informal reporting of infrastructure, electrical, sanitation, internet, and classroom issues can delay responses and leave complaints unresolved.',
-    challenge: 'Build a campus issue platform that accepts reports, categorizes them, assigns departments, and tracks resolution.',
-    expected: ['Accept descriptions and photographs', 'Categorize complaints', 'Assign responsible departments', 'Track status and timelines', 'Prioritize issues', 'Provide notifications and updates', 'Analyze recurring problems and department performance'],
-    users: 'Students, faculty, administrators, maintenance teams, and campus management',
-  },
-];
+import { PROBLEM_STATEMENTS } from './problem-statements.ts';
 
 export interface KnowledgeChunk {
   id: string;
@@ -147,15 +29,15 @@ export const KAIROS_KNOWLEDGE_BASE: KnowledgeChunk[] = [
   {
     id: 'overview',
     category: 'Overview',
-    title: 'KAIROS 2027 General Overview & Vision',
-    keywords: ['kairos', 'overview', 'about', 'what is', 'sist', 'aws', 'sbgl', 'hackathon', 'mission', 'vision', 'scale', 'edition', 'venue', 'auditorium'],
-    content: `KAIROS 2027 (Grand Edition) is India's premier national flagship 48-hour continuous technical hackathon organized by the AWS Student Builder Group (AWS SBG) — SIST Chapter, hosted at Sathyabama Institute of Science and Technology, Chennai.
-Tagline: "National 48-Hour Cloud Hackathon on AWS."
-Scale: 75 elite national finalist teams (225–375 builders), selected from 2,000+ national applications across two competitive technical tiers.
-Selection: Strict technical merit-based screening across working code repositories, cloud architecture blueprints, and virtual technical defense.
-Prize Pool: KAIROS 2027 focuses on technical merit and accolades; there is no monetary cash prize pool or cloud promotional credits. Awards include National Championship Trophies, Medals, Citations of Merit, VC Incubation Fast-Tracking, and official Certificates of Excellence.
-Dates: January 22–24, 2027 (48 hours non-stop hacking).
-Venue: Indoor Stadium (Indoor Auditorium), Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu, India.`
+    title: 'KAIROS 2027 Overview',
+    keywords: ['kairos', 'overview', 'about', 'what is', 'sist', 'aws', 'sbgl', 'hackathon', 'mission', 'vision', 'scale', 'edition', 'venue', 'stadium', 'auditorium'],
+    content: `KAIROS 2027 is a 48-hour student hackathon organized by the AWS Student Builder Group (AWS SBG) - SIST Chapter, hosted at Sathyabama Institute of Science and Technology, Chennai.
+Tagline: "48-Hour Cloud Hackathon on AWS."
+Scale: Top 75 finalist teams (225-375 builders), selected from 2,000+ applicants.
+Selection: Merit-based review of working code repositories, cloud architecture diagrams, and technical defense.
+Awards: KAIROS 2027 has no monetary cash prize pool or cloud credits. Awards include Championship Trophies, Medals, Citations of Merit, VC Incubation Fast-Tracking, and Certificates of Excellence.
+Dates: January 22-24, 2027 (48 hours non-stop).
+Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu, India.`
   },
   {
     id: 'dates-and-deadlines',
@@ -164,19 +46,19 @@ Venue: Indoor Stadium (Indoor Auditorium), Sathyabama Institute of Science and T
     keywords: ['dates', 'deadline', 'when', 'schedule', 'timeline', 'registration close', 'freeze', 'january', 'hours', 'starts', 'ends', 'timetable'],
     content: `Key Timelines for KAIROS 2027:
 - Online Round Registration & Submission Closes: January 04, 2027 at 06:00 PM IST (Teams submit project abstract, cloud architecture blueprint, and working GitHub prototype).
-- Finalist Announcement (Top 75 Teams): January 08, 2027.
+- Finalist Announcement (Top 75 Teams): January 8–10, 2027.
 - Grand Finale Check-In: Friday, January 22, 2027 at 09:30 AM IST (Kit distribution, smart NFC badge, onboarding).
 - Inauguration & Plenary: Jan 22, 2027 at 10:45 AM – 12:00 PM IST (Keynote by AWS Leadership).
 - CLOCK STARTS: Friday, January 22, 2027 at 12:15 PM IST (48-Hour Sprint commences with GitHub webhook lock).
-- Checkpoint 1 (Architecture & Feasibility): Friday, Jan 22 at 04:00 PM – 06:30 PM (25 Points).
+- Checkpoint 1 (Architecture & Feasibility): Friday, Jan 22 at 04:00 PM – 06:30 PM.
 - Overnight Security Protocol: Jan 22 & Jan 23 (Campus perimeter secured).
-- Checkpoint 2 (Code Velocity & APIs): Saturday, Jan 23 at 02:00 PM – 05:30 PM (35 Points).
-- Midnight Energy Drops: Saturday night / Sunday 01:30 AM (Snacks, filter coffee, energy boosters).
-- HARD CODE FREEZE: Sunday, January 24, 2027 at 12:15 PM IST (Exactly 48.0 Hours, GitHub commit freeze).
-- Checkpoint 3 (Grand Finale Live Demos): Sunday, Jan 24 at 01:15 PM – 03:30 PM (40 Points; 4-min demo + 3-min jury Q&A).
+- Checkpoint 2 (Code Velocity & APIs): Saturday, Jan 23 at 02:00 PM – 05:30 PM.
+- Midnight Snacks & Coffee: Saturday night / Sunday 01:30 AM.
+- HARD CODE FREEZE: Sunday, January 24, 2027 at 12:15 PM IST (48 hours, GitHub commit freeze).
+- Checkpoint 3 (Grand Finale Live Demos): Sunday, Jan 24 at 01:15 PM – 03:30 PM (4-min demo + 3-min jury Q&A).
 - Grand Valedictory & Awards Ceremony: Sunday, Jan 24 at 04:00 PM – 05:00 PM IST.
 - Return Bus Fleet Dispersal: Sunday, Jan 24 at 05:00 PM IST.
-Venue: Indoor Auditorium, Sathyabama Institute of Science and Technology, Chennai.`
+Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai.`
   },
   {
     id: 'awards-and-honors',
@@ -186,11 +68,11 @@ Venue: Indoor Auditorium, Sathyabama Institute of Science and Technology, Chenna
     content: `Awards & Accolades Policy:
 KAIROS 2027 focuses on technical excellence, skill demonstration, and institutional recognition. There is NO monetary cash prize pool and NO cloud promotional credits.
 Awards include:
-- Overall Grand National Champion: Gold Monolith Trophy, Gold Medals, Champion Citation of Merit, and VC/Angel Incubation Fast-Track Pitching.
-- 1st Runner-Up: Silver Monolith Trophy, Silver Medals, and Enterprise Sponsor Mentorship.
-- 2nd Runner-Up: Bronze Monolith Trophy, Bronze Medals, and Cloud Portfolio Feature.
-- 5 Technical Track Champions: Track Innovation Excellence Trophies and Category Citations.
-- All National Finalists: Official physical Certificates of Excellence, custom NFC smart builder badges, and entry to exclusive industry mentor roundtables.`
+- Overall Grand Champion: KAIROS Acrylic & Brass Champion Trophy, Gold Medals, Citation of Merit, and VC/Angel Incubation Fast-Track Pitching.
+- 1st Runner-Up: KAIROS Acrylic Trophy, Silver Medals, and Sponsor Mentorship.
+- 2nd Runner-Up: KAIROS Acrylic Trophy, Bronze Medals, and Portfolio Feature.
+- 5 Technical Track Champions: Track Excellence Trophies and Category Citations.
+- All National Finalists: Physical Certificates of Excellence and participant kits.`
   },
   {
     id: 'technical-tracks',
@@ -203,11 +85,11 @@ Track 01: Agentic AI & Generative Intelligence
 - Recommended Stacks: Amazon Bedrock, Claude 3.5 Sonnet, AWS Lambda, Amazon OpenSearch, LangChain/LlamaIndex, FastAPI.
 
 Track 02: Cloud-Native, High-Throughput & Distributed Systems
-- Focus: Sub-millisecond event meshes, distributed state idempotency, microVM runtimes (Firecracker), OpenTelemetry observability.
+- Focus: Low-latency event streaming, distributed state idempotency, microVM runtimes (Firecracker), OpenTelemetry observability.
 - Recommended Stacks: Amazon ECS/EKS, Amazon DynamoDB, AWS EventBridge, AWS Fargate, Go/Rust, PostgreSQL.
 
 Track 03: Autonomous Edge IoT & Sustainable Green Energy
-- Focus: Smart microgrid demand balancing, municipal resource telemetry, precision agricultural logistics, microcontroller edge inference.
+- Focus: Smart microgrid demand balancing, municipal resource monitoring, precision agricultural logistics, microcontroller edge inference.
 - Recommended Stacks: AWS IoT Core, AWS Greengrass, Amazon Timestream, ESP32/Raspberry Pi, MQTT, TimescaleDB.
 
 Track 04: FinTech, Trust & Cryptographic Security
@@ -215,7 +97,7 @@ Track 04: FinTech, Trust & Cryptographic Security
 - Recommended Stacks: AWS KMS, Amazon Cognito, AWS GuardDuty, Amazon Aurora Serverless, Python/Polars, Redis.
 
 Track 05: Open Innovation
-- Focus: Open-ended high-impact challenges, civic technology, institutional automation, and self-directed architectural breakthroughs. Additional Problem Statements will be introduced on December 31st with special evaluation value.
+- Focus: Open-ended civic technology, institutional workflow tools, and practical software applications. Additional Problem Statements release on December 31st with special evaluation weight.
 - Recommended Stacks: Amazon S3, Amazon Textract, Amazon SageMaker, API Gateway, Next.js, PyTorch.`
   },
   {
@@ -225,8 +107,8 @@ Track 05: Open Innovation
     keywords: ['qualifier', 'online round', 'grand finale', 'selection', 'how to join', 'steps', 'pipeline', 'github', 'submission', 'apply', 'procedure', 'defense', 'register', 'registration', 'builder id', 'whatsapp'],
     content: `The KAIROS 2027 onboarding & selection pipeline:
 - Individual Interest Registration (Opens Dec 05, 2026 at 12:00 AM IST): Interested students submit their individual details (name, year of study, college name, department & course, prior hackathon experience, email, phone), join the AWS SBG SIST chapter on Meetup.com, and create their AWS Builder ID. Completing both steps unlocks access to the official KAIROS 2027 WhatsApp community for announcements. Team formation is not required at this stage.
-- Phase 1 (Online Round, Announced Soon – Jan 04, 2027): Squads of 3–5 builders form teams and submit project abstracts, cloud architecture blueprints, and working GitHub repository prototypes for virtual technical evaluation.
-- Phase 2 (Offline 48hr Hackathon, Jan 22–24, 2027): The Top 75 elite teams receive official on-campus qualification passes to assemble at the Indoor Auditorium, Sathyabama in Chennai for 48 hours of continuous building.`
+- Phase 1 (Online Round, Announced Soon – Jan 04, 2027): Teams of 3–5 builders form teams and submit project abstracts, cloud architecture diagrams, and working GitHub repository prototypes for technical review.
+- Phase 2 (Offline 48hr Hackathon, Jan 22–24, 2027): The Top 75 teams receive on-campus passes to gather at Sathyabama Indoor Stadium in Chennai for 48 hours of building.`
   },
   {
     id: 'rules-and-eligibility',
@@ -249,8 +131,8 @@ Track 05: Open Innovation
     title: 'Complimentary Meals, Designated Rest Areas, University Bus Transit & Campus Safety',
     keywords: ['food', 'meals', 'stay', 'accommodation', 'hostel', 'sleep', 'travel', 'bus', 'wifi', 'safety', 'security', 'transit', 'shuttle', 'power', 'amenities', 'reimbursement', 'flight', 'train', 'venue', 'auditorium'],
     content: `Logistics & Builder Welfare at KAIROS 2027:
-- Venue: Indoor Auditorium, Sathyabama Institute of Science and Technology, Chennai.
-- Food & Sustenance: 100% complimentary hot meals (7 total services across 48 hours: Friday Lunch & Dinner, Saturday Breakfast, Lunch & Dinner, Sunday Breakfast & Celebration Luncheon) + 24/7 filter coffee/tea bars and midnight energy snack drops (01:30 AM).
+- Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai.
+- Food & Sustenance: 7 complimentary buffet meal services across the 48 hours (Friday Lunch & Dinner, Saturday Breakfast, Lunch & Dinner, Sunday Breakfast & Closing Lunch), filter coffee and tea counters, and midnight energy snack drops (01:30 AM).
 - Rest Arrangements: Resting spaces are arranged conveniently beside the competition arena for builders to relax between sprint cycles (these are shared adjoining rest spaces, not dedicated private rooms).
 - Overnight Security: Campus perimeter access is actively monitored and secured overnight in coordination with institutional security to safeguard participants and hardware.
 - Health & First Aid: First aid kits and basic care supplies are maintained on site with organizing coordinators; assistance with transit coordination to nearby hospital facilities is available if advanced attention is required (standing hospital facilities on campus are not guaranteed).
@@ -264,14 +146,14 @@ Track 05: Open Innovation
     title: 'Evaluation Rubrics, Z-Score Normalization & Live Demos',
     keywords: ['judging', 'criteria', 'rubric', 'points', 'evaluation', 'score', 'z-score', 'weight', 'presentation', 'pitch', 'jury', 'demo'],
     content: `KAIROS 2027 uses a multilateral judging rubric with Z-score mathematical normalization across juries to eliminate individual bias.
-The overall evaluation is scored out of a grand total of 200 points:
+The overall evaluation is scored out of 200 points:
 - 100 Points (Published Demonstration Rubric): Problem Understanding (15 pts), Solution / Impact (20 pts), Working Prototype (25 pts), Innovation (15 pts), Technical Implementation (15 pts), and Presentation & Demo (10 pts).
-- 100 Points (Confidential Fairness & Anti-Collision System): An additional hidden scoring system measuring organic commit cadence, architectural authenticity, anti-collusion telemetry, and table-side defense consistency. These parameters remain unrevealed to ensure fairness and prevent rubric gaming.
-All 200 composite points are mathematically normalized via Gaussian Z-Scores across all 25+ industry judges.
-Checkpoint Scoring Gates on Campus:
-- Checkpoint 1 (Friday): Architecture & Feasibility Gate
-- Checkpoint 2 (Saturday): Code Velocity & API Integration Gate
-- Checkpoint 3 (Sunday): Grand Finale Live Demos & Defense at the Indoor Auditorium.`
+- 100 Points (Confidential Fairness & Anti-Collusion System): A hidden scoring check measuring commit cadence, code originality, and table-side defense consistency. These parameters remain unrevealed to keep judging fair and prevent rubric gaming.
+All 200 points are normalized via Gaussian Z-Scores across 25+ judges.
+Checkpoints on Campus:
+- Checkpoint 1 (Friday): Architecture & Cloud Review
+- Checkpoint 2 (Saturday): Progress & API Check
+- Checkpoint 3 (Sunday): Grand Finale Live Demos at Sathyabama Indoor Stadium.`
   },
   {
     id: 'leadership-and-contacts',
@@ -284,7 +166,7 @@ For all official queries, permissions, team updates, and event questions, please
 - Club LinkedIn: https://www.linkedin.com/company/107990279
 - Club Instagram: https://www.instagram.com/aws_sbg_sist (@aws_sbg_sist)
 - Official Meetup Chapter: https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/
-- Physical Venue: Indoor Auditorium, Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu - 600119.`
+- Physical Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu - 600119.`
   },
   {
     id: 'faqs-and-special-policies',
@@ -292,9 +174,9 @@ For all official queries, permissions, team updates, and event questions, please
     title: 'Frequently Asked Questions, Team Modifications & Edge Case Policies',
     keywords: ['faq', 'faqs', 'questions', 'frequently asked', 'team change', 'replace member', 'inter college', 'different college', 'alone', 'hardware', 'laptop', 'certificate', 'attendance', 'venue'],
     content: `Frequently Asked Questions & Special Policies:
-- Where is the venue? Indoor Auditorium, Sathyabama Institute of Science and Technology, Chennai.
+- Where is the venue? Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai.
 - What are the dates and venue for the Offline 48hr Hackathon? Friday, January 22 to Sunday, January 24, 2027 (48 continuous non-stop hours) at Sathyabama Institute of Science and Technology, Chennai.
-- How does the registration and selection process work? Starting Dec 05, 2026 at 12:00 AM IST, participants submit Individual Interest Registration (personal details, Meetup chapter signup, and AWS Builder ID setup), which unlocks the official WhatsApp announcement group. Online Round registration, 3–5 builder team formation, and project abstract submission will be announced afterward to select the Top 75 squads for the Offline 48hr Hackathon.
+- How does the registration and selection process work? Starting Dec 05, 2026 at 12:00 AM IST, participants submit Individual Interest Registration (personal details, Meetup chapter signup, and AWS Builder ID setup), which unlocks the official WhatsApp announcement group. Online Round registration, 3–5 builder team formation, and project abstract submission will be announced afterward to select the Top 75 teams for the Offline 48hr Hackathon.
 - What deliverables are required in the Online Round? A working GitHub repository with clear commit history, cloud architecture blueprints, and a brief video demonstration.
 - Can members be from different colleges? YES. Cross-college and cross-department teams are fully welcome!
 - Can I participate alone / solo? The competition requires teams of 3 to 5 builders. However, you can register as an individual or 2-person duo and assemble teammates before the Online Round submission deadline.
@@ -307,29 +189,27 @@ For all official queries, permissions, team updates, and event questions, please
   {
     id: 'portal-tools-and-navigation',
     category: 'Portal',
-    title: 'Portal Features, Builder Radar, Dashboard, Leaderboard & Live Stage',
-    keywords: ['portal', 'radar', 'matchmaking', 'dashboard', 'leaderboard', 'stage', 'create team', 'join team', 'invite code', 'login', 'password', 'reset', 'csat', 'feedback', 'webhook', 'register', 'account'],
-    content: `KAIROS 2027 Web Portal Features & Routes:
-- Registration (/register): Create a Builder Account, verify your official AWS SBG Meetup RSVP, and optionally link your AWS Builder Center profile.
-- Team Formation (/team/create & /team/join): Team Leaders create a squad, pick a track/problem statement, and generate an invite code; teammates join via /team/join using the invite code.
-- Builder Radar (/radar): Built-in squad matchmaking board where solo builders or 2-person duos can broadcast their tech stack and role (AI/ML, Fullstack, Systems & DevOps, Web3 & Security, UI/UX & Frontend) to form 3–5 member teams.
-- Builder Dashboard (/dashboard): Personal participant workspace for team status, mentorship/checkpoint readiness, and Online Round / Finale milestones.
-- Online Qualifier Bay (/online-qualifier): Submission portal for Round 1 deliverables (architecture deck, GitHub repository prototype, and virtual defense scheduling).
-- Live Leaderboard (/leaderboard): Real-time tournament standings across Checkpoints 1, 2, and 3 computed using Gaussian Z-score normalization.
-- Live Arena Stage (/stage): Live 48-hour hackathon countdown to Hard Code Freeze and real-time GitHub commit webhook telemetry.
-- Account Recovery (/login, /forgot-password): Sign in with registered credentials or use the Forgot Password flow to reset access.`
+    title: 'Portal Navigation, Registration & Stage Updates',
+    keywords: ['portal', 'stage', 'login', 'password', 'reset', 'csat', 'feedback', 'webhook', 'register', 'account', 'pass', 'updates', 'schedule'],
+    content: `KAIROS 2027 Web Routes:
+- Registration (/register): Individual Interest registration (personal details, AWS SBG Meetup RSVP, AWS Builder ID, and WhatsApp group onboarding).
+- Tracks & Problem Statements (/tracks, /tracks/ps01 through /tracks/ps15): Explore all 5 tracks and 15 problem statements.
+- 48-Hour Schedule (/schedule): Full 3-day timetable and .ics calendar export.
+- Rules & Rubric (/rules, /rules#evaluation): Eligibility, 100% student IP charter, and 200-point Z-score evaluation breakdown.
+- Venue & Travel (/venue): Sathyabama Indoor Stadium directions, Chennai chartered bus hubs, meals, and support info.
+- Updates & Roadmap (/updates): Latest registration milestones and Dec 31 Track 05 drop schedule.
+- Live Finale Stage (/stage): Finale countdown clock and GitHub push feed.
+- Team Portals (/team/create, /team/join) & Account Recovery (/login, /auth/forgot-password): Open once the Online Round launches.`
   },
   {
     id: 'aws-resources-and-kits',
     category: 'Resources',
-    title: 'AWS Cloud Resources, Starter Kits & Learning Hub',
-    keywords: ['resources', 'starter kit', 'cloud quest', 'kiro', 'bedrock', 'claude', 'sonnet', 'open source', 'storytelling', 'learning', 'prepare', 'prep', 'tutorial', 'workshop', 'sdk', 'typescript', 'python'],
-    content: `Official AWS Student Builder Group Learning Hub (/resources):
-- AWS Cloud Quest: Cloud Practitioner Tournament — 12 free hands-on cloud assignments with interactive architecture diagrams, quizzes, and competitive tournament mode. Ideal pre-event prep for the Online Round.
-- AWS Bedrock Foundation Model Starter Kits — Turnkey quickstarts for invoking Claude 3.5 Sonnet and foundation models on Amazon Bedrock using TypeScript or Python.
-- Build a Game with Kiro — Hands-on guided workshop for rapid prototyping and agentic coding workflows.
-- Open Source 101 on AWS — Best practices for clean READMEs, open-source licensing, and reproducible deployments.
-- Storytelling for Career Readiness — Framework for structuring technical demos and 4-minute finale pitches.`
+    title: 'Starter Guides & Prep Hub',
+    keywords: ['resources', 'starter kit', 'cloud quest', 'kiro', 'bedrock', 'claude', 'sonnet', 'open source', 'storytelling', 'learning', 'prepare', 'prep', 'tutorial', 'sdk', 'typescript', 'python'],
+    content: `Preparing for KAIROS 2027 (/tracks and /rules):
+- Recommended Tracks & Stacks (/tracks): Browse Amazon Bedrock, AWS Lambda, Amazon ECS, AWS IoT Core, and AWS KMS starter blueprints across all 5 track pages.
+- Official Pitch Deck Template (/rules & Footer): Download KAIROS_2027_Pitch_Template.pptx for your 6-slide presentation structure.
+- Self-Paced AWS Prep: Use AWS Cloud Quest or AWS Skill Builder with your Builder ID from /register.`
   },
   {
     id: 'sponsorships-and-partnerships',
@@ -337,8 +217,8 @@ For all official queries, permissions, team updates, and event questions, please
     title: 'Corporate Sponsorships & Enterprise Partnerships',
     keywords: ['sponsor', 'sponsors', 'sponsorship', 'partner', 'partnership', 'corporate', 'prospectus', 'tier', 'title partner', 'gold partner', 'bounty', 'in-kind'],
     content: `Corporate Sponsorship & Partnership Opportunities (/sponsors):
-- Reach: Connect directly with 75 vetted national finalist teams (225–375 elite student builders) selected from 2,000+ applicants.
-- Partnership Tiers: Title Presenting Partner, Co-Powered By Partner, Associate / Gold Partner, Track & Bounty Partner, and In-Kind F&B / Fuel Partner.
+- Reach: Connect directly with 75 shortlisted finalist teams (225–375 student builders) selected from applicants across India.
+- Partnership Tiers: Title Presenting Partner, Co-Powered By Partner, Associate / Gold Partner, Technical Track Partner, and In-Kind F&B / Swag Partner.
 - Referral Policy: KAIROS 2027 does NOT offer any sponsor referral commissions or finder bonuses.
 - Contact: Submit a corporate partnership inquiry at /sponsors or email sistawscc@gmail.com.`
   },
@@ -348,11 +228,8 @@ For all official queries, permissions, team updates, and event questions, please
     title: 'All 15 Official Problem Statements (PS01–PS15) & Categories',
     keywords: ['ps01', 'ps02', 'ps03', 'ps04', 'ps05', 'ps06', 'ps07', 'ps08', 'ps09', 'ps10', 'ps11', 'ps12', 'ps13', 'ps14', 'ps15', 'problem statements', 'challenges', 'hardware', 'hybrid', 'software', 'list'],
     content: `KAIROS 2027 features 15 published Problem Statements across 5 tracks (12 Software, 3 Hybrid Hardware + Software):
-- Track 01 (Agentic AI): PS01 Autonomous Multi-Agent Research & Intelligence Assistant (Software); PS02 Autonomous AI-Powered Workflow Automation System (Software); PS03 Multimodal AI Assistant for Contextual Problem Detection (Software).
-- Track 02 (Cloud-Native): PS04 Intelligent Cloud Resource Monitoring & Optimization Platform (Software); PS05 Scalable Distributed Real-Time Event Processing System (Software); PS06 Self-Healing & Fault-Tolerant Cloud-Native Application Platform (Software).
-- Track 03 (Edge IoT & Green Energy — Hybrid Hardware + Software): PS07 Smart Energy Monitoring & Consumption Optimization System; PS08 Autonomous Environmental Monitoring & Early Warning Network; PS09 Intelligent Renewable Energy Generation & Storage Optimization.
-- Track 04 (FinTech & Trust): PS10 AI-Powered Financial Transaction Fraud Detection System (Software); PS11 Secure Digital Identity & Privacy-Preserving Document Verification (Software); PS12 Cryptographically Verifiable Digital Certificate Management System (Software).
-- Track 05 (Open Innovation): PS13 Smart Campus Resource Allocation & Infrastructure Management (Software); PS14 AI-Powered Student Skill Mapping & Career Opportunity Recommendation (Software); PS15 Smart Campus Issue Reporting & Resolution Management Platform (Software). Additional Track 05 Problem Statements drop on December 31st with special evaluation value.`
+${PROBLEM_STATEMENTS.map((ps) => `- ${ps.id} (${ps.trackId}, ${ps.category}): ${ps.title}`).join('\n')}
+Additional Track 05 Problem Statements drop on December 31st with special evaluation weight.`
   },
   ...PROBLEM_STATEMENTS.map(ps => ({
     id: `ps-${ps.id.toLowerCase()}`,
@@ -645,36 +522,35 @@ KAIROS 2027 supports **3 Hybrid (Hardware + Software)** problem statements under
 • **Device Policy:** Participants bring their own laptops and hardware peripherals/microcontrollers (e.g., ESP32, Raspberry Pi). Power strips and Wi-Fi connectivity are provided at team bays.`;
   }
 
-  // 0.3 Builder Radar & Teammate Matchmaking
+  // 0.3 Teammate & Team Formation Guidance
   if (q.includes('radar') || q.includes('teammate') || q.includes('find team') || q.includes('matchmaking') || q.includes('beacon') || q.includes('invite code')) {
-    return `### Builder Radar & Squad Formation
+    return `### Team Formation & Finding Teammates
 
-• **Find Teammates (/radar):** Solo builders or 2-person duos can visit [Builder Radar](/radar) to filter by track and role (AI/ML, Fullstack, Systems & DevOps, Web3 & Security, UI/UX & Frontend) or broadcast their own beacon.
-• **Create or Join a Squad:** Team Leaders create a squad and generate an invite code at [/team/create](/team/create); teammates join using that code at [/team/join](/team/join).
-• **Required Team Size:** **3 to 5 builders** per squad (cross-college and cross-department teams are welcome).`;
+• **Individual Registration First (/register):** Register individually now at [/register](/register) and join the official KAIROS 2027 WhatsApp community in Step 3 to connect with other participants looking for teammates.
+• **Team Portals (/team/create, /team/join):** Team creation and invite-code joining open alongside the Online Round.
+• **Required Team Size:** **3 to 5 builders** per team (cross-college and cross-department teams are welcome).`;
   }
 
-  // 0.4 AWS Cloud Resources, Starter Kits & Learning Hub
+  // 0.4 Hackathon Prep, AWS Tools & Pitch Template
   if (q.includes('cloud quest') || q.includes('starter kit') || q.includes('kiro') || q.includes('resource') || q.includes('what is aws') || q.includes('what is a hackathon') || q.includes('how to prepare') || q.includes('what is bedrock')) {
-    return `### AWS Cloud Resources, Starter Kits & Hackathon Prep
+    return `### How to Prepare for KAIROS 2027
 
-Explore the official learning hub at [/resources](/resources):
+Explore problem statements and recommended AWS stacks at [/tracks](/tracks) and official rules at [/rules](/rules):
 
-• **AWS Cloud Quest (Cloud Practitioner Tournament):** 12 free hands-on cloud assignments with interactive architecture diagrams and quizzes to prepare for the Online Round.
-• **AWS Bedrock Foundation Model Starter Kits:** Turnkey TypeScript and Python quickstarts for invoking **Claude 3.5 Sonnet** and foundation models on Amazon Bedrock.
-• **Build a Game with Kiro & Open Source 101:** Guided rapid prototyping workflows and repository best practices.
-• **Storytelling for Career Readiness:** Practical framework for your 4-minute Grand Finale demo.`;
+• **Tracks & Stacks (/tracks):** Each of the 5 track pages lists recommended services including **Amazon Bedrock**, **AWS Lambda**, **Amazon ECS**, **AWS IoT Core**, and **AWS KMS**.
+• **AWS Builder ID & Skill Builder:** Create your AWS Builder ID during Step 2 on [/register](/register) to explore AWS Cloud Quest and self-paced tutorials.
+• **Official Pitch Deck Template:** Download **KAIROS_2027_Pitch_Template.pptx** from [/rules](/rules) or the website footer to structure your 6-slide presentation.`;
   }
 
-  // 0.45 Leaderboard, Live Stage, Dashboard & Auth Portal
+  // 0.45 Schedule, Live Stage & Auth Portal
   if (q.includes('leaderboard') || q.includes('stage') || q.includes('dashboard') || q.includes('login') || q.includes('password') || q.includes('csat') || q.includes('webhook')) {
-    return `### KAIROS 2027 Portal & Live Telemetry Routes
+    return `### KAIROS 2027 Verified Portal Pages
 
-• **Builder Dashboard ([/dashboard](/dashboard)):** View your team status, checkpoint readiness, and submission milestones.
-• **Online Qualifier Bay ([/online-qualifier](/online-qualifier)):** Submit your Round 1 architecture deck, GitHub prototype, and book your virtual defense slot.
-• **Live Leaderboard ([/leaderboard](/leaderboard)):** Real-time standings across Checkpoints 1, 2, and 3 normalized via Gaussian Z-scores.
-• **Live Arena Stage ([/stage](/stage)):** 48-hour Hard Code Freeze countdown and live GitHub webhook commit telemetry.
-• **Account Access ([/login](/login)):** Sign in or use Forgot Password to recover your builder account.`;
+• **Individual Registration ([/register](/register)):** Live now — submit your details, Meetup RSVP, and AWS Builder ID to join the WhatsApp community.
+• **Rules & Evaluation Rubric ([/rules](/rules)):** Full eligibility policy, 100% IP charter, and 200-point Z-score evaluation breakdown.
+• **48-Hour Schedule ([/schedule](/schedule)):** Full Jan 22–24 timetable and calendar (.ics) export.
+• **Live Finale Stage ([/stage](/stage)):** Finale countdown timer and GitHub push feed.
+• **Account Access ([/login](/login)):** Sign in once Online Round team accounts open, or reset access at [/auth/forgot-password](/auth/forgot-password).`;
   }
 
   // 0. Corporate Sponsorship Inquiry & Referral Policy
@@ -689,10 +565,10 @@ Explore the official learning hub at [/resources](/resources):
   // Edge Case: Unverified / Missing Policy: Pets & Animals (Before general venue match)
   if (q.includes('pet') || q.includes('dog') || q.includes('animal')) {
     return `**What I can confirm:**
-KAIROS 2027 is hosted at the Indoor Auditorium of Sathyabama Institute of Science and Technology with strict safety and campus security.
+KAIROS 2027 is hosted at Sathyabama Indoor Stadium at Sathyabama Institute of Science and Technology with strict safety and campus security.
 
 **What needs confirmation:**
-Auditorium and campus policies regarding pets or animals are not explicitly listed in standard hackathon guidelines.
+Indoor Stadium and campus policies regarding pets or animals are not explicitly listed in standard hackathon guidelines.
 
 **Next step:**
 Please contact the club at **sistawscc@gmail.com** for confirmation on animal access before traveling to the campus.`;
@@ -701,7 +577,7 @@ Please contact the club at **sistawscc@gmail.com** for confirmation on animal ac
   // Edge Case: Unverified / Missing Policy: Flight / Travel Reimbursement
   if ((q.includes('flight') || q.includes('ticket') || q.includes('reimburse')) && (q.includes('delhi') || q.includes('travel') || q.includes('train') || q.includes('flight'))) {
     return `**What I can confirm:**
-Sathyabama provides complimentary chartered university bus shuttles across Chennai transit hubs (Central, Airport, Tambaram, CMBT) and chef-curated hot meals during the 48 hours.
+Sathyabama provides complimentary chartered university bus shuttles across Chennai transit hubs (Central, Airport, Tambaram, CMBT) and complimentary buffet meals during the 48 hours.
 
 **What needs confirmation:**
 Long-distance outstation travel expenses (such as domestic flights or train fares) are not automatically covered in the standard registration package.
@@ -759,7 +635,7 @@ KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judg
   - Technical Implementation: 15 pts (15%)
   - Presentation & Demo: 10 pts (10%)
 • **Confidential Fairness & Anti-Collusion System (100 Marks):**
-  - Evaluates authentic commit progression, cloud architecture integrity, anti-collusion telemetry, and table-side defense consistency.
+  - Evaluates authentic commit progression, cloud architecture integrity, anti-collusion signals, and table-side defense consistency.
   - To prevent rubric manipulation and preserve competitive integrity, these specific metrics remain strictly confidential.
 • **Gaussian Z-Score Normalization:**
   - All scores across 25+ industry evaluators are normalized using standard Gaussian Z-scores $(Z = (X - \mu) / \sigma)$ to eliminate lenient/strict judge variances.
@@ -770,7 +646,7 @@ KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judg
   if (q.includes('download') || q.includes('pitch deck') || q.includes('ppt') || q.includes('template') || q.includes('brochure') || q.includes('od letter')) {
     return `### KAIROS 2027 Official Templates & Downloads
 
-• **Official Pitch Deck Template:** Teams can download the official 6-slide PowerPoint template (**KAIROS_2027_Pitch_Template.pptx**) directly from the registration portal at [/register](/register).
+• **Official Pitch Deck Template:** Teams can download the official 6-slide PowerPoint template (**KAIROS_2027_Pitch_Template.pptx**) directly from the homepage Mission section, [/rules](/rules), or the site footer.
 • **Brochure Notice:** Detailed guidelines, tracks, and FAQs are maintained live across the official web portal. Standalone brochure PDFs have been retired in favor of the real-time knowledge base.
 • **Support:** Reach out to the organizing team at **sistawscc@gmail.com** or on Instagram ([@aws_sbg_sist](https://www.instagram.com/aws_sbg_sist)).`;
   }
@@ -782,21 +658,21 @@ KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judg
 • **Awards Policy:** KAIROS 2027 focuses on technical excellence, institutional recognition, and career mentorship. There is **no monetary cash prize pool** and **no cloud promotional credits**.
 • **Rewards Portal:** Accolades on the portal officially unlock once Online Round evaluations conclude.
 • **Podium Accolades:**
-  - **Grand Champion (1st Place):** Gold Monolith Championship Trophy, Gold Medals, Winner Citation, and VC/Angel Incubation Fast-Track.
-  - **1st Runner-Up (2nd Place):** Silver Monolith Trophy, Silver Medals, and Enterprise Sponsor Mentorship.
-  - **2nd Runner-Up (3rd Place):** Bronze Monolith Trophy, Bronze Medals, and Cloud Architecture Portfolio Feature.
+  - **Grand Champion (1st Place):** Gold Championship Trophy, Gold Medals, Winner Citation, and VC/Angel Incubation Fast-Track.
+  - **1st Runner-Up (2nd Place):** Silver Championship Trophy, Silver Medals, and Sponsor Mentorship.
+  - **2nd Runner-Up (3rd Place):** Bronze Championship Trophy, Bronze Medals, and Cloud Architecture Portfolio Feature.
   - **5 Track Champions:** Domain Excellence Trophies and Innovation Citations across the 5 technical tracks.
 • **All Finalists:** Receive official physical Certificates of Excellence, smart NFC builder badges, and dedicated mentorship.`;
   }
 
   // 2. Venue Inquiry
-  if (q.includes('venue') || q.includes('location') || q.includes('where is') || q.includes('place') || q.includes('auditorium') || q.includes('address')) {
+  if (q.includes('venue') || q.includes('location') || q.includes('where is') || q.includes('place') || q.includes('auditorium') || q.includes('stadium') || q.includes('address')) {
     return `### KAIROS 2027 Venue
 
-The grand on-campus 48-hour finale is hosted at:
-• **Venue:** **Indoor Auditorium**, Sathyabama Institute of Science and Technology
+The on-campus 48-hour finale is hosted at:
+• **Venue:** **Sathyabama Indoor Stadium**, Sathyabama Institute of Science and Technology
 • **Address:** Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu - 600119
-• **Complimentary Transit:** University chartered transit buses will connect Chennai Central, Tambaram Station, Airport, and CMBT Koyambedu directly to the venue.`;
+• **Complimentary Transit:** Chartered Sathyabama shuttle buses connect Chennai Central, Tambaram Station, Chennai Airport, and CMBT Koyambedu directly to the venue.`;
   }
 
   // 3. 5 Technical Tracks
@@ -812,7 +688,7 @@ KAIROS 2027 features 5 core technical tracks:
    • Focus: Sub-millisecond event streaming, distributed state idempotency, microVMs (Firecracker), OpenTelemetry.
    • Stack: Amazon ECS/EKS, Amazon DynamoDB, AWS EventBridge, AWS Fargate, Go/Rust.
 3. **Track 03: Autonomous Edge IoT & Sustainable Green Energy**
-   • Focus: Microgrid demand balancing, municipal resource telemetry, precision agri-tech, microcontroller inference.
+   • Focus: Microgrid demand balancing, municipal resource monitoring, precision agri-tech, microcontroller inference.
    • Stack: AWS IoT Core, AWS Greengrass, Amazon Timestream, ESP32/Raspberry Pi.
 4. **Track 04: FinTech, Trust & Cryptographic Security**
    • Focus: Algorithmic fraud recognition, double-entry ledgers, privacy-preserving KYC with ZK proofs & DID.
@@ -828,9 +704,9 @@ KAIROS 2027 features 5 core technical tracks:
 
 • **Online Round Submissions Close:** January 04, 2027 at 06:00 PM IST (Abstract, architecture blueprint & working GitHub prototype)
 • **Finalist Announcement (Top 75 Teams):** January 08, 2027
-• **Offline 48hr Hackathon:** January 22–24, 2027 at **Indoor Auditorium, Sathyabama, Chennai**
+• **Offline 48hr Hackathon:** January 22–24, 2027 at **Sathyabama Indoor Stadium, Chennai**
 • **Hackathon Clock Starts:** Friday, Jan 22, 2027 at 12:15 PM IST
-• **Hard Code Freeze:** Sunday, Jan 24, 2027 at 12:15 PM IST (Exactly 48.0 Hours)
+• **Hard Code Freeze:** Sunday, Jan 24, 2027 at 12:15 PM IST (48 hours)
 • **Grand Demos & Valedictory:** Sunday, Jan 24, 2027 (01:15 PM – 05:00 PM IST)`;
   }
 
@@ -841,9 +717,9 @@ KAIROS 2027 features 5 core technical tracks:
 KAIROS 2027 operates strictly on **merit-based technical evaluation**. Teams of 3 to 5 builders are evaluated purely on technical architecture, problem-solving, and functional prototypes.
 
 Every qualified finalist team advancing to the Offline 48hr Hackathon receives:
-• Full campus access for 48 hours of continuous building at the Indoor Auditorium, Sathyabama IST
-• 7 complimentary hot buffet meals, 24/7 filter coffee & midnight snack drops
-• Smart NFC builder badges & exclusive swag kits
+• Full campus access for 48 hours of continuous building at Sathyabama Indoor Stadium
+• 7 complimentary buffet meals, filter coffee/tea, and midnight snacks
+• Smart NFC builder badges & swag kits
 • Sathyabama chartered bus fleet transit within Chennai
 • 100% intellectual property ownership — participants retain all rights to their code and blueprints.`;
   }
@@ -870,16 +746,16 @@ For all inquiries, please reach out directly through the official club channels:
 • **LinkedIn:** [AWS Student Builder Group — SIST Chapter](https://www.linkedin.com/company/107990279)
 • **Instagram:** [@aws_sbg_sist](https://www.instagram.com/aws_sbg_sist)
 • **Meetup:** [AWS SBG SIST Chapter](https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/)
-• **Venue:** Indoor Auditorium, Sathyabama Institute of Science and Technology, Chennai`;
+• **Venue:** Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai`;
   }
 
   // 7. Food, Stay, Travel & Logistics (No guaranteed resting bays or net speed)
   if (q.includes('food') || q.includes('meal') || q.includes('stay') || q.includes('accommodation') || q.includes('sleep') || q.includes('travel') || q.includes('bus') || q.includes('shuttle') || q.includes('wifi') || q.includes('internet') || q.includes('speed')) {
     return `### Food, Accommodation, Travel & Builder Logistics
 
-• **Complimentary Meals:** 7 total services across the 48 hours + 24/7 filter coffee/tea bars and 01:30 AM midnight energy snack drops.
+• **Complimentary Meals:** 7 buffet meal services across the 48 hours, filter coffee/tea counters, and 01:30 AM midnight energy snack drops.
 • **Rest Facilities:** Resting spaces are arranged beside the main competition arena for builders to relax and recharge (shared adjoining areas, not dedicated private rooms).
-• **Transit Bus Fleet:** Chartered Sathyabama buses connecting Chennai Central, Tambaram, Airport, and CMBT Koyambedu directly to the Indoor Auditorium.
+• **Transit Bus Fleet:** Chartered Sathyabama buses connecting Chennai Central, Tambaram, Airport, and CMBT Koyambedu directly to Sathyabama Indoor Stadium.
 • **Power & Wi-Fi:** Wi-Fi connectivity and multi-socket power strips are provided at team bays (specific network speeds are not guaranteed).
 • **Safety & First Aid:** Overnight perimeter security protocol is maintained across the campus, with on-site first aid kits and coordinator assistance for nearby hospital coordination if specialized care is needed (standing hospital facilities on campus are not guaranteed).`;
   }
@@ -888,7 +764,7 @@ For all inquiries, please reach out directly through the official club channels:
   if (q.includes('team') || q.includes('member') || q.includes('size') || q.includes('alone') || q.includes('solo') || q.includes('college') || q.includes('cross') || q.includes('inter')) {
     return `### Team Composition & Eligibility
 
-• **Team Size:** **3 to 5 builders** per squad.
+• **Team Size:** **3 to 5 builders** per team.
 • **Selection:** Strict merit-based evaluation based on working code repositories, cloud architecture blueprints, and virtual technical defense.
 • **Cross-College Teams:** Fully allowed! Students from different colleges and departments can team up together without restriction.
 • **Solo / 2-Member Builders:** Individual builders and duos can assemble 3 to 5 members before the Online Round registration cutoff.
@@ -904,5 +780,5 @@ For all inquiries, please reach out directly through the official club channels:
   return `${body}
 
 ---
-*Need more specific details? Ask about any Problem Statement (PS01–PS15), Builder Radar, the 48-hour schedule, rules, logistics, or email **sistawscc@gmail.com**.*`;
+*Need more specific details? Ask about any Problem Statement (PS01–PS15), the 48-hour schedule, rules, venue logistics, or email **sistawscc@gmail.com**.*`;
 }

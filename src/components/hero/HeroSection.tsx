@@ -21,12 +21,12 @@ export const HeroSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 min-w-0 space-y-4 text-center lg:text-left">
             <p className="text-xs sm:text-sm font-mono text-purple-300">
-              AWS Student Builder Group SIST · Upcoming National Mega Hackathon
+              AWS Student Builder Group, SIST · Chennai Student Hackathon
             </p>
             <div className="relative w-[220px] sm:w-[280px] md:w-[320px] aspect-[1.618/1] mx-auto lg:mx-0 my-1">
               <Image
                 src="/assets/kairos-logo.png"
-                alt="KAIROS 2027 — Upcoming 48-Hour Mega Hackathon in Chennai, Tamil Nadu"
+                alt="KAIROS 2027, 48-Hour Hackathon at Sathyabama IST, Chennai"
                 fill
                 sizes="(min-width: 768px) 320px, (min-width: 640px) 280px, 220px"
                 priority
@@ -38,7 +38,7 @@ export const HeroSection: React.FC = () => {
               <span className="gradient-text-kairos">Live on AWS.</span>
             </h1>
             <p id="hero-description" className="text-base sm:text-lg text-slate-200 max-w-xl mx-auto lg:mx-0 leading-relaxed speakable-answer">
-              KAIROS 2027 is an upcoming 48-hour national mega hackathon in Chennai, Tamil Nadu on January 22–24, 2027 at Sathyabama IST. Five AWS Cloud &amp; AI tracks, teams of 3–5, free registration.
+              A 48-hour hackathon in Chennai, Tamil Nadu on January 22–24, 2027 at Sathyabama Indoor Stadium. Five AWS Cloud &amp; AI tracks, teams of 3–5, and free student registration.
             </p>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-1">
               <Link

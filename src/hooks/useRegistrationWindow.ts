@@ -8,7 +8,7 @@ import { EVENT_CONFIG, getIndividualRegistrationStatus } from '@/lib/config';
  * individual registration unlock window.
  */
 export function useRegistrationWindow() {
-  const [isOpen, setIsOpen] = useState<boolean>(true);
+  const [isOpen, setIsOpen] = useState<boolean>(() => getIndividualRegistrationStatus().isOpen);
   const [opensAt, setOpensAt] = useState<string>(() => getIndividualRegistrationStatus().opensAt);
 
   useEffect(() => {

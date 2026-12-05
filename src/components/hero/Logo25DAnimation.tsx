@@ -75,7 +75,7 @@ export const Logo25DAnimation: React.FC = () => {
       onTouchEnd={handleTouchEnd}
       className="relative w-full aspect-square max-w-[420px] sm:max-w-[480px] mx-auto flex items-center justify-center cursor-crosshair select-none"
       style={{ perspective: '1100px' }}
-      title="Interactive 2.5D Hologram — Move cursor or drag to tilt perspective"
+      title="KAIROS 2027 Hourglass — move cursor to tilt"
     >
       {/* 2.5D Rotating & Tilting Stage */}
       <div
@@ -193,7 +193,7 @@ export const Logo25DAnimation: React.FC = () => {
           style={{
             transform: 'translateZ(45px)',
           }}
-          title="KAIROS 48H Live Hourglass — Click to Invert Time Flow"
+          title="KAIROS 48H Hourglass — click to flip"
         >
           {/* Logo Drop Shadow Projected Behind */}
           <div
@@ -261,7 +261,7 @@ export const Logo25DAnimation: React.FC = () => {
           style={{ transform: 'translateZ(75px)' }}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-aws-orange animate-ping" />
-          <span className="font-bold tracking-wider text-white">48H SAND SYNC</span>
+          <span className="font-bold tracking-wider text-white">48H CLOCK</span>
         </div>
 
         {/* Center Waist Chronometric Aperture Node */}

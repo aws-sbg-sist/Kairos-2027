@@ -6,12 +6,12 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   title: 'Live Stage & Countdown | KAIROS 2027 Hackathon Chennai',
   description:
-    'Live countdown, arena announcements, and real-time GitHub commit telemetry for KAIROS 2027 (Jan 22–24, 2027) at Sathyabama IST, Chennai, Tamil Nadu.',
+    'Live countdown, venue announcements, and GitHub commit updates for KAIROS 2027 (Jan 22–24, 2027) at Sathyabama IST, Chennai, Tamil Nadu.',
   alternates: { canonical: `${siteUrl}/stage` },
   openGraph: {
     title: 'Live Stage & Countdown | KAIROS 2027 Chennai Hackathon',
     description:
-      'Watch live stage telemetry and the 48-hour hackathon countdown for KAIROS 2027 in Chennai, Tamil Nadu.',
+      'Follow live stage updates and the 48-hour hackathon countdown for KAIROS 2027 in Chennai, Tamil Nadu.',
     url: `${siteUrl}/stage`,
     type: 'website',
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Live Stage & Countdown | KAIROS 2027 Chennai Hackathon',
-    description: 'Live countdown and arena telemetry for KAIROS 2027 in Chennai.',
+    description: 'Live countdown and stage updates for KAIROS 2027 in Chennai.',
     images: ['/assets/og-image.png'],
   },
 };

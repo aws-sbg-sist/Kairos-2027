@@ -40,7 +40,7 @@ function formatCountdown(ms: number) {
 export default function RegisterPage() {
   // Server-synchronized midnight gate state
   const initialStatus = getIndividualRegistrationStatus();
-  const [isGateOpen, setIsGateOpen] = useState<boolean>(true);
+  const [isGateOpen, setIsGateOpen] = useState<boolean>(initialStatus.isOpen);
   const [opensAtIso, setOpensAtIso] = useState<string>(initialStatus.opensAt);
   const [serverOffsetMs, setServerOffsetMs] = useState<number>(0);
   const [remainingMs, setRemainingMs] = useState<number>(initialStatus.remainingMs);
@@ -344,11 +344,11 @@ export default function RegisterPage() {
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
-              KAIROS 2027 <span className="gradient-text-kairos">Registration</span>
+              Register for <span className="gradient-text-kairos">KAIROS 2027</span>
             </h1>
 
             <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
-              Register individually to express your interest in KAIROS 2027. Online Round timelines and 3–5 member team formation will be announced soon.
+              Submit your individual interest details below. Online Round dates and 3–5 member team formation will be announced on WhatsApp.
             </p>
           </div>
 
@@ -465,9 +465,9 @@ export default function RegisterPage() {
                     <Sparkles className="w-5 h-5 text-purple-300 shrink-0 mt-0.5" />
                     <div className="text-xs sm:text-sm text-slate-200 leading-relaxed">
                       <strong className="text-white block mb-0.5">
-                        Step 1 of 3 — Individual Interest Registration
+                        Step 1 of 3: Individual Interest Registration
                       </strong>
-                      No team is required right now. This form records your individual interest — details about team formation and the Online Round will be announced later.
+                      No team is required right now. This step records your individual interest, and details on team formation and the Online Round will follow.
                     </div>
                   </div>
 
@@ -673,10 +673,10 @@ export default function RegisterPage() {
 
                   <div className="space-y-1.5">
                     <h2 className="text-xl sm:text-2xl font-display font-black text-white">
-                      Step 2 of 3 — Mandatory Meetup &amp; AWS Builder ID
+                      Step 2 of 3: Meetup &amp; AWS Builder ID
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                      Complete both actions below before proceeding to the final page and unlocking the official KAIROS 2027 WhatsApp group link.
+                      Complete both signups below to move to Step 3 and view the KAIROS 2027 WhatsApp group link.
                     </p>
                   </div>
 
@@ -725,7 +725,7 @@ export default function RegisterPage() {
                               : 'bg-purple-600 hover:bg-purple-500 text-white shadow-md'
                           }`}
                         >
-                          <span>{meetupClicked ? 'Opened Meetup ✓' : 'Open Meetup Page'}</span>
+                          <span>{meetupClicked ? 'Opened Meetup' : 'Open Meetup Page'}</span>
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       </div>
@@ -796,7 +796,7 @@ export default function RegisterPage() {
                               : 'bg-sky-600 hover:bg-sky-500 text-white shadow-md'
                           }`}
                         >
-                          <span>{awsBuilderClicked ? 'Opened AWS Invite ✓' : 'Create AWS Builder ID'}</span>
+                          <span>{awsBuilderClicked ? 'Opened AWS Invite' : 'Create AWS Builder ID'}</span>
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       </div>
@@ -835,7 +835,7 @@ export default function RegisterPage() {
                         <div className="p-3 rounded-xl bg-amber-950/35 border border-amber-500/30 text-amber-200 text-xs font-mono flex items-center gap-2">
                           <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
                           <span>
-                            Complete both actions above (click both links, fill both fields, and check both boxes) to unlock the WhatsApp group.
+                            Complete both actions above (visit both links, fill both fields, and check both boxes) to reveal the WhatsApp group link.
                           </span>
                         </div>
                       )}
@@ -846,10 +846,10 @@ export default function RegisterPage() {
                         className="w-full min-h-[52px] py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base text-white btn-primary-themed shadow-xl shadow-purple-900/40 flex items-center justify-center gap-2 transition-all active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed"
                       >
                         {step2Loading ? (
-                          <span>Finalizing Verification...</span>
+                          <span>Saving Verification...</span>
                         ) : (
                           <>
-                            <span>Proceed to Final Step &amp; Unlock WhatsApp Group</span>
+                            <span>Proceed to WhatsApp Group Link</span>
                             <ArrowRight className="w-4 h-4" />
                           </>
                         )}
@@ -898,7 +898,7 @@ export default function RegisterPage() {
                         Join the KAIROS 2027 WhatsApp Group
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        All Online Round announcements, problem statement releases, and squad formation instructions will be posted here first.
+                        All Online Round announcements, problem statement releases, and team formation instructions will be posted here first.
                       </p>
                     </div>
 

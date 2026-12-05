@@ -66,10 +66,10 @@ export const PathwaySection: React.FC<PathwaySectionProps> = ({ initialTrack }) 
       status: regOpen ? 'ACTIVE NOW' : 'OPENS 12 AM IST',
       current: true,
     },
-    { number: '02', title: 'Online Round & Squads', desc: 'Form 3–5 builder squads and submit architecture & working prototype when announced.', status: 'ANNOUNCED LATER' },
+    { number: '02', title: 'Online Round & Teams', desc: 'Form 3–5 builder teams and submit architecture & working prototype when announced.', status: 'ANNOUNCED LATER' },
     { number: '03', title: 'Technical Screening', desc: 'Evaluation of abstracts by faculty & engineers to shortlist 75 teams.', status: 'PLANNED' },
-    { number: '04', title: 'On-Campus 48H Finale', desc: 'Build live in Chennai at Sathyabama Indoor Auditorium with power, Wi-Fi & meals.', status: '22-24 JAN 2027' },
-    { number: '05', title: 'Grand Stage Demos', desc: 'Top 20 teams demonstrate before the Grand Jury on the main auditorium stage.', status: 'VALEDICTORY' },
+    { number: '04', title: 'On-Campus 48H Finale', desc: 'Build live in Chennai at Sathyabama Indoor Stadium with power, Wi-Fi & meals.', status: '22-24 JAN 2027' },
+    { number: '05', title: 'Grand Stage Demos', desc: 'Top 10 finalist teams pitch live before the Grand Jury on the main stage.', status: 'VALEDICTORY' },
   ];
 
   return (

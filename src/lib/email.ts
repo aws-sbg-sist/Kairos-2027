@@ -22,6 +22,7 @@ const DEFAULT_FROM = process.env.AWS_SES_FROM_EMAIL || process.env.EMAIL_FROM ||
 const SES_REGION = process.env.AWS_SES_REGION || process.env.AWS_REGION || 'ap-south-1';
 const MAX_RETRY_ATTEMPTS = 3;
 const DEDUPLICATION_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const APP_BASE_URL = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://www.kairos2027.in';
 
 // Memoized AWS SES Client
 let sesClientInstance: SESClient | null = null;
@@ -311,12 +312,12 @@ export function wrapKairosEmail(optsOrHtml: WrapEmailOptions | string, titleFall
   const opts: WrapEmailOptions = typeof optsOrHtml === 'string'
     ? {
         title: titleFallback || 'KAIROS 2027 Official Dispatch',
-        preheader: titleFallback || 'KAIROS 2027 Autonomous Hackathon',
+        preheader: titleFallback || 'KAIROS 2027 48-Hour Hackathon',
         bodyHtml: optsOrHtml,
       }
     : optsOrHtml;
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000';
+  const appUrl = APP_BASE_URL;
   const logoUrl = `${appUrl}/assets/kairos-hourglass.png`;
 
   return `
@@ -346,7 +347,7 @@ export function wrapKairosEmail(optsOrHtml: WrapEmailOptions | string, titleFall
     <div class="header">
       ${opts.badgeText ? `<div class="badge">${opts.badgeText}</div>` : ''}
       <div class="brand-title">KAIROS 2027</div>
-      <div class="brand-sub">India's Premier 48-Hour Autonomous Hackathon · Sathyabama University</div>
+      <div class="brand-sub">48-Hour AWS Student Hackathon · Sathyabama Institute of Science and Technology</div>
     </div>
     <div class="content">
       ${opts.bodyHtml}
@@ -359,7 +360,7 @@ export function wrapKairosEmail(optsOrHtml: WrapEmailOptions | string, titleFall
     </div>
     <div class="footer">
       <p style="margin: 0 0 8px 0;">Organized by <strong>AWS Student Builder Group (SIST Chapter)</strong></p>
-      <p style="margin: 0 0 8px 0;">Sathyabama Indoor Auditorium, Jeppiaar Nagar, Rajiv Gandhi Salai, Chennai, Tamil Nadu 600119</p>
+      <p style="margin: 0 0 8px 0;">Sathyabama Indoor Stadium, Jeppiaar Nagar, Rajiv Gandhi Salai, Chennai, Tamil Nadu 600119</p>
       <p style="margin: 0;">Have questions? Reach our operations team at <a href="mailto:${DEFAULT_FROM}">${DEFAULT_FROM}</a></p>
     </div>
   </div>
@@ -424,13 +425,13 @@ export function buildRegistrationConfirmationEmail(data: {
       ${safeInstitution ? `<div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">COLLEGE: <strong style="color: #ffffff;">${safeInstitution}</strong></div>` : ''}
       ${safeDept ? `<div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">DEPT &amp; COURSE: <strong style="color: #c084fc;">${safeDept}</strong></div>` : ''}
       <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">PHASE: <strong style="color: #34d399;">Individual Interest Recorded (Online Round Announced Later)</strong></div>
-      <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">GRAND FINALE: <strong style="color: #ffffff;">22–24 January 2027 · Sathyabama Indoor Auditorium, Chennai</strong></div>
+      <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">GRAND FINALE: <strong style="color: #ffffff;">22–24 January 2027 · Sathyabama Indoor Stadium, Chennai</strong></div>
     `,
     actionUrl: `${appBaseUrl}/tracks`,
     actionLabel: 'Explore 5 Innovation Tracks'
   });
 
-  const text = `Hello ${data.fullName},\n\nYour Individual Interest Registration for KAIROS 2027 has been confirmed!\n\nRegistration ID: ${regId}${data.institution ? `\nCollege: ${data.institution}` : ''}${data.departmentAndCourse ? `\nDepartment & Course: ${data.departmentAndCourse}` : ''}\nEvent Dates: 22–24 January 2027\nVenue: Sathyabama Indoor Auditorium, Chennai\n\nWhat's Next: Your interest is logged. Team formation (3 to 5 builders) and Online Round submission announcements will follow soon.\n\nExplore tracks: ${appBaseUrl}/tracks\n\nAWS Student Builder Group (SIST Chapter)`;
+  const text = `Hello ${data.fullName},\n\nYour Individual Interest Registration for KAIROS 2027 has been confirmed!\n\nRegistration ID: ${regId}${data.institution ? `\nCollege: ${data.institution}` : ''}${data.departmentAndCourse ? `\nDepartment & Course: ${data.departmentAndCourse}` : ''}\nEvent Dates: 22–24 January 2027\nVenue: Sathyabama Indoor Stadium, Chennai\n\nWhat's Next: Your interest is logged. Team formation (3 to 5 builders) and Online Round submission announcements will follow soon.\n\nExplore tracks: ${appBaseUrl}/tracks\n\nAWS Student Builder Group (SIST Chapter)`;
 
   return {
     to: data.to,
@@ -460,7 +461,7 @@ export function buildEmailVerificationEmail(data: {
     badgeText: 'SECURITY VERIFICATION',
     bodyHtml: `
       <p>Hello <strong>${data.fullName}</strong>,</p>
-      <p>Thank you for creating your KAIROS 2027 account. Please verify your student email address to activate your account and access squad management tools.</p>
+      <p>Thank you for creating your KAIROS 2027 account. Please verify your student email address to activate your account and access team management tools.</p>
       <p style="color: #94a3b8; font-size: 13px;">This verification link will expire in <strong>${expires} hours</strong>. If you did not create this account, you can safely disregard this email.</p>
     `,
     actionUrl: data.verificationUrl,
@@ -538,28 +539,28 @@ export function buildTeamCreationEmail(data: {
   trackName?: string;
 }): EmailPayload {
   const track = data.track || data.trackName || 'General Technical Track';
-  const subject = `KAIROS 2027 — Squad Created: ${data.teamName} [${data.teamCode}]`;
+  const subject = `KAIROS 2027 — Team Created: ${data.teamName} [${data.teamCode}]`;
 
   const html = wrapKairosEmail({
     title: subject,
-    preheader: `Squad ${data.teamName} created successfully with Team Code ${data.teamCode}`,
+    preheader: `Team ${data.teamName} created successfully with Team Code ${data.teamCode}`,
     badgeText: 'TEAM LEADER ONBOARDING',
     bodyHtml: `
       <p>Congratulations <strong>${data.leaderName}</strong>,</p>
-      <p>Your engineering squad <strong>${data.teamName}</strong> has been successfully registered for KAIROS 2027.</p>
-      <p>As Team Leader, you hold administrative authority to invite up to 5 additional student builders, update project abstracts, and submit your official technical deliverables.</p>
+      <p>Your engineering team <strong>${data.teamName}</strong> has been successfully registered for KAIROS 2027.</p>
+      <p>As Team Leader, you can invite up to 4 additional student builders (3 to 5 total members), update your project abstract, and submit your technical deliverables.</p>
     `,
     secondaryInfoBox: `
       <div style="font-size: 13px; color: #94a3b8; font-family: monospace;">OFFICIAL TEAM CODE: <strong style="color: #c084fc;">${data.teamCode}</strong></div>
       <div style="font-size: 13px; color: #94a3b8; margin-top: 4px; font-family: monospace;">TEAM INVITATION CODE: <strong style="color: #38bdf8;">${data.inviteCode}</strong></div>
       <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">COMPETITION TRACK: <strong style="color: #ffffff;">${track}</strong></div>
-      <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">SQUAD SIZE: <strong style="color: #ffffff;">1/6 Confirmed Builders</strong></div>
+      <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">TEAM SIZE: <strong style="color: #ffffff;">1/5 Confirmed Builders</strong></div>
     `,
-    actionUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000'}/portal`,
-    actionLabel: 'Manage Squad Roster'
+    actionUrl: `${APP_BASE_URL}/portal/pass`,
+    actionLabel: 'View Builder Pass'
   });
 
-  const text = `Hello ${data.leaderName},\n\nYour squad "${data.teamName}" is officially registered for KAIROS 2027!\n\nTeam Code: ${data.teamCode}\nInvitation Code: ${data.inviteCode}\nTrack: ${track}\n\nShare your invitation code with your teammates to build out your squad roster.\n\nPortal: ${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000'}/portal\n\nAWS Student Builder Group (SIST Chapter)`;
+  const text = `Hello ${data.leaderName},\n\nYour team "${data.teamName}" is officially registered for KAIROS 2027!\n\nTeam Code: ${data.teamCode}\nInvitation Code: ${data.inviteCode}\nTrack: ${track}\n\nShare your invitation code with your teammates to complete your team (3-5 members).\n\nPass: ${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000'}/portal/pass\n\nAWS Student Builder Group (SIST Chapter)`;
 
   return {
     to: data.to,
@@ -591,17 +592,17 @@ export function buildTeamInvitationEmail(data: {
   const leader = data.leaderName || data.inviterName || 'Team Leader';
   const invitee = data.inviteeName || data.recipientName;
   const track = data.track || data.trackName || 'General Technical Track';
-  const joinUrl = data.joinUrl || `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000'}/team/join?code=${data.inviteCode}`;
+  const joinUrl = data.joinUrl || `${APP_BASE_URL}/team/join?code=${data.inviteCode}`;
   const subject = `KAIROS 2027 — Invitation to Join ${data.teamName} [${data.teamCode}]`;
 
   const html = wrapKairosEmail({
     title: subject,
-    preheader: `${leader} has invited you to join engineering squad ${data.teamName} for KAIROS 2027.`,
+    preheader: `${leader} has invited you to join team ${data.teamName} for KAIROS 2027.`,
     badgeText: 'TEAM INVITATION',
     bodyHtml: `
       <p>Hello${invitee ? ` <strong>${invitee}</strong>` : ''},</p>
-      <p><strong>${leader}</strong> has invited you to join squad <strong>${data.teamName}</strong> for the KAIROS 2027 48-Hour National Hackathon.</p>
-      <p>Together, you will compete against 75 elite squads for national championship trophies, medals, and prestigious citations of merit across cloud architecture, AI swarms, and high-throughput systems.</p>
+      <p><strong>${leader}</strong> has invited you to join team <strong>${data.teamName}</strong> for the KAIROS 2027 48-Hour National Hackathon.</p>
+      <p>Together, you will compete alongside the Top 75 finalist teams for national championship trophies, medals, and citations of merit across cloud architecture, AI agents, and distributed systems.</p>
     `,
     secondaryInfoBox: `
       <div style="font-size: 13px; color: #94a3b8;">INVITING TEAM: <strong style="color: #ffffff;">${data.teamName} (${data.teamCode})</strong></div>
@@ -610,10 +611,10 @@ export function buildTeamInvitationEmail(data: {
       <div style="font-size: 13px; color: #94a3b8; margin-top: 4px; font-family: monospace;">INVITATION CODE: <strong style="color: #38bdf8;">${data.inviteCode}</strong></div>
     `,
     actionUrl: joinUrl,
-    actionLabel: 'Accept Invitation & Join Squad'
+    actionLabel: 'Accept Invitation & Join Team'
   });
 
-  const text = `Hello${invitee ? ` ${invitee}` : ''},\n\n${leader} has invited you to join squad "${data.teamName}" (${data.teamCode}) for KAIROS 2027!\n\nTrack: ${track}\nInvitation Code: ${data.inviteCode}\n\nAccept invitation here:\n${joinUrl}\n\nAWS Student Builder Group (SIST Chapter)`;
+  const text = `Hello${invitee ? ` ${invitee}` : ''},\n\n${leader} has invited you to join team "${data.teamName}" (${data.teamCode}) for KAIROS 2027!\n\nTrack: ${track}\nInvitation Code: ${data.inviteCode}\n\nAccept invitation here:\n${joinUrl}\n\nAWS Student Builder Group (SIST Chapter)`;
 
   return {
     to: data.to,
@@ -648,20 +649,20 @@ export function buildTeamJoiningConfirmationEmail(data: {
     badgeText: 'ROSTER UPDATE CONFIRMED',
     bodyHtml: `
       <p>Hello <strong>${data.memberName}</strong>,</p>
-      <p>You have officially joined engineering squad <strong>${data.teamName}</strong> for KAIROS 2027${data.role ? ` as <strong>${data.role}</strong>` : ''}.</p>
+      <p>You have officially joined engineering team <strong>${data.teamName}</strong> for KAIROS 2027${data.role ? ` as <strong>${data.role}</strong>` : ''}.</p>
       <p>Coordinate with Team Leader <strong>${leader}</strong> to finalize your architectural proposal and prototype roadmap.</p>
     `,
     secondaryInfoBox: `
       <div style="font-size: 13px; color: #94a3b8; font-family: monospace;">TEAM CODE: <strong style="color: #ffffff;">${data.teamCode}</strong></div>
-      <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">SQUAD NAME: <strong style="color: #c084fc;">${data.teamName}</strong></div>
+      <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">TEAM NAME: <strong style="color: #c084fc;">${data.teamName}</strong></div>
       <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">TEAM LEADER: <strong style="color: #ffffff;">${leader}</strong></div>
       ${data.role ? `<div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">ASSIGNED ROLE: <strong style="color: #38bdf8;">${data.role}</strong></div>` : ''}
     `,
-    actionUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000'}/portal`,
-    actionLabel: 'View Squad Dashboard'
+    actionUrl: `${APP_BASE_URL}/portal/pass`,
+    actionLabel: 'View Builder Pass'
   });
 
-  const text = `Hello ${data.memberName},\n\nYou are now a confirmed member of squad "${data.teamName}" (${data.teamCode}) for KAIROS 2027!\n\nTeam Leader: ${leader}\n${data.role ? `Role: ${data.role}\n` : ''}Portal: ${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000'}/portal\n\nAWS Student Builder Group (SIST Chapter)`;
+  const text = `Hello ${data.memberName},\n\nYou are now a confirmed member of team "${data.teamName}" (${data.teamCode}) for KAIROS 2027!\n\nTeam Leader: ${leader}\n${data.role ? `Role: ${data.role}\n` : ''}Pass: ${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000'}/portal/pass\n\nAWS Student Builder Group (SIST Chapter)`;
 
   return {
     to: data.to,
@@ -687,7 +688,7 @@ export function buildAbstractReviewEmail(data: {
   trackName?: string;
   deskBay?: string;
 }): EmailPayload {
-  const isShortlisted = data.status === 'SHORTLISTED' || data.status === 'ON_CAMPUS_QUALIFIED' || data.status === 'ONLINE_SEMI_FINALIST';
+  const isShortlisted = data.status === 'SHORTLISTED' || data.status === 'ON_CAMPUS_QUALIFIED';
   const remarks = data.remarks || data.notes || '';
   const subject = isShortlisted
     ? `🎉 KAIROS 2027 — Official Selection: ${data.teamName} Qualified for On-Campus Finals!`
@@ -696,20 +697,20 @@ export function buildAbstractReviewEmail(data: {
   const bodyHtml = isShortlisted
     ? `
       <p>Congratulations <strong>${data.leaderName}</strong> and team <strong>${data.teamName}</strong>!</p>
-      <p>Following comprehensive review by the Technical Screening Jury, your project abstract has been <strong>OFFICIALLY SHORTLISTED</strong> for the KAIROS 2027 On-Campus Grand Finale at Sathyabama Indoor Auditorium, Chennai (22–24 January 2027).</p>
-      <p>Your team has been selected among the top 75 national squads from across 2,400+ builder submissions.</p>
+      <p>Following review by the Technical Screening Jury, your project abstract has been <strong>OFFICIALLY SHORTLISTED</strong> for the KAIROS 2027 On-Campus Grand Finale at Sathyabama Indoor Stadium, Chennai (22–24 January 2027).</p>
+      <p>Your team has been selected among the Top 75 national teams across India.</p>
     `
     : `
       <p>Hello <strong>${data.leaderName}</strong>,</p>
-      <p>Thank you for submitting your architectural proposal for KAIROS 2027. Following exhaustive technical evaluation, your proposal for squad <strong>${data.teamName}</strong> was not selected for the top 75 on-campus cohort.</p>
-      <p>Due to auditorium capacity limits, selection was exceptionally competitive. We strongly encourage your team to continue building, join our open builder community sessions, and apply for future hackathons.</p>
+      <p>Thank you for submitting your architecture proposal for KAIROS 2027. Following technical evaluation, your proposal for team <strong>${data.teamName}</strong> was not selected for the Top 75 on-campus finals.</p>
+      <p>Due to venue capacity limits, selection was competitive. We encourage your team to keep building, join our open builder community sessions, and apply for upcoming hackathons.</p>
     `;
 
   const infoBox = isShortlisted
     ? `
       <div style="font-size: 13px; color: #94a3b8; font-family: monospace;">QUALIFIED TEAM CODE: <strong style="color: #c084fc;">${data.teamCode}</strong></div>
       <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">DESK BAY ALLOCATION: <strong style="color: #38bdf8;">${data.deskBay || 'Bay Allocated at Registration Desk'}</strong></div>
-      <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">REPORTING TIME: <strong style="color: #ffffff;">Friday, 22 Jan 2027 · 08:00 AM IST</strong></div>
+      <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">REPORTING TIME: <strong style="color: #ffffff;">Friday, 22 Jan 2027 · 09:30 AM IST</strong></div>
       ${remarks ? `<div style="font-size: 13px; color: #94a3b8; margin-top: 8px;">JURY REMARKS: <em style="color: #e2e8f0;">"${remarks}"</em></div>` : ''}
     `
     : `
@@ -720,17 +721,17 @@ export function buildAbstractReviewEmail(data: {
 
   const html = wrapKairosEmail({
     title: subject,
-    preheader: isShortlisted ? `Squad ${data.teamName} is officially shortlisted for KAIROS 2027!` : `Abstract decision update for ${data.teamName}`,
+    preheader: isShortlisted ? `Team ${data.teamName} is officially shortlisted for KAIROS 2027!` : `Abstract decision update for ${data.teamName}`,
     badgeText: isShortlisted ? 'FINALS QUALIFIER · ON-CAMPUS COHORT' : 'REVIEW UPDATE',
     bodyHtml,
     secondaryInfoBox: infoBox,
-    actionUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000'}/portal`,
-    actionLabel: isShortlisted ? 'Access Participant Pass & Logistics' : 'View Application Summary'
+    actionUrl: `${APP_BASE_URL}/portal/pass`,
+    actionLabel: isShortlisted ? 'Access Participant Pass & Logistics' : 'View Pass Status'
   });
 
   const text = isShortlisted
-    ? `Congratulations ${data.leaderName}!\n\nSquad "${data.teamName}" (${data.teamCode}) has been SHORTLISTED for KAIROS 2027 On-Campus Grand Finale!\n\nVenue: Sathyabama Indoor Auditorium, Chennai\nReporting: 22 Jan 2027, 08:00 AM IST\nDesk Bay: ${data.deskBay || 'Assigned on arrival'}\n\nAccess portal: ${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000'}/portal\n\nAWS Student Builder Group (SIST Chapter)`
-    : `Hello ${data.leaderName},\n\nUpdate on squad "${data.teamName}" (${data.teamCode}): Your abstract was not selected for the top 75 on-campus cohort.\n\nRemarks: ${remarks || 'Thank you for your submission.'}\n\nAWS Student Builder Group (SIST Chapter)`;
+    ? `Congratulations ${data.leaderName}!\n\nTeam "${data.teamName}" (${data.teamCode}) has been SHORTLISTED for the KAIROS 2027 48-Hour Hackathon Finale!\n\nVenue: Sathyabama Indoor Stadium, Chennai\nReporting: 22 Jan 2027, 09:30 AM IST\nDesk Bay: ${data.deskBay || 'Assigned on arrival'}\n\nAccess pass: ${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000'}/portal/pass\n\nAWS Student Builder Group (SIST Chapter)`
+    : `Hello ${data.leaderName},\n\nUpdate on team "${data.teamName}" (${data.teamCode}): Your abstract was not selected for the Top 75 on-campus finals.\n\nRemarks: ${remarks || 'Thank you for your submission.'}\n\nAWS Student Builder Group (SIST Chapter)`;
 
   return {
     to: data.to,
@@ -760,7 +761,7 @@ export function buildQualifierSubmissionEmail(data: {
 
   const html = wrapKairosEmail({
     title: subject,
-    preheader: `Technical submission recorded for squad ${data.teamName}.`,
+    preheader: `Technical submission recorded for team ${data.teamName}.`,
     badgeText: 'SUBMISSION COMMITTED',
     bodyHtml: `
       <p>Hello <strong>${data.leaderName}</strong>,</p>
@@ -774,11 +775,11 @@ export function buildQualifierSubmissionEmail(data: {
       ${data.defenseSlot ? `<div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">DEFENSE SLOT: <strong style="color: #ffffff;">${data.defenseSlot}</strong></div>` : ''}
       <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">STATUS: <strong style="color: #10b981;">SUBMITTED FOR JURY REVIEW</strong></div>
     `,
-    actionUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000'}/portal`,
-    actionLabel: 'Review Submission Status'
+    actionUrl: `${APP_BASE_URL}/portal/pass`,
+    actionLabel: 'View Builder Pass'
   });
 
-  const text = `Hello ${data.leaderName},\n\nTechnical artifacts received for squad "${data.teamName}" (${data.teamCode})!\n\nGitHub Repo: ${data.githubUrl}\nVideo Demo: ${loom}\n${data.defenseSlot ? `Defense Slot: ${data.defenseSlot}\n` : ''}Status: SUBMITTED FOR JURY REVIEW\n\nAWS Student Builder Group (SIST Chapter)`;
+  const text = `Hello ${data.leaderName},\n\nTechnical deliverables received for team "${data.teamName}" (${data.teamCode})!\n\nGitHub Repo: ${data.githubUrl}\nVideo Demo: ${loom}\n${data.defenseSlot ? `Defense Slot: ${data.defenseSlot}\n` : ''}Status: SUBMITTED FOR JURY REVIEW\n\nAWS Student Builder Group (SIST Chapter)`;
 
   return {
     to: data.to,
@@ -821,7 +822,7 @@ export function buildEventAnnouncementEmail(data: {
       <h3 style="color: #ffffff; margin-top: 16px;">${data.title}</h3>
       <div style="line-height: 1.7; color: #cbd5e1;">${content.replace(/\n/g, '<br/>')}</div>
     `,
-    actionUrl: data.actionUrl || `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000'}`,
+    actionUrl: data.actionUrl || APP_BASE_URL,
     actionLabel: data.actionLabel || 'Visit Platform'
   });
 
@@ -859,21 +860,21 @@ export function buildCheckinConfirmationEmail(data: {
     preheader: `Check-in verified for ${data.participantName} at Desk Bay ${desk}.`,
     badgeText: 'ON-CAMPUS CHECK-IN VERIFIED',
     bodyHtml: `
-      <p>Welcome to Sathyabama Indoor Auditorium, <strong>${data.participantName}</strong>!</p>
-      <p>Your on-campus check-in for squad <strong>${data.teamName}</strong> (${data.teamCode}) has been successfully processed at the Registration Desk.</p>
-      <p>Head to your assigned desk bay to claim your power outlets, high-speed Wi-Fi, and welcome kit.</p>
+      <p>Welcome to Sathyabama Indoor Stadium, <strong>${data.participantName}</strong>!</p>
+      <p>Your on-campus check-in for team <strong>${data.teamName}</strong> (${data.teamCode}) has been processed at the Registration Desk.</p>
+      <p>Head to your assigned desk bay to claim your power outlets, Wi-Fi access, and welcome kit.</p>
     `,
     secondaryInfoBox: `
       <div style="font-size: 13px; color: #94a3b8; font-family: monospace;">ALLOCATED DESK BAY: <strong style="color: #38bdf8; font-size: 15px;">${desk}</strong></div>
-      <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">SQUAD: <strong style="color: #ffffff;">${data.teamName} (${data.teamCode})</strong></div>
+      <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">TEAM: <strong style="color: #ffffff;">${data.teamName} (${data.teamCode})</strong></div>
       <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">CHECK-IN TIME: <strong style="color: #ffffff;">${checkInTime}</strong></div>
-      <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">AUDITORIUM WI-FI SSID: <strong style="color: #c084fc;">KAIROS-ARENA-5G</strong></div>
+      <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">VENUE WI-FI SSID: <strong style="color: #c084fc;">KAIROS-ARENA-5G</strong></div>
     `,
-    actionUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:8000'}/stage`,
+    actionUrl: `${APP_BASE_URL}/stage`,
     actionLabel: 'Launch Stage Display'
   });
 
-  const text = `Welcome ${data.participantName}!\n\nYour on-campus check-in is complete for squad "${data.teamName}" (${data.teamCode})!\n\nAllocated Desk Bay: ${desk}\nCheck-in Time: ${checkInTime}\nAuditorium Wi-Fi: KAIROS-ARENA-5G\n\nAWS Student Builder Group (SIST Chapter)`;
+  const text = `Welcome ${data.participantName}!\n\nYour on-campus check-in is complete for team "${data.teamName}" (${data.teamCode})!\n\nAllocated Desk Bay: ${desk}\nCheck-in Time: ${checkInTime}\nVenue Wi-Fi: KAIROS-ARENA-5G\n\nAWS Student Builder Group (SIST Chapter)`;
 
   return {
     to: data.to,

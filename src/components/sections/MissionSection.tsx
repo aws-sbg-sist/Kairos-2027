@@ -11,12 +11,12 @@ import { sound } from '@/lib/audio';
 
 export const MissionSection: React.FC = () => {
   const specs = [
-    { key: '01 · Format', val: '48 Hours Non-Stop On-Campus Sprint' },
-    { key: '02 · Venue', val: 'Indoor Stadium, Sathyabama IST (Chennai)' },
-    { key: '03 · Squad Cap', val: '75 National Teams · 3 to 5 Builders Each' },
-    { key: '04 · Screening', val: 'Online Round Abstract & POC Evaluation' },
-    { key: '05 · Welfare', val: '7 Catered Meals, Midnight Drops & Bus Fleet' },
-    { key: '06 · IP Charter', val: '100% Student Ownership · Zero Equity Claimed' },
+    { key: '01 · Format', val: '48 Hours On-Campus Hackathon' },
+    { key: '02 · Venue', val: 'Sathyabama Indoor Stadium, Chennai' },
+    { key: '03 · Team Size', val: 'Top 75 Teams · 3 to 5 Builders Each' },
+    { key: '04 · Screening', val: 'Online Abstract & GitHub Prototype Review' },
+    { key: '05 · Campus Care', val: '7 Buffet Meals, Midnight Snacks & Shuttle Buses' },
+    { key: '06 · IP Ownership', val: '100% Student Owned · Zero Equity Claimed' },
   ];
 
   return (
@@ -30,7 +30,7 @@ export const MissionSection: React.FC = () => {
                 Official Campus Edition · Category-1 University (NAAC A++)
               </span>
               <KineticText
-                text="Built for Working Systems. Engineered at Sathyabama."
+                text="Build Real Working Systems at Sathyabama."
                 highlightWords={['Sathyabama.']}
                 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight"
               />
@@ -38,35 +38,34 @@ export const MissionSection: React.FC = () => {
 
             <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0d0d13] border border-white/15 text-xs font-mono text-slate-300 self-start md:self-auto shrink-0">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-beacon" />
-              <span>Sathyabama Indoor Stadium Arena</span>
+              <span>Sathyabama Indoor Stadium</span>
             </div>
           </div>
         </ScrollReveal>
 
-        {/* Asymmetric Visual Showcase (7 cols) + Hairline Technical Spec Sheet (5 cols) */}
+        {/* Asymmetric Visual Showcase (7 cols) + Technical Spec Sheet (5 cols) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left: High-Contrast Spotlight Photograph */}
+          {/* Left: Spotlight Venue Photograph */}
           <ScrollReveal direction="left" distance={20} className="lg:col-span-7">
             <SpotlightCard
               enableTilt={true}
               maxTilt={3}
               spotlightColor="rgba(238, 5, 242, 0.14)"
               borderColor="rgba(238, 5, 242, 0.38)"
-              cursorLabel="ARENA"
+              cursorLabel="VENUE"
               className="border border-white/15 bg-black group"
             >
               <div className="relative w-full aspect-[16/10] overflow-hidden">
-                {/* HUD Frame Overlay Reticles */}
                 <div className="pointer-events-none absolute top-3 left-3 z-20 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/15 text-[10px] font-mono text-slate-200 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-beacon" />
-                  <span>SATHYABAMA INDOOR STADIUM · LIVE FLOOR</span>
+                  <span>SATHYABAMA INDOOR STADIUM · CHENNAI</span>
                 </div>
 
                 <div className="absolute inset-0">
                   <Image
                     key="arena-floor-img"
                     src="/assets/visuals/arena-stage.webp"
-                    alt="Sathyabama Indoor Auditorium Hackathon Arena Live Floor"
+                    alt="Sathyabama Indoor Stadium hackathon floor in Chennai"
                     fill
                     sizes="(max-width: 1024px) 100vw, 60vw"
                     className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"

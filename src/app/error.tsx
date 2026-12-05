@@ -24,13 +24,13 @@ export default function GlobalError({
 
         <div className="space-y-2">
           <span className="text-xs font-mono uppercase tracking-wider text-rose-400 font-bold">
-            Telemetry Exception Intercepted
+            Application Error
           </span>
           <h2 className="text-2xl font-bold font-display text-white">
-            System Resiliency Gate Active
+            Something Went Wrong
           </h2>
           <p className="text-xs text-slate-300 leading-relaxed">
-            An unexpected client error occurred. The system state has been preserved. You can retry the operation or return to the main portal.
+            An unexpected error occurred while loading this page. Try reloading or return to the homepage.
           </p>
           {error.digest && (
             <p className="text-[11px] font-mono text-slate-500 pt-1">

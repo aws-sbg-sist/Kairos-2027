@@ -66,11 +66,11 @@ export function TeamRadarSection() {
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white font-display tracking-tight mb-4">
-            Assemble Your <span className="gradient-text-kairos">Elite Squad</span>
+            Find Your <span className="gradient-text-kairos">Team</span>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-300">
-            KAIROS 2027 requires <strong className="text-white">3 to 5 builders</strong> per team. Solo builder or 2-person squad? Find complementary engineers or broadcast your beacon.
+            KAIROS 2027 requires <strong className="text-white">3 to 5 builders</strong> per team. Solo builder or 2-person group? Find complementary teammates or post a listing.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
@@ -229,7 +229,7 @@ export function TeamRadarSection() {
             </h4>
             <p className="text-xs text-slate-400 max-w-sm mx-auto mb-4">
               {signals.length === 0
-                ? 'Be the first builder to transmit a beacon and find teammates for your squad!'
+                ? 'Be the first builder to post a profile and find teammates for your team!'
                 : 'Be the first builder to transmit a beacon for this track and role!'}
             </p>
             <button

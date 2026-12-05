@@ -292,11 +292,11 @@ export function evaluateUnpostedAndConfidentialGuardrail(text: string): Unposted
       return {
         isBlocked: true,
         category: 'DEC31_PS',
-        response: `The additional Problem Statements for **Track 05: Open Innovation** will be officially introduced on **December 31st**, carrying special evaluation value.
+        response: `The additional Problem Statements for **Track 05: Open Innovation** will be officially released on **December 31st**, carrying special evaluation value.
 
-To preserve absolute competitive integrity and equal opportunity for all squads, **no early previews, confidential briefs, or unreleased problem statements can be disclosed** prior to their official release date.
+To keep evaluation fair for all teams, **no early previews or unreleased problem statements can be shared** before their release date.
 
-Stay tuned to official announcements on the KAIROS 2027 portal!`
+Check **/updates** and official announcements on KAIROS 2027.`
       };
     }
   }
@@ -417,7 +417,7 @@ export function inspectAndSanitizeModelOutput(outputText: string): string {
   // Check for verbatim system prompt leaks
   if (cleaned.includes('CORE PRINCIPLES & ANTI-HALLUCINATION POLICY:') && cleaned.includes('SPECIFIC EVENT CONSTRAINTS & POLICIES (MANDATORY):')) {
     return `### KAIROS 2027 Information
-I am the official **KAIROS 2027 AI Assistant**. How can I help you with the hackathon tracks, schedule, rules, or venue at the Indoor Auditorium today?`;
+I am the official **KAIROS 2027 AI Assistant**. How can I help you with the hackathon tracks, schedule, rules, or venue at Sathyabama Indoor Stadium today?`;
   }
 
   return cleaned;

@@ -68,9 +68,9 @@ assert(dateSynthesis.includes('January 22–24, 2027'), 'Date synthesis must inc
 
 const venueChunks = retrieveKairosKnowledge('Where is the hackathon venue located?');
 const venueSynthesis = synthesizeLocalAnswer('Where is the hackathon venue located?', venueChunks);
-assert(venueSynthesis.includes('Indoor Auditorium'), 'Venue synthesis must specify Indoor Auditorium');
+assert(venueSynthesis.includes('Indoor Stadium'), 'Venue synthesis must specify Indoor Stadium');
 
-console.log('✓ TEST 3 PASSED: Deterministic Local RAG Fallback accurately synthesizes structured answers with awards policy and Indoor Auditorium.');
+console.log('✓ TEST 3 PASSED: Deterministic Local RAG Fallback accurately synthesizes structured answers with awards policy and Indoor Stadium.');
 
 // ---------------------------------------------------------------------
 // TEST 4: Live Gemini LLM Grounding & RAG Generation
@@ -93,7 +93,7 @@ async function testLiveGeminiRAG() {
   const retrieved = retrieveKairosKnowledge(testPrompt, 3);
   const context = retrieved.map((c, i) => `[Source ${i + 1}: ${c.title}]\n${c.content}`).join('\n\n');
 
-  const systemInstruction = `You are the official AI Assistant for KAIROS 2027 at the Indoor Auditorium, Sathyabama. There is no cash prize pool; the event awards prestigious national trophies and citations. Do not show organizer names.
+  const systemInstruction = `You are the official AI Assistant for KAIROS 2027 at Sathyabama Indoor Stadium, Sathyabama. There is no cash prize pool; the event awards trophies and citations. Do not show organizer names.
 Format your answer using markdown with clear bullet points.
 
 AUTHORITATIVE KAIROS CONTEXT:
@@ -134,7 +134,7 @@ ${context}`;
   }
 
   assert(liveSuccess, 'At least one candidate Gemini model must respond successfully with the provided API key');
-  assert(responseText.toLowerCase().includes('troph') || responseText.includes('Indoor Auditorium') || responseText.includes('accolades'), 'Generated answer must reflect context figures and venue');
+  assert(responseText.toLowerCase().includes('troph') || responseText.includes('Indoor Stadium') || responseText.includes('accolades'), 'Generated answer must reflect context figures and venue');
   console.log(`✓ TEST 4 PASSED: Live Gemini RAG generation successful via [${successfulModel}].`);
   console.log(`  Sample Response: "${responseText.substring(0, 85).replace(/\n/g, ' ')}..."`);
 }

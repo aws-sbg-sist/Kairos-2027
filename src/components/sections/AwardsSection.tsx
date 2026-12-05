@@ -92,16 +92,16 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="space-y-2.5 max-w-2xl">
               <span className="text-xs font-mono uppercase tracking-widest text-amber-300/90 block">
-                National Podium Honors &amp; Institutional Accolades
+                Championship Honors &amp; Mentorship
               </span>
               <KineticText
-                text="Awards, Honors &amp; Accolades"
-                highlightWords={['Accolades']}
+                text="Awards &amp; Recognition"
+                highlightWords={['Recognition']}
                 highlightClassName="text-amber-300"
                 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight"
               />
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                National championship trophies, domain excellence citations, smart NFC arena credentials, and incubation mentorship for winning student builder squads.
+                Championship trophies, track citations, smart NFC event badges, and startup mentorship for top student teams.
               </p>
             </div>
 
@@ -144,7 +144,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               <div className="relative w-full aspect-[4/3] overflow-hidden">
                 <Image
                   src="/assets/visuals/trophy-pass.jpg"
-                  alt="Monolithic KAIROS Championship Trophy and Smart NFC Builder Credential"
+                  alt="KAIROS 2027 Championship Trophy and Smart NFC Builder Badge"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.05]"

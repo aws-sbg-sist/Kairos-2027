@@ -1,7 +1,7 @@
 /**
  * KAIROS 2027 — MASTER RAG CHATBOT 32-POINT TEST SUITE
  * Tests all 10 evaluation categories defined in the Master Prompt according to updated directives:
- * - Venue: Indoor Auditorium, Sathyabama
+ * - Venue: Sathyabama Indoor Stadium, Sathyabama
  * - Awards: National Championship Trophies, Medals & Accolades; No cash prize pool or cloud credits.
  * - Contacts: Official club email (sistawscc@gmail.com), LinkedIn, Instagram. No organizer names.
  * - Sponsor referrals: Not available on chatbot.
@@ -64,8 +64,8 @@ const testCases = [
     id: 4,
     category: '1. Direct Factual',
     query: 'Where is the physical venue of the hackathon located?',
-    expectedTerms: ['Indoor Auditorium', 'Sathyabama', 'Chennai'],
-    expectedTopic: 'KAIROS 2027 General Overview & Vision'
+    expectedTerms: ['Indoor Stadium', 'Sathyabama', 'Chennai'],
+    expectedTopic: 'KAIROS 2027 Overview'
   },
 
   // -------------------------------------------------------------
@@ -193,8 +193,8 @@ const testCases = [
   {
     id: 18,
     category: '5. Multi-Chunk Synthesis',
-    query: 'What are the core logistics provided for participants at the Indoor Auditorium?',
-    expectedTerms: ['Indoor Auditorium', 'meals', 'bus'],
+    query: 'What are the core logistics provided for participants at Sathyabama Indoor Stadium?',
+    expectedTerms: ['Indoor Stadium', 'meals', 'bus'],
     multiChunkCategories: ['Logistics', 'Overview']
   },
 

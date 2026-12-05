@@ -111,7 +111,7 @@ export function generateDigitalPass(
   },
   team?: ParticipantTeam | null,
   waitlist?: WaitlistEntry | null,
-  originUrl = 'https://kairos2027.com'
+  originUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://www.kairos2027.in'
 ): ParticipantPassData {
   const { token, passId } = createOpaquePassToken(student.id, student.email);
 
@@ -153,7 +153,7 @@ export function generateDigitalPass(
     institution: student.institution || 'Sathyabama Institute of Science and Technology',
     role,
     teamCode: team?.teamCode,
-    teamName: team?.teamName || 'Solo Builder (Seeking Squad)',
+    teamName: team?.teamName || 'Solo Builder (Seeking Team)',
     track,
     bay,
     accessTier,
@@ -231,7 +231,7 @@ export async function verifyPassToken(token: string): Promise<VerificationResult
       reason = 'Student email address has not been verified yet.';
     } else if (team && team.members.length < 3 && team.selectionStage === 'ON_CAMPUS_QUALIFIED') {
       eligible = false;
-      reason = 'Squad has fewer than the mandatory 3 builders.';
+      reason = 'Team has fewer than the required 3 builders.';
     }
 
     return {

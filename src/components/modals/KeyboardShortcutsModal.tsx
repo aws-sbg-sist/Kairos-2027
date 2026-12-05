@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { Command, X, Moon, Volume2, Layers, Trophy, Calendar, FileText, ArrowRight } from 'lucide-react';
+import { Command, X, Volume2, Layers, Calendar, ArrowRight } from 'lucide-react';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
 
@@ -52,13 +52,7 @@ export const KeyboardShortcutsModal: React.FC = () => {
 
       // Quick key actions if no modal is trapping
       if (!isOpen && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        if (e.key.toLowerCase() === 't') {
-          e.preventDefault();
-          sound?.playClick();
-          haptics?.medium();
-          // Dispatch custom event for theme toggle
-          window.dispatchEvent(new CustomEvent('kairos:toggle-theme'));
-        } else if (e.key.toLowerCase() === 'm') {
+        if (e.key.toLowerCase() === 'm') {
           e.preventDefault();
           sound?.toggle();
           haptics?.medium();
@@ -82,13 +76,12 @@ export const KeyboardShortcutsModal: React.FC = () => {
   if (!isOpen) return null;
 
   const shortcuts = [
-    { key: '?', label: 'Open / Close Shortcuts HUD', icon: Command },
-    { key: 'T', label: 'Toggle Cyber / AWS Theme', icon: Moon },
-    { key: 'M', label: 'Toggle Audio Synthesizer & Haptics', icon: Volume2 },
-    { key: 'R', label: 'Quick Jump: Registration', icon: ArrowRight },
-    { key: 'K', label: 'Quick Jump: 5 Technical Tracks', icon: Layers },
-    { key: 'S', label: 'Quick Jump: 48-Hour Event Schedule', icon: Calendar },
-    { key: 'Esc', label: 'Dismiss Active Dialog / Modal', icon: X },
+    { key: '?', label: 'Open or close shortcuts menu', icon: Command },
+    { key: 'M', label: 'Toggle UI sound effects', icon: Volume2 },
+    { key: 'R', label: 'Go to Registration', icon: ArrowRight },
+    { key: 'K', label: 'Go to 5 Hackathon Tracks', icon: Layers },
+    { key: 'S', label: 'Go to 48-Hour Schedule', icon: Calendar },
+    { key: 'Esc', label: 'Dismiss active dialog', icon: X },
   ];
 
   return (
@@ -110,10 +103,10 @@ export const KeyboardShortcutsModal: React.FC = () => {
             </div>
             <div>
               <h2 id="shortcuts-dialog-title" className="text-base font-bold font-display text-white">
-                KAIROS 2027 Command Center
+                Keyboard Shortcuts
               </h2>
               <p className="text-[11px] font-mono text-purple-300">
-                Keyboard Navigation & Telemetry Shortcuts
+                Quick page navigation
               </p>
             </div>
           </div>

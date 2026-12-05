@@ -59,7 +59,7 @@ export const ScheduleSection: React.FC = () => {
 
           <ScrollReveal direction="up" distance={20} delay={0.2}>
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
-              Every milestone calibrated in Indian Standard Time (IST). Continuous coding, 3 table-side architecture checkpoints, AWS clinic walkabouts, and fully catered meals.
+              All times are in Indian Standard Time (IST): 48 hours of continuous building, 3 table-side evaluation checkpoints, visiting engineer floor walkabouts, and all meals provided.
             </p>
           </ScrollReveal>
 
@@ -146,12 +146,8 @@ export const ScheduleSection: React.FC = () => {
                 <span className="text-purple-300">{activeDay.title}</span>
               </div>
               <div className="flex flex-wrap items-center gap-2 text-slate-400">
-                <span className="text-amber-300/90 font-mono text-[11px] bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
-                  <AlertCircle className="w-3 h-3 text-amber-400" />
-                  <span>Tentative</span>
-                </span>
                 <Clock className="w-3.5 h-3.5 text-sky-400" />
-                <span>{activeDay.events.length} Calibrated Milestones</span>
+                <span>{activeDay.events.length} Scheduled Milestones</span>
               </div>
             </div>
 
@@ -226,10 +222,6 @@ export const ScheduleSection: React.FC = () => {
             <h2 className="text-xl font-bold font-display text-white">
               Complete 48-Hour Event Timetable (IST)
             </h2>
-            <span className="text-xs font-mono text-amber-300 bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-500/25 inline-flex items-center gap-1.5 self-start sm:self-auto">
-              <AlertCircle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span>Timetable is tentative and can change anytime</span>
-            </span>
           </div>
           <table className="w-full text-left border-collapse border border-slate-800 rounded-2xl overflow-hidden text-sm">
             <caption className="sr-only">KAIROS 2027 48-Hour Continuous Agenda and Checkpoint Schedule</caption>

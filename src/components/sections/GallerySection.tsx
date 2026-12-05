@@ -12,8 +12,8 @@ import { GalleryLightbox, GalleryItem } from '@/components/animation/GalleryLigh
 const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'venue-main',
-    title: 'The Arena: Indoor Auditorium',
-    caption: 'Air-conditioned stadium with dedicated gigabit LAN drops, 24/7 power backups, and private team cubicles.',
+    title: 'The Venue: Sathyabama Indoor Stadium',
+    caption: 'Air-conditioned stadium with dedicated gigabit LAN drops, 24/7 power backups, and assigned team bays.',
     category: 'Arena',
     src: '/assets/visuals/arena-stage.webp',
   },

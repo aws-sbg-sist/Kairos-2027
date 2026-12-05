@@ -151,10 +151,10 @@ function JoinTeamContent() {
               <span>Registrations Locked • Opening Soon</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
-              Join an Existing <span className="gradient-text-kairos">Squad</span>
+              Join an Existing <span className="gradient-text-kairos">Team</span>
             </h1>
             <p className="text-sm sm:text-base text-slate-300 max-w-lg mx-auto">
-              Enter your squad's unique Team Code, submit your profile, and claim your place on the official roster.
+              Enter your team's unique Team Code, submit your profile, and claim your place on the official roster.
             </p>
           </div>
 
@@ -171,7 +171,7 @@ function JoinTeamContent() {
                   Official Team Roster Submissions Opening Soon
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Joining existing squad rosters via team codes is temporarily locked for all participants while event timelines are finalized. Once registrations open, you can submit your details and join your squad.
+                  Joining existing team rosters via team codes is temporarily locked while event timelines are finalized. Once team registration opens, you can submit your details and join your team.
                 </p>
               </div>
 
@@ -207,22 +207,22 @@ function JoinTeamContent() {
               <div className="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-purple-300 mx-auto flex items-center justify-center">
                 <Lock className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-display font-bold text-white">Builder Account Required</h3>
+              <h3 className="text-xl font-display font-bold text-white">Team Invites Open With Online Round</h3>
               <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
-                Sign in or register first before joining a squad so your verified identity links cleanly to your team roster and pass.
+                Right now, Phase 0 Individual Interest registration is open. Team creation and invite-code joining launch with the Online Round.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <Link
                   href="/register"
                   className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-colors"
                 >
-                  Register Account →
+                  Register Interest Now →
                 </Link>
                 <Link
-                  href="/login"
+                  href="/tracks"
                   className="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold transition-colors"
                 >
-                  Sign In
+                  Browse Tracks
                 </Link>
               </div>
             </div>
@@ -246,7 +246,7 @@ function JoinTeamContent() {
                     type="button"
                     onClick={() => handleLookupTeam()}
                     disabled={searching}
-                    className="px-6 py-3 rounded-xl font-bold text-xs bg-gradient-to-r from-purple-700 to-purple-900 text-slate-950 hover:bg-purple-600 transition-colors flex items-center gap-1.5 flex-shrink-0"
+                    className="px-6 py-3 rounded-xl font-bold text-xs bg-gradient-to-r from-purple-700 to-purple-900 text-white hover:bg-purple-600 transition-colors flex items-center gap-1.5 flex-shrink-0"
                   >
                     <Search className="w-4 h-4" />
                     <span>{searching ? 'Looking up...' : 'Verify Team'}</span>
@@ -265,11 +265,11 @@ function JoinTeamContent() {
               {targetTeam && (
                 <div className="p-5 rounded-2xl bg-aws-squidInk border border-purple-500/40 space-y-3 animate-fadeIn">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-gradient-to-r from-purple-700 to-purple-900 text-slate-950">
+                    <span className="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-gradient-to-r from-purple-700 to-purple-900 text-white">
                       {targetTeam.teamCode}
                     </span>
                     <span className="text-xs font-mono text-emerald-400">
-                      Roster: {targetTeam.members.length} / 6 Builders
+                      Members: {targetTeam.members.length} / 5 Builders
                     </span>
                   </div>
                   <h3 className="text-xl font-bold text-white font-display">
@@ -354,7 +354,7 @@ function JoinTeamContent() {
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-mono text-slate-300">Primary Squad Role *</label>
+                      <label className="text-xs font-mono text-slate-300">Primary Role *</label>
                       <select
                         value={formData.role}
                         onChange={e => setFormData({ ...formData, role: e.target.value as any })}
@@ -444,7 +444,7 @@ function JoinTeamContent() {
                   You are on Team {targetTeam?.teamName}!
                 </h2>
                 <p className="text-sm text-slate-300 max-w-md mx-auto">
-                  Your profile and Meetup RSVP have been recorded. You can now access the Hacker Dashboard to view checkpoint schedules and submission milestones.
+                  Your profile and Meetup RSVP have been recorded. You can now view your Digital Pass and event schedule links.
                 </p>
               </div>
 
@@ -478,7 +478,7 @@ export default function JoinTeamPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-aws-canvas text-white pt-32 text-center font-mono">
-          <h1 className="text-2xl font-bold font-display text-white mb-2">Join an Existing Squad</h1>
+          <h1 className="text-2xl font-bold font-display text-white mb-2">Join an Existing Team</h1>
           <p className="text-xs text-slate-400">Loading team invitation...</p>
         </div>
       }

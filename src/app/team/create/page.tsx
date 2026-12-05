@@ -130,7 +130,7 @@ function CreateTeamContent() {
               Create Team & <span className="gradient-text-kairos">Submit Abstract</span>
             </h1>
             <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-              Register your squad name, choose an enterprise track, and submit your project abstract. Teams require 3 to 5 members to qualify.
+              Register your team name, choose a track, and submit your project abstract. Teams require 3 to 5 members to qualify.
             </p>
           </div>
 
@@ -147,7 +147,7 @@ function CreateTeamContent() {
                   Official Team Registrations Opening Soon
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Squad creation and leader registration are temporarily locked for all participants while event timelines are finalized. You can prepare by assembling your 3–5 builders and downloading the official pitch template.
+                  Team creation and leader registration are temporarily locked while event timelines are finalized. You can prepare by assembling your 3–5 builders and reviewing the project guidelines.
                 </p>
               </div>
 
@@ -183,22 +183,22 @@ function CreateTeamContent() {
               <div className="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-purple-300 mx-auto flex items-center justify-center">
                 <Lock className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-display font-bold text-white">Builder Account Required</h3>
+              <h3 className="text-xl font-display font-bold text-white">Team Portal Opens With Online Round</h3>
               <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
-                Sign in or complete National Registration first so your Team Leader role and Online Round pitch deck bind to your verified identity.
+                Right now, Phase 0 Individual Interest registration is live. Team formation and Online Round submissions open once this phase concludes.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <Link
                   href="/register"
                   className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-colors"
                 >
-                  Register Account →
+                  Register Interest Now →
                 </Link>
                 <Link
-                  href="/login"
+                  href="/tracks"
                   className="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold transition-colors"
                 >
-                  Sign In
+                  Browse Tracks
                 </Link>
               </div>
             </div>
@@ -212,7 +212,7 @@ function CreateTeamContent() {
                 <div className="text-xs space-y-1">
                   <span className="font-bold text-amber-200 text-sm block">Team Registrations Opening Soon</span>
                   <span className="text-slate-300 block leading-relaxed">
-                    Official squad registration and team creation have not yet officially opened. Please finalize your team roster (3–5 members), Meetup RSVP, and project blueprint. Creation will unlock with the official launch.
+                    Official team registration has not yet opened. Please finalize your team roster (3–5 members), Meetup RSVP, and project plan while Online Round dates are announced.
                   </span>
                 </div>
               </div>
@@ -229,7 +229,7 @@ function CreateTeamContent() {
                 {/* Team Details */}
                 <div className="space-y-4">
                   <h3 className="text-xs font-mono  text-purple-300 font-bold border-b border-white/10 pb-2">
-                    1. Squad Identity & Primary Track
+                    1. Team Name &amp; Track
                   </h3>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -240,7 +240,7 @@ function CreateTeamContent() {
                         required
                         value={formData.teamName}
                         onChange={e => setFormData({ ...formData, teamName: e.target.value })}
-                        placeholder="e.g. Chronos Distributed"
+                        placeholder="e.g. Cloud Builders Chennai"
                         className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm font-bold"
                       />
                     </div>
@@ -374,7 +374,7 @@ function CreateTeamContent() {
                       required
                       value={formData.problemTitle}
                       onChange={e => setFormData({ ...formData, problemTitle: e.target.value })}
-                      placeholder="e.g. Chronos Stream: Sub-millisecond Event Mesh for Urban Telemetry"
+                      placeholder="e.g. Campus Energy Forecaster with AWS BedRock Agents"
                       className="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs sm:text-sm font-bold"
                     />
                   </div>
@@ -439,19 +439,19 @@ function CreateTeamContent() {
           ) : (
             /* Success Screen with Team Code & Invite Link */
             <div className="p-8 sm:p-12 rounded-3xl bg-aws-card border-2 border-purple-500 shadow-2xl space-y-8 animate-fadeIn text-center">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-r from-purple-700 to-purple-900 text-slate-950 mx-auto flex items-center justify-center font-bold shadow-lg shadow-purple-900/40">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-r from-purple-700 to-purple-900 text-white mx-auto flex items-center justify-center font-bold shadow-lg shadow-purple-900/40">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
 
               <div className="space-y-2">
                 <span className="text-xs font-mono text-emerald-400 font-bold ">
-                  Squad Registered • Selection Stage: ONLINE ROUND APPLICANT
+                  Team Registered · Selection Stage: ONLINE ROUND APPLICANT
                 </span>
                 <h2 className="text-3xl font-display font-black text-white">
                   Team {createdTeam.teamName} Created!
                 </h2>
                 <p className="text-sm text-slate-300 max-w-md mx-auto">
-                  Share this unique Team Code with 2 to 5 teammates so they can join your official roster before the Online Round deadline.
+                  Share this unique Team Code with teammates so your team reaches 3–5 members before the Online Round deadline.
                 </p>
               </div>
 

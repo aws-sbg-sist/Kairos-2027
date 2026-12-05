@@ -51,7 +51,7 @@ export default function StudentLoginPage() {
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 border border-purple-500/20 hover:border-purple-500/40 transition-colors backdrop-blur-sm"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Main Stage</span>
+          <span>Back to Home</span>
         </Link>
       </div>
 
@@ -78,7 +78,7 @@ export default function StudentLoginPage() {
           </div>
 
           <p className="text-xs text-slate-400 max-w-xs mx-auto">
-            Access your Digital Builder Pass, manage your squad roster, and track your evaluation progress.
+            Sign in once Online Round team accounts are enabled to access your Digital Builder Pass and team details.
           </p>
         </div>
 
@@ -156,12 +156,12 @@ export default function StudentLoginPage() {
 
           {/* Registration Redirect */}
           <div className="mt-6 pt-5 border-t border-slate-800 text-center text-xs text-slate-400">
-            <span>New builder? </span>
+            <span>New participant? </span>
             <Link
               href="/register"
               className="text-purple-400 font-semibold hover:text-purple-300 hover:underline transition-colors"
             >
-              Create Account
+              Register Interest Free
             </Link>
           </div>
         </div>

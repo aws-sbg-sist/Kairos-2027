@@ -46,7 +46,7 @@ const MILESTONE_UPDATES = [
     dateIso: '2026-12-05',
     dateLabel: 'December 5, 2026',
     status: 'LIVE NOW',
-    title: 'Individual Interest Registration Opened (Phase 0 Onboarding)',
+    title: 'Individual Interest Registration Open',
     summary:
       'Individual interest registration is open free for engineering and technology students across India at kairos2027.in/register. Complete your profile, AWS SBG SIST Meetup RSVP, and AWS Builder ID setup to join the official WhatsApp announcement group.',
     ctaHref: '/register',
@@ -58,7 +58,7 @@ const MILESTONE_UPDATES = [
     status: 'UPCOMING',
     title: 'Special Open Innovation Problem Statements Drop',
     summary:
-      'Additional problem statements carrying special evaluation value will be published inside Track 05 (Open Innovation) ahead of the Online Round screening cutoff.',
+      'Additional problem statements carrying special evaluation weight will be published inside Track 05 (Open Innovation) ahead of the Online Round screening cutoff.',
     ctaHref: '/tracks/open-enterprise',
     ctaLabel: 'View Track 05: Open Innovation',
   },
@@ -66,7 +66,7 @@ const MILESTONE_UPDATES = [
     dateIso: '2027-01-04',
     dateLabel: 'January 4, 2027 · 06:00 PM IST',
     status: 'DEADLINE',
-    title: 'Online Round Qualification Cutoff (3–5 Member Squads)',
+    title: 'Online Round Qualification Cutoff (3–5 Member Teams)',
     summary:
       'Online Round architectural blueprints, abstracts, and working GitHub POC prototypes close for review to shortlist the Top 75 national finalist squads.',
     ctaHref: '/tracks',
@@ -86,9 +86,9 @@ const MILESTONE_UPDATES = [
     dateIso: '2027-01-22',
     dateLabel: 'January 22–24, 2027',
     status: 'GRAND FINALE',
-    title: 'Offline 48-Hour Mega Hackathon at Sathyabama IST, Chennai',
+    title: 'Offline 48-Hour Hackathon at Sathyabama Indoor Stadium, Chennai',
     summary:
-      'Top 75 finalist teams build non-stop for 48 hours on AWS Cloud with 3 evaluation checkpoints, mentorship clinics, catered meals, and national trophy honors.',
+      'Top 75 finalist teams build non-stop for 48 hours on AWS Cloud with 3 evaluation checkpoints, catered meals, and national trophy honors.',
     ctaHref: '/schedule',
     ctaLabel: 'View Full 48-Hour Timetable',
   },
@@ -145,7 +145,7 @@ export default function UpdatesPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 font-semibold">
                 <Bell className="w-3.5 h-3.5" />
-                KAIROS 2027 RELEASE FEED
+                OFFICIAL UPDATES
               </span>
               <time dateTime="2026-12-05" className="text-slate-400">Updated December 5, 2026</time>
             </div>
@@ -153,7 +153,7 @@ export default function UpdatesPage() {
               Official Updates &amp; <span className="gradient-text-kairos">Roadmap</span>
             </h1>
             <p className="text-base sm:text-lg text-slate-200 leading-relaxed speakable-answer">
-              Track every official milestone for KAIROS 2027 — an upcoming 48-hour mega hackathon in Chennai, Tamil Nadu running January 22–24, 2027 for Top 75 engineering finalist squads.
+              Track every official milestone for KAIROS 2027, an upcoming 48-hour hackathon in Chennai, Tamil Nadu running January 22–24, 2027 for the Top 75 student teams.
             </p>
           </header>
 
@@ -200,7 +200,7 @@ export default function UpdatesPage() {
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
               <p className="text-xs sm:text-sm text-slate-200">
-                Register interest now so Online Round submission windows and team formation links are sent directly to your cohort.
+                Register interest now so Online Round submission windows and team formation links are sent directly to registered participants.
               </p>
             </div>
             <Link

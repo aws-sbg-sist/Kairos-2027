@@ -48,7 +48,7 @@ export default function VenuePage() {
   const venueFaqs = [
     {
       q: 'Where is KAIROS 2027 hosted in Chennai, Tamil Nadu?',
-      a: 'The Offline 48hr Hackathon Grand Finale takes place from January 22–24, 2027 inside the Indoor Stadium (Indoor Auditorium) at Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu 600119.',
+      a: 'The Offline 48hr Hackathon Grand Finale takes place from January 22–24, 2027 inside Sathyabama Indoor Stadium at Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu 600119.',
     },
     {
       q: 'Is campus transport available from Chennai railway stations and airport?',
@@ -130,8 +130,8 @@ export default function VenuePage() {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-200 leading-relaxed speakable-answer">
-              The Phase 2 48-hour Offline Mega Hackathon takes place January 22–24, 2027 at the{' '}
-              <strong className="text-white">Indoor Stadium, Sathyabama Institute of Science and Technology</strong> along Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu — welcoming Top 75 shortlisted student teams across India.
+              The Phase 2 48-hour Offline Hackathon takes place January 22–24, 2027 at{' '}
+              <strong className="text-white">Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology</strong> on Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu, welcoming the Top 75 shortlisted student teams across India.
             </p>
           </header>
 
@@ -142,7 +142,7 @@ export default function VenuePage() {
                 Official Grand Finale Address
               </span>
               <h2 className="text-xl sm:text-2xl font-display font-bold text-white">
-                Sathyabama Indoor Stadium (Indoor Auditorium)
+                Sathyabama Indoor Stadium
               </h2>
               <p className="text-sm text-slate-300">
                 Jeppiaar Nagar, Rajiv Gandhi Salai (Old Mahabalipuram Road / OMR), Chennai, Tamil Nadu 600119, India

@@ -10,14 +10,14 @@ export async function GET() {
   const validResponses = responses.filter(r => Number.isFinite(r.overallSatisfaction) && Number.isFinite(r.npsScore));
   const validCount = validResponses.length;
 
-  const avgSatisfaction = validCount > 0 
-    ? (validResponses.reduce((sum, r) => sum + r.overallSatisfaction, 0) / validCount).toFixed(2)
-    : '5.0';
-  
+  const avgSatisfaction = validCount > 0
+    ? Number((validResponses.reduce((sum, r) => sum + r.overallSatisfaction, 0) / validCount).toFixed(2))
+    : null;
+
   // Calculate Net Promoter Score: % Promoters (9-10) - % Detractors (0-6)
   const promoters = validResponses.filter(r => r.npsScore >= 9).length;
   const detractors = validResponses.filter(r => r.npsScore <= 6).length;
-  const nps = validCount > 0 ? Math.round(((promoters - detractors) / validCount) * 100) : 100;
+  const nps = validCount > 0 ? Math.round(((promoters - detractors) / validCount) * 100) : null;
 
   const authCtx = await resolveAuthContext();
   const canReadFull = hasPermission(authCtx.role, 'csat:read');
@@ -26,9 +26,9 @@ export async function GET() {
     success: true,
     totalResponses: count,
     metrics: {
-      averageSatisfactionScore: Number(avgSatisfaction),
+      averageSatisfactionScore: avgSatisfaction,
       netPromoterScore: nps,
-      promoterPercentage: validCount > 0 ? Math.round((promoters / validCount) * 100) : 100,
+      promoterPercentage: validCount > 0 ? Math.round((promoters / validCount) * 100) : null,
     },
     // Redact raw internal IDs and unverified feedback for non-superadmin consumers
     responses: canReadFull 
@@ -94,7 +94,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: 'Participant feedback and satisfaction telemetry recorded successfully!',
+      message: 'Participant feedback recorded successfully!',
       csat: saved
     }, { status: 201 });
   } catch (err: any) {

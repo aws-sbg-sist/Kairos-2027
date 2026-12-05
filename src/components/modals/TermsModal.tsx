@@ -47,7 +47,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({ isOpen, onClose }) => {
           </h4>
           <ul className="list-disc pl-5 space-y-1.5 text-slate-400">
             <li>Teams must consist of 3 to 5 eligible student members enrolled in an accredited higher-education institution.</li>
-            <li>All application code must be authored between Friday, 22 January 2027 at 12:15 PM IST and Sunday, 24 January 2027 at 12:15 PM IST (48.0 Hours).</li>
+            <li>All application code must be written between Friday, 22 January 2027 at 12:15 PM IST and Sunday, 24 January 2027 at 12:15 PM IST (48 Hours).</li>
             <li>Open-source libraries, frameworks, cloud primitives, and foundation models are fully permitted. Pre-built proprietary applications or unfinished projects authored prior to the clock start are strictly prohibited.</li>
             <li>Repository commit history must reflect steady, authentic development across the 48-hour timeline and will be audited during mandatory checkpoints.</li>
           </ul>
@@ -61,7 +61,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({ isOpen, onClose }) => {
           </h4>
           <ul className="list-disc pl-5 space-y-1.5 text-slate-400">
             <li>KAIROS is dedicated to a harassment-free, collaborative, and inclusive experience for every participant regardless of gender, identity, disability, or background.</li>
-            <li>Builder welfare is paramount: sleep deprivation is neither required nor rewarded. Teams are encouraged to utilize voluntary rest shifts in supervised quiet quarters.</li>
+            <li>Builder welfare matters: sleep deprivation is not rewarded. Teams are encouraged to take rest shifts in the shared rest areas beside the competition floor.</li>
             <li>Zero tolerance for intellectual property theft, academic dishonesty, or unsportsmanlike conduct. Violations will result in immediate disqualification.</li>
           </ul>
         </div>
@@ -73,7 +73,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({ isOpen, onClose }) => {
             <span>3. Privacy & Data Handling</span>
           </h4>
           <ul className="list-disc pl-5 space-y-1.5 text-slate-400">
-            <li>Personal contact information collected via the early-interest waitlist and team application portal is used strictly for event coordination, screening, and logistics.</li>
+            <li>Personal contact information collected via registration and team forms is used strictly for event coordination, screening, and logistics.</li>
             <li>Participant résumés and portfolios are shared with prospective corporate partners solely on an opt-in basis with explicit applicant consent.</li>
             <li>Student contact data is never sold, publicly leaked, or shared with unauthorized third-party marketers.</li>
           </ul>

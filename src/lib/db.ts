@@ -53,9 +53,9 @@ const DEFAULT_STORE: StoreSchema = {
   featureFlags: {
     registrationOpen: true,
     prizePoolConfirmed: true,
-    demoSandboxMode: true,
-    announcementBanner: '★ NATIONAL APPLICATIONS OPEN NOW • 48-HOUR IN-PERSON CLOUD HACKATHON • SATHYABAMA CHENNAI',
-    registrationDeadline: '2026-12-28T23:59:59+05:30'
+    demoSandboxMode: false,
+    announcementBanner: 'INDIVIDUAL INTEREST REGISTRATIONS OPEN • 48-HOUR AWS CLOUD HACKATHON • SATHYABAMA CHENNAI',
+    registrationDeadline: '2027-01-04T18:00:00+05:30'
   },
   auditLogs: [
     {
@@ -76,7 +76,7 @@ const DEFAULT_STORE: StoreSchema = {
       organization: 'Amazon Web Services',
       designation: 'Principal Solutions Architect',
       trackSpecialization: 'Agentic AI & Cloud-Native',
-      assignedHall: 'Indoor Auditorium - Main Stage',
+      assignedHall: 'Indoor Stadium - Main Stage',
       isActive: true
     },
     {
@@ -86,7 +86,7 @@ const DEFAULT_STORE: StoreSchema = {
       organization: 'Peak Capital Partners',
       designation: 'General Partner & Tech Investor',
       trackSpecialization: 'FinTech & Open Innovation',
-      assignedHall: 'Indoor Auditorium - Bay 1',
+      assignedHall: 'Indoor Stadium - Bay 1',
       isActive: true
     },
     {
@@ -96,7 +96,7 @@ const DEFAULT_STORE: StoreSchema = {
       organization: 'Center for Distributed Computing',
       designation: 'Distinguished Professor & Systems Architect',
       trackSpecialization: 'Distributed Systems & Edge IoT',
-      assignedHall: 'Indoor Auditorium - Bay 2',
+      assignedHall: 'Indoor Stadium - Bay 2',
       isActive: true
     }
   ],
@@ -2144,9 +2144,9 @@ export const db = {
       return {
         registrationOpen: true,
         prizePoolConfirmed: true,
-        demoSandboxMode: true,
-        announcementBanner: 'NATIONAL APPLICATIONS OPEN NOW • 48-HOUR IN-PERSON CLOUD HACKATHON • SATHYABAMA CHENNAI',
-        registrationDeadline: '2027-01-06T23:59:59+05:30',
+        demoSandboxMode: false,
+        announcementBanner: 'INDIVIDUAL INTEREST REGISTRATIONS OPEN • 48-HOUR AWS CLOUD HACKATHON • SATHYABAMA CHENNAI',
+        registrationDeadline: '2027-01-04T18:00:00+05:30',
         leaderboardPublished: true
       };
     }

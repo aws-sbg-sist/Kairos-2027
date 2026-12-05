@@ -18,7 +18,7 @@ const OFFICIAL_ANNOUNCEMENTS: Announcement[] = [
     category: 'SCHEDULE',
     urgency: 'HIGH',
     date: '2027-01-04T18:00:00+05:30',
-    summary: 'Ensure your squad problem title, 300-word technical abstract, and AWS architecture diagram are submitted before the cutoff.',
+    summary: 'Ensure your team problem title, 300-word technical abstract, and AWS architecture diagram are submitted before the cutoff.',
     actionUrl: '/rules',
     actionLabel: 'View Guidelines'
   },
@@ -34,7 +34,7 @@ const OFFICIAL_ANNOUNCEMENTS: Announcement[] = [
   },
   {
     id: 'ann-03',
-    title: 'AWS Cloud Architecture Guidelines Released for Shortlisted Squads',
+    title: 'AWS Cloud Architecture Guidelines Released for Shortlisted Teams',
     category: 'INFRASTRUCTURE',
     urgency: 'INFO',
     date: '2027-01-12T10:00:00+05:30',
@@ -44,11 +44,11 @@ const OFFICIAL_ANNOUNCEMENTS: Announcement[] = [
   },
   {
     id: 'ann-04',
-    title: 'Offline 48hr Hackathon Check-in: Jan 22, 2027 at Sathyabama Indoor Auditorium',
+    title: 'Offline 48hr Hackathon Check-in: Jan 22, 2027 at Sathyabama Indoor Stadium',
     category: 'LOGISTICS',
     urgency: 'HIGH',
-    date: '2027-01-22T08:00:00+05:30',
-    summary: 'Campus entry starts at 08:00 AM IST. Mandatory items: Digital Participant Pass with QR code, Physical College ID, and laptop.',
+    date: '2027-01-22T09:30:00+05:30',
+    summary: 'Campus check-in starts at 09:30 AM IST. Required items: Digital Participant Pass with QR code, Physical College ID, and laptop.',
     actionUrl: '/schedule',
     actionLabel: 'Event Schedule'
   }

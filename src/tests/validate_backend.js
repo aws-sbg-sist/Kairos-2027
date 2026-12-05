@@ -7,20 +7,20 @@ console.log('====================================================');
 console.log('   RUNNING KAIROS 2027 CORE SYSTEM VALIDATION');
 console.log('====================================================');
 
-// 1. Validate Date Math (Exactly 48.0 Hours)
-const start = new Date('2027-01-22T11:30:00+05:30').getTime();
-const end = new Date('2027-01-24T11:30:00+05:30').getTime();
+// 1. Validate Date Math (Exactly 48 hours)
+const start = new Date('2027-01-22T12:15:00+05:30').getTime();
+const end = new Date('2027-01-24T12:15:00+05:30').getTime();
 const diffHours = (end - start) / (1000 * 60 * 60);
 
 assert.strictEqual(diffHours, 48, 'Competition clock must be exactly 48 hours!');
-console.log('✓ TEST 1 PASSED: 48-Hour Competition Clock verified (Exact 48.0 hours in IST).');
+console.log('✓ TEST 1 PASSED: 48-Hour Competition Clock verified (12:15 PM Jan 22 to 12:15 PM Jan 24 IST).');
 
 // 2. Validate Public Asset Links
 const requiredAssets = [
   'public/assets/kairos-wordmark.png',
   'public/assets/kairos-hourglass.png',
   'public/assets/aws-sbg-logo.png',
-  'public/docs/KAIROS_2027_Sponsorship_Prospectus.pdf'
+  'public/assets/downloads/KAIROS_2027_Pitch_Template.pptx'
 ];
 
 for (const asset of requiredAssets) {
@@ -53,13 +53,13 @@ const icsContent = [
   'BEGIN:VCALENDAR',
   'VERSION:2.0',
   'SUMMARY:KAIROS 2027',
-  'DTSTART;TZID=Asia/Kolkata:20270122T113000',
+  'DTSTART;TZID=Asia/Kolkata:20270122T121500',
   'DTEND;TZID=Asia/Kolkata:20270124T170000',
   'END:VCALENDAR'
 ].join('\r\n');
 
 assert(icsContent.includes('Asia/Kolkata'), 'ICS must include IST timezone');
-assert(icsContent.includes('20270122T113000'), 'ICS start must match 22 Jan 11:30 AM');
+assert(icsContent.includes('20270122T121500'), 'ICS start must match 22 Jan 12:15 PM');
 console.log('✓ TEST 4 PASSED: Calendar export format verified in Asia/Kolkata timezone.');
 
 console.log('====================================================');

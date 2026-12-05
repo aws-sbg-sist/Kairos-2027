@@ -1,8 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
-/* Hallmark - theme: ultraviolet - modern-minimal */
-/* Hallmark - pre-emit critique: P5 H5 E5 S5 R5 V5 - weakest: E, tightened transition-colors to transition-colors/transform and removed AI-slop gradients */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -301,7 +298,7 @@ h6,
 .glass-panel {
   background: rgba(var(--aws-card-rgb) / 0.94);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 8px 32px 0 var(--shadow-panel-color);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
 }
 
 .glass-panel:hover {
@@ -407,7 +404,7 @@ h6,
 }
 
 .gradient-text-gold {
-  background: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 60%, var(--gold-3) 100%);
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 60%, #fbbf24 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -416,7 +413,6 @@ h6,
 .ambient-cosmic-bg {
   background-image:
     radial-gradient(circle at 50% 0%, var(--ambient-glow-1) 0%, transparent 60%),
-
     radial-gradient(circle at 90% 70%, var(--ambient-glow-3) 0%, transparent 55%);
 }
 
@@ -457,7 +453,7 @@ textarea:focus-visible {
 }
 
 /* =========================================================================
-   ANIMATION & MOTION DESIGN DOCTRINE (EMIL KOWALSKI & BETTER-UI STANDARD)
+   ANIMATION & MOTION PRIMITIVES
    ========================================================================= */
 
 /* Button press scales to 0.96 with ease-press curve (better-ui exact standard) */
@@ -552,12 +548,12 @@ a[role="button"]:not(:disabled):active,
 @keyframes successPulse {
   0% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 var(--pulse-green-start);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
   }
 
   40% {
     transform: scale(1.04);
-    box-shadow: 0 0 0 10px var(--pulse-green-end);
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
   }
 
   100% {
@@ -646,20 +642,6 @@ a[role="button"]:not(:disabled):active,
   backface-visibility: hidden;
 }
 
-/* Accessibility: prefers-reduced-motion */
-@media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-
 /* Dedicated KAIROS AI Assistant Typography (Plus Jakarta Sans) */
 .font-ai {
   font-family: var(--font-ai), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
@@ -667,7 +649,7 @@ a[role="button"]:not(:disabled):active,
 }
 
 /* =========================================================================
-   LUXURY DESIGN ENGINEERING PRIMITIVES (EMIL KOWALSKI & AWWWARDS-TIER)
+   EASINGS & SURFACE INTERACTIONS
    ========================================================================= */
 
 :root {
