@@ -8,6 +8,7 @@ import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { EVENT_CONFIG } from '@/lib/config';
 import { getSiteUrl } from '@/lib/site';
+import { buildShareMetadata } from '@/lib/og';
 
 const siteUrl = getSiteUrl();
 
@@ -24,27 +25,12 @@ export const metadata: Metadata = {
     'college hackathon hospitality Chennai',
   ],
   alternates: { canonical: `${siteUrl}/venue` },
-  openGraph: {
-    title: 'Venue, Travel & Campus Facilities | KAIROS 2027 Chennai Hackathon',
-    description:
-      'Sathyabama Indoor Stadium (OMR, Chennai, Tamil Nadu) venue guide, chartered shuttle hubs, meals, and on-campus builder logistics for Jan 22–24, 2027.',
-    url: `${siteUrl}/venue`,
-    type: 'website',
-    images: [
-      {
-        url: '/opengraph-image.png?v=2027',
-        width: 1200,
-        height: 630,
-        alt: 'KAIROS 2027 Venue — Sathyabama IST Indoor Stadium, Chennai, Tamil Nadu',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Venue & Chennai Travel Guide | KAIROS 2027 48-Hour Hackathon',
-    description: 'Directions, shuttle hubs, and campus facilities for KAIROS 2027 at Sathyabama IST, Chennai.',
-    images: ['/opengraph-image.png?v=2027'],
-  },
+  ...buildShareMetadata({
+    path: '/venue',
+    title: 'Venue & Chennai Shuttle Guide — KAIROS 2027',
+    description: 'Sathyabama Indoor Stadium (OMR, Chennai) guide, free shuttle buses, 7 buffet meals & 48hr facilities.',
+    alt: 'KAIROS 2027 Venue — Sathyabama IST Indoor Stadium, Chennai, Tamil Nadu',
+  }),
 };
 
 export default function VenuePage() {

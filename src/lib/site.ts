@@ -6,7 +6,11 @@
 
 export function getSiteUrl(): string {
   const envUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL;
-  if (envUrl && !envUrl.includes('onrender.com')) {
+  if (
+    envUrl &&
+    !envUrl.includes('onrender.com') &&
+    !(process.env.NODE_ENV === 'production' && /localhost|127\.0\.0\.1/i.test(envUrl))
+  ) {
     return envUrl.replace(/\/$/, '');
   }
   return 'https://www.kairos2027.in';

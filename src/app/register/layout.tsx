@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getSiteUrl } from '@/lib/site';
+import { buildShareMetadata } from '@/lib/og';
 
 const siteUrl = getSiteUrl();
 
@@ -17,28 +18,12 @@ export const metadata: Metadata = {
     'Sathyabama AWS hackathon registration',
   ],
   alternates: { canonical: `${siteUrl}/register` },
-  openGraph: {
-    title: 'Register Free — KAIROS 2027 January 48-Hour Hackathon Chennai',
-    description:
-      'Submit your individual interest registration for KAIROS 2027 (Jan 22–24, 2027) at Sathyabama IST, Chennai, Tamil Nadu and join the AWS SBG SIST community.',
-    url: `${siteUrl}/register`,
-    type: 'website',
-    images: [
-      {
-        url: '/opengraph-image.png?v=2027',
-        width: 1200,
-        height: 630,
-        alt: 'Register Interest - KAIROS 2027 Chennai 48-Hour Hackathon',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Register Free — KAIROS 2027 January 48-Hour Hackathon Chennai',
-    description:
-      'Individual interest registration for KAIROS 2027 at Sathyabama IST, Chennai, Tamil Nadu.',
-    images: ['/opengraph-image.png?v=2027'],
-  },
+  ...buildShareMetadata({
+    path: '/register',
+    title: 'Register Free — KAIROS 2027 48hr Hackathon Chennai',
+    description: 'Register free for KAIROS 2027 (Jan 22–24, 2027) at Sathyabama IST, Chennai. Teams of 3–5 builders.',
+    alt: 'Register Interest - KAIROS 2027 Chennai 48-Hour Hackathon',
+  }),
 };
 
 export default function RegisterLayout({ children }: { children: React.ReactNode }) {

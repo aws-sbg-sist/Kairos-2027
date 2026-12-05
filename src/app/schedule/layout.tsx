@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getSiteUrl } from '@/lib/site';
+import { buildShareMetadata } from '@/lib/og';
 
 const siteUrl = getSiteUrl();
 
@@ -15,27 +16,12 @@ export const metadata: Metadata = {
     'Sathyabama hackathon timings',
   ],
   alternates: { canonical: `${siteUrl}/schedule` },
-  openGraph: {
-    title: '48-Hour Hackathon Schedule (Jan 22–24, 2027) | KAIROS Chennai',
-    description:
-      'Tentative 48-hour hackathon timetable, Online Round deadlines, evaluation gates, and Chennai bus transit schedules for KAIROS 2027.',
-    url: `${siteUrl}/schedule`,
-    type: 'website',
-    images: [
-      {
-        url: '/opengraph-image.png?v=2027',
-        width: 1200,
-        height: 630,
-        alt: 'Offline 48hr Hackathon Schedule - KAIROS 2027 Chennai',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: '48-Hour Hackathon Schedule (Jan 22–24, 2027) | KAIROS Chennai',
-    description: 'Tentative 48-hour timetable and evaluation checkpoints for KAIROS 2027 in Chennai, Tamil Nadu.',
-    images: ['/opengraph-image.png?v=2027'],
-  },
+  ...buildShareMetadata({
+    path: '/schedule',
+    title: '48-Hour Schedule (Jan 22–24) — KAIROS 2027',
+    description: '48-hour hackathon timetable (Jan 22–24, 2027), Online Round cutoff, 3 checkpoints & Chennai shuttle timings.',
+    alt: 'Offline 48hr Hackathon Schedule - KAIROS 2027 Chennai',
+  }),
 };
 
 export default function ScheduleLayout({ children }: { children: React.ReactNode }) {

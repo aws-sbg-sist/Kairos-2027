@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { FAQS } from '@/lib/config';
 import { getSiteUrl } from '@/lib/site';
+import { buildShareMetadata } from '@/lib/og';
 
 const siteUrl = getSiteUrl();
 
@@ -16,27 +17,12 @@ export const metadata: Metadata = {
     'student hackathon IP ownership India',
   ],
   alternates: { canonical: `${siteUrl}/rules` },
-  openGraph: {
-    title: 'Rules, Eligibility & FAQs | KAIROS 2027 Chennai 48-Hour Hackathon',
-    description:
-      'Official eligibility, 3–5 member team guidelines, 100% student IP ownership, and full participant FAQs for KAIROS 2027 in Chennai, Tamil Nadu.',
-    url: `${siteUrl}/rules`,
-    type: 'website',
-    images: [
-      {
-        url: '/opengraph-image.png?v=2027',
-        width: 1200,
-        height: 630,
-        alt: 'Rules & Guidelines - KAIROS 2027 Chennai Hackathon',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Rules, Eligibility & FAQs | KAIROS 2027 Chennai 48-Hour Hackathon',
-    description: 'Official rules, 100% student IP ownership, and FAQs for KAIROS 2027 in Chennai.',
-    images: ['/opengraph-image.png?v=2027'],
-  },
+  ...buildShareMetadata({
+    path: '/rules',
+    title: 'Rules, 100% IP & FAQs — KAIROS 2027 Chennai',
+    description: '3–5 builder team rules, eligibility, 100% student IP ownership, code authenticity & participant FAQs.',
+    alt: 'Rules & Guidelines - KAIROS 2027 Chennai Hackathon',
+  }),
 };
 
 export default function RulesLayout({ children }: { children: React.ReactNode }) {

@@ -9,6 +9,7 @@ import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { TECHNICAL_TRACKS } from '@/lib/config';
 import { PROBLEM_STATEMENTS } from '@/lib/problem-statements';
 import { getSiteUrl } from '@/lib/site';
+import { buildShareMetadata } from '@/lib/og';
 
 export function generateStaticParams() {
   return [
@@ -53,26 +54,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         ...track.recommendedStacks,
       ],
       alternates: { canonical: `${siteUrl}/tracks/${track.id}` },
-      openGraph: {
+      ...buildShareMetadata({
+        path: `/tracks/${track.id}`,
         title: pageTitle,
         description: pageDesc,
-        url: `${siteUrl}/tracks/${track.id}`,
-        type: 'website',
-        images: [
-          {
-            url: '/opengraph-image.png?v=2027',
-            width: 1200,
-            height: 630,
-            alt: `${track.title} - KAIROS 2027 Chennai Hackathon`,
-          },
-        ],
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: pageTitle,
-        description: pageDesc,
-        images: ['/opengraph-image.png?v=2027'],
-      },
+        alt: `${track.title} - KAIROS 2027 Chennai Hackathon`,
+      }),
     };
   }
 
@@ -82,6 +69,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       title: 'Problem Statement | KAIROS 2027',
       description: 'Official KAIROS 2027 hackathon problem statement and technical requirements.',
       alternates: { canonical: `${siteUrl}/tracks/${normalized}` },
+      ...buildShareMetadata({
+        path: `/tracks/${normalized}`,
+        title: 'Problem Statement | KAIROS 2027',
+        description: 'Official KAIROS 2027 hackathon problem statement across 5 AWS Cloud & AI tracks.',
+        alt: 'KAIROS 2027 Problem Statement',
+      }),
     };
   }
 
@@ -110,26 +103,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       'AWS Hackathon India',
     ],
     alternates: { canonical: `${siteUrl}/tracks/${item.id.toLowerCase()}` },
-    openGraph: {
+    ...buildShareMetadata({
+      path: `/tracks/${item.id.toLowerCase()}`,
       title: pageTitle,
       description: pageDesc,
-      url: `${siteUrl}/tracks/${item.id.toLowerCase()}`,
+      alt: `${item.id}: ${item.title} - KAIROS 2027`,
       type: 'article',
-      images: [
-        {
-          url: '/opengraph-image.png?v=2027',
-          width: 1200,
-          height: 630,
-          alt: `${item.id}: ${item.title} - KAIROS 2027`,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: pageTitle,
-      description: pageDesc,
-      images: ['/opengraph-image.png?v=2027'],
-    },
+    }),
   };
 }
 

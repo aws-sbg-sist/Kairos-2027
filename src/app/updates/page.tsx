@@ -7,6 +7,7 @@ import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { getSiteUrl } from '@/lib/site';
+import { buildShareMetadata } from '@/lib/og';
 
 const siteUrl = getSiteUrl();
 
@@ -21,27 +22,13 @@ export const metadata: Metadata = {
     'Tamil Nadu hackathon dates 2027',
   ],
   alternates: { canonical: `${siteUrl}/updates` },
-  openGraph: {
-    title: 'Official Updates & Milestones | KAIROS 2027 Chennai 48-Hour Hackathon',
-    description:
-      'Latest schedule updates, individual interest registration status, problem drops, and Top 75 finalist selection dates for KAIROS 2027.',
-    url: `${siteUrl}/updates`,
-    type: 'website',
-    images: [
-      {
-        url: '/opengraph-image.png?v=2027',
-        width: 1200,
-        height: 630,
-        alt: 'KAIROS 2027 Updates & Milestones',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Updates & Milestones | KAIROS 2027 Hackathon Chennai',
-    description: 'Official milestone releases for KAIROS 2027 in Chennai, Tamil Nadu.',
-    images: ['/opengraph-image.png?v=2027'],
-  },
+  ...buildShareMetadata({
+    path: '/updates',
+    title: 'Updates & Deadlines — KAIROS 2027 Chennai',
+    description: 'Live registration status, Dec 31 problem drops, Jan 4 Online Round cutoff & Top 75 Chennai finale.',
+    alt: 'KAIROS 2027 Updates & Milestones',
+    type: 'article',
+  }),
 };
 
 const MILESTONE_UPDATES = [

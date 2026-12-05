@@ -9,6 +9,7 @@ import { MagneticGlowCursor } from '@/components/effects/MagneticGlowCursor';
 import { GlobalAmbientBackdrop } from '@/components/animation/GlobalAmbientBackdrop';
 
 import { getSiteUrl } from '@/lib/site';
+import { buildShareMetadata } from '@/lib/og';
 
 const ibmPlexSans = localFont({
   src: './fonts/ibm-plex-sans-latin.woff2',
@@ -125,28 +126,12 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  openGraph: {
-    title: 'KAIROS 2027: Upcoming 48hr Hackathon | Chennai, Tamil Nadu',
-    description: '48 Hours Non-Stop · January 22–24, 2027 · Top 75 National Finalist Teams · 5 AWS Cloud & AI Tracks · Sathyabama Indoor Stadium, Chennai, Tamil Nadu.',
-    url: '/',
-    siteName: 'KAIROS 2027 Hackathon',
-    locale: 'en_IN',
-    type: 'website',
-    images: [
-      {
-        url: '/opengraph-image.png?v=2027',
-        width: 1200,
-        height: 630,
-        alt: 'KAIROS 2027 — Upcoming 48-Hour Mega Hackathon in Chennai, Tamil Nadu (January 22–24, 2027)',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'KAIROS 2027: Upcoming 48hr Hackathon | Chennai, Tamil Nadu',
-    description: '48 Hours Non-Stop · January 22–24, 2027 · 5 AWS Cloud & AI Tracks · Teams of 3–5 · Sathyabama Indoor Stadium, Chennai.',
-    images: ['/opengraph-image.png?v=2027'],
-  },
+  ...buildShareMetadata({
+    path: '/',
+    title: 'KAIROS 2027 — 48hr AWS Cloud Hackathon | Chennai',
+    description: 'Jan 22–24, 2027 · Sathyabama Indoor Stadium, Chennai · Top 75 Finalists · 5 AWS & AI Tracks.',
+    alt: 'KAIROS 2027 — 48-Hour Mega Hackathon in Chennai, Tamil Nadu (January 22–24, 2027)',
+  }),
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
     other: process.env.NEXT_PUBLIC_BING_VERIFICATION

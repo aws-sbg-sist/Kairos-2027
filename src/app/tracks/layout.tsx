@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getSiteUrl } from '@/lib/site';
+import { buildShareMetadata } from '@/lib/og';
 
 const siteUrl = getSiteUrl();
 
@@ -17,27 +18,12 @@ export const metadata: Metadata = {
     'Open Innovation hackathon India',
   ],
   alternates: { canonical: `${siteUrl}/tracks` },
-  openGraph: {
-    title: '5 Tracks & 15 Problem Statements | KAIROS 2027 Chennai Hackathon',
-    description:
-      'Explore 15 official 48-hour hackathon challenges across Agentic AI, Cloud-Native, Edge IoT, FinTech, and Open Innovation for January 22–24, 2027 in Chennai, Tamil Nadu.',
-    url: `${siteUrl}/tracks`,
-    type: 'website',
-    images: [
-      {
-        url: '/opengraph-image.png?v=2027',
-        width: 1200,
-        height: 630,
-        alt: '5 Tracks & 15 Problem Statements - KAIROS 2027 Chennai Hackathon',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: '5 Tracks & 15 Problem Statements | KAIROS 2027 Chennai Hackathon',
-    description: 'Explore 15 official 48-hour hackathon problem statements across five AWS Cloud & AI tracks.',
-    images: ['/opengraph-image.png?v=2027'],
-  },
+  ...buildShareMetadata({
+    path: '/tracks',
+    title: '5 Tracks & 15 Challenges — KAIROS 2027 Chennai',
+    description: 'Explore 15 problem statements across Agentic AI, Cloud-Native, Edge IoT, FinTech & Open Innovation.',
+    alt: '5 Tracks & 15 Problem Statements - KAIROS 2027 Chennai Hackathon',
+  }),
 };
 
 export default function TracksLayout({ children }: { children: React.ReactNode }) {

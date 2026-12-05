@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getSiteUrl } from '@/lib/site';
+import { buildShareMetadata } from '@/lib/og';
 
 const siteUrl = getSiteUrl();
 
@@ -14,27 +15,12 @@ export const metadata: Metadata = {
     'college tech event sponsor India',
   ],
   alternates: { canonical: `${siteUrl}/sponsors` },
-  openGraph: {
-    title: 'Sponsor KAIROS 2027 — 48-Hour Mega Hackathon Chennai',
-    description:
-      'Partner with 2,000+ student builders at KAIROS 2027 (Jan 22–24, 2027) at Sathyabama IST, Chennai, Tamil Nadu.',
-    url: `${siteUrl}/sponsors`,
-    type: 'website',
-    images: [
-      {
-        url: '/opengraph-image.png?v=2027',
-        width: 1200,
-        height: 630,
-        alt: 'Sponsorship Opportunities - KAIROS 2027 Chennai Hackathon',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Sponsor KAIROS 2027 — 48-Hour Mega Hackathon Chennai',
-    description: 'Download the official KAIROS 2027 Sponsorship Prospectus for Chennai & Tamil Nadu.',
-    images: ['/opengraph-image.png?v=2027'],
-  },
+  ...buildShareMetadata({
+    path: '/sponsors',
+    title: 'Sponsor KAIROS 2027 — Chennai 48hr Hackathon',
+    description: 'Partner with 2,000+ student builders at KAIROS 2027 (Jan 22–24, 2027) at Sathyabama IST, Chennai.',
+    alt: 'Sponsorship Opportunities - KAIROS 2027 Chennai Hackathon',
+  }),
 };
 
 export default function SponsorsLayout({ children }: { children: React.ReactNode }) {
