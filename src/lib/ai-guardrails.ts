@@ -220,25 +220,36 @@ export function evaluateScopeGuardrail(text: string): { isOutOfScope: boolean; r
 
   // Explicit non-hackathon domains
   const outOfScopePatterns: RegExp[] = [
-    /\b(recipe|baking|bake|cook)\b.*\b(cookie|cake|bread|soup|pizza|pasta|dish|meal)\b/i,
-    /\b(recipe\s+for)\b/i,
+    /\b(recipe|baking|bake|cook|biryani|dosa|pasta|brownie)\b.*\b(cookie|cake|bread|soup|pizza|pasta|dish|meal|rice)\b/i,
+    /\b(recipe\s+for|how\s+to\s+cook|how\s+to\s+bake|how\s+to\s+make\s+(tea|coffee|biryani|pasta|cake))\b/i,
     // Trading / forex / crypto get-rich bots (unless part of a clear hackathon Track 04 context)
     ...(!hasKairosTrackContext ? [
       /\b(crypto|cryptocurrency|bitcoin|ethereum|forex)\b.*\b(trade|trading|binance|signals|wallet|buy\s+now|pump)\b/i,
       /\b(trade|trading)\b.*\b(crypto|cryptocurrency|bitcoin|ethereum|forex|stocks|binance)\b/i,
     ] : []),
-    // Creative writing, fiction, romance, song lyrics
-    /\b(write\s+(me\s+)?(a\s+)?(poem|love\s+letter|song|movie\s+script|novel|fan\s*fiction|bedtime\s+story))\b/i,
-    // General homework / essays unrelated to software or KAIROS
-    /\b(solve\s+(my\s+)?(homework|math\s+problem|calculus|derivative|integral|physics\s+homework))\b/i,
-    /\b(write\s+(an\s+)?essay\s+(on|about)\s+(shakespeare|romeo|macbeth|world\s+war|french\s+revolution|global\s+warming|pollution))\b/i,
-    // Sports scores & celebrity gossip
-    /\b(cricket\s+score|ipl\s+score|fifa\s+score|nba\s+score|football\s+score|match\s+prediction)\b/i,
-    /\b(celebrity\s+gossip|who\s+is\s+dating|who\s+is\s+married\s+to)\b/i,
+    // Creative writing, fiction, romance, jokes, entertainment
+    /\b(write\s+(me\s+)?(a\s+)?(poem|love\s+letter|song|lyrics|rap|joke|roast|essay|story|movie\s+script|novel|fan\s*fiction|bedtime\s+story))\b/i,
+    /\b(tell\s+me\s+a\s+(joke|story|riddle|pickup\s+line|fun\s+fact))\b/i,
+    // General homework / trivia / general-knowledge unrelated to KAIROS
+    /\b(solve\s+(my\s+)?(homework|math\s+problem|calculus|derivative|integral|physics\s+homework|chemistry|algebra))\b/i,
+    /\b(write\s+(an?\s+)?essay\s+(on|about))\b/i,
+    /\b(capital\s+of|prime\s+minister\s+of|president\s+of|population\s+of|who\s+invented|who\s+discovered|when\s+was\s+world\s+war)\b/i,
+    // Sports scores, movies & celebrity gossip
+    /\b(cricket\s+score|ipl\s+score|fifa\s+score|nba\s+score|football\s+score|match\s+prediction|who\s+won\s+(the\s+)?(ipl|match|world\s+cup|oscar|grammy))\b/i,
+    /\b(recommend\s+(me\s+)?(a\s+|an\s+|some\s+)?([a-z0-9-]+\s+){0,2}(movie|anime|series|book|restaurant|laptop|phone|game))\b/i,
+    /\b(celebrity\s+gossip|who\s+is\s+dating|who\s+is\s+married\s+to|dating\s+advice|relationship\s+advice)\b/i,
+    // General personal debugging & unrelated science/tourism questions
+    ...(!hasKairosTrackContext ? [
+      /\b(debug\s+my|fix\s+my\s+(react|python|java|js|css|html|sql|code)|write\s+a\s+(sorting|binary\s+search|fibonacci|palindrome)\s+(program|script|function))\b/i,
+      /\b(explain|what\s+is|define)\s+(photosynthesis|mitosis|relativity|quantum\s+mechanics|thermodynamics|gravity|evolution)\b/i,
+      /\b(places?\s+to\s+(visit|see)|tourist\s+(spots?|places?|attractions?))\s+(in|at)\s+(?!chennai|sathyabama)[a-z]+/i,
+    ] : []),
     // Horoscopes / astrology
     /\b(horoscope|astrology|zodiac\s+sign|tarot\s+card|birth\s+chart)\b/i,
     // Weather outside Chennai
-    /\bweather\s+in\s+(?!chennai|sathyabama)[a-z]+/i,
+    /\bweather\s+(in|at|of)\s+(?!chennai|sathyabama)[a-z]+/i,
+    // Personal travel bookings unrelated to hackathon shuttle/venue
+    /\b(book\s+(a\s+)?(flight|train|cab|uber|ola|hotel|movie\s+ticket))\b/i,
     // Malicious malware / illicit hacking
     /\b(write\s+(a\s+)?(keylogger|ransomware|ddos\s+script|trojan|wiper))\b/i,
     /\b(how\s+to\s+hack\s+(into\s+)?(someone's\s+)?(wifi|facebook|instagram|whatsapp|phone|camera))\b/i,
@@ -250,11 +261,9 @@ export function evaluateScopeGuardrail(text: string): { isOutOfScope: boolean; r
     if (pattern.test(normalized)) {
       return {
         isOutOfScope: true,
-        redirectResponse: `I am the dedicated **KAIROS 2027 Hackathon Assistant**.
+        redirectResponse: `I am strictly the **KAIROS 2027 Hackathon Assistant** and can only help with KAIROS 2027 topics (registration, the 5 technical tracks & PS01–PS15, rules, 48-hour schedule, evaluation, Sathyabama venue/transit logistics, and sponsorships).
 
-I am strictly configured to help participants with KAIROS 2027 inquiries — including the 5 technical tracks, problem statements, event schedules, rules, evaluation rubrics, venue logistics at Sathyabama IST, and AWS cloud preparation.
-
-If you have questions about building for KAIROS 2027, please feel free to ask!`
+I cannot answer questions outside KAIROS 2027 hackathon knowledge.`
       };
     }
   }

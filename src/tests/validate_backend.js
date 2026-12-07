@@ -21,7 +21,8 @@ const requiredAssets = [
   'public/assets/kairos-hourglass.png',
   'public/assets/aws-sbg-logo.png',
   'public/opengraph-image.png',
-  'public/assets/downloads/KAIROS_2027_Pitch_Template.pptx'
+  'public/assets/downloads/KAIROS_2027_Pitch_Template.pptx',
+  'public/assets/downloads/KAIROS_2027_Sponsorship_Prospectus.pdf'
 ];
 
 for (const asset of requiredAssets) {

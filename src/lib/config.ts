@@ -28,7 +28,7 @@ export const EVENT_CONFIG = {
     city: 'Chennai',
     state: 'Tamil Nadu',
     country: 'India',
-    mapsUrl: 'https://maps.google.com/?q=Sathyabama+Institute+of+Science+and+Technology+Chennai',
+    mapsUrl: 'https://maps.app.goo.gl/mr8pLMya87EeFqmv8',
   },
   dates: {
     // Individual Interest Registration opens at Midnight IST (12:00 AM, Dec 5, 2026)
@@ -87,6 +87,8 @@ export const EVENT_CONFIG = {
   },
   downloads: {
     pitchTemplatePptx: '/assets/downloads/KAIROS_2027_Pitch_Template.pptx',
+    sponsorshipProspectusPdf: '/api/prospectus',
+    sponsorshipProspectusStatic: '/assets/downloads/KAIROS_2027_Sponsorship_Prospectus.pdf',
   }
 };
 

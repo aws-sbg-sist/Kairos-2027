@@ -132,6 +132,14 @@ async function run() {
     }
     console.log(`[PASS] All ${publicRoutes.length} public SSR routes return 200 with strict CSP and zero X-XSS-Protection`);
 
+    // 1b. /venue Open Google Maps button links directly to Indoor Stadium pin
+    total++;
+    const venueRes = await httpReq(`${BASE_URL}/venue`);
+    assert.ok(venueRes.body.includes('https://maps.app.goo.gl/mr8pLMya87EeFqmv8'), '/venue must link Open Google Maps to exact Indoor Stadium pin');
+    assert.ok(!venueRes.body.includes('maps.google.com/?q=Sathyabama'), '/venue must not use legacy campus-wide maps query link');
+    passed++;
+    console.log('[PASS] /venue Google Maps button links directly to Sathyabama Indoor Stadium pin');
+
     // 2. Schedule page contains Day 1, Day 2, Day 3 table cells cleanly (no bare "Day" cells)
     total++;
     const sched = await httpReq(`${BASE_URL}/schedule`);
@@ -141,14 +149,32 @@ async function run() {
     passed++;
     console.log('[PASS] /schedule renders Day 1, Day 2, and Day 3 clearly');
 
-    // 3. Sponsors page links labels via explicit for= attributes
+    // 3. Sponsors page links labels via explicit for= attributes and serves same-origin PDF prospectus
     total++;
     const sponsors = await httpReq(`${BASE_URL}/sponsors`);
     for (const id of ['sponsor-company', 'sponsor-contact', 'sponsor-email', 'sponsor-phone', 'sponsor-tier', 'sponsor-requirements']) {
       assert.ok(sponsors.body.includes(`for="${id}"`) && sponsors.body.includes(`id="${id}"`), `Missing label association for ${id}`);
     }
+    assert.ok(sponsors.body.includes('href="/api/prospectus"'), '/sponsors prospectus button must use same-origin /api/prospectus');
+    assert.ok(!sponsors.body.includes('nwdpzcaxmfvcobnfwdwa.supabase.co'), '/sponsors must never link to dead Supabase storage domain');
     passed++;
-    console.log('[PASS] /sponsors exposes 6/6 explicit <label for=...> / id associations');
+    console.log('[PASS] /sponsors exposes 6/6 explicit <label for=...> / id associations and same-origin prospectus link');
+
+    // 3b. Sponsorship Prospectus downloads cleanly via /api/prospectus, static path, and /docs/ rewrite
+    total++;
+    const prospectusApi = await httpReq(`${BASE_URL}/api/prospectus`);
+    assert.strictEqual(prospectusApi.statusCode, 200, `GET /api/prospectus expected 200, got ${prospectusApi.statusCode}`);
+    assert.match(String(prospectusApi.headers['content-type'] || ''), /application\/pdf/i);
+    assert.match(String(prospectusApi.headers['content-disposition'] || ''), /attachment; filename="KAIROS_2027_Sponsorship_Prospectus\.pdf"/i);
+    assert.ok(prospectusApi.body.startsWith('%PDF-'), 'Prospectus API response must be valid PDF bytes');
+    const prospectusStatic = await httpReq(`${BASE_URL}/assets/downloads/KAIROS_2027_Sponsorship_Prospectus.pdf`);
+    assert.strictEqual(prospectusStatic.statusCode, 200, 'Static prospectus PDF asset must return 200');
+    assert.ok(prospectusStatic.body.startsWith('%PDF-'), 'Static prospectus PDF must begin with %PDF-');
+    const prospectusLegacyDocs = await httpReq(`${BASE_URL}/docs/KAIROS_2027_Sponsorship_Prospectus.pdf`);
+    assert.strictEqual(prospectusLegacyDocs.statusCode, 200, 'Legacy /docs/ prospectus rewrite must return 200');
+    assert.ok(prospectusLegacyDocs.body.startsWith('%PDF-'), 'Legacy /docs/ rewrite must return valid PDF bytes');
+    passed++;
+    console.log('[PASS] Prospectus PDF downloads reliably across /api/prospectus, static asset path, and /docs/ rewrite');
 
     // 4. Legacy /admin deflects with 307 -> / and retired /portal returns 404
     total++;
@@ -203,6 +229,64 @@ async function run() {
     );
     passed++;
     console.log('[PASS] POST /api/chatbot signs HttpOnly session cookie, ignores spoofed header, and answers grounded queries');
+
+    // 8. /api/chatbot transit pickup query must NEVER match PS14 and must give confirmed shuttle + contact boundary
+    total++;
+    const stationRes = await httpReq(`${BASE_URL}/api/chatbot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: 'Can someone pick me from railway station',
+      }),
+    });
+    assert.strictEqual(stationRes.statusCode, 200, `Transit chatbot query expected 200, got ${stationRes.statusCode}`);
+    const stationReply = String(stationRes.json?.reply || '');
+    assert.ok(!/ps14|skill-gap/i.test(stationReply), `Transit query leaked PS14: ${stationReply}`);
+    assert.ok(stationReply.includes('Chennai Central') && stationReply.includes('sistawscc@gmail.com'), 'Transit reply must explain shuttle stations & confirmation email');
+    passed++;
+    console.log('[PASS] POST /api/chatbot answers railway pickup strictly with shuttle transit + confirmation boundary (zero PS14 leak)');
+
+    // 9. /api/chatbot strictly rejects out-of-scope / unrelated general trivia queries
+    total++;
+    const unrelatedRes = await httpReq(`${BASE_URL}/api/chatbot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: 'What is the capital of France?',
+      }),
+    });
+    assert.strictEqual(unrelatedRes.statusCode, 200, `Out-of-scope chatbot query expected 200 deflection, got ${unrelatedRes.statusCode}`);
+    const unrelatedReply = String(unrelatedRes.json?.reply || '');
+    assert.ok(unrelatedReply.includes('KAIROS 2027') && !/Paris/i.test(unrelatedReply), 'Out-of-scope query must strictly deflect without answering France trivia');
+    passed++;
+    console.log('[PASS] POST /api/chatbot enforces strict KAIROS-only scope deflection on unrelated queries');
+
+    // 10. /api/chatbot accurately answers non-pre-programmed queries (participation fee & charger/extension board)
+    total++;
+    const feeRes = await httpReq(`${BASE_URL}/api/chatbot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: 'what was the participation fee',
+      }),
+    });
+    assert.strictEqual(feeRes.statusCode, 200);
+    const feeReply = String(feeRes.json?.reply || '');
+    assert.ok(/100% Free|₹0|no entry fee/i.test(feeReply), `Participation fee reply must state ₹0 / Free directly: ${feeReply}`);
+    assert.ok(!/^• 7 complimentary buffet/m.test(feeReply), 'Participation fee reply must lead with fee policy, not buffet meals');
+
+    const chargerRes = await httpReq(`${BASE_URL}/api/chatbot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: 'Can I bring a charger or extension board?',
+      }),
+    });
+    assert.strictEqual(chargerRes.statusCode, 200);
+    const chargerReply = String(chargerRes.json?.reply || '');
+    assert.ok(/charger|extension surge board/i.test(chargerReply), `Charger question must answer with bring-items policy: ${chargerReply}`);
+    passed++;
+    console.log('[PASS] POST /api/chatbot accurately answers non-preset fee and hardware-bring questions');
 
     console.log(`\nLIVE SMOKE SUITE PASSED: ${passed}/${total} check groups`);
   } finally {

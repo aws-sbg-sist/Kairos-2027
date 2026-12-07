@@ -680,6 +680,88 @@ runTest('Session Cookie Signature & Spoofed Header Rejection', () => {
   releaseSessionLock(badCookieRes.sessionId);
 });
 
+// -------------------------------------------------------------
+// TEST 34: Substring Collision Prevention (Transit vs Track/PS)
+// -------------------------------------------------------------
+runTest('Substring Collision Prevention (Railway Station vs PS14)', () => {
+  const { retrieveKairosKnowledgeWithScore, synthesizeLocalAnswer } = require('../lib/kairos-rag.ts');
+
+  const query = 'Can someone pick me from railway station';
+  const retrieval = retrieveKairosKnowledgeWithScore(query, 5);
+  assert.strictEqual(retrieval.confidence, 'HIGH');
+  assert.ok(
+    !retrieval.chunks.some(c => c.id === 'ps-ps14'),
+    'Transit pickup query must NEVER collide with PS14'
+  );
+  assert.ok(
+    retrieval.chunks.some(c => c.id === 'hospitality-and-logistics'),
+    'Transit pickup query must retrieve hospitality-and-logistics'
+  );
+
+  const reply = synthesizeLocalAnswer(query, retrieval.chunks, retrieval.confidence);
+  assert.ok(!/ps14|skill-gap/i.test(reply), 'Reply must never mention PS14');
+  assert.match(reply, /Chennai Central|Tambaram/i);
+  assert.match(reply, /What needs confirmation/i);
+  assert.match(reply, /sistawscc@gmail\.com/i);
+});
+
+// -------------------------------------------------------------
+// TEST 35: Strict Closed-Domain Rejection of Unrelated Queries
+// -------------------------------------------------------------
+runTest('Strict Closed-Domain Rejection of Unrelated Queries', () => {
+  const { retrieveKairosKnowledgeWithScore, synthesizeLocalAnswer } = require('../lib/kairos-rag.ts');
+
+  const unrelatedQueries = [
+    'What is the capital of France?',
+    'Write a poem about rain',
+    'Tell me a joke',
+    'Who won yesterday IPL match?',
+    'How do I cook biryani?',
+    'What is photosynthesis?',
+    'Recommend a good laptop under 50k',
+    'Can you debug my React useEffect?',
+    'What place should I visit in Paris?',
+    'Write a Python script to reverse a binary tree'
+  ];
+
+  for (const q of unrelatedQueries) {
+    const scope = evaluateScopeGuardrail(q);
+    const retrieval = retrieveKairosKnowledgeWithScore(q, 5);
+    assert.ok(
+      scope.isOutOfScope || retrieval.confidence === 'LOW',
+      `Unrelated query "${q}" must be blocked by scope guardrail or flagged LOW confidence (got conf=${retrieval.confidence}, score=${retrieval.score})`
+    );
+    const reply = synthesizeLocalAnswer(q, retrieval.chunks, retrieval.confidence);
+    assert.match(reply, /I can only answer verified questions about the \*\*KAIROS 2027 hackathon\*\*/i);
+    assert.match(reply, /don't have confirmed information/i);
+    assert.ok(!/Student Skill-Gap Mapper|Sathyabama Indoor Stadium|What Should We Bring|Awards Policy|Participation & Selection/i.test(reply), `Unrelated query "${q}" leaked hackathon detail`);
+  }
+});
+
+// -------------------------------------------------------------
+// TEST 36: Non-Pre-Programmed Question Extractive Accuracy
+// -------------------------------------------------------------
+runTest('Non-Pre-Programmed Question Extractive Accuracy', () => {
+  const { retrieveKairosKnowledgeWithScore, synthesizeLocalAnswer } = require('../lib/kairos-rag.ts');
+
+  const cases = [
+    { q: 'what was the participation fee', expect: /₹0|100% Free/i },
+    { q: 'Can I bring a charger or extension board?', expect: /charger.*extension surge board/i },
+    { q: 'Are non-CS students like ECE or Mechanical allowed?', expect: /ECE.*Mechanical|all engineering branches/i },
+    { q: 'Is OD letter provided for outstation students?', expect: /On-Duty \(OD\)|sistawscc@gmail\.com/i },
+    { q: 'How long is the demo presentation on Sunday?', expect: /4-minute live demo.*3-minute jury Q&A/i },
+    { q: 'Will finalists receive certificates or swags?', expect: /Certificates of Excellence.*swag kits/i },
+    { q: 'What is the team minimum size?', expect: /3 to 5 builders/i }
+  ];
+
+  for (const tc of cases) {
+    const r = retrieveKairosKnowledgeWithScore(tc.q, 5);
+    assert.strictEqual(r.confidence, 'HIGH', `Expected HIGH confidence for "${tc.q}"`);
+    const reply = synthesizeLocalAnswer(tc.q, r.chunks, r.confidence);
+    assert.match(reply, tc.expect, `Reply for "${tc.q}" missed expected fact. Got: ${reply}`);
+  }
+});
+
 console.log('\n================================================================');
 console.log(`   SECURITY SUITE RESULTS: ${passedTests}/${totalTests} TESTS PASSED (${Math.round((passedTests / totalTests) * 100)}%)`);
 console.log('================================================================');

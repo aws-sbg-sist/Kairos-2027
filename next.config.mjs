@@ -60,8 +60,12 @@ const nextConfig = {
         destination: `${supabaseUrl}/storage/v1/object/public/assets/kairos-logo-reveal.mp4`,
       },
       {
+        source: '/docs/KAIROS_2027_Sponsorship_Prospectus.pdf',
+        destination: '/api/prospectus',
+      },
+      {
         source: '/docs/:path*',
-        destination: `${supabaseUrl}/storage/v1/object/public/assets/docs/:path*`,
+        destination: '/assets/downloads/:path*',
       },
     ];
   },

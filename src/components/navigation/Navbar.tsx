@@ -74,8 +74,8 @@ export const Navbar: React.FC = () => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-[70] pointer-events-auto transition-colors duration-300 pt-[env(safe-area-inset-top,0px)] ${scrolled
-          ? 'bg-[#09090d]/96 border-b border-white/10 py-2.5 sm:py-3 shadow-xl shadow-black/70'
-          : 'bg-[#09090d]/90 border-b border-white/5 py-3 sm:py-3.5'
+          ? 'bg-[#09090d] backdrop-blur-xl border-b border-white/10 py-2.5 sm:py-3 shadow-xl shadow-black/80'
+          : 'bg-[#09090d]/98 backdrop-blur-md border-b border-white/5 py-3 sm:py-3.5'
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -225,7 +225,7 @@ export const Navbar: React.FC = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -12, scale: 0.98 }}
                 transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-                className="lg:hidden mt-3 p-4 rounded-2xl glass-panel border border-purple-500/35 space-y-3 bg-aws-squidInk/98 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain shadow-2xl shadow-black"
+                className="lg:hidden mt-3 p-4 rounded-2xl glass-panel border border-purple-500/35 space-y-3 bg-[#140f20] max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain shadow-2xl shadow-black"
               >
                 <div className="grid grid-cols-2 gap-2 pb-3 border-b border-white/10">
                   {navLinks.map((link, idx) => {

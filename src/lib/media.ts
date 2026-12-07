@@ -30,5 +30,6 @@ export function getCloudAssetUrl(assetPath: string): string {
 }
 
 export const CLOUD_ASSETS = {
-  sponsorshipProspectusPdf: `${SUPABASE_STORAGE_BASE}/docs/KAIROS_2027_Sponsorship_Prospectus.pdf`,
+  sponsorshipProspectusPdf: '/api/prospectus',
+  sponsorshipProspectusStatic: '/assets/downloads/KAIROS_2027_Sponsorship_Prospectus.pdf',
 } as const;

@@ -113,8 +113,7 @@ export default function SponsorsPage() {
             <div className="flex flex-wrap items-center justify-center gap-4">
               <a
                 href={CLOUD_ASSETS.sponsorshipProspectusPdf}
-                target="_blank"
-                rel="noopener noreferrer"
+                download="KAIROS_2027_Sponsorship_Prospectus.pdf"
                 data-cursor-label="PDF"
                 className="min-h-[48px] inline-flex items-center gap-2.5 px-6 py-3 rounded-xl btn-primary-themed text-white font-bold text-sm transition shadow-lg shadow-purple-900/40 shine-hover active:scale-[0.96]"
               >
@@ -188,90 +187,91 @@ export default function SponsorsPage() {
           </div>
 
           {/* Tiers Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-x-8 gap-y-8 mb-20">
             {SPONSOR_TIERS.map((tier) => {
               const isSelected = selectedTier === tier.id;
               return (
-                <SpotlightCard
-                  key={tier.id}
-                  enableTilt={true}
-                  beamBorder={tier.id === 'title' || isSelected}
-                  maxTilt={3.5}
-                  spotlightColor={tier.id === 'title' ? 'rgba(238, 5, 242, 0.22)' : 'rgba(56, 189, 248, 0.16)'}
-                  borderColor={isSelected ? 'rgba(238, 5, 242, 0.7)' : 'rgba(168, 85, 247, 0.45)'}
-                  className={`rounded-2xl p-7 flex flex-col justify-between border relative ${isSelected
-                    ? 'ring-2 ring-cyber-magenta/60 bg-slate-900/95'
-                    : tier.id === 'title'
-                      ? 'bg-gradient-to-b from-purple-950/55 via-slate-900/94 to-slate-950/94 border-purple-500 shadow-xl shadow-purple-900/30'
-                      : tier.id === 'powered_by'
-                        ? 'bg-slate-900/94 border-sky-500/50 shadow-xl shadow-sky-950'
-                        : 'bg-slate-900/92 border-slate-800 hover:border-slate-700'
-                    }`}
-                >
+                <div key={tier.id} className="relative pt-3.5 flex flex-col">
                   {tier.id === 'title' && (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-purple-700 to-purple-900 text-white text-xs font-black shadow-md z-30">
+                    <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-purple-700 to-purple-900 text-white text-xs font-black shadow-md whitespace-nowrap z-30">
                       Lead Tier
                     </div>
                   )}
                   {tier.id === 'powered_by' && (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-sky-500 text-white text-xs font-black shadow-md z-30">
+                    <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-sky-500 text-white text-xs font-black shadow-md whitespace-nowrap z-30">
                       High Impact
                     </div>
                   )}
-
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300">
-                        {tier.statusBadge}
-                      </span>
-                      {isSelected && (
-                        <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-cyber-magenta/20 text-purple-200 border border-cyber-magenta/50">
-                          Selected
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className="text-xl font-bold text-white mb-2">{tier.name}</h3>
-                    <div className="text-3xl font-black text-white font-mono mb-4">
-                      {tier.amount}
-                    </div>
-                    <p className="text-xs text-slate-400 mb-6 min-h-[36px]">
-                      {tier.description}
-                    </p>
-
-                    <div className="space-y-3 mb-8 border-t border-slate-800/80 pt-6">
-                      <div className="text-xs font-mono text-slate-400 font-bold mb-2">
-                        Key Deliverables &amp; Access:
-                      </div>
-                      {tier.highlights.map((highlight, idx) => (
-                        <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
-                          <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
-                          <span>{highlight}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <button
-                      type="button"
-                      data-cursor-label="SELECT"
-                      onClick={() => handleTierSelect(tier.id, tier.name, tier.amount)}
-                      className={`w-full min-h-[46px] py-3 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 shine-hover active:scale-[0.96] group ${tier.id === 'title'
-                        ? 'btn-primary-themed text-white'
+                  <SpotlightCard
+                    enableTilt={true}
+                    beamBorder={tier.id === 'title' || isSelected}
+                    maxTilt={3.5}
+                    spotlightColor={tier.id === 'title' ? 'rgba(238, 5, 242, 0.22)' : 'rgba(56, 189, 248, 0.16)'}
+                    borderColor={isSelected ? 'rgba(238, 5, 242, 0.7)' : 'rgba(168, 85, 247, 0.45)'}
+                    contentClassName="flex flex-col justify-between"
+                    className={`flex-1 rounded-2xl p-7 pt-8 border relative ${isSelected
+                      ? 'ring-2 ring-cyber-magenta/60 bg-slate-900/95'
+                      : tier.id === 'title'
+                        ? 'bg-gradient-to-b from-purple-950/60 via-slate-900/95 to-slate-950/95 border-purple-500 shadow-xl shadow-purple-900/30'
                         : tier.id === 'powered_by'
-                          ? 'bg-sky-500 text-white hover:bg-blue-600'
-                          : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
-                        }`}
-                    >
-                      <span>Select {tier.name.split(' ')[0]}</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </button>
-                    <p className="text-[11px] text-center text-slate-400 mt-2">
-                      Recommended for: {tier.recommendedFor}
-                    </p>
-                  </div>
-                </SpotlightCard>
+                          ? 'bg-slate-900/95 border-sky-500/50 shadow-xl shadow-sky-950'
+                          : 'bg-slate-900/95 border-slate-800 hover:border-slate-700'
+                      }`}
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded bg-slate-800 text-slate-300">
+                          {tier.statusBadge}
+                        </span>
+                        {isSelected && (
+                          <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-cyber-magenta/20 text-purple-200 border border-cyber-magenta/50">
+                            Selected
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="text-xl font-bold text-white mb-2">{tier.name}</h3>
+                      <div className="text-3xl font-black text-white font-mono mb-4">
+                        {tier.amount}
+                      </div>
+                      <p className="text-xs text-slate-400 mb-6 min-h-[36px]">
+                        {tier.description}
+                      </p>
+
+                      <div className="space-y-3 mb-8 border-t border-slate-800/80 pt-6">
+                        <div className="text-xs font-mono text-slate-400 font-bold mb-2">
+                          Key Deliverables &amp; Access:
+                        </div>
+                        {tier.highlights.map((highlight, idx) => (
+                          <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
+                            <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+                            <span>{highlight}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <button
+                        type="button"
+                        data-cursor-label="SELECT"
+                        onClick={() => handleTierSelect(tier.id, tier.name, tier.amount)}
+                        className={`w-full min-h-[46px] py-3 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 shine-hover active:scale-[0.96] group ${tier.id === 'title'
+                          ? 'btn-primary-themed text-white'
+                          : tier.id === 'powered_by'
+                            ? 'bg-sky-500 text-white hover:bg-blue-600'
+                            : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                          }`}
+                      >
+                        <span>Select {tier.name.split(' ')[0]}</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </button>
+                      <p className="text-[11px] text-center text-slate-400 mt-2">
+                        Recommended for: {tier.recommendedFor}
+                      </p>
+                    </div>
+                  </SpotlightCard>
+                </div>
               );
             })}
           </div>

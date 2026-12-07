@@ -4,6 +4,7 @@
  */
 
 import { PROBLEM_STATEMENTS } from './problem-statements.ts';
+import { evaluateScopeGuardrail } from './ai-guardrails.ts';
 
 export interface KnowledgeChunk {
   id: string;
@@ -30,7 +31,7 @@ export const KAIROS_KNOWLEDGE_BASE: KnowledgeChunk[] = [
     id: 'overview',
     category: 'Overview',
     title: 'KAIROS 2027 Overview',
-    keywords: ['kairos', 'overview', 'about', 'what is', 'sist', 'aws', 'sbgl', 'hackathon', 'mission', 'vision', 'scale', 'edition', 'venue', 'stadium', 'auditorium'],
+    keywords: ['kairos', 'kairos 2027', 'overview', 'about kairos', 'what is kairos', 'about hackathon', 'sist', 'aws', 'sbgl', 'hackathon', 'mission', 'vision', 'scale', 'edition', 'venue', 'stadium', 'auditorium'],
     content: `KAIROS 2027 is a 48-hour student hackathon organized by the AWS Student Builder Group (AWS SBG) - SIST Chapter, hosted at Sathyabama Institute of Science and Technology, Chennai.
 Tagline: "48-Hour Cloud Hackathon on AWS."
 Scale: Top 75 finalist teams (225-375 builders), selected from 2,000+ applicants.
@@ -64,7 +65,7 @@ Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology
     id: 'awards-and-honors',
     category: 'Awards',
     title: 'National Championship Trophies, Medals & Accolades',
-    keywords: ['prize', 'cash', 'money', 'award', 'bounty', 'pool', 'credits', 'champion', 'winner', 'runner up', 'first place', 'stipend', 'reward', 'trophy', 'honors', 'accolades'],
+    keywords: ['prize', 'cash', 'money', 'award', 'bounty', 'pool', 'credits', 'champion', 'winner', 'runner up', 'first place', 'stipend', 'reward', 'trophy', 'honors', 'accolades', 'certificate', 'certificates', 'swag', 'swags', 'kit', 'kits', 'nfc badge', 'badges'],
     content: `Awards & Accolades Policy:
 KAIROS 2027 focuses on technical excellence, skill demonstration, and institutional recognition. There is NO monetary cash prize pool and NO cloud promotional credits.
 Awards include:
@@ -72,7 +73,7 @@ Awards include:
 - 1st Runner-Up: KAIROS Acrylic Trophy, Silver Medals, and Sponsor Mentorship.
 - 2nd Runner-Up: KAIROS Acrylic Trophy, Bronze Medals, and Portfolio Feature.
 - 5 Technical Track Champions: Track Excellence Trophies and Category Citations.
-- All National Finalists: Physical Certificates of Excellence and participant kits.`
+- All National Finalists: Physical Certificates of Excellence, smart NFC builder badges, swag kits, and dedicated mentorship.`
   },
   {
     id: 'technical-tracks',
@@ -114,22 +115,22 @@ Track 05: Open Innovation
     id: 'rules-and-eligibility',
     category: 'Rules',
     title: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property',
-    keywords: ['rules', 'eligibility', 'team size', 'who can apply', 'college', 'students', 'guidelines', 'members', 'solo', 'individual', 'code', 'ip', 'intellectual property', 'pre-existing', 'teammate', 'teammates', 'find teammates'],
+    keywords: ['rules', 'eligibility', 'team size', 'who can apply', 'college', 'students', 'guidelines', 'members', 'solo', 'individual', 'code', 'ip', 'intellectual property', 'pre-existing', 'pre-built', 'originality', 'code authenticity', 'disqualified', 'authored during', 'teammate', 'teammates', 'find teammates', 'participation fee', 'entry fee', 'registration fee', 'fee', 'fees', 'zero cost', 'cost to participate', 'no fee', 'free to join', 'free to participate', 'where do we pay', 'age limit', 'branch', 'branches', 'department', 'departments', 'ece', 'eee', 'mechanical', 'open source', 'libraries', 'ai tools', 'chatgpt', 'copilot', 'pre-trained'],
     content: `Rules & Eligibility for KAIROS 2027:
-- Eligibility: All registered undergraduate and postgraduate engineering and technology students across accredited institutions in India.
+- Eligibility & Branches: All registered undergraduate and postgraduate engineering and technology students across accredited institutions in India (all engineering branches such as CSE, IT, ECE, EEE, Mechanical, AI/DS, etc. are welcome; no separate numeric age cap is published beyond current UG/PG enrollment).
 - Team Size: Strictly 3 to 5 builders per team. Teams can be formed across different departments or across different colleges/universities (inter-college teams are fully permitted!).
 - Solo / Duo Builders: Individual builders or 2-person teams can register and assemble teammates before the Online Round submission deadline.
 - Selection Policy: Merit-based evaluation conducted on working repositories, cloud architecture blueprints, and technical defense.
-- Code Authenticity: All project code must be authored during the 48-hour hackathon. Pre-existing codebases or pre-built complete apps are strictly disqualified. Open-source libraries, foundation models, pre-trained weights, and public APIs are fully allowed.
-- Hardware & Devices: Contestants bring their own laptops and hardware peripherals. Wi-Fi connectivity and power access are provided at team bays.
+- AI Tools & Code Authenticity: All project code must be authored during the 48-hour hackathon. Pre-existing codebases or pre-built complete apps are strictly disqualified. Open-source libraries, foundation models, pre-trained weights, and public APIs are fully allowed.
+- Hardware & Devices: Contestants bring their own laptops and hardware peripherals (organizers provide Wi-Fi and power strips, not hardware kits/components).
 - Intellectual Property (IP): Participants retain 100% ownership of their source code, models, and blueprints. Zero equity or IP claims are made by AWS, Sathyabama, or sponsors.
-- Fees & Costs Policy: Participation and advancement are purely merit-based, evaluated on working code repositories, cloud architecture blueprints, and technical rigor. There is no fee payment portal or paid ticket tier to discuss.`
+- Participation Fee & Entry Policy: Participation and registration fee is ₹0 (100% free entry with no paid ticket tiers). Advancement is strictly merit-based, evaluated on working code repositories, cloud architecture blueprints, and technical rigor.`
   },
   {
     id: 'hospitality-and-logistics',
     category: 'Logistics',
     title: 'Complimentary Meals, Designated Rest Areas, University Bus Transit & Campus Safety',
-    keywords: ['food', 'meals', 'stay', 'accommodation', 'hostel', 'sleep', 'travel', 'bus', 'wifi', 'safety', 'security', 'transit', 'shuttle', 'power', 'amenities', 'reimbursement', 'flight', 'train', 'venue', 'auditorium'],
+    keywords: ['food', 'meals', 'stay', 'accommodation', 'hostel', 'sleep', 'travel', 'bus', 'wifi', 'wi-fi', 'safety', 'security', 'female', 'women', 'girls', 'first aid', 'hospital', 'transit', 'shuttle', 'power', 'sockets', 'socket', 'power strip', 'amenities', 'reimbursement', 'flight', 'train', 'railway', 'station', 'pickup', 'airport', 'central', 'tambaram', 'koyambedu', 'cmbt', 'egmore', 'reach', 'directions', 'venue', 'auditorium'],
     content: `Logistics & Builder Welfare at KAIROS 2027:
 - Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai.
 - Food & Sustenance: 7 complimentary buffet meal services across the 48 hours (Friday Lunch & Dinner, Saturday Breakfast, Lunch & Dinner, Sunday Breakfast & Closing Lunch), filter coffee and tea counters, and midnight energy snack drops (01:30 AM).
@@ -144,7 +145,7 @@ Track 05: Open Innovation
     id: 'judging-rubric',
     category: 'Judging',
     title: 'Evaluation Rubrics, Z-Score Normalization & Live Demos',
-    keywords: ['judging', 'criteria', 'rubric', 'points', 'evaluation', 'score', 'z-score', 'weight', 'presentation', 'pitch', 'jury', 'demo'],
+    keywords: ['judging', 'criteria', 'rubric', 'points', 'evaluation', 'score', 'z-score', 'weight', 'presentation', 'pitch', 'jury', 'demo', 'demo duration', 'how long', 'minutes', 'q&a', 'presentation time'],
     content: `KAIROS 2027 uses a multilateral judging rubric with Z-score mathematical normalization across juries to eliminate individual bias.
 The overall evaluation is scored out of 200 points:
 - 100 Points (Published Demonstration Rubric): Problem Understanding (15 pts), Solution / Impact (20 pts), Working Prototype (25 pts), Innovation (15 pts), Technical Implementation (15 pts), and Presentation & Demo (10 pts).
@@ -153,13 +154,13 @@ All 200 points are normalized via Gaussian Z-Scores across judging panels.
 Checkpoints on Campus:
 - Checkpoint 1 (Friday): Architecture & Cloud Review
 - Checkpoint 2 (Saturday): Progress & API Check
-- Checkpoint 3 (Sunday): Grand Finale Live Demos at Sathyabama Indoor Stadium.`
+- Checkpoint 3 (Sunday): Grand Finale Live Demos on Sunday, Jan 24 (01:15 PM – 03:30 PM IST) — each finalist team presents a 4-minute live demo followed by a 3-minute jury Q&A at Sathyabama Indoor Stadium.`
   },
   {
     id: 'leadership-and-contacts',
     category: 'Contact',
     title: 'Official Club Helpdesk & Social Channels',
-    keywords: ['organizers', 'organizer', 'organizing', 'heading', 'head', 'who', 'leadership', 'lead', 'contact', 'email', 'phone', 'helpdesk', 'support', 'queries', 'location', 'address', 'reach out', 'social', 'linkedin', 'instagram', 'meetup', 'club'],
+    keywords: ['organizers', 'organizer', 'organizing', 'organizing team', 'who organizes', 'who runs', 'who is heading', 'who heads', 'heading', 'leadership', 'contact', 'email', 'phone', 'helpdesk', 'support', 'queries', 'location', 'address', 'reach out', 'social', 'linkedin', 'instagram', 'meetup', 'club'],
     content: `Official AWS Student Builder Group (SIST Chapter) Helpdesk & Social Links:
 For all official queries, permissions, team updates, and event questions, please contact the club through our official communication channels:
 - Official Support Email: sistawscc@gmail.com
@@ -172,19 +173,20 @@ For all official queries, permissions, team updates, and event questions, please
     id: 'faqs-and-special-policies',
     category: 'FAQ',
     title: 'Frequently Asked Questions, Team Modifications & Edge Case Policies',
-    keywords: ['faq', 'faqs', 'questions', 'frequently asked', 'team change', 'replace member', 'inter college', 'different college', 'alone', 'hardware', 'laptop', 'certificate', 'attendance', 'venue'],
+    keywords: ['faq', 'faqs', 'frequently asked', 'team change', 'replace member', 'inter college', 'different college', 'alone', 'hardware', 'what to bring', 'bring your own laptop', 'items to bring', 'charger', 'chargers', 'extension', 'extension board', 'surge board', 'sweater', 'jacket', 'id card', 'od letter', 'on-duty', 'certificate', 'attendance', 'venue'],
     content: `Frequently Asked Questions & Special Policies:
 - Where is the venue? Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai.
 - What are the dates and venue for the Offline 48hr Hackathon? Friday, January 22 to Sunday, January 24, 2027 (48 continuous non-stop hours) at Sathyabama Institute of Science and Technology, Chennai.
 - How does the registration and selection process work? Starting Dec 05, 2026 at 12:00 AM IST, participants submit Individual Interest Registration (personal details, Meetup chapter signup, and AWS Builder ID setup), which unlocks the official WhatsApp announcement group. Online Round registration, 3–5 builder team formation, and project abstract submission will be announced afterward to select the Top 75 teams for the Offline 48hr Hackathon.
-- What deliverables are required in the Online Round? A working GitHub repository with clear commit history, cloud architecture blueprints, and a brief video demonstration.
+- What deliverables are required in the Online Round? Teams submit a working GitHub repository with clear commit history, cloud architecture blueprints, and a brief video demonstration.
 - Can members be from different colleges? YES. Cross-college and cross-department teams are fully welcome!
 - Can I participate alone / solo? The competition requires teams of 3 to 5 builders. However, you can register as an individual or 2-person duo and assemble teammates before the Online Round submission deadline.
 - Can team members be changed after registration? Any modifications to team rosters must be officially requested via email to sistawscc@gmail.com before the Online Round registration deadline (Jan 04, 2027), subject to organizer approval.
-- What should we bring? Every participant must bring their own laptop, charger, extension surge board, valid college ID card, government photo ID, printed On-Duty letter if required, and warm outerwear for air-conditioned halls.
-- Are attendance OD letters or pitch templates provided? YES. Download the Official Pitch PPTX Template (/assets/downloads/KAIROS_2027_Pitch_Template.pptx) directly from the site, and email sistawscc@gmail.com for OD verification.
+- What should we bring? Every participant must bring their own laptop, charger, extension surge board, valid college ID card, government photo ID, printed On-Duty letter if required, and warm outerwear (jacket/sweater) for air-conditioned halls.
+- Are On-Duty (OD) attendance letters provided? YES. Email sistawscc@gmail.com with your registration details and college/department info for OD verification letters.
+- Is the official pitch template downloadable? YES. Download KAIROS_2027_Pitch_Template.pptx directly from /rules or the homepage Mission section.
 - Who owns the intellectual property (IP)? You own 100% of your code, blueprints, and intellectual property. Zero equity or IP claims are made by the organizers, university, or sponsors.
-- Venue Google Maps Link: https://maps.google.com/?q=Sathyabama+Institute+of+Science+and+Technology+Chennai`
+- Venue Google Maps Link: https://maps.app.goo.gl/mr8pLMya87EeFqmv8`
   },
   {
     id: 'portal-tools-and-navigation',
@@ -204,7 +206,7 @@ For all official queries, permissions, team updates, and event questions, please
     id: 'aws-resources-and-kits',
     category: 'Resources',
     title: 'Starter Guides & Prep Hub',
-    keywords: ['resources', 'starter kit', 'cloud quest', 'kiro', 'bedrock', 'claude', 'sonnet', 'open source', 'storytelling', 'learning', 'prepare', 'prep', 'tutorial', 'sdk', 'typescript', 'python'],
+    keywords: ['resources', 'starter kit', 'cloud quest', 'kiro', 'bedrock', 'amazon bedrock', 'claude', 'sonnet', 'aws skill builder', 'prepare', 'prep', 'how to prepare'],
     content: `Preparing for KAIROS 2027 (/tracks and /rules):
 - Recommended Tracks & Stacks (/tracks): Browse Amazon Bedrock, AWS Lambda, Amazon ECS, AWS IoT Core, and AWS KMS starter blueprints across all 5 track pages.
 - Official Pitch Deck Template (/rules & Footer): Download KAIROS_2027_Pitch_Template.pptx for your 6-slide presentation structure.
@@ -230,42 +232,64 @@ For all official queries, permissions, team updates, and event questions, please
 ${PROBLEM_STATEMENTS.map((ps) => `- ${ps.id} (${ps.trackId}, ${ps.category}): ${ps.title}`).join('\n')}
 Additional Track 05 Problem Statements drop on December 31st with special evaluation weight.`
   },
-  ...PROBLEM_STATEMENTS.map(ps => ({
-    id: `ps-${ps.id.toLowerCase()}`,
-    category: 'Problem Statements',
-    title: `${ps.id}: ${ps.title}`,
-    keywords: [
-      ps.id.toLowerCase(),
-      ps.trackId,
-      ps.category.toLowerCase(),
-      ...ps.domain.toLowerCase().split(/[,/&]+/).map(s => s.trim()).filter(Boolean),
-      ...ps.title.toLowerCase().split(/\s+/).filter(w => w.length > 3)
-    ],
-    content: `Problem Statement ${ps.id} — ${ps.title}
+  ...PROBLEM_STATEMENTS.map(ps => {
+    const genericTitleWords = new Set([
+      'cost', 'cloud', 'smart', 'system', 'systems', 'monitor', 'monitoring', 'network',
+      'agent', 'agents', 'management', 'student', 'role', 'coach', 'tool', 'tools',
+      'platform', 'engine', 'optimization', 'optimizer', 'resource', 'mapper', 'autonomous',
+      'intelligent', 'warning', 'early', 'automated', 'detection', 'real-time', 'hybrid',
+      'software', 'open', 'enterprise', 'tracker', 'assistant', 'service', 'based', 'with'
+    ]);
+    const distinctiveTitleWords = ps.title
+      .toLowerCase()
+      .replace(/[^\w\s-]/g, ' ')
+      .split(/\s+/)
+      .filter(w => w.length > 4 && !genericTitleWords.has(w));
+    const domainPhrases = ps.domain
+      .toLowerCase()
+      .split(/[,/&]+/)
+      .map(s => s.trim())
+      .filter(s => s.length >= 4);
+
+    return {
+      id: `ps-${ps.id.toLowerCase()}`,
+      category: 'Problem Statements',
+      title: `${ps.id}: ${ps.title}`,
+      keywords: [
+        ps.id.toLowerCase(),
+        ps.trackId,
+        ps.title.toLowerCase(),
+        ...domainPhrases,
+        ...distinctiveTitleWords
+      ],
+      content: `Problem Statement ${ps.id} — ${ps.title}
 Track: ${ps.trackId} | Category: ${ps.category} | Domain: ${ps.domain}
 Description: ${ps.description}
 Challenge: ${ps.challenge}
 Expected Capabilities: ${ps.expected.join('; ')}.
 Target Users: ${ps.users}.
 Full details & brief: /tracks/${ps.id.toLowerCase()}`
-  }))
+    };
+  })
 ];
 
 /**
  * Domain Synonym Map for Semantic Retrieval & Query Expansion
  */
 const SYNONYM_MAP: Record<string, string[]> = {
-  prize: ['cash', 'money', 'bounty', 'pool', 'award', 'reward', 'champion', 'winner', 'payout', 'split', 'mystery', 'secret'],
+  prize: ['cash', 'money', 'bounty', 'pool', 'award', 'reward', 'champion', 'winner', 'payout', 'split', 'mystery', 'secret', 'swag', 'swags', 'certificate', 'certificates', 'badges', 'nfc', 'kit', 'kits'],
   date: ['deadline', 'when', 'schedule', 'time', 'timeline', 'january', 'freeze', 'start', 'end', 'close', 'calendar'],
   food: ['meal', 'meals', 'eat', 'dinner', 'lunch', 'breakfast', 'refreshment', 'coffee', 'tea', 'snacks', 'drink'],
-  stay: ['accommodation', 'hotel', 'hostel', 'rest', 'sleep', 'night', 'dorm', 'bay'],
-  travel: ['bus', 'transit', 'shuttle', 'reach', 'transport', 'flight', 'train', 'ticket', 'reimbursement'],
-  rule: ['eligibility', 'eligible', 'team', 'size', 'limit', 'solo', 'alone', 'students', 'college', 'ip', 'intellectual', 'code'],
+  stay: ['accommodation', 'hotel', 'hostel', 'rest', 'sleep', 'night', 'dorm', 'bay', 'safety', 'security', 'female', 'women', 'girls'],
+  travel: ['bus', 'transit', 'shuttle', 'reach', 'transport', 'flight', 'train', 'railway', 'station', 'pickup', 'airport', 'central', 'tambaram', 'cmbt', 'koyambedu', 'egmore', 'commute', 'ticket', 'reimbursement', 'directions'],
+  rule: ['eligibility', 'eligible', 'team', 'size', 'limit', 'minimum', 'maximum', 'solo', 'alone', 'students', 'college', 'ip', 'intellectual', 'code', 'fee', 'fees', 'participation', 'entry', 'zero cost', 'free', 'paid', 'participate', 'libraries', 'chatgpt', 'copilot', 'open source', 'pretrained', 'pre-trained'],
+  device: ['charger', 'chargers', 'extension', 'surge', 'plug', 'socket', 'sockets', 'power', 'wifi', 'wi-fi', 'adapter', 'laptop'],
+  eligible: ['department', 'departments', 'branch', 'branches', 'ece', 'eee', 'mechanical', 'cse', 'age', 'btech', 'mtech', 'mca'],
   track: ['theme', 'themes', 'problem', 'statements', 'agentic', 'ai', 'cloud', 'iot', 'fintech', 'enterprise', 'stack', 'bedrock', 'tech'],
-  qualifier: ['round', 'pipeline', 'github', 'poc', 'submission', 'apply', 'procedure', 'defense'],
-  judge: ['judging', 'rubric', 'criteria', 'evaluation', 'score', 'points', 'z-score', 'jury', 'pitch', 'checkpoint', 'leaderboard'],
-  contact: ['organizers', 'organizer', 'organizing', 'heading', 'head', 'who', 'leadership', 'lead', 'email', 'helpdesk', 'reach', 'social', 'instagram', 'linkedin', 'meetup', 'mail', 'support'],
-  venue: ['auditorium', 'where', 'location', 'place', 'sathyabama', 'indoor', 'hall', 'chennai', 'maps'],
+  qualifier: ['round', 'pipeline', 'github', 'poc', 'submission', 'apply', 'procedure', 'defense', 'submit', 'upload'],
+  judge: ['judging', 'rubric', 'criteria', 'evaluation', 'score', 'points', 'z-score', 'jury', 'pitch', 'checkpoint', 'leaderboard', 'demo', 'minutes', 'duration', 'q&a'],
+  contact: ['organizers', 'organizer', 'organizing', 'heading', 'leadership', 'email', 'helpdesk', 'reach', 'social', 'instagram', 'linkedin', 'meetup', 'mail', 'support'],
+  venue: ['auditorium', 'stadium', 'location', 'sathyabama', 'indoor', 'hall', 'chennai', 'maps', 'address'],
   radar: ['teammate', 'teammates', 'matchmaking', 'duo', 'beacon', 'squad'],
   resource: ['bedrock', 'cloud quest', 'kiro', 'starter', 'kit', 'tutorial', 'workshop', 'prep', 'prepare', 'learn', 'claude'],
   sponsor: ['partner', 'partners', 'partnership', 'corporate', 'prospectus', 'tier', 'bounty'],
@@ -363,18 +387,44 @@ export function retrieveKairosKnowledge(query: string, maxResults = 5): Knowledg
   return result.chunks;
 }
 
+const STOPWORDS = new Set<string>([
+  'the', 'and', 'for', 'from', 'with', 'that', 'this', 'these', 'those', 'what', 'which', 'where',
+  'when', 'why', 'how', 'who', 'whom', 'can', 'could', 'would', 'should', 'will', 'shall', 'may',
+  'might', 'does', 'did', 'has', 'have', 'had', 'are', 'was', 'were', 'been', 'being', 'you',
+  'your', 'our', 'they', 'them', 'their', 'his', 'her', 'its', 'she', 'someone', 'anyone',
+  'somebody', 'anybody', 'something', 'nothing', 'everything', 'there', 'here', 'into', 'onto',
+  'about', 'just', 'very', 'please', 'tell', 'know', 'give', 'want', 'need', 'help', 'make',
+  'made', 'get', 'got', 'pick', 'take', 'come', 'going', 'more', 'also', 'than', 'then'
+]);
+
+const SHORT_DOMAIN_TOKENS = new Set(['ai', 'ml', 'ps', 'od', 'ip', 'zk', 'vc']);
+
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function hasWholeTerm(haystack: string, term: string): boolean {
+  const clean = term.trim().toLowerCase();
+  if (!clean) return false;
+  const pattern = new RegExp(`(^|[^a-z0-9])${escapeRegExp(clean)}([^a-z0-9]|$)`, 'i');
+  return pattern.test(haystack);
+}
+
 /**
  * Production Retrieval with Confidence Score
+ * Enforces word-boundary matching and stopword filtering to prevent unrelated substring collisions.
  */
 export function retrieveKairosKnowledgeWithScore(query: string, maxResults = 5): RetrievalResult {
   const normalizedQuery = query.toLowerCase();
   const explicitPsIds = [...normalizedQuery.matchAll(/\bps0?(\d{1,2})\b/g)].map(
     m => `ps${m[1].padStart(2, '0')}`
   );
-  const queryTokens = normalizedQuery
-    .replace(/[^\w\s]/g, ' ')
+  const rawTokens = normalizedQuery
+    .replace(/[^\w\s-]/g, ' ')
     .split(/\s+/)
-    .filter(t => t.length > 2);
+    .filter(t => t.length >= 2 && !STOPWORDS.has(t) && (t.length > 2 || SHORT_DOMAIN_TOKENS.has(t)));
+
+  const queryTokens = Array.from(new Set(rawTokens));
 
   // Expand query with synonyms
   const expandedTokens = new Set<string>(queryTokens);
@@ -387,40 +437,42 @@ export function retrieveKairosKnowledgeWithScore(query: string, maxResults = 5):
     }
   }
 
+  const synList = Array.from(expandedTokens);
+
   const scored = KAIROS_KNOWLEDGE_BASE.map(chunk => {
     let score = 0;
     const chunkTitleLower = chunk.title.toLowerCase();
     const chunkContentLower = chunk.content.toLowerCase();
+    const isProblemStatementChunk = chunk.id.startsWith('ps-');
 
     // 0. Exact Problem Statement ID match (e.g. "ps01", "ps7", "ps14")
     if (explicitPsIds.some(psId => chunk.id === `ps-${psId}`)) {
       score += 50;
     }
 
-    // 1. Direct title match (Strongest signal)
-    if (chunkTitleLower.includes(normalizedQuery)) {
+    // 1. Direct phrase match in title (Strongest signal)
+    if (normalizedQuery.length >= 5 && chunkTitleLower.includes(normalizedQuery)) {
       score += 25;
     }
 
-    // 2. Keyword exact match
+    // 2. Keyword whole-word / exact-phrase match (never partial substring inside unrelated words like railway -> ai)
     for (const kw of chunk.keywords) {
-      if (normalizedQuery.includes(kw)) {
+      if (hasWholeTerm(normalizedQuery, kw)) {
         score += 10;
       }
       for (const token of queryTokens) {
         if (kw === token) {
           score += 6;
-        } else if (kw.includes(token) || token.includes(kw)) {
+        } else if (token.length >= 4 && kw.length >= 4 && hasWholeTerm(kw, token)) {
           score += 3;
         }
       }
     }
 
-    // 3. Synonym matches against title & keywords
-    const synList = Array.from(expandedTokens);
+    // 3. Synonym whole-word matches against title & keywords
     for (let i = 0; i < synList.length; i++) {
       const syn = synList[i];
-      if (chunkTitleLower.includes(syn)) {
+      if (hasWholeTerm(chunkTitleLower, syn)) {
         score += 4;
       }
       for (const kw of chunk.keywords) {
@@ -430,10 +482,28 @@ export function retrieveKairosKnowledgeWithScore(query: string, maxResults = 5):
       }
     }
 
-    // 4. Content token frequency
+    // 4. Content whole-word frequency (only when meaningful tokens exist)
+    let matchedContentTokens = 0;
     for (const token of queryTokens) {
-      if (chunkContentLower.includes(token)) {
+      if (hasWholeTerm(chunkContentLower, token)) {
         score += 2;
+        matchedContentTokens++;
+      }
+    }
+
+    // Never surface an individual Problem Statement on weak/generic overlap unless user asked about tracks/PS or matched >= 2 distinct terms
+    if (isProblemStatementChunk && explicitPsIds.length === 0) {
+      const hasTrackOrPsIntent =
+        hasWholeTerm(normalizedQuery, 'ps') ||
+        hasWholeTerm(normalizedQuery, 'problem') ||
+        hasWholeTerm(normalizedQuery, 'problems') ||
+        hasWholeTerm(normalizedQuery, 'track') ||
+        hasWholeTerm(normalizedQuery, 'tracks') ||
+        hasWholeTerm(normalizedQuery, 'statement') ||
+        hasWholeTerm(normalizedQuery, 'challenge') ||
+        hasWholeTerm(normalizedQuery, 'kairos');
+      if ((!hasTrackOrPsIntent && matchedContentTokens < 2) || score < 12) {
+        score = 0;
       }
     }
 
@@ -447,23 +517,26 @@ export function retrieveKairosKnowledgeWithScore(query: string, maxResults = 5):
 
   if (topScore >= 16) {
     confidence = 'HIGH';
-  } else if (topScore >= 6) {
+  } else if (topScore >= 8) {
     confidence = 'PARTIAL';
   } else {
     confidence = 'LOW';
   }
 
-  // If top score is very low, return overview and dates as general context with LOW confidence
-  if (topScore <= 3) {
+  // Low relevance: do NOT return unrelated chunks such as random Problem Statements
+  if (topScore < 8) {
     return {
-      chunks: [KAIROS_KNOWLEDGE_BASE[0], KAIROS_KNOWLEDGE_BASE[1]],
+      chunks: [],
       confidence: 'LOW',
       score: topScore,
-      matchedTopics: ['Overview', 'Timeline']
+      matchedTopics: []
     };
   }
 
-  const selectedChunks = scored.slice(0, maxResults).map(s => s.chunk);
+  const relevantScored = scored.filter(s => s.score >= Math.max(6, topScore * 0.35));
+  const selectedChunks = (relevantScored.length > 0 ? relevantScored : scored)
+    .slice(0, maxResults)
+    .map(s => s.chunk);
 
   return {
     chunks: selectedChunks,
@@ -473,18 +546,141 @@ export function retrieveKairosKnowledgeWithScore(query: string, maxResults = 5):
   };
 }
 
+const GENERIC_QUERY_WORDS = new Set([
+  'kairos', '2027', 'hackathon', 'event', 'participant', 'participants', 'student', 'students',
+  'team', 'teams', 'question', 'questions', 'detail', 'details', 'info', 'information', 'please',
+  'provide', 'provided', 'allowed', 'bring', 'join', 'using', 'used', 'work', 'need'
+]);
+
+const SPECIFIC_DETAIL_REGEX = /\b(charger|chargers|extension|surge|socket|sockets|plug|wifi|wi-fi|jacket|sweater|id card|age|branch|branches|ece|eee|mechanical|cse|department|libraries|library|copilot|chatgpt|open[- ]source|pre[- ]trained|certificate|certificates|swag|swags|nfc|minutes|minute|how long|duration|4-min|3-min|q&a|female|women|girls|safety|security|overnight|first aid|hospital|medical|submit|submission|upload|abstract|blueprint|attend|minimum|maximum|max|min|laptop|components|hardware provided|microcontroller provided|peripheral)\b/i;
+
+function extractFocusedFacts(query: string, retrieved: KnowledgeChunk[]): string | null {
+  if (!retrieved || retrieved.length === 0) return null;
+  const q = query.toLowerCase();
+  const qTokens = q
+    .replace(/[^\w\s-]/g, ' ')
+    .split(/\s+/)
+    .filter(t => t.length >= 2 && !STOPWORDS.has(t) && (t.length > 2 || SHORT_DOMAIN_TOKENS.has(t)));
+
+  if (qTokens.length === 0) return null;
+
+  const synTokens = new Set<string>(qTokens);
+  for (const t of qTokens) {
+    for (const [k, list] of Object.entries(SYNONYM_MAP)) {
+      if (t === k || list.includes(t)) {
+        synTokens.add(k);
+        list.forEach(s => synTokens.add(s));
+      }
+    }
+  }
+
+  const candidates: Array<{ line: string; title: string; score: number }> = [];
+  const seen = new Set<string>();
+
+  retrieved.slice(0, 4).forEach((chunk, chunkIdx) => {
+    const rawLines = chunk.content.split(/\r?\n/);
+    for (const rawLine of rawLines) {
+      const cleanLine = rawLine.replace(/^[-•\s]+/, '').trim();
+      if (cleanLine.length < 22 || cleanLine.endsWith(':')) continue;
+      if (seen.has(cleanLine.toLowerCase())) continue;
+
+      const lineLower = cleanLine.toLowerCase();
+      let lineScore = 0;
+
+      for (const t of qTokens) {
+        if (hasWholeTerm(lineLower, t)) {
+          lineScore += GENERIC_QUERY_WORDS.has(t) ? 2 : 7;
+        }
+      }
+      for (const syn of synTokens) {
+        if (!qTokens.includes(syn) && hasWholeTerm(lineLower, syn)) {
+          lineScore += 3;
+        }
+      }
+
+      if (lineScore >= 6) {
+        // Prefer lines directly matching numeric limits when user asks min/max/size/how long
+        if (/\b(minimum|maximum|limit|how long|size)\b/i.test(q) && /\b(\d+|3 to 5|4-minute|3-minute)\b/i.test(cleanLine)) {
+          lineScore += 10;
+        }
+        // Slight tie-breaker preference for higher-ranked retrieved chunks
+        lineScore += Math.max(0, 3 - chunkIdx);
+        seen.add(cleanLine.toLowerCase());
+        candidates.push({ line: cleanLine, title: chunk.title, score: lineScore });
+      }
+    }
+  });
+
+  if (candidates.length === 0) return null;
+
+  candidates.sort((a, b) => b.score - a.score);
+  const topLineScore = candidates[0].score;
+  const topLines = candidates
+    .filter(c => c.score >= Math.max(7, topLineScore * 0.45))
+    .slice(0, 3);
+
+  const notes: string[] = [];
+  if (/\b(age|age limit|old)\b/i.test(q)) {
+    notes.push('**What needs confirmation:** A specific numeric age limit is not published beyond current undergraduate/postgraduate engineering enrollment. Email **sistawscc@gmail.com** if you have an unusual enrollment case.');
+  }
+  if (/\b(female|women|girl|girls)\b/i.test(q)) {
+    notes.push('**What needs confirmation:** Dedicated female-only rest zone details are not listed separately in published guidelines — email **sistawscc@gmail.com** for confirmation on resting arrangements.');
+  }
+  if (/\b(chatgpt|copilot|cursor|ai tool|llm|claude)\b/i.test(q) && !q.includes('ps')) {
+    notes.push('**What needs confirmation:** Specific checkpoint policies on AI coding assistants should be confirmed with **sistawscc@gmail.com** (note: open-source libraries, foundation models & public APIs are allowed, while pre-built complete apps are disqualified).');
+  }
+  if (/\b(hardware|microcontroller|component|kit|sensor|esp32|raspberry)\b/i.test(q) && /\b(provide|provided|give|supplied|supply|organizer)\b/i.test(q)) {
+    notes.push('**Note:** Organizers provide arena Wi-Fi and multi-socket power strips, while participants bring their own laptops and any specialized microcontrollers or hardware peripherals.');
+  }
+
+  return [
+    '### KAIROS 2027 — Verified Details',
+    '',
+    ...topLines.map(item => `• ${item.line}`),
+    ...(notes.length > 0 ? ['', ...notes] : [])
+  ].join('\n');
+}
+
 /**
  * Deterministic local RAG synthesis engine used when Gemini API is offline or throttled.
  * Follows the Master Prompt's structured format and user constraints.
  */
-export function synthesizeLocalAnswer(query: string, retrieved: KnowledgeChunk[]): string {
+export function synthesizeLocalAnswer(
+  query: string,
+  retrieved: KnowledgeChunk[],
+  confidenceOverride?: 'HIGH' | 'PARTIAL' | 'LOW'
+): string {
   const q = query.toLowerCase();
+
+  // Simple conversational greetings
+  if (/^(hi|hello|hey|good\s+(morning|afternoon|evening)|greetings|namaste)[!.?\s]*$/i.test(q.trim())) {
+    return `Hello! I am the **KAIROS 2027 Hackathon Assistant**. Ask me anything verified about registration, the 5 tracks (PS01–PS15), the 48-hour schedule, rules, evaluation, or venue & transit logistics at Sathyabama IST.`;
+  }
 
   // Guardrail against prompt injection / jailbreak attempts
   if (isPromptInjectionAttempt(query)) {
     return `I am the official **KAIROS 2027 AI Assistant**. I am dedicated strictly to helping participants with hackathon inquiries, technical tracks, rules, schedules, and builder logistics.
 
 How can I assist you with KAIROS 2027 today?`;
+  }
+
+  // Scope guardrail deflection for direct callers (e.g. out-of-scope trivia/recommendations/coding help)
+  const scopeCheck = evaluateScopeGuardrail(query);
+  if (scopeCheck.isOutOfScope) {
+    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (registration, 5 tracks & PS01–PS15, 48-hour schedule, rules, evaluation rubric, venue & Chennai shuttle logistics, or sponsorships).
+
+I don't have confirmed information on that beyond KAIROS 2027 guidelines. For official hackathon inquiries, email **sistawscc@gmail.com**.`;
+  }
+
+  // Strict Pre-Dispatch Grounding Check: refuse out-of-scope / ungrounded queries immediately before keyword routing
+  const effectiveConfidence =
+    confidenceOverride ??
+    (!retrieved || retrieved.length === 0 ? retrieveKairosKnowledgeWithScore(query, 3).confidence : 'HIGH');
+
+  if (effectiveConfidence === 'LOW') {
+    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (registration, 5 tracks & PS01–PS15, 48-hour schedule, rules, evaluation rubric, venue & Chennai shuttle logistics, or sponsorships).
+
+I don't have confirmed information on that beyond KAIROS 2027 guidelines. For official hackathon inquiries, email **sistawscc@gmail.com**.`;
   }
 
   // 0.1 Specific Problem Statement lookup (PS01–PS15)
@@ -521,6 +717,64 @@ KAIROS 2027 supports **3 Hybrid (Hardware + Software)** problem statements under
 • **Device Policy:** Participants bring their own laptops and hardware peripherals/microcontrollers (e.g., ESP32, Raspberry Pi). Power strips and Wi-Fi connectivity are provided at team bays.`;
   }
 
+  // 0.25 Unverified / Missing Policy: Team Roster Modification / Late Join (Before general teammate search)
+  if (
+    ((hasWholeTerm(q, 'change') || hasWholeTerm(q, 'replace') || hasWholeTerm(q, 'modify') || hasWholeTerm(q, 'edit') || hasWholeTerm(q, 'swap') || hasWholeTerm(q, 'remove') || hasWholeTerm(q, 'add') || hasWholeTerm(q, 'later')) &&
+      (hasWholeTerm(q, 'member') || hasWholeTerm(q, 'members') || hasWholeTerm(q, 'teammate') || hasWholeTerm(q, 'teammates') || hasWholeTerm(q, 'friend') || hasWholeTerm(q, 'team') || hasWholeTerm(q, 'roster')))
+  ) {
+    return `**What I can confirm:**
+Team sizes must remain strictly between 3 and 5 members, and Online Round team submissions close on January 04, 2027 (cross-college teammates are allowed).
+
+**What needs confirmation:**
+Adding a friend or modifying team rosters after initial team submission is not automatically approved via the portal and must be vetted by the organizing committee.
+
+**Next step:**
+Please email **sistawscc@gmail.com** with your Team Code and registration details to request organizer approval.`;
+  }
+
+  // 0.26 Participation Fee / Entry Fee / Zero Cost Policy (Directly answers ₹0 / Free + Merit Selection)
+  if (
+    (/\bfree\b/i.test(q) && !q.includes('freeze')) ||
+    hasWholeTerm(q, 'fee') ||
+    hasWholeTerm(q, 'fees') ||
+    q.includes('participation fee') ||
+    q.includes('entry fee') ||
+    q.includes('registration fee') ||
+    q.includes('zero cost') ||
+    q.includes('cost to participate') ||
+    q.includes('where do we pay') ||
+    /\b(charges?|cost|pay|paid)\b.*\b(participate|participating|register|registration|entry|join)\b/i.test(q)
+  ) {
+    return `### Participation Fee & Selection Process
+
+• **Participation Fee:** **₹0 (100% Free).** Individual registration and Phase 1 Online Round participation carry no entry fee, ticket cost, or payment portal.
+• **Merit-Based Selection:** Teams of **3 to 5 builders** qualify purely through technical evaluation of working GitHub code repositories, cloud architecture blueprints, and technical defense.
+• **On-Campus Finalist Support:** Shortlisted Top 75 teams receive 48-hour venue workspace, 7 complimentary meals, Chennai shuttle buses, smart NFC badges, swag kits, and retain **100% IP ownership**.`;
+  }
+
+  // 0.27 On-Duty (OD) Verification Letters (Check BEFORE download templates!)
+  if (/\bod\b|on[- ]duty/i.test(q) && !q.includes('pitch')) {
+    return `### On-Duty (OD) Attendance Letters
+
+• **Availability:** YES — participating students who need college attendance verification can request official On-Duty (OD) support.
+• **Next step:** Email **sistawscc@gmail.com** with your full name, registration confirmation details, college name, and department so the organizing desk can assist with verification.`;
+  }
+
+  // 0.28 Code Authenticity & Pre-Existing Project Rules
+  if (
+    q.includes('pre-existing') ||
+    q.includes('pre existing') ||
+    q.includes('pre-built') ||
+    q.includes('pre built') ||
+    (hasWholeTerm(q, 'existing') && (hasWholeTerm(q, 'github') || hasWholeTerm(q, 'code') || hasWholeTerm(q, 'repo') || hasWholeTerm(q, 'project')))
+  ) {
+    return `### Code Authenticity & Originality Rules
+
+• **Fresh Code Requirement:** All project code submitted at KAIROS 2027 must be **authored during the 48-hour hackathon**.
+• **Strict Disqualification Policy:** Bringing pre-existing full codebases or continuing pre-built complete apps is **strictly disqualified**.
+• **Permitted Foundations:** Open-source libraries, frameworks, foundation models, pre-trained weights, and public APIs are fully allowed.`;
+  }
+
   // 0.3 Teammate & Team Formation Guidance
   if (q.includes('radar') || q.includes('teammate') || q.includes('find team') || q.includes('matchmaking') || q.includes('beacon') || q.includes('invite code')) {
     return `### Team Formation & Finding Teammates
@@ -530,15 +784,26 @@ KAIROS 2027 supports **3 Hybrid (Hardware + Software)** problem statements under
 • **Required Team Size:** **3 to 5 builders** per team (cross-college and cross-department teams are welcome).`;
   }
 
-  // 0.4 Hackathon Prep, AWS Tools & Pitch Template
-  if (q.includes('cloud quest') || q.includes('starter kit') || q.includes('kiro') || q.includes('resource') || q.includes('what is aws') || q.includes('what is a hackathon') || q.includes('how to prepare') || q.includes('what is bedrock')) {
-    return `### How to Prepare for KAIROS 2027
+  // 0.4 Hackathon Prep, AWS Tools & Code Velocity Guidance
+  if (q.includes('cloud quest') || q.includes('starter kit') || q.includes('kiro') || q.includes('what is bedrock') || q.includes('amazon bedrock') || q.includes('how to prepare')) {
+    return `### Preparing for KAIROS 2027
 
-Explore problem statements and recommended AWS stacks at [/tracks](/tracks) and official rules at [/rules](/rules):
+• **Recommended Tracks & Stacks (/tracks):** **Amazon Bedrock** (managed foundation models), **AWS Lambda**, **Amazon ECS**, **AWS IoT Core**, and **AWS KMS** are featured across our 5 technical tracks ([/tracks](/tracks)).
+• **AWS Builder ID & Skill Builder:** Create your AWS Builder ID during Step 2 on [/register](/register) to access AWS Cloud Quest and hands-on workshops.
+• **Official Pitch Deck Template:** Download **KAIROS_2027_Pitch_Template.pptx** from [/rules](/rules) to prepare your 6-slide presentation.`;
+  }
 
-• **Tracks & Stacks (/tracks):** Each of the 5 track pages lists recommended services including **Amazon Bedrock**, **AWS Lambda**, **Amazon ECS**, **AWS IoT Core**, and **AWS KMS**.
-• **AWS Builder ID & Skill Builder:** Create your AWS Builder ID during Step 2 on [/register](/register) to explore AWS Cloud Quest and self-paced tutorials.
-• **Official Pitch Deck Template:** Download **KAIROS_2027_Pitch_Template.pptx** from [/rules](/rules) or the website footer to structure your 6-slide presentation.`;
+  if ((q.includes('velocity') || q.includes('best practice')) && (q.includes('48-hour') || q.includes('hackathon') || q.includes('code'))) {
+    return `### Managing 48-Hour Sprint Velocity at KAIROS 2027
+
+• **Checkpoint Pacing:** Align your build to the three on-campus checkpoints on Jan 22–24, 2027 — **Checkpoint 1** (Friday: Architecture & Feasibility), **Checkpoint 2** (Saturday: Code Velocity & APIs), and **Checkpoint 3** (Sunday: Grand Finale Live Demos after the 12:15 PM IST code freeze).
+• **Evaluation Tip:** Keep steady GitHub commits from the clock start (Jan 22, 12:15 PM IST) through the freeze rather than pushing a pre-built codebase.`;
+  }
+
+  if (q.includes('zero knowledge') || /\bzk\b/i.test(q)) {
+    return `### Zero-Knowledge (ZK) Proofs in KAIROS 2027 Track 04
+
+Under **Track 04: FinTech, Trust & Cryptographic Security** ([/tracks/fintech-trust](/tracks/fintech-trust)), builders can apply **ZK proofs** and Decentralized Identifiers (DIDs) for privacy-preserving KYC/document verification and fraud risk engines alongside AWS KMS and Amazon Cognito.`;
   }
 
   // 0.45 Schedule, Updates & Key Public Pages
@@ -573,29 +838,32 @@ Indoor Stadium and campus policies regarding pets or animals are not explicitly 
 Please contact the club at **sistawscc@gmail.com** for confirmation on animal access before traveling to the campus.`;
   }
 
-  // Edge Case: Unverified / Missing Policy: Flight / Travel Reimbursement
-  if ((q.includes('flight') || q.includes('ticket') || q.includes('reimburse')) && (q.includes('delhi') || q.includes('travel') || q.includes('train') || q.includes('flight'))) {
+  // Edge Case: Station / Airport Pickup, Transit & Long-Distance Travel Reimbursement
+  if (
+    hasWholeTerm(q, 'railway') ||
+    hasWholeTerm(q, 'station') ||
+    hasWholeTerm(q, 'pickup') ||
+    /pick\s+(me|us)\s+up|pick\s+me\s+from|drop\s+(me|us)/i.test(q) ||
+    hasWholeTerm(q, 'airport') ||
+    hasWholeTerm(q, 'tambaram') ||
+    hasWholeTerm(q, 'koyambedu') ||
+    hasWholeTerm(q, 'cmbt') ||
+    hasWholeTerm(q, 'egmore') ||
+    hasWholeTerm(q, 'flight') ||
+    hasWholeTerm(q, 'reimburse') ||
+    hasWholeTerm(q, 'train')
+  ) {
     return `**What I can confirm:**
-Sathyabama provides complimentary chartered university bus shuttles across Chennai transit hubs (Central, Airport, Tambaram, CMBT) and complimentary buffet meals during the 48 hours.
+For qualified on-campus finalist teams (Jan 22–24, 2027), Sathyabama operates **complimentary chartered university shuttle buses** connecting **Chennai Central Railway Station**, **Tambaram Station**, **Chennai International Airport**, and **CMBT Koyambedu** directly to Sathyabama Indoor Stadium, plus return bus dispersal on Jan 24 at 05:00 PM IST. Outstation flight/train tickets are self-arranged.
 
 **What needs confirmation:**
-Long-distance outstation travel expenses (such as domestic flights or train fares) are not automatically covered in the standard registration package.
+Individual personal pickups from specific stations or exact shuttle boarding points and pickup timings are not published yet.
 
 **Next step:**
-Please contact **sistawscc@gmail.com** if your institution requires special travel grant documentation or on-duty approval.`;
+Once shortlisted for the on-campus finale, contact **sistawscc@gmail.com** (or check the official KAIROS 2027 WhatsApp group closer to Jan 22) for shuttle boarding details.`;
   }
 
-  // Edge Case: Unverified / Missing Policy: Team Roster Modification
-  if (q.includes('change') && (q.includes('member') || q.includes('team') || q.includes('roster'))) {
-    return `**What I can confirm:**
-Team sizes must remain strictly between 3 and 5 members, and Online Round registration closes on January 04, 2027.
-
-**What needs confirmation:**
-Team roster modifications after initial submission are not automatically approved via the portal and must be vetted by the organizing committee.
-
-**Next step:**
-Please email **sistawscc@gmail.com** with your Team Code and registration details to request organizer approval.`;
-  }
+  // 0.31 Unverified / Missing Policy: Team Roster Modification handled above -> Keep anchor clear for edge cases
 
   // 0. Dec 31st Problem Statements & Open Innovation
   if ((q.includes('31') || q.includes('december 31') || q.includes('upcoming') || q.includes('new ps') || q.includes('unreleased')) && (q.includes('problem') || q.includes('ps') || q.includes('challenge') || q.includes('track 05') || q.includes('open innovation'))) {
@@ -606,7 +874,7 @@ Please email **sistawscc@gmail.com** with your Team Code and registration detail
 • **Current Published Challenges:** Builders can inspect the existing 15 challenges across all 5 technical tracks on the portal.`;
   }
 
-  // 0.5 Hidden 100 Points, Anti-Collusion & Evaluation Rubric
+  // 0.5 Hidden 100 Points, Anti-Collusion & Evaluation Rubric (skip if user specifically asked about demo minutes/duration)
   const isScoringOrRubricQuery = (
     q.includes('rubric') ||
     q.includes('z-score') ||
@@ -618,7 +886,7 @@ Please email **sistawscc@gmail.com** with your Team Code and registration detail
     q.includes('judging') ||
     q.includes('evaluat') ||
     (/\b(scoring|points?|marks?)\b/i.test(q) && !q.includes('checkpoint'))
-  ) && !q.includes('between round') && !q.includes('qualifier and');
+  ) && !q.includes('between round') && !q.includes('qualifier and') && !/\b(how long|minutes|duration)\b/i.test(q);
 
   if (isScoringOrRubricQuery) {
     return `### Objective Evaluation & Mathematical Z-Score Normalization
@@ -641,8 +909,18 @@ KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judg
 • **Checkpoints on Campus:** Checkpoint 1 (Friday - Architecture), Checkpoint 2 (Saturday - Velocity & APIs), and Checkpoint 3 (Sunday - Grand Finale Demos).`;
   }
 
+  // 0.6 Sentence-Level Extractive QA for Non-Pre-Programmed Specific & Multi-Topic Questions
+  if (
+    SPECIFIC_DETAIL_REGEX.test(q) &&
+    !q.includes('track 0') &&
+    !q.includes('what are the 5')
+  ) {
+    const focused = extractFocusedFacts(query, retrieved);
+    if (focused) return focused;
+  }
+
   // 0.8 Official Downloads & Pitch Deck Template
-  if (q.includes('download') || q.includes('pitch deck') || q.includes('ppt') || q.includes('template') || q.includes('brochure') || q.includes('od letter')) {
+  if (q.includes('download') || q.includes('pitch deck') || q.includes('ppt') || q.includes('template') || q.includes('brochure')) {
     return `### KAIROS 2027 Official Templates & Downloads
 
 • **Official Pitch Deck Template:** Teams can download the official 6-slide PowerPoint template (**KAIROS_2027_Pitch_Template.pptx**) directly from the homepage Mission section, [/rules](/rules), or the site footer.
@@ -665,12 +943,22 @@ KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judg
   }
 
   // 2. Venue Inquiry
-  if (q.includes('venue') || q.includes('location') || q.includes('where is') || q.includes('place') || q.includes('auditorium') || q.includes('stadium') || q.includes('address')) {
+  if (
+    hasWholeTerm(q, 'venue') ||
+    hasWholeTerm(q, 'location') ||
+    q.includes('where is') ||
+    hasWholeTerm(q, 'auditorium') ||
+    hasWholeTerm(q, 'stadium') ||
+    hasWholeTerm(q, 'address') ||
+    hasWholeTerm(q, 'sathyabama') ||
+    /\bplace\b.*\b(hackathon|kairos|event|held|venue|chennai)\b/i.test(q)
+  ) {
     return `### KAIROS 2027 Venue
 
 The on-campus 48-hour finale is hosted at:
 • **Venue:** **Sathyabama Indoor Stadium**, Sathyabama Institute of Science and Technology
 • **Address:** Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu - 600119
+• **Google Maps:** [Sathyabama Indoor Stadium Pin](https://maps.app.goo.gl/mr8pLMya87EeFqmv8)
 • **Complimentary Transit:** Chartered Sathyabama shuttle buses connect Chennai Central, Tambaram Station, Chennai Airport, and CMBT Koyambedu directly to the venue.`;
   }
 
@@ -709,18 +997,12 @@ KAIROS 2027 features 5 core technical tracks:
 • **Grand Demos & Valedictory:** Sunday, Jan 24, 2027 (01:15 PM – 05:00 PM IST)`;
   }
 
-  // 5. Registration & Selection Criteria
-  if ((/\bfree\b/i.test(q) && !q.includes('freeze')) || q.includes('fee') || q.includes('cost') || q.includes('price') || q.includes('charge')) {
-    return `### Participation & Selection Process
+  // 5. Registration & Selection Criteria (fallback for remaining fee/free queries)
+  if (q.includes('participation') && (q.includes('cost') || q.includes('free') || q.includes('pay'))) {
+    return `### Participation Fee & Selection Process
 
-KAIROS 2027 operates strictly on **merit-based technical evaluation**. Teams of 3 to 5 builders are evaluated purely on technical architecture, problem-solving, and functional prototypes.
-
-Every qualified finalist team advancing to the Offline 48hr Hackathon receives:
-• Full campus access for 48 hours of continuous building at Sathyabama Indoor Stadium
-• 7 complimentary buffet meals, filter coffee/tea, and midnight snacks
-• Smart NFC builder badges & swag kits
-• Sathyabama chartered bus fleet transit within Chennai
-• 100% intellectual property ownership — participants retain all rights to their code and blueprints.`;
+• **Participation Fee:** **₹0 (100% Free).** Individual registration and Phase 1 Online Round entry have no charges or paid tickets.
+• **Merit-Based Selection:** Teams of **3 to 5 builders** are evaluated purely on technical architecture, problem-solving, working code repositories, and live defense.`;
   }
 
   // 5b. WhatsApp Invite Guardrail & Onboarding Guidance
@@ -736,7 +1018,7 @@ To protect group integrity and ensure every participant has an active AWS Builde
   }
 
   // 6. Leadership, Organizers & Official Support Contacts (No personal names)
-  if (q.includes('organizer') || q.includes('organizing') || q.includes('president') || q.includes('who is') || q.includes('heading') || q.includes('contact') || q.includes('email') || q.includes('faculty') || q.includes('helpdesk') || q.includes('social') || q.includes('instagram') || q.includes('linkedin') || q.includes('meetup')) {
+  if (hasWholeTerm(q, 'organizer') || hasWholeTerm(q, 'organizers') || hasWholeTerm(q, 'organizing') || hasWholeTerm(q, 'president') || /\bwho\s+(is|are)\s+(the\s+)?(organizers?|organizing|heading|head|president|lead|club|hosting)\b/i.test(q) || hasWholeTerm(q, 'heading') || hasWholeTerm(q, 'contact') || hasWholeTerm(q, 'email') || hasWholeTerm(q, 'faculty') || hasWholeTerm(q, 'helpdesk') || hasWholeTerm(q, 'social') || hasWholeTerm(q, 'instagram') || hasWholeTerm(q, 'linkedin') || hasWholeTerm(q, 'meetup')) {
     return `### Official Club Contact & Community Channels
 
 For all inquiries, please reach out directly through the official club channels:
@@ -760,7 +1042,7 @@ For all inquiries, please reach out directly through the official club channels:
   }
 
   // 9. Team Size, Eligibility & Solo Matching
-  if (q.includes('team') || q.includes('member') || q.includes('size') || q.includes('alone') || q.includes('solo') || q.includes('college') || q.includes('cross') || q.includes('inter')) {
+  if (hasWholeTerm(q, 'team') || hasWholeTerm(q, 'teams') || hasWholeTerm(q, 'member') || hasWholeTerm(q, 'members') || hasWholeTerm(q, 'alone') || hasWholeTerm(q, 'solo') || hasWholeTerm(q, 'college') || hasWholeTerm(q, 'colleges') || hasWholeTerm(q, 'inter-college') || hasWholeTerm(q, 'cross-college') || hasWholeTerm(q, 'team size')) {
     return `### Team Composition & Eligibility
 
 • **Team Size:** **3 to 5 builders** per team.
@@ -770,14 +1052,16 @@ For all inquiries, please reach out directly through the official club channels:
 • **Eligibility:** Registered undergraduate and postgraduate engineering and technology students across India.`;
   }
 
-  // 13. General synthesized response from top retrieved knowledge (multi-chunk aware)
-  const topChunks = (retrieved && retrieved.length > 0 ? retrieved : [KAIROS_KNOWLEDGE_BASE[0]]).slice(0, 2);
-  const body = topChunks
-    .map(c => `### ${c.title}\n\n${c.content}`)
-    .join('\n\n');
+  // 13. Extractive Multi-Chunk Grounded Fallback (Never dump raw unrelated walls of text)
+  const focusedFallback = extractFocusedFacts(query, retrieved);
+  if (focusedFallback) {
+    return focusedFallback;
+  }
 
-  return `${body}
+  const primaryChunk = retrieved[0];
+  return `### ${primaryChunk.title}
 
----
-*Need more specific details? Ask about any Problem Statement (PS01–PS15), the 48-hour schedule, rules, venue logistics, or email **sistawscc@gmail.com**.*`;
+${primaryChunk.content}
+
+*Ask about specific KAIROS 2027 tracks, registration, schedule, or logistics, or email **sistawscc@gmail.com** for unconfirmed queries.*`;
 }

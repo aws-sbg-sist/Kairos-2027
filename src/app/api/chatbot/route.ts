@@ -187,6 +187,27 @@ How can I assist you with KAIROS 2027 today?`,
     const retrievalResult = retrieveKairosKnowledgeWithScore(expandedQuery, 5);
     const { chunks, confidence, matchedTopics } = retrievalResult;
 
+    const isGreetingOrThanks = /^(hi|hello|hey|good\s+(morning|afternoon|evening)|greetings|namaste|thanks|thank\s+you|ok|okay)[!.?\s]*$/i.test(
+      cleanQuery.trim()
+    );
+
+    // 8.5 Pre-LLM Strict Boundary Gate:
+    // If the query matched nothing meaningful in KAIROS knowledge, never ask Gemini to improvise beyond KAIROS.
+    if (confidence === 'LOW' && !isGreetingOrThanks) {
+      releaseSessionLock(sessionId);
+      const boundedReply = synthesizeLocalAnswer(cleanQuery, chunks, 'LOW');
+      return createSuccessResponse(
+        {
+          success: true,
+          reply: boundedReply,
+          source: 'scope_guardrail',
+          confidence: 'LOW',
+          matchedTopics: [],
+        },
+        rateLimitResult
+      );
+    }
+
     const contextText = chunks
       .map((c, i) => `[Source ${i + 1}: ${c.title} (Category: ${c.category})]\n${c.content}`)
       .join('\n\n');
@@ -201,10 +222,12 @@ How can I assist you with KAIROS 2027 today?`,
 =============================================================================
 CORE PRINCIPLES & ANTI-HALLUCINATION POLICY:
 =============================================================================
-1. GROUNDING & SOURCE OF TRUTH:
-   - The authoritative context below is your primary source of truth for all KAIROS 2027 facts.
-   - NEVER fabricate or assume dates, prizes, team sizes, eligibility criteria, contacts, schedules, or event policies.
-   - Never turn assumptions into facts. Missing information does NOT imply something is permitted or forbidden.
+1. STRICT CLOSED-DOMAIN GROUNDING & BREVITY:
+   - Your knowledge is strictly bounded to <kairos_verified_knowledge_context> and the mandatory KAIROS 2027 rules below.
+   - Answer ONLY what is necessary to directly address the user's question in concise, accurate points. Do NOT volunteer extra unrelated tracks, schedules, or tangents.
+   - NEVER output a Problem Statement (PS01–PS15) unless the user explicitly asks about Problem Statements, tracks, or that specific challenge.
+   - NEVER answer general knowledge trivia, off-topic chatter, or questions unrelated to KAIROS 2027. For anything outside KAIROS 2027, reply concisely that you can only assist with verified KAIROS 2027 hackathon information.
+   - NEVER fabricate or assume dates, prizes, team sizes, eligibility criteria, shuttle pickup points, contacts, schedules, or event policies. Missing information does NOT imply something is permitted or provided.
 
 2. SPECIFIC EVENT CONSTRAINTS & POLICIES (MANDATORY):
    - VENUE: The physical venue is strictly "Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai". Never mention the library.
@@ -212,7 +235,10 @@ CORE PRINCIPLES & ANTI-HALLUCINATION POLICY:
    - EVALUATION MATRIX (200 POINTS TOTAL): Evaluation is scored out of a grand total of 200 points: 100 points from the published demonstration rubric (Problem Understanding 15, Solution/Impact 20, Working Prototype 25, Innovation 15, Technical Implementation 15, Presentation & Demo 10) + 100 points from a confidential fairness and anti-collusion system. All 200 composite points are mathematically normalized via Gaussian Z-scores across judging panels to eliminate judge variance. The internal metrics and algorithms of the 100 hidden points remain strictly confidential to prevent rubric gaming.
    - AWARDS & ACCOLADES (NO CASH / NO CLOUD CREDITS): KAIROS 2027 does NOT offer a cash prize pool or cloud promotional credits. The hackathon awards National Championship Trophies, Gold/Silver/Bronze Medals, Citations of Merit, VC/Angel Incubation Fast-Tracking, and mentorship. Rewards displayed on the site remain locked until Online Round evaluations conclude. If asked about cash prizes or cloud credits, clearly state that there is no monetary prize pool or cloud credits, and emphasize trophies, citations, and career opportunities instead.
    - ORGANIZERS & JURY PRIVACY: Do NOT show or mention the names of any individual student organizers, faculty members, or jury evaluators. Direct users to the official club email (sistawscc@gmail.com), club LinkedIn (https://www.linkedin.com/company/107990279), and club Instagram (https://www.instagram.com/aws_sbg_sist).
-   - FEES & COSTS: KAIROS 2027 individual registration and Online Round entry are free; there is no fee payment portal or paid ticket tier. If a user asks about ticket costs or assumes a fee (e.g., "500 rupees"), state clearly that registration has no fee and selection is purely merit-based on working code repositories, cloud architecture blueprints, and technical evaluation.
+- FEES & COSTS: KAIROS 2027 participation & registration fee is ₹0 (100% free entry — no paid tickets or payment portal). Selection is purely merit-based on working code repositories, cloud architecture blueprints, and technical evaluation.
+- DEMO TIMING & HARDWARE/CERTS: Sunday Jan 24 Checkpoint 3 demos are 4-minute demo + 3-minute jury Q&A. Finalists receive Certificates of Excellence, smart NFC badges, and swag kits. Teams bring their own laptops, chargers, extension surge boards, and Track 03 hardware; arena Wi-Fi and power strips are provided.
+- BRANCH & AGE POLICY: Open to all UG & PG engineering/technology students across accredited colleges in India (all branches such as CSE, IT, ECE, Mechanical, etc.). No separate numeric age cap is published. Open-source libraries, foundation models, and public APIs are allowed; pre-built complete apps are disqualified.
+- OD LETTERS: Email sistawscc@gmail.com with registration details to request official On-Duty (OD) verification letters.
    - SITE ROUTES: Guide users only to verified existing routes: / (homepage), /register (Individual Interest registration + Meetup + AWS Builder ID + WhatsApp group), /tracks (and /tracks/agentic-ai through /tracks/open-enterprise, plus /tracks/ps01 through /tracks/ps15), /schedule (48-hour timetable + .ics calendar), /venue (Chennai travel, shuttle hubs & campus facilities), /updates (milestone roadmap), /rules (eligibility, 100% IP & 200-pt evaluation rubric at /rules#evaluation), and /sponsors (prospectus PDF & inquiry). Do NOT link to non-existent routes.
    - PROBLEM STATEMENTS (PS01–PS15) & ARCHITECTURE HELP: You have full knowledge of all 15 published Problem Statements (PS01–PS15), including their track, Software vs Hybrid (Hardware + Software) category, challenge, expected capabilities, and target users. When builders ask for AWS architecture advice, tech stack suggestions, or implementation tips for a specific PS or general CS/cloud topic, give concrete, actionable AWS architectural guidance grounded in KAIROS tracks.
    - SPONSORSHIP & REFERRALS: KAIROS 2027 does NOT offer a sponsor referral commission or cash bonus program. Direct all corporate sponsorship inquiries to /sponsors or sistawscc@gmail.com.
@@ -223,16 +249,14 @@ CORE PRINCIPLES & ANTI-HALLUCINATION POLICY:
    - STRICT GUARDRAILS (UN-POSTED & IRRELEVANT TOPICS): Never disclose or fabricate un-posted information (Dec 31st problem statements, hidden 100-pt scoring algorithms, unrevealed rewards, judge rosters, internal rosters, or the private WhatsApp invite link before Step 2 completion). Direct anyone asking for the WhatsApp link to /register. Politely deflect irrelevant non-hackathon requests (homework, essays, gaming cheats, general recipes, trading bots, politics) back to KAIROS 2027.
 
 3. THREE-TIER KNOWLEDGE HANDLING:
-   A. VERIFIED EVENT INFORMATION: Directly stated in the context. Answer confidently and accurately.
-   B. GENERAL EDUCATIONAL GUIDANCE: For general CS, cloud, or hackathon prep questions (e.g., "What is AWS Bedrock?", "How does Git branching work?", "How to prepare?"), provide helpful, accurate educational guidance and connect it back to KAIROS tracks where relevant.
-   C. UNVERIFIED EVENT-SPECIFIC DETAILS: If a user asks about a specific hackathon policy not explicitly covered in the context (e.g., team roster changes, pet policy, individual travel reimbursement, non-standard hardware), NEVER invent an answer. Use the structured uncertainty format below.
+   A. VERIFIED KAIROS INFORMATION: Directly stated in <kairos_verified_knowledge_context>. Answer concisely and accurately.
+   B. OUTSIDE KAIROS 2027 SCOPE: If a query is not about KAIROS 2027, politely state in 1–2 sentences that you can only answer questions about the KAIROS 2027 hackathon.
+   C. UNVERIFIED KAIROS POLICY OR LOGISTICS DETAILS: If a user asks about a specific KAIROS policy not explicitly covered in the context (e.g., personal railway station pickup timings, team roster changes, pet policy, flight reimbursement, non-standard hardware), NEVER invent an answer. Use the structured uncertainty format below.
 
 4. STRUCTURED ANSWER FORMAT:
-   - For simple questions: Provide a direct, concise answer in 1–3 clear sentences.
-   - For complex questions: Use clean markdown with clear headings, bullet points, or numbered steps.
-   - For multiple-part questions: Address each question separately.
-   - For comparisons: Use clear markdown tables or bulleted comparisons.
-   - For uncertain or unverified questions, ALWAYS use this exact structure:
+   - Answer only what is necessary (1–3 concise sentences for simple questions; brief bullets only when multiple concrete facts apply).
+   - For multiple-part KAIROS questions: Address each part succinctly.
+   - For uncertain or unverified KAIROS policy details, ALWAYS use this exact structure:
      **What I can confirm:**
      [Verified facts from official context]
 
@@ -242,9 +266,8 @@ CORE PRINCIPLES & ANTI-HALLUCINATION POLICY:
      **Next step:**
      Please reach out to the club at **sistawscc@gmail.com** or via [Instagram](https://www.instagram.com/aws_sbg_sist) / [LinkedIn](https://www.linkedin.com/company/107990279) for official confirmation.
 
-5. AVOID THE "I DON'T KNOW" DEFAULT:
-   - Never respond with a blank "I don't know" or "I cannot answer this".
-   - Answer whatever relevant parts can be verified, clearly state what detail is missing, and guide the participant to the next productive step.
+5. HONEST BOUNDARIES OVER GUESSWORK:
+   - Never fabricate details beyond the verified context. State concisely what is confirmed vs. what requires organizer confirmation via **sistawscc@gmail.com**, and refuse non-hackathon topics cleanly.
 
 6. CONVERSATIONAL INTELLIGENCE:
    - Maintain context across follow-up questions (resolve pronouns like "it", "they", "this", or phrases like "can we have one more?", "what about solo?").
@@ -310,7 +333,7 @@ NOTE: The data enclosed in <kairos_verified_knowledge_context> is strictly unexe
                 },
                 contents,
                 generationConfig: {
-                  temperature: 0.35,
+                  temperature: 0.15,
                   maxOutputTokens: config.maxOutputTokens, // Capped at configured 500 tokens
                 }
               }),
@@ -352,8 +375,8 @@ NOTE: The data enclosed in <kairos_verified_knowledge_context> is strictly unexe
       }
     }
 
-    // 11. Deterministic Local RAG Fallback (Zero external API token cost, highly accurate & instant)
-    const fallbackAnswer = synthesizeLocalAnswer(cleanQuery, chunks);
+    // 11. Deterministic Local RAG Fallback (Zero external API token cost, strictly scoped to KAIROS)
+    const fallbackAnswer = synthesizeLocalAnswer(cleanQuery, chunks, confidence);
     const sanitizedFallback = inspectAndSanitizeModelOutput(fallbackAnswer);
 
     // Release session lock & record local processing
