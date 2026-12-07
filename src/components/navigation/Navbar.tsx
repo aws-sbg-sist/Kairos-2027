@@ -73,13 +73,13 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-[70] pointer-events-auto transition-colors duration-300 pt-[env(safe-area-inset-top,0px)] ${scrolled
-          ? 'bg-[#09090d] backdrop-blur-xl border-b border-white/10 py-2.5 sm:py-3 shadow-xl shadow-black/80'
-          : 'bg-[#09090d]/98 backdrop-blur-md border-b border-white/5 py-3 sm:py-3.5'
+      className={`fixed top-0 left-0 right-0 z-[70] pointer-events-auto transition-colors duration-300 ${scrolled
+          ? 'bg-[#09090d] backdrop-blur-xl border-b border-white/10 pt-[calc(0.625rem+env(safe-area-inset-top,0px))] pb-2.5 sm:pt-[calc(0.75rem+env(safe-area-inset-top,0px))] sm:pb-3 shadow-xl shadow-black/80'
+          : 'bg-[#09090d]/98 backdrop-blur-md border-b border-white/5 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pb-3 sm:pt-[calc(0.875rem+env(safe-area-inset-top,0px))] sm:pb-3.5'
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo & Chapter Lockup */}
           <Link
             href="/"
@@ -88,9 +88,9 @@ export const Navbar: React.FC = () => {
               sound?.playClick();
               haptics?.light();
             }}
-            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 rounded-lg p-1"
+            className="min-h-[44px] flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 rounded-lg py-1 pr-1 sm:p-1"
           >
-            <div className="relative w-9 h-9 flex-shrink-0">
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex-shrink-0">
               <Image
                 src="/assets/kairos-hourglass.png"
                 alt="KAIROS 2027 Logo"
@@ -99,16 +99,16 @@ export const Navbar: React.FC = () => {
                 className="object-contain group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300"
               />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col justify-center">
               <div className="flex items-center gap-1.5">
-                <span className="font-display font-black text-lg tracking-wider text-white group-hover:text-purple-300 transition-colors">
+                <span className="font-display font-black text-base sm:text-lg leading-none tracking-wider text-white group-hover:text-purple-300 transition-colors">
                   KAIROS
                 </span>
-                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-purple-950/60 text-purple-300 border border-purple-500/40 group-hover:border-purple-400/70 transition-colors">
+                <span className="text-[11px] leading-none font-mono font-bold px-2 py-1 rounded bg-purple-950/60 text-purple-300 border border-purple-500/40 group-hover:border-purple-400/70 transition-colors">
                   2027
                 </span>
               </div>
-              <span className="text-[11px] text-slate-300 font-medium hidden sm:inline-block whitespace-nowrap">
+              <span className="text-[11px] text-slate-300 font-medium hidden sm:inline-block whitespace-nowrap mt-0.5">
                 AWS Student Builder Group · SIST
               </span>
             </div>
@@ -178,18 +178,18 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Mobile Menu Button & Quick CTA */}
-          <div className="lg:hidden flex items-center gap-2">
+          <div className="lg:hidden flex items-center gap-1.5 sm:gap-2 shrink-0">
             <Link
               href="/register"
               onClick={() => {
                 sound?.playClick();
                 haptics?.medium();
               }}
-              className="min-h-[44px] px-3.5 py-2 inline-flex items-center gap-1.5 rounded-lg text-xs font-bold btn-primary-themed text-white shadow-sm whitespace-nowrap active:scale-[0.96] shine-hover"
+              className="min-h-[44px] px-3.5 py-2 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-bold btn-primary-themed text-white shadow-sm whitespace-nowrap active:scale-[0.96] shine-hover"
             >
-              {!regOpen && <Clock className="w-3 h-3 text-purple-200" />}
+              {!regOpen && <Clock className="w-3.5 h-3.5 text-purple-200" />}
               <span>{regOpen ? 'Register' : '12 AM IST'}</span>
-              {regOpen && <ArrowUpRight className="w-3 h-3 text-purple-100" />}
+              {regOpen && <ArrowUpRight className="w-3.5 h-3.5 text-purple-100" />}
             </Link>
             <button
               onClick={() => {
@@ -197,7 +197,7 @@ export const Navbar: React.FC = () => {
                 haptics?.light();
                 setMobileMenuOpen(!mobileMenuOpen);
               }}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 active:scale-[0.96] transition-transform"
+              className="-mr-2 min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 active:scale-[0.96] transition-transform"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
