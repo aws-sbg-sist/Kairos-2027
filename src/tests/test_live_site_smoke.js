@@ -132,6 +132,14 @@ async function run() {
     }
     console.log(`[PASS] All ${publicRoutes.length} public SSR routes return 200 with strict CSP and zero X-XSS-Protection`);
 
+    // 1a. Homepage Awards section shows Locked state without rendering podium prize rows underneath
+    total++;
+    const homeRes = await httpReq(`${BASE_URL}/`);
+    assert.ok(homeRes.body.includes('Rewards &amp; Accolades Locked') || homeRes.body.includes('Rewards & Accolades Locked'), 'Homepage must show locked rewards notice');
+    assert.ok(!homeRes.body.includes('1st Place: Overall Champion') && !homeRes.body.includes('Direct Tech Interview Fast-Track'), 'Homepage must not leak locked prize breakdown beneath overlay');
+    passed++;
+    console.log('[PASS] Homepage Awards section renders locked notice cleanly without exposing prize breakdown');
+
     // 1b. /venue Open Google Maps button links directly to Indoor Stadium pin
     total++;
     const venueRes = await httpReq(`${BASE_URL}/venue`);

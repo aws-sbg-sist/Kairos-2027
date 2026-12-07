@@ -4,8 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { PRIZE_POOL_CARDS } from '@/lib/config';
-import { CheckCircle2, Lock, X, ArrowRight, Clock } from 'lucide-react';
+import { Lock, X, ArrowRight, Clock } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
@@ -131,8 +130,8 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
           </div>
         </ScrollReveal>
 
-        {/* Studio Product Visual (5 cols) + Blurred Podium Breakdown (7 cols) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* Studio Product Visual (5 cols) + Locked Rewards Vault Card (7 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           {/* Left: Physical Trophy & NFC Credential Studio Photograph */}
           <ScrollReveal direction="left" distance={20} className="lg:col-span-5">
             <SpotlightCard
@@ -177,8 +176,8 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
             </SpotlightCard>
           </ScrollReveal>
 
-          {/* Right: Blurred Hairline Podium & Grants Rows with Click-to-Unlock Notification */}
-          <ScrollReveal direction="right" distance={20} delay={0.08} className="lg:col-span-7">
+          {/* Right: Locked Rewards & Accolades Card (No underlying prize details exposed) */}
+          <ScrollReveal direction="right" distance={20} delay={0.08} className="lg:col-span-7 flex">
             <div
               role="button"
               tabIndex={0}
@@ -189,61 +188,10 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                   handleRewardsClick();
                 }
               }}
-              className="relative rounded-2xl border border-white/15 bg-black/60 p-4 sm:p-6 overflow-hidden cursor-pointer group/rewards focus:outline-none focus:ring-2 focus:ring-amber-400/50 transition-all duration-300 hover:border-amber-400/40"
+              className="relative flex-1 w-full rounded-2xl border border-white/15 bg-[#090910] min-h-[280px] sm:min-h-[340px] p-8 sm:p-10 flex flex-col items-center justify-center text-center overflow-hidden cursor-pointer group/rewards focus:outline-none focus:ring-2 focus:ring-amber-400/50 transition-all duration-300 hover:border-amber-400/40 hover:bg-[#0d0d16] shadow-xl shadow-black/50"
             >
-              {/* Redacted Content Preview */}
-              <div aria-hidden="true" className="opacity-25 select-none pointer-events-none transition-opacity duration-300 group-hover/rewards:opacity-15">
-                <div className="divide-y divide-white/10 border-y border-white/10">
-                  {PRIZE_POOL_CARDS.slice(0, 3).map((item, idx) => {
-                    const isFirst = idx === 0;
-                    return (
-                      <div
-                        key={item.position}
-                        className={`py-5 px-4 rounded-xl transition-all duration-300 ${isFirst
-                          ? 'bg-gradient-to-r from-amber-500/[0.09] via-amber-500/[0.04] to-transparent border border-amber-400/35 shadow-lg shadow-amber-950/30 my-1.5'
-                          : 'border border-transparent'
-                          }`}
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                          <div className="flex items-center gap-2.5">
-                            <span
-                              className={`w-7 h-7 rounded-lg flex items-center justify-center font-mono text-xs font-bold ${isFirst
-                                ? 'bg-amber-400 text-slate-950'
-                                : 'bg-white/10 text-white'
-                                }`}
-                            >
-                              0{idx + 1}
-                            </span>
-                            <h3 className="font-display font-bold text-lg text-white">
-                              {item.position}
-                            </h3>
-                          </div>
-                          <span
-                            className={`text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full border ${isFirst
-                              ? 'border-amber-400/50 bg-amber-400/15 text-amber-300'
-                              : 'border-white/15 bg-white/5 text-slate-300'
-                              }`}
-                          >
-                            {item.badge}
-                          </span>
-                        </div>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {item.perks.map((perk) => (
-                            <div key={perk} className="flex items-start gap-2 text-xs sm:text-sm text-slate-300">
-                              <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${isFirst ? 'text-amber-400' : 'text-emerald-400'}`} />
-                              <span>{perk}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Locked Overlay with Unlock CTA */}
-              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center bg-[#090910]/84 transition-colors group-hover/rewards:bg-[#090910]/90">
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.08)_0%,transparent_65%)]" />
+              <div className="relative z-10 flex flex-col items-center justify-center">
                 <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center mb-3.5 shadow-xl shadow-amber-950/70 group-hover/rewards:scale-110 transition-transform">
                   <Lock className="w-6 h-6 text-amber-300" />
                 </div>
