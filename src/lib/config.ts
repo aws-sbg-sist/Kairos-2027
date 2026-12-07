@@ -28,7 +28,7 @@ export const EVENT_CONFIG = {
     city: 'Chennai',
     state: 'Tamil Nadu',
     country: 'India',
-    mapsUrl: 'https://maps.app.goo.gl/mr8pLMya87EeFqmv8',
+    mapsUrl: 'https://www.google.com/maps/place/Sathyabama+University+Indoor+Stadium/@12.8711842,80.2206614,17z/data=!3m1!4b1!4m6!3m5!1s0x3a525bb5170ab319:0xb1bcf4856f487b01!8m2!3d12.8711842!4d80.2206614!16s%2Fg%2F11t7zhg2zt',
   },
   dates: {
     // Individual Interest Registration opens at Midnight IST (12:00 AM, Dec 5, 2026)

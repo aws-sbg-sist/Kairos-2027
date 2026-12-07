@@ -44,10 +44,12 @@ export default function SponsorsPage() {
   const handleTierSelect = (tierId: string, tierName: string, tierAmount: string) => {
     setSelectedTier(tierId);
     setFormData(prev => ({ ...prev, interestedTier: `${tierName} (${tierAmount})` }));
-    const formElement = document.getElementById('inquiry-form');
-    if (formElement) {
-      formElement.scrollIntoView({ behavior: 'smooth' });
-    }
+    requestAnimationFrame(() => {
+      const formElement = document.getElementById('inquiry-form');
+      if (formElement) {
+        formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -75,7 +77,7 @@ export default function SponsorsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-transparent text-slate-100 flex flex-col justify-between relative overflow-x-hidden">
+    <div className="min-h-screen bg-transparent text-slate-100 flex flex-col justify-between relative overflow-x-clip">
       <Navbar />
       <main id="main-content" className="pt-28 pb-24 flex-1 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -333,8 +335,9 @@ export default function SponsorsPage() {
           </div>
 
           {/* Partnership Inquiry Form */}
-          <ScrollReveal direction="up" distance={20}>
-          <div id="inquiry-form" className="cyber-beam-border max-w-3xl mx-auto rounded-3xl bg-slate-900/95 border border-purple-500/30 p-8 sm:p-10 shadow-2xl">
+          <div id="inquiry-form" className="max-w-3xl mx-auto scroll-mt-[calc(6rem+env(safe-area-inset-top,0px))]">
+          <ScrollReveal direction="up" distance={16} scale={1}>
+          <div className="cyber-beam-border rounded-3xl bg-slate-900/95 border border-purple-500/30 p-8 sm:p-10 shadow-2xl">
             <div className="flex items-center gap-3 mb-3">
               <div className="p-2.5 rounded-xl bg-purple-950/60 text-purple-400">
                 <Mail className="w-5 h-5" />
@@ -497,6 +500,7 @@ export default function SponsorsPage() {
             )}
           </div>
           </ScrollReveal>
+          </div>
 
           {/* Mandatory AWS SBGL Disclaimer Callout */}
           <div className="mt-16 p-6 rounded-2xl bg-slate-950/60 border border-slate-800/80 text-center max-w-4xl mx-auto">

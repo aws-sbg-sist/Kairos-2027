@@ -5,6 +5,7 @@
 
 import { PROBLEM_STATEMENTS } from './problem-statements.ts';
 import { evaluateScopeGuardrail } from './ai-guardrails.ts';
+import { EVENT_CONFIG } from './config.ts';
 
 export interface KnowledgeChunk {
   id: string;
@@ -186,7 +187,7 @@ For all official queries, permissions, team updates, and event questions, please
 - Are On-Duty (OD) attendance letters provided? YES. Email sistawscc@gmail.com with your registration details and college/department info for OD verification letters.
 - Is the official pitch template downloadable? YES. Download KAIROS_2027_Pitch_Template.pptx directly from /rules or the homepage Mission section.
 - Who owns the intellectual property (IP)? You own 100% of your code, blueprints, and intellectual property. Zero equity or IP claims are made by the organizers, university, or sponsors.
-- Venue Google Maps Link: https://maps.app.goo.gl/mr8pLMya87EeFqmv8`
+- Venue Google Maps Link: ${EVENT_CONFIG.venue.mapsUrl}`
   },
   {
     id: 'portal-tools-and-navigation',
@@ -958,7 +959,7 @@ KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judg
 The on-campus 48-hour finale is hosted at:
 • **Venue:** **Sathyabama Indoor Stadium**, Sathyabama Institute of Science and Technology
 • **Address:** Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu - 600119
-• **Google Maps:** [Sathyabama Indoor Stadium Pin](https://maps.app.goo.gl/mr8pLMya87EeFqmv8)
+• **Google Maps:** [Sathyabama Indoor Stadium Pin](${EVENT_CONFIG.venue.mapsUrl})
 • **Complimentary Transit:** Chartered Sathyabama shuttle buses connect Chennai Central, Tambaram Station, Chennai Airport, and CMBT Koyambedu directly to the venue.`;
   }
 

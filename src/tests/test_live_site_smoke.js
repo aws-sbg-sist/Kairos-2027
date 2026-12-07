@@ -140,10 +140,11 @@ async function run() {
     passed++;
     console.log('[PASS] Homepage Awards section renders locked notice cleanly without exposing prize breakdown');
 
-    // 1b. /venue Open Google Maps button links directly to Indoor Stadium pin
+    // 1b. /venue Open Google Maps button links directly to Indoor Stadium pin (without blocked maps.app.goo.gl shortener)
     total++;
     const venueRes = await httpReq(`${BASE_URL}/venue`);
-    assert.ok(venueRes.body.includes('https://maps.app.goo.gl/mr8pLMya87EeFqmv8'), '/venue must link Open Google Maps to exact Indoor Stadium pin');
+    assert.ok(venueRes.body.includes('https://www.google.com/maps/place/Sathyabama+University+Indoor+Stadium/@12.8711842,80.2206614'), '/venue must link Open Google Maps to direct canonical Indoor Stadium place URL');
+    assert.ok(!venueRes.body.includes('maps.app.goo.gl'), '/venue must not rely on maps.app.goo.gl shortlinks that time out on restricted networks');
     assert.ok(!venueRes.body.includes('maps.google.com/?q=Sathyabama'), '/venue must not use legacy campus-wide maps query link');
     passed++;
     console.log('[PASS] /venue Google Maps button links directly to Sathyabama Indoor Stadium pin');

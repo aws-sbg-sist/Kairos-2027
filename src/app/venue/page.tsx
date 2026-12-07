@@ -66,8 +66,8 @@ export default function VenuePage() {
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 12.8731,
-      longitude: 80.2209,
+      latitude: 12.8711842,
+      longitude: 80.2206614,
     },
   };
 
