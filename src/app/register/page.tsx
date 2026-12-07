@@ -70,14 +70,28 @@ export default function RegisterPage() {
   const [step1Error, setStep1Error] = useState('');
   const [step1Loading, setStep1Loading] = useState(false);
 
-  // Step 2 Verification Gate Data (persist visited links in sessionStorage across reloads)
+  // Step 2 Verification Gate Data (persist visited links across session/tab switches)
   const [meetupClicked, setMeetupClicked] = useState(() => {
     if (typeof window === 'undefined') return false;
-    return sessionStorage.getItem('kairos_step2_meetup_visited') === '1';
+    try {
+      return (
+        sessionStorage.getItem('kairos_step2_meetup_visited') === '1' ||
+        localStorage.getItem('kairos_step2_meetup_visited') === '1'
+      );
+    } catch {
+      return false;
+    }
   });
   const [awsBuilderClicked, setAwsBuilderClicked] = useState(() => {
     if (typeof window === 'undefined') return false;
-    return sessionStorage.getItem('kairos_step2_aws_visited') === '1';
+    try {
+      return (
+        sessionStorage.getItem('kairos_step2_aws_visited') === '1' ||
+        localStorage.getItem('kairos_step2_aws_visited') === '1'
+      );
+    } catch {
+      return false;
+    }
   });
   const [meetupProfile, setMeetupProfile] = useState('');
   const [awsBuilderId, setAwsBuilderId] = useState('');
@@ -125,8 +139,8 @@ export default function RegisterPage() {
             data.previousHackathonExperience || prev.previousHackathonExperience,
         }));
 
-        if (data.step === 3 && data.whatsappUrl) {
-          setWhatsappUrl(data.whatsappUrl);
+        if (data.step === 3) {
+          if (data.whatsappUrl) setWhatsappUrl(data.whatsappUrl);
           setStep(3);
         } else if (data.step === 2) {
           setStep(2);
@@ -243,8 +257,8 @@ export default function RegisterPage() {
   const canProceedToStep3 =
     meetupClicked &&
     awsBuilderClicked &&
-    meetupProfile.trim().length >= 3 &&
-    awsBuilderId.trim().length >= 3 &&
+    meetupProfile.trim().length >= 2 &&
+    awsBuilderId.trim().length >= 2 &&
     confirmedMeetup &&
     confirmedAwsBuilder;
 
@@ -761,7 +775,10 @@ export default function RegisterPage() {
                           onClick={() => {
                             sound?.playClick();
                             setMeetupClicked(true);
-                            try { sessionStorage.setItem('kairos_step2_meetup_visited', '1'); } catch {}
+                            try {
+                              sessionStorage.setItem('kairos_step2_meetup_visited', '1');
+                              localStorage.setItem('kairos_step2_meetup_visited', '1');
+                            } catch {}
                           }}
                           className={`min-h-[42px] px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0 transition-all ${
                             meetupClicked
@@ -833,7 +850,10 @@ export default function RegisterPage() {
                           onClick={() => {
                             sound?.playClick();
                             setAwsBuilderClicked(true);
-                            try { sessionStorage.setItem('kairos_step2_aws_visited', '1'); } catch {}
+                            try {
+                              sessionStorage.setItem('kairos_step2_aws_visited', '1');
+                              localStorage.setItem('kairos_step2_aws_visited', '1');
+                            } catch {}
                           }}
                           className={`min-h-[42px] px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0 transition-all ${
                             awsBuilderClicked

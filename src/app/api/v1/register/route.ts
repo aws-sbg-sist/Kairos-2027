@@ -55,9 +55,11 @@ export async function GET() {
     });
   }
 
-  const isCompleted = Boolean(record.step2Completed && session.step2Completed);
+  const isCompleted = Boolean(
+    record.step2Completed || record.teamStatus === 'STEP2_VERIFIED' || session.step2Completed
+  );
   if (isCompleted) {
-    return NextResponse.json({
+    const res = NextResponse.json({
       success: true,
       authenticated: true,
       step: 3,
@@ -70,6 +72,15 @@ export async function GET() {
       previousHackathonExperience: record.previousHackathonExperience,
       whatsappUrl: getWhatsappGroupInviteUrl(),
     });
+    if (!session.step2Completed) {
+      setRegistrationCookie(res, {
+        registrationId: record.id,
+        email: record.email,
+        fullName: record.fullName,
+        step2Completed: true,
+      });
+    }
+    return res;
   }
 
   return NextResponse.json({

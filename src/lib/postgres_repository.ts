@@ -158,8 +158,27 @@ export const postgresDb = {
       .limit(1)
       .maybeSingle();
 
-    if (error || !data) return null;
-    return mapWaitlistRow(data);
+    if (!error && data) {
+      return mapWaitlistRow(data);
+    }
+
+    // Legacy fallback for any mixed-case email inserted directly in PostgreSQL
+    if (!error && !data) {
+      const escapedEmail = norm.replace(/[%_\\]/g, '\\$&');
+      const { data: ilikeData, error: ilikeErr } = await supabase
+        .from('waitlist')
+        .select('*, profiles(meetup_profile_url, meetup_rsvp_verified, aws_builder_center_url)')
+        .ilike('email', escapedEmail)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (!ilikeErr && ilikeData) {
+        return mapWaitlistRow(ilikeData);
+      }
+    }
+
+    return null;
   },
 
   async addWaitlistEntry(

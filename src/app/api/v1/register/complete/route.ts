@@ -14,10 +14,27 @@ import {
 
 export const dynamic = 'force-dynamic';
 
-const MEETUP_URL_OR_HANDLE_REGEX =
-  /^(https?:\/\/(www\.)?meetup\.com\/[^\s]+|@?[a-zA-Z0-9._-]{3,50})$/i;
-const AWS_BUILDER_REGEX =
-  /^(https?:\/\/(www\.)?(community\.aws|builder\.aws\.com)\/[^\s]+|[^\s@]+@[^\s@]+\.[^\s@]+|@?[a-zA-Z0-9._-]{3,60})$/i;
+const MEETUP_URL_REGEX = /^(https?:\/\/)?(www\.)?meetup\.com\/[^\s]+$/i;
+const AWS_URL_REGEX =
+  /^(https?:\/\/)?(www\.|profile\.|signin\.)?(community\.aws|builder\.aws\.com|aws\.amazon\.com|signin\.aws)\/[^\s]+$/i;
+const URL_OR_DOMAIN_LIKE_REGEX = /^(https?:\/\/|javascript:|data:|www\.)|[a-z0-9-]+\.(com|org|net|io|dev|in|co|edu|gov|xyz|app|aws)\//i;
+
+function isValidMeetupInput(raw: string): boolean {
+  if (!raw || raw.length < 2 || raw.length > 300 || /[<>]/.test(raw)) return false;
+  if (URL_OR_DOMAIN_LIKE_REGEX.test(raw)) {
+    return MEETUP_URL_REGEX.test(raw);
+  }
+  return /^[@a-zA-Z0-9._\s-]{2,120}$/.test(raw);
+}
+
+function isValidAwsBuilderInput(raw: string): boolean {
+  if (!raw || raw.length < 2 || raw.length > 300 || /[<>]/.test(raw)) return false;
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) return true;
+  if (URL_OR_DOMAIN_LIKE_REGEX.test(raw)) {
+    return AWS_URL_REGEX.test(raw);
+  }
+  return /^[@a-zA-Z0-9._+\s-]{2,120}$/.test(raw);
+}
 
 export async function POST(req: NextRequest) {
   const rateLimitResult = checkRateLimit(req, {
@@ -116,21 +133,21 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!meetupProfile || meetupProfile.length > 300 || !MEETUP_URL_OR_HANDLE_REGEX.test(meetupProfile)) {
+    if (!isValidMeetupInput(meetupProfile)) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Please enter a valid Meetup.com profile URL (e.g., https://www.meetup.com/members/12345678/) or Meetup username.',
+          error: 'Please enter a valid Meetup.com profile URL (e.g., https://www.meetup.com/members/12345678/) or Meetup name/username.',
         },
         { status: 400 }
       );
     }
 
-    if (!awsBuilderId || awsBuilderId.length > 300 || !AWS_BUILDER_REGEX.test(awsBuilderId)) {
+    if (!isValidAwsBuilderInput(awsBuilderId)) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Please enter your AWS Builder ID email address, @handle, or community.aws profile link.',
+          error: 'Please enter your AWS Builder ID email address, @handle, or community.aws / builder.aws.com profile link.',
         },
         { status: 400 }
       );

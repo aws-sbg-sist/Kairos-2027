@@ -440,10 +440,15 @@ async function run() {
       console.error(`[FAIL ${String(total).padStart(2, '0')}] Step 2 completion:`, step2Res.data, e.message);
     }
 
-    // G) Authenticated GET /api/v1/register after Step 2 preserves Step 3 state
+    // G) Authenticated GET /api/v1/register after Step 2 preserves Step 3 state (both upgraded & Step 1 cookies)
     const getStep3 = await httpRequest(`${baseUrl}/api/v1/register`, {
       method: 'GET',
       headers: { Cookie: upgradedCookie },
+    });
+
+    const getStep3LegacyCookie = await httpRequest(`${baseUrl}/api/v1/register`, {
+      method: 'GET',
+      headers: { Cookie: regCookie },
     });
 
     total++;
@@ -451,10 +456,66 @@ async function run() {
       assert.strictEqual(getStep3.statusCode, 200);
       assert.strictEqual(getStep3.data?.step, 3);
       assert.ok(getStep3.data?.whatsappUrl?.includes('chat.whatsapp.com'));
+      assert.strictEqual(getStep3LegacyCookie.statusCode, 200);
+      assert.strictEqual(getStep3LegacyCookie.data?.step, 3);
+      assert.ok(getStep3LegacyCookie.data?.whatsappUrl?.includes('chat.whatsapp.com'));
       console.log(`[PASS ${String(total).padStart(2, '0')}] Refreshing on Step 3 preserves verified status and WhatsApp CTA`);
       passed++;
     } catch (e) {
       console.error(`[FAIL ${String(total).padStart(2, '0')}] Step 3 refresh persistence:`, getStep3.data, e.message);
+    }
+
+    // G2) Step 2 accepts Meetup display names with spaces and server default WhatsApp fallback when env unset
+    const defaultPort = 3293;
+    let defaultServer = null;
+    try {
+      defaultServer = startNextServer(defaultPort, {
+        KAIROS_FORCE_INDIVIDUAL_REG_OPEN: 'true',
+        NEXT_PUBLIC_FORCE_INDIVIDUAL_REG_OPEN: 'true',
+        KAIROS_WHATSAPP_GROUP_URL: '',
+        GOOGLE_SHEET_WEBHOOK_URL: mockWebhookUrl,
+      });
+      const defaultBase = `http://127.0.0.1:${defaultPort}`;
+      await waitForServer(defaultBase);
+
+      const spaceEmail = `ind.space.${Date.now()}@sathyabama.ac.in`;
+      const s1 = await httpRequest(`${defaultBase}/api/v1/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: 'Lasya Chetana',
+          yearOfStudy: '2nd Year',
+          institution: 'Sathyabama Institute of Science and Technology',
+          departmentAndCourse: 'B.E. CSE',
+          previousHackathonExperience: 'No',
+          email: spaceEmail,
+          phone: '+91 98400 99887',
+        }),
+      });
+      const s1Cookie = extractCookie(s1.headers, 'kairos_reg_session');
+      const s2 = await httpRequest(`${defaultBase}/api/v1/register/complete`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: s1Cookie },
+        body: JSON.stringify({
+          meetupClicked: true,
+          awsBuilderClicked: true,
+          meetupProfile: 'Lasya Chetana',
+          awsBuilderId: spaceEmail,
+          confirmedMeetup: true,
+          confirmedAwsBuilder: true,
+        }),
+      });
+      total++;
+      assert.strictEqual(s2.statusCode, 200);
+      assert.strictEqual(s2.data?.nextStep, 3);
+      assert.ok(
+        s2.data?.whatsappUrl?.startsWith('https://chat.whatsapp.com/'),
+        'Step 3 must still return valid WhatsApp URL even when KAIROS_WHATSAPP_GROUP_URL env var is unset'
+      );
+      console.log(`[PASS ${String(total).padStart(2, '0')}] Default WhatsApp invite & Meetup display names work even without KAIROS_WHATSAPP_GROUP_URL env`);
+      passed++;
+    } finally {
+      if (defaultServer && !defaultServer.killed) defaultServer.kill('SIGTERM');
     }
 
     // H) Duplicate Step 1 attempt with completed email returns 409 & NO WhatsApp link

@@ -14,17 +14,20 @@ const globalForSecrets = globalThis as typeof globalThis & {
   __kairosRegDevSecret?: string;
 };
 
+const DEFAULT_WHATSAPP_GROUP_INVITE_URL =
+  'https://chat.whatsapp.com/BNpMl8JMTnGBtNpHKinfIH?s=cl&p=a&iam=2';
+
 /**
- * Returns the configured WhatsApp group invite URL strictly from server env.
- * Never embeds invite tokens in source code or client bundles.
+ * Returns the server-only WhatsApp group invite URL for Step 3 verified registrants.
+ * Prefers KAIROS_WHATSAPP_GROUP_URL from server env when valid, falling back to
+ * the official invite URL so production deployments never return null in Step 3.
  */
-export function getWhatsappGroupInviteUrl(): string | null {
+export function getWhatsappGroupInviteUrl(): string {
   const url = process.env.KAIROS_WHATSAPP_GROUP_URL?.trim();
-  if (!url) return null;
-  if (/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+/i.test(url)) {
+  if (url && /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+/i.test(url)) {
     return url;
   }
-  return null;
+  return DEFAULT_WHATSAPP_GROUP_INVITE_URL;
 }
 
 export interface RegistrationSession {

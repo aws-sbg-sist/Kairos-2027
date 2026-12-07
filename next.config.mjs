@@ -107,6 +107,7 @@ const nextConfig = {
               "media-src 'self' data: blob: https://*.supabase.co",
               "connect-src 'self' https://generativelanguage.googleapis.com https://*.supabase.co",
               "frame-src 'self' https://www.loom.com",
+              "worker-src 'self' blob:",
               "frame-ancestors 'self'",
               "form-action 'self'",
               "object-src 'none'",
