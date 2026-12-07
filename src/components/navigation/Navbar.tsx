@@ -73,9 +73,9 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-[70] pointer-events-auto transition-colors duration-300 ${scrolled
-          ? 'bg-[#09090d] backdrop-blur-xl border-b border-white/10 pt-[calc(0.625rem+env(safe-area-inset-top,0px))] pb-2.5 sm:pt-[calc(0.75rem+env(safe-area-inset-top,0px))] sm:pb-3 shadow-xl shadow-black/80'
-          : 'bg-[#09090d]/98 backdrop-blur-md border-b border-white/5 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pb-3 sm:pt-[calc(0.875rem+env(safe-area-inset-top,0px))] sm:pb-3.5'
+      className={`fixed top-0 left-0 right-0 z-[70] pointer-events-auto transition-all duration-300 ${scrolled
+          ? 'bg-gradient-to-b from-[#0e081d]/92 via-[#06040b]/94 to-[#040308]/95 backdrop-blur-2xl backdrop-saturate-150 border-b border-purple-400/25 pt-[calc(0.625rem+env(safe-area-inset-top,0px))] pb-2.5 sm:pt-[calc(0.75rem+env(safe-area-inset-top,0px))] sm:pb-3 shadow-[0_12px_36px_rgba(2,1,8,0.92),inset_0_1px_0_rgba(255,255,255,0.06)]'
+          : 'bg-gradient-to-b from-[#0c0718]/85 to-[#06040b]/85 backdrop-blur-xl backdrop-saturate-150 border-b border-purple-500/15 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pb-3 sm:pt-[calc(0.875rem+env(safe-area-inset-top,0px))] sm:pb-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]'
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
