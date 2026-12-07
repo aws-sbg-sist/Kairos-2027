@@ -17,6 +17,7 @@ import {
   Check,
   ShieldCheck,
   Cloud,
+  Instagram,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { EVENT_CONFIG, getIndividualRegistrationStatus } from '@/lib/config';
@@ -1026,6 +1027,40 @@ export default function RegisterPage() {
                         for the direct community invite link.
                       </div>
                     )}
+                  </div>
+
+                  {/* Optional Club Instagram Follow Card */}
+                  <div className="relative z-10 p-4 sm:p-5 rounded-2xl bg-purple-950/30 border border-purple-500/35 max-w-xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-fuchsia-500/15 border border-fuchsia-400/30 text-fuchsia-300 flex items-center justify-center shrink-0">
+                        <Instagram className="w-5 h-5" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <p className="text-xs sm:text-sm font-bold text-white">
+                          Follow AWS SBG SIST on Instagram
+                        </p>
+                        <p className="text-[11px] sm:text-xs text-slate-300 font-mono">
+                          Workshops, hackathon updates &amp; highlights ·{' '}
+                          <span className="text-fuchsia-300 font-semibold">
+                            {EVENT_CONFIG.socialHandles.instagram}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <a
+                      href={EVENT_CONFIG.socialHandles.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => {
+                        sound?.playClick();
+                        haptics?.medium();
+                      }}
+                      className="min-h-[40px] px-4 py-2 rounded-xl bg-gradient-to-r from-fuchsia-600/90 to-purple-600/90 hover:from-fuchsia-500 hover:to-purple-500 text-white font-bold text-xs inline-flex items-center gap-1.5 shrink-0 shadow-md shadow-purple-950/40 transition-all active:scale-[0.98]"
+                    >
+                      <span>Follow {EVENT_CONFIG.socialHandles.instagram}</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
                   </div>
 
                   <div className="relative z-10 flex flex-wrap items-center justify-center gap-4 pt-2 text-xs font-mono">
