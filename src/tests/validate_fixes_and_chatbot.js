@@ -94,6 +94,125 @@ assert.strictEqual(MEETUP_URL_REGEX.test('https://www.meetup.com/aws-sbg-at-sath
 assert.strictEqual(MEETUP_URL_REGEX.test('https://fake-site.com/meetup.com'), false, 'Spoofed domain fails');
 console.log('✓ TEST 7 PASSED: Meetup profile and event regex filters invalid URLs.');
 
-console.log('====================================================');
-console.log('   ALL 7 SECURITY, RAG & CHATBOT SUITES PASSED! [OK]');
-console.log('====================================================');
+// 6. Test Sponsor Proposal Email Builder & Webhook Dispatcher (sistawscc@gmail.com)
+(async () => {
+  const fs = require('fs');
+  const Module = require('module');
+  const path = require('path');
+  const http = require('http');
+  const ts = require('typescript');
+
+  function loadEmailModule() {
+    const emailPath = path.resolve(__dirname, '../lib/email.ts');
+    const tsSource = fs.readFileSync(emailPath, 'utf8');
+    const transpiled = ts.transpileModule(tsSource, {
+      compilerOptions: {
+        module: ts.ModuleKind.CommonJS,
+        target: ts.ScriptTarget.ES2020,
+        esModuleInterop: true,
+      },
+    }).outputText;
+
+    const mod = new Module(emailPath, module);
+    const logs = [];
+    const origRequire = mod.require.bind(mod);
+    mod.require = (id) => {
+      if (id === './db') {
+        return {
+          db: {
+            addNotificationLog: async (entry) => {
+              logs.push(entry);
+              return entry;
+            },
+            getNotificationByIdempotencyKey: async () => undefined,
+          },
+        };
+      }
+      return origRequire(id);
+    };
+    mod.filename = emailPath;
+    mod.paths = Module._nodeModulePaths(path.dirname(emailPath));
+    mod._compile(transpiled, emailPath);
+    return { exports: mod.exports, logs };
+  }
+
+  const prevWebhook = process.env.SPONSOR_WEBHOOK_URL;
+
+  try {
+    const { exports: emailMod, logs } = loadEmailModule();
+    const {
+      SPONSOR_NOTIFY_EMAIL,
+      buildSponsorInquiryNotificationEmail,
+      dispatchSponsorInquiryEmail,
+    } = emailMod;
+
+    assert.strictEqual(SPONSOR_NOTIFY_EMAIL, 'sistawscc@gmail.com');
+
+    const payload = buildSponsorInquiryNotificationEmail({
+      inquiryId: 'sp-test-001',
+      companyName: 'Acme <script>alert(1)</script>\r\nBcc: evil@attacker.com',
+      contactPerson: 'Sarah Jenkins',
+      contactEmail: 'sarah@acme.com',
+      contactPhone: '+91 9876543210',
+      interestedTierLabel: 'Title Presenting Partner (₹50,000)',
+      customRequirements: 'Workshop showcase\nwith <img src=x onerror=alert(1)>',
+    });
+
+    assert.strictEqual(payload.to, 'sistawscc@gmail.com', 'Sponsor notification recipient must be sistawscc@gmail.com');
+    assert.strictEqual(payload.replyTo, 'sarah@acme.com', 'Reply-To must be sponsor corporate email');
+    assert.ok(!/[\r\n]/.test(payload.subject), 'Email subject must strip CR/LF header injection chars');
+    assert.ok(!payload.html.includes('<script>') && !payload.html.includes('<img src=x'), 'Sponsor HTML body must escape XSS tags');
+    assert.ok(payload.html.includes('Title Presenting Partner'), 'Sponsor email must preserve selected tier label');
+    console.log('✓ TEST 8 PASSED: Sponsor notification email targets sistawscc@gmail.com with Reply-To and XSS/CRLF sanitization.');
+
+    let capturedBody = null;
+    const mockServer = http.createServer((req, res) => {
+      let raw = '';
+      req.on('data', chunk => { raw += chunk; });
+      req.on('end', () => {
+        capturedBody = JSON.parse(raw);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, messageId: 'gas-test-999' }));
+      });
+    });
+
+    await new Promise(resolve => mockServer.listen(0, '127.0.0.1', resolve));
+    const port = mockServer.address().port;
+    process.env.SPONSOR_WEBHOOK_URL = `http://127.0.0.1:${port}`;
+
+    try {
+      const result = await dispatchSponsorInquiryEmail({
+        inquiryId: 'sp-test-002',
+        companyName: 'Beta Cloud Systems',
+        contactPerson: 'Arjun Nair',
+        contactEmail: 'arjun@betacloud.io',
+        contactPhone: '+91 9999900000',
+        interestedTierLabel: 'Co-Powered By Partner (₹25,000)',
+        customRequirements: 'Campus booth + mentorship session',
+      });
+
+      assert.strictEqual(result.delivered, true, 'Mock Apps Script webhook must mark sponsor email delivered');
+      assert.strictEqual(result.channel, 'webhook');
+      assert.strictEqual(result.messageId, 'gas-test-999');
+      assert.ok(capturedBody, 'Webhook server must receive sponsor payload');
+      assert.strictEqual(capturedBody.action, 'sponsor_inquiry');
+      assert.strictEqual(capturedBody.to, 'sistawscc@gmail.com');
+      assert.strictEqual(capturedBody.replyTo, 'arjun@betacloud.io');
+      assert.strictEqual(capturedBody.companyName, 'Beta Cloud Systems');
+      assert.strictEqual(logs[0]?.status, 'DELIVERED');
+      console.log('✓ TEST 9 PASSED: Sponsor mail dispatcher forwards full proposal payload cleanly to sistawscc@gmail.com webhook.');
+    } finally {
+      mockServer.close();
+    }
+
+    console.log('====================================================');
+    console.log('   ALL 9 SECURITY, RAG & SPONSOR MAIL SUITES PASSED! [OK]');
+    console.log('====================================================');
+  } finally {
+    if (prevWebhook === undefined) delete process.env.SPONSOR_WEBHOOK_URL;
+    else process.env.SPONSOR_WEBHOOK_URL = prevWebhook;
+  }
+})().catch((err) => {
+  console.error('✗ SPONSOR MAIL TEST FAILED:', err);
+  process.exit(1);
+});

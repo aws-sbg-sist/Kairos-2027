@@ -9,6 +9,7 @@ import { db } from './db';
 import type { EmailPayload } from '@/types';
 
 const DEFAULT_FROM = process.env.AWS_SES_FROM_EMAIL || process.env.EMAIL_FROM || 'sistawscc@gmail.com';
+export const SPONSOR_NOTIFY_EMAIL = (process.env.SPONSOR_NOTIFY_EMAIL || 'sistawscc@gmail.com').trim().toLowerCase();
 const SES_REGION = process.env.AWS_SES_REGION || process.env.AWS_REGION || 'ap-south-1';
 const MAX_RETRY_ATTEMPTS = 3;
 const DEDUPLICATION_WINDOW_MS = 10 * 60 * 1000;
@@ -20,6 +21,12 @@ function isPlaceholder(val?: string): boolean {
   if (!val) return true;
   const lower = val.trim().toLowerCase();
   return lower.includes('your-') || lower.includes('placeholder') || lower.includes('example') || lower === 'xxx';
+}
+
+function sanitizeSingleLine(str: string): string {
+  return String(str || '')
+    .replace(/[\r\n]+/g, ' ')
+    .trim();
 }
 
 function escapeHtml(str: string): string {
@@ -172,11 +179,18 @@ export async function sendTransactionalEmail(
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
+      const safeSubject = sanitizeSingleLine(payload.subject);
+      const cleanReplyTo =
+        payload.replyTo && emailRegex.test(payload.replyTo.trim())
+          ? sanitizeSingleLine(payload.replyTo)
+          : undefined;
+
       const command = new SendEmailCommand({
         Source: DEFAULT_FROM,
         Destination: { ToAddresses: [normTo] },
+        ...(cleanReplyTo ? { ReplyToAddresses: [cleanReplyTo] } : {}),
         Message: {
-          Subject: { Data: payload.subject, Charset: 'UTF-8' },
+          Subject: { Data: safeSubject, Charset: 'UTF-8' },
           Body: {
             Html: { Data: payload.html, Charset: 'UTF-8' },
             Text: { Data: payload.text, Charset: 'UTF-8' },
@@ -351,5 +365,254 @@ export function buildRegistrationConfirmationEmail(data: {
     text,
     template: 'registration-confirmation',
     idempotencyKey: `reg-confirm:${data.to}:${regId}`,
+  };
+}
+
+export interface SponsorInquiryNotificationInput {
+  inquiryId: string;
+  companyName: string;
+  contactPerson: string;
+  contactEmail: string;
+  contactPhone?: string;
+  interestedTierLabel: string;
+  customRequirements?: string;
+  createdAt?: string;
+}
+
+export function buildSponsorInquiryNotificationEmail(
+  data: SponsorInquiryNotificationInput
+): EmailPayload {
+  const cleanCompany = sanitizeSingleLine(data.companyName);
+  const cleanContact = sanitizeSingleLine(data.contactPerson);
+  const cleanEmail = sanitizeSingleLine(data.contactEmail).toLowerCase();
+  const cleanPhone = sanitizeSingleLine(data.contactPhone || '');
+  const cleanTier = sanitizeSingleLine(data.interestedTierLabel);
+  const cleanRequirements = String(data.customRequirements || '').trim();
+  const cleanInquiryId = sanitizeSingleLine(data.inquiryId);
+
+  const subject = `KAIROS 2027 Sponsor Proposal: ${cleanCompany} (${cleanTier})`;
+  const safeCompany = escapeHtml(cleanCompany);
+  const safeContact = escapeHtml(cleanContact);
+  const safeEmail = escapeHtml(cleanEmail);
+  const safePhone = cleanPhone ? escapeHtml(cleanPhone) : 'Not provided';
+  const safeTier = escapeHtml(cleanTier);
+  const safeRequirements = cleanRequirements
+    ? escapeHtml(cleanRequirements).replace(/\r?\n/g, '<br />')
+    : 'None specified';
+  const submittedAtIst = new Date(data.createdAt || Date.now()).toLocaleString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+
+  const html = wrapKairosEmail({
+    title: subject,
+    preheader: `New partnership inquiry from ${cleanCompany} (${cleanTier}).`,
+    badgeText: 'CORPORATE SPONSORSHIP INQUIRY',
+    bodyHtml: `
+      <p>A new <strong>Corporate Partnership Proposal</strong> has been submitted via <a href="${escapeHtml(APP_BASE_URL)}/sponsors" style="color: #c084fc;">kairos2027.in/sponsors</a>.</p>
+      <p>Reply directly to this email to respond to <strong>${safeContact}</strong> (<a href="mailto:${safeEmail}" style="color: #38bdf8;">${safeEmail}</a>).</p>
+    `,
+    secondaryInfoBox: `
+      <div style="font-size: 13px; color: #94a3b8; font-family: monospace;">INQUIRY ID: <strong style="color: #ffffff;">${escapeHtml(cleanInquiryId)}</strong></div>
+      <div style="font-size: 13px; color: #94a3b8; margin-top: 6px;">SUBMITTED (IST): <strong style="color: #ffffff;">${escapeHtml(submittedAtIst)}</strong></div>
+      <div style="font-size: 13px; color: #94a3b8; margin-top: 6px;">ORGANIZATION: <strong style="color: #ffffff;">${safeCompany}</strong></div>
+      <div style="font-size: 13px; color: #94a3b8; margin-top: 6px;">PARTNERSHIP TIER: <strong style="color: #c084fc;">${safeTier}</strong></div>
+      <div style="font-size: 13px; color: #94a3b8; margin-top: 6px;">CONTACT PERSON: <strong style="color: #ffffff;">${safeContact}</strong></div>
+      <div style="font-size: 13px; color: #94a3b8; margin-top: 6px;">CORPORATE EMAIL: <strong style="color: #38bdf8;">${safeEmail}</strong></div>
+      <div style="font-size: 13px; color: #94a3b8; margin-top: 6px;">PHONE / WHATSAPP: <strong style="color: #ffffff;">${safePhone}</strong></div>
+      <div style="font-size: 13px; color: #94a3b8; margin-top: 10px;">CUSTOM REQUIREMENTS / QUESTIONS:</div>
+      <div style="font-size: 13px; color: #e2e8f0; margin-top: 4px;">${safeRequirements}</div>
+    `,
+    actionUrl: `mailto:${cleanEmail}?subject=${encodeURIComponent(`Re: KAIROS 2027 Corporate Partnership — ${cleanCompany}`)}`,
+    actionLabel: `Reply to ${cleanContact}`,
+  });
+
+  const text = [
+    'KAIROS 2027 — NEW CORPORATE PARTNERSHIP PROPOSAL',
+    '====================================================',
+    `Inquiry ID        : ${cleanInquiryId}`,
+    `Submitted (IST)   : ${submittedAtIst}`,
+    `Organization      : ${cleanCompany}`,
+    `Partnership Tier  : ${cleanTier}`,
+    `Contact Person    : ${cleanContact}`,
+    `Corporate Email   : ${cleanEmail}`,
+    `Phone / WhatsApp  : ${cleanPhone || 'Not provided'}`,
+    '',
+    'Custom Requirements / Questions:',
+    cleanRequirements || 'None specified',
+  ].join('\n');
+
+  return {
+    to: SPONSOR_NOTIFY_EMAIL,
+    replyTo: cleanEmail,
+    subject,
+    html,
+    text,
+    template: 'sponsor-inquiry-notification',
+    idempotencyKey: generateIdempotencyKey('sponsor-inquiry', cleanInquiryId, cleanEmail),
+  };
+}
+
+export interface SponsorEmailDispatchResult {
+  delivered: boolean;
+  channel: 'ses' | 'resend' | 'webhook' | 'simulated';
+  messageId?: string;
+  error?: string;
+}
+
+/**
+ * Dispatch a sponsor inquiry notification email to sistawscc@gmail.com.
+ * Tries configured AWS SES first, then Resend HTTPS API, then Google Apps Script
+ * MailApp webhook (SPONSOR_WEBHOOK_URL / SPONSOR_EMAIL_WEBHOOK_URL), and falls back
+ * cleanly to audited local simulation without throwing.
+ */
+export async function dispatchSponsorInquiryEmail(
+  data: SponsorInquiryNotificationInput
+): Promise<SponsorEmailDispatchResult> {
+  const payload = buildSponsorInquiryNotificationEmail(data);
+  let lastError: string | undefined;
+
+  // 1. AWS SES (if credentials are configured)
+  if (isSESConfigured()) {
+    const sesResult = await sendTransactionalEmail(payload);
+    if (sesResult.success && !sesResult.simulated) {
+      return {
+        delivered: true,
+        channel: 'ses',
+        messageId: sesResult.messageId,
+      };
+    }
+    lastError = sesResult.error;
+  }
+
+  // 2. Resend HTTPS API (if RESEND_API_KEY is configured)
+  const resendKey = (process.env.RESEND_API_KEY || '').trim();
+  if (
+    resendKey &&
+    !isPlaceholder(resendKey) &&
+    process.env.KAIROS_EMAIL_TEST_MODE !== 'true'
+  ) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8_000);
+      const fromAddress =
+        sanitizeSingleLine(process.env.RESEND_FROM_EMAIL || '') ||
+        'KAIROS 2027 Sponsors <onboarding@resend.dev>';
+
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: fromAddress,
+          to: [payload.to],
+          ...(payload.replyTo ? { reply_to: payload.replyTo } : {}),
+          subject: payload.subject,
+          html: payload.html,
+          text: payload.text,
+        }),
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
+
+      const resBody: any = await res.json().catch(() => ({}));
+      if (res.ok && resBody?.id) {
+        await db.addNotificationLog({
+          to: payload.to,
+          subject: payload.subject,
+          template: payload.template || 'sponsor-inquiry-notification',
+          status: 'DELIVERED',
+          messageId: String(resBody.id),
+          attempts: 1,
+          idempotencyKey: payload.idempotencyKey,
+        });
+        return {
+          delivered: true,
+          channel: 'resend',
+          messageId: String(resBody.id),
+        };
+      }
+      lastError = resBody?.message || `Resend returned HTTP ${res.status}`;
+    } catch (err: any) {
+      lastError = err?.message || 'Resend dispatch error';
+    }
+  }
+
+  // 3. Dedicated Google Apps Script MailApp Webhook (SPONSOR_WEBHOOK_URL / SPONSOR_EMAIL_WEBHOOK_URL)
+  const webhookUrl = (
+    process.env.SPONSOR_WEBHOOK_URL ||
+    process.env.SPONSOR_EMAIL_WEBHOOK_URL ||
+    ''
+  ).trim();
+  if (webhookUrl.startsWith('https://') || webhookUrl.startsWith('http://')) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8_000);
+
+      const res = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        redirect: 'follow',
+        body: JSON.stringify({
+          action: 'sponsor_inquiry',
+          to: payload.to,
+          replyTo: payload.replyTo,
+          subject: payload.subject,
+          html: payload.html,
+          text: payload.text,
+          inquiryId: data.inquiryId,
+          companyName: data.companyName,
+          contactPerson: data.contactPerson,
+          contactEmail: data.contactEmail,
+          contactPhone: data.contactPhone || '',
+          interestedTier: data.interestedTierLabel,
+          customRequirements: data.customRequirements || '',
+          timestamp: data.createdAt || new Date().toISOString(),
+        }),
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
+
+      const resText = await res.text().catch(() => '');
+      let resJson: any = {};
+      try {
+        resJson = JSON.parse(resText);
+      } catch {
+        resJson = {};
+      }
+
+      if (res.ok && resJson.success !== false) {
+        const messageId = String(resJson.messageId || `webhook-${Date.now()}`);
+        await db.addNotificationLog({
+          to: payload.to,
+          subject: payload.subject,
+          template: payload.template || 'sponsor-inquiry-notification',
+          status: 'DELIVERED',
+          messageId,
+          attempts: 1,
+          idempotencyKey: payload.idempotencyKey,
+        });
+        return {
+          delivered: true,
+          channel: 'webhook',
+          messageId,
+        };
+      }
+      lastError = resJson?.error || `Sponsor webhook returned HTTP ${res.status}`;
+    } catch (err: any) {
+      lastError = err?.message || 'Sponsor webhook dispatch failed';
+    }
+  }
+
+  // 4. Local simulation / audit log fallback (prevents throwing if no mailer env is active)
+  const simResult = await sendTransactionalEmail(payload, { simulated: true });
+  return {
+    delivered: false,
+    channel: 'simulated',
+    messageId: simResult.messageId,
+    error: lastError,
   };
 }

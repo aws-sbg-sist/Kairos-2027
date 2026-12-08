@@ -74,6 +74,21 @@ async function run() {
     path.join(tmpDataDir, 'kairos_store.json')
   );
 
+  let capturedSponsorWebhook = null;
+  const mockSponsorWebhook = http.createServer((req, res) => {
+    let body = '';
+    req.on('data', (c) => { body += c; });
+    req.on('end', () => {
+      try {
+        capturedSponsorWebhook = JSON.parse(body);
+      } catch {}
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true, messageId: 'smoke-gas-01' }));
+    });
+  });
+  await new Promise((resolve) => mockSponsorWebhook.listen(0, '127.0.0.1', resolve));
+  const mockSponsorWebhookUrl = `http://127.0.0.1:${mockSponsorWebhook.address().port}`;
+
   const nextCli = require.resolve('next/dist/bin/next');
   const server = spawn(process.execPath, [nextCli, 'start', '-p', String(PORT), '-H', '127.0.0.1'], {
     cwd: process.cwd(),
@@ -86,6 +101,7 @@ async function run() {
       ADMIN_MASTER_SECRET: 'kairos-smoke-suite-master-secret-2027',
       SESSION_SECRET: 'kairos-smoke-suite-session-secret-2027',
       KAIROS_WHATSAPP_GROUP_URL: 'https://chat.whatsapp.com/TestSmokeInvite2027',
+      SPONSOR_WEBHOOK_URL: mockSponsorWebhookUrl,
     },
     stdio: ['ignore', 'pipe', 'pipe'],
     shell: false,
@@ -225,12 +241,34 @@ async function run() {
     passed++;
     console.log('[PASS] /api/v1/flags sends Cache-Control: no-store and leaderboardPublished=false');
 
-    // 6. /api/sponsor GET rejects unauthenticated requests cleanly (401)
+    // 6. /api/sponsor GET rejects unauthenticated requests (401) & POST dispatches email to sistawscc@gmail.com
     total++;
     const sponsorGetRes = await httpReq(`${BASE_URL}/api/sponsor`);
     assert.strictEqual(sponsorGetRes.statusCode, 401, 'GET /api/sponsor without admin bearer must return 401');
+
+    const sponsorPostRes = await httpReq(`${BASE_URL}/api/sponsor`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        companyName: 'Acme Smoke Corp',
+        contactPerson: 'Sarah Smoke',
+        contactEmail: 'sarah@acmesmoke.example',
+        contactPhone: '+91 9876543210',
+        interestedTier: 'Title Presenting Partner (₹50,000)',
+        customRequirements: 'Campus booth & API workshop',
+      }),
+    });
+    assert.strictEqual(sponsorPostRes.statusCode, 201, `POST /api/sponsor expected 201, got ${sponsorPostRes.statusCode}: ${sponsorPostRes.body}`);
+    assert.strictEqual(sponsorPostRes.json?.success, true);
+    assert.strictEqual(sponsorPostRes.json?.emailDelivered, true, 'POST /api/sponsor must dispatch email via configured channel');
+    assert.strictEqual(sponsorPostRes.json?.deliveryChannel, 'webhook');
+    assert.ok(capturedSponsorWebhook, 'Mock sponsor webhook must receive live POST payload');
+    assert.strictEqual(capturedSponsorWebhook.to, 'sistawscc@gmail.com');
+    assert.strictEqual(capturedSponsorWebhook.replyTo, 'sarah@acmesmoke.example');
+    assert.strictEqual(capturedSponsorWebhook.companyName, 'Acme Smoke Corp');
+    assert.strictEqual(capturedSponsorWebhook.interestedTier, 'Title Presenting Partner (₹50,000)');
     passed++;
-    console.log('[PASS] GET /api/sponsor rejects unauthenticated access with HTTP 401');
+    console.log('[PASS] GET /api/sponsor enforces 401 & POST /api/sponsor dispatches proposal email to sistawscc@gmail.com');
 
     // 7. /api/chatbot responds cleanly, sets signed HttpOnly cookie, and resists forged header bypass
     total++;
@@ -370,6 +408,9 @@ async function run() {
     if (!server.killed) {
       server.kill('SIGTERM');
     }
+    try {
+      mockSponsorWebhook.close();
+    } catch {}
     try {
       fs.rmSync(tmpDataDir, { recursive: true, force: true });
     } catch {}

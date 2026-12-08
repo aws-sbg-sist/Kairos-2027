@@ -3,6 +3,7 @@ import { db } from '@/lib/db';
 import { verifyAdminRequest } from '@/lib/auth';
 import { checkRateLimit, createRateLimitResponse, enforceDistributedRateLimit } from '@/lib/ratelimit';
 import { safeParseJson } from '@/lib/http';
+import { dispatchSponsorInquiryEmail } from '@/lib/email';
 
 export async function POST(req: NextRequest) {
   const rateLimitResult = checkRateLimit(req, { limit: 10, windowMs: 60_000, identifier: 'sponsor_inquiry' });
@@ -74,10 +75,28 @@ export async function POST(req: NextRequest) {
       customRequirements: customRequirements ? String(customRequirements).trim() : ''
     });
 
+    const emailResult = await dispatchSponsorInquiryEmail({
+      inquiryId: inquiry.id,
+      companyName: inquiry.companyName,
+      contactPerson: inquiry.contactPerson,
+      contactEmail: inquiry.contactEmail,
+      contactPhone: inquiry.contactPhone,
+      interestedTierLabel: interestedTier.trim(),
+      customRequirements: inquiry.customRequirements,
+      createdAt: inquiry.createdAt,
+    }).catch((emailErr) => {
+      console.warn('[Sponsor Email Warning]:', emailErr);
+      return { delivered: false, channel: 'simulated' as const };
+    });
+
     return NextResponse.json({
       success: true,
-      message: 'Thank you! Your partnership inquiry has been registered. Our sponsorship team will review your proposal and reply promptly.',
-      inquiryId: inquiry.id
+      message: emailResult.delivered
+        ? 'Thank you! Your corporate partnership proposal has been sent to sistawscc@gmail.com.'
+        : 'Thank you! Your partnership inquiry has been registered. Our sponsorship team will review your proposal and reply promptly.',
+      inquiryId: inquiry.id,
+      emailDelivered: emailResult.delivered,
+      deliveryChannel: emailResult.channel,
     }, { status: 201 });
   } catch (err: any) {
     console.error('[API Sponsor Error]:', err);

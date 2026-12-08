@@ -39,7 +39,30 @@ export default function SponsorsPage() {
   });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [emailDelivered, setEmailDelivered] = useState(false);
+  const [submittedId, setSubmittedId] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+
+  const buildSponsorMailtoHref = () => {
+    const subject = `KAIROS 2027 Corporate Partnership Proposal — ${formData.companyName || 'Organization'}`;
+    const body = [
+      'Hello KAIROS 2027 Partnerships Team,',
+      '',
+      'Please find our corporate partnership proposal details below:',
+      submittedId ? `Reference ID: ${submittedId}` : '',
+      `Organization: ${formData.companyName}`,
+      `Partnership Tier: ${formData.interestedTier}`,
+      `Contact Person: ${formData.contactPerson}`,
+      `Corporate Email: ${formData.contactEmail}`,
+      `Phone / WhatsApp: ${formData.contactPhone || 'Not provided'}`,
+      '',
+      'Custom Requirements / Questions:',
+      formData.customRequirements || 'None specified',
+    ]
+      .filter(Boolean)
+      .join('\n');
+    return `mailto:sistawscc@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
 
   const handleTierSelect = (tierId: string, tierName: string, tierAmount: string) => {
     setSelectedTier(tierId);
@@ -66,6 +89,8 @@ export default function SponsorsPage() {
       const data = await res.json();
       if (res.ok && data.success) {
         setSubmitted(true);
+        setEmailDelivered(Boolean(data.emailDelivered));
+        setSubmittedId(String(data.inquiryId || ''));
       } else {
         setErrorMsg(data.error || 'Failed to submit inquiry. Please email us directly.');
       }
@@ -353,14 +378,30 @@ export default function SponsorsPage() {
             {submitted ? (
               <div className="p-8 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center my-6">
                 <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto mb-3" />
-                <h3 className="text-xl font-bold text-white mb-2">Partnership Inquiry Registered!</h3>
-                <p className="text-sm text-slate-300 max-w-md mx-auto mb-6">
-                  Thank you for your interest in supporting KAIROS 2027. Our sponsorship team will review your requirements and reach out within 12 business hours.
+                <h3 className="text-xl font-bold text-white mb-2">
+                  {emailDelivered
+                    ? 'Proposal Emailed to sistawscc@gmail.com!'
+                    : 'Partnership Inquiry Registered!'}
+                </h3>
+                <p className="text-sm text-slate-300 max-w-md mx-auto mb-5">
+                  {emailDelivered
+                    ? 'Thank you for your interest in supporting KAIROS 2027. Your proposal has been saved and emailed directly to sistawscc@gmail.com — our sponsorship team will reply within 12 business hours.'
+                    : 'Your proposal has been recorded on our portal. Please click below to also open a pre-filled email directly to sistawscc@gmail.com in your mail client.'}
                 </p>
+                <div className="mb-5">
+                  <a
+                    href={buildSponsorMailtoHref()}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition shadow-lg shadow-purple-900/30"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>{emailDelivered ? 'Open Email Copy to sistawscc@gmail.com' : 'Send Email to sistawscc@gmail.com'}</span>
+                  </a>
+                </div>
                 <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 inline-block text-left">
                   <div><strong>Direct Desk:</strong> KAIROS Corporate Partnerships Desk</div>
-                  <div><strong>Email:</strong> sistawscc@gmail.com</div>
+                  <div><strong>Email:</strong> <a href="mailto:sistawscc@gmail.com" className="text-purple-300 hover:underline">sistawscc@gmail.com</a></div>
                   <div><strong>Mobile:</strong> +91 6381801640</div>
+                  {submittedId && <div><strong>Reference ID:</strong> {submittedId}</div>}
                 </div>
               </div>
             ) : (

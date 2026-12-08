@@ -78,6 +78,7 @@ export interface NotificationLog {
 
 export interface EmailPayload {
   to: string;
+  replyTo?: string;
   subject: string;
   html: string;
   text: string;
