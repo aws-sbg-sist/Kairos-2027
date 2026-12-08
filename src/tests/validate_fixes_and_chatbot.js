@@ -39,10 +39,10 @@ const prizeAnswer = synthesizeLocalAnswer('What is the total cash prize pool?', 
 assert(prizeAnswer.toLowerCase().includes('no monetary cash prize') || prizeAnswer.includes('Awards & Accolades'), 'Prize answer must clarify no monetary cash prize pool policy');
 console.log('✓ TEST 2 PASSED: RAG retrieval & answer synthesis for Prizes verified.');
 
-// Test Tracks Query
-const trackChunks = retrieveKairosKnowledge('tell me about agentic ai and cloud native tracks');
-const trackAnswer = synthesizeLocalAnswer('tell me about agentic ai and cloud native tracks', trackChunks);
-assert(trackAnswer.includes('Agentic AI') && trackAnswer.includes('Amazon Bedrock'), 'Track answer must mention Agentic AI & Bedrock');
+// Test Tracks / Open Innovation Query
+const trackChunks = retrieveKairosKnowledge('tell me about open innovation software and hardware ideas');
+const trackAnswer = synthesizeLocalAnswer('tell me about open innovation software and hardware ideas', trackChunks);
+assert(trackAnswer.includes('Open Innovation') && trackAnswer.includes('Software') && trackAnswer.includes('Hardware') && trackAnswer.includes('Amazon Bedrock'), 'Open Innovation answer must cover Software, Hardware & Bedrock guidance');
 console.log('✓ TEST 3 PASSED: RAG retrieval & answer synthesis for Tracks verified.');
 
 // Test Referral Query

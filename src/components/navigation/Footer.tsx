@@ -129,9 +129,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               <span>Main Journey</span>
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
-              <li><Link href="/tracks" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">5 Competition Tracks</Link></li>
+              <li><Link href="/tracks" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Open Innovation (Software &amp; Hardware)</Link></li>
               <li><Link href="/schedule" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">48-Hour Agenda</Link></li>
-              <li><Link href="/venue" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Chennai Venue &amp; Transit</Link></li>
+              <li><Link href="/venue" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Venue Guide</Link></li>
               <li><Link href="/updates" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Updates &amp; Milestones</Link></li>
               <li><Link href="/register" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Register Interest</Link></li>
             </ul>
@@ -198,7 +198,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
                   className="min-h-[40px] inline-flex items-center gap-1.5 text-xs text-purple-300 hover:text-white px-3 py-2 rounded bg-purple-950/50 border border-purple-500/30 hover:border-purple-400/60 transition-colors"
                 >
                   <Award className="w-3.5 h-3.5" />
-                  <span>5 Technical Tracks &amp; Problem Statements</span>
+                  <span>Open Innovation: Software &amp; Hardware</span>
                 </Link>
                 <Link
                   href="/rules"

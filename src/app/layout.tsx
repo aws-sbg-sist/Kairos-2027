@@ -98,11 +98,10 @@ export const metadata: Metadata = {
     'OMR Chennai hackathon',
     'AWS Student Builder Group SIST',
     'AWS Cloud hackathon India',
-    'Agentic AI hackathon',
-    'Generative AI hackathon India',
-    'Cloud-Native Distributed Systems hackathon',
-    'Edge IoT Clean Energy hackathon',
-    'FinTech Cryptography hackathon'
+    'Open Innovation hackathon India',
+    'Software and Hardware hackathon',
+    'AI IoT Robotics hackathon Chennai',
+    'AWS Cloud Open Innovation'
   ],
   authors: [{ name: 'AWS Student Builder Group — SIST Chapter' }],
   creator: 'AWS Student Builder Group — SIST Chapter',
@@ -129,7 +128,7 @@ export const metadata: Metadata = {
   ...buildShareMetadata({
     path: '/',
     title: 'KAIROS 2027 — 48hr AWS Cloud Hackathon | Chennai',
-    description: 'Jan 22–24, 2027 · Sathyabama Indoor Stadium, Chennai · Top 75 Finalists · 5 AWS & AI Tracks.',
+    description: 'Jan 22–24, 2027 · Sathyabama Indoor Stadium, Chennai · Top 75 Finalists · Open Innovation (Software & Hardware).',
     alt: 'KAIROS 2027 — 48-Hour Mega Hackathon in Chennai, Tamil Nadu (January 22–24, 2027)',
   }),
   verification: {

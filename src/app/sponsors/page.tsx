@@ -317,11 +317,11 @@ export default function SponsorsPage() {
                   <td className="px-5 py-4 text-slate-300">Top 75 Finalists</td>
                 </tr>
                 <tr className="hover:bg-purple-950/20 transition-colors">
-                  <th scope="row" className="px-5 py-4 font-bold text-white">Technical Track Partner</th>
+                  <th scope="row" className="px-5 py-4 font-bold text-white">Innovation Category Partner</th>
                   <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹5,000</td>
-                  <td className="px-5 py-4 text-slate-300">Track Inaugural Briefing</td>
-                  <td className="px-5 py-4 text-slate-300">Track Domain Evaluator</td>
-                  <td className="px-5 py-4 text-slate-300">Domain Track Finalists</td>
+                  <td className="px-5 py-4 text-slate-300">Category Inaugural Briefing</td>
+                  <td className="px-5 py-4 text-slate-300">Category Bounty Evaluator</td>
+                  <td className="px-5 py-4 text-slate-300">Category-Aligned Finalists</td>
                 </tr>
                 <tr className="hover:bg-purple-950/20 transition-colors">
                   <th scope="row" className="px-5 py-4 font-bold text-white">In-Kind / Swag / F&amp;B Partner</th>
@@ -456,7 +456,7 @@ export default function SponsorsPage() {
                     <option value="Title Presenting Partner (₹50,000)">Title Presenting Partner (₹50,000)</option>
                     <option value="Co-Powered By Partner (₹25,000)">Co-Powered By Partner (₹25,000)</option>
                     <option value="Associate / Gold Partner (₹10,000)">Associate / Gold Partner (₹10,000)</option>
-                    <option value="Technical Track Partner (₹5,000)">Technical Track Partner (₹5,000)</option>
+                    <option value="Innovation Category Partner (₹5,000)">Innovation Category Partner (₹5,000)</option>
                     <option value="In-Kind F&B / Refreshments / Swag">In-Kind F&amp;B / Refreshments / Swag</option>
                     <option value="Custom Partnership">Custom Partnership</option>
                   </select>

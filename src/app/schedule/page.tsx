@@ -23,14 +23,14 @@ export default function SchedulePage() {
                 href="/venue"
                 className="hidden sm:inline-flex items-center gap-1.5 text-sky-300 hover:text-white font-mono transition-colors"
               >
-                <span>Chennai Venue &amp; Transit</span>
+                <span>Venue Guide</span>
               </Link>
               <Link
                 href="/tracks"
                 className="hidden sm:inline-flex items-center gap-1.5 text-purple-300 hover:text-white font-mono transition-colors"
               >
                 <Calendar className="w-3.5 h-3.5" />
-                <span>Explore 5 Technical Tracks</span>
+                <span>Open Innovation Brief</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

@@ -1,5 +1,3 @@
-import { TECHNICAL_TRACKS } from '@/lib/config';
-import { PROBLEM_STATEMENTS } from '@/lib/problem-statements';
 import { getSiteUrl } from '@/lib/site';
 
 export const DEFAULT_INDEXNOW_KEY = '8f4c2b9a7e1d4c3b91d4a2e6f0c5b8e1';
@@ -30,18 +28,6 @@ export function getPublicSeoRoutes(): PublicSeoRoute[] {
     { path: '/venue', priority: 0.9, changeFrequency: 'weekly', images: [heroImage, ogImage] },
     { path: '/updates', priority: 0.9, changeFrequency: 'daily', images: [ogImage] },
     { path: '/tracks', priority: 0.9, changeFrequency: 'weekly', images: [ogImage] },
-    ...TECHNICAL_TRACKS.map((track) => ({
-      path: `/tracks/${track.id}`,
-      priority: 0.85,
-      changeFrequency: 'weekly' as const,
-      images: [ogImage],
-    })),
-    ...PROBLEM_STATEMENTS.map((ps) => ({
-      path: `/tracks/${ps.id.toLowerCase()}`,
-      priority: 0.85,
-      changeFrequency: 'weekly' as const,
-      images: [ogImage],
-    })),
     { path: '/schedule', priority: 0.9, changeFrequency: 'weekly', images: [heroImage] },
     { path: '/rules', priority: 0.85, changeFrequency: 'weekly', images: [ogImage] },
     { path: '/sponsors', priority: 0.8, changeFrequency: 'weekly', images: [ogImage] },

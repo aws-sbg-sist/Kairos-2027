@@ -29,7 +29,7 @@ export default function HomePage() {
     url: siteUrl,
     inLanguage: 'en-IN',
     description:
-      'KAIROS 2027 is a 48-hour student hackathon on AWS Cloud held January 22–24, 2027 at Sathyabama Indoor Stadium, Chennai, Tamil Nadu. Teams of 3–5 college builders qualify via an Online Round across 5 tracks including Agentic AI, Cloud-Native Systems, Edge IoT, FinTech, and Open Innovation.',
+      'KAIROS 2027 is a 48-hour student hackathon on AWS Cloud held January 22–24, 2027 at Sathyabama Indoor Stadium, Chennai, Tamil Nadu. Teams of 3–5 college builders qualify via an Online Round under one Open Innovation problem statement spanning both Software and Hardware.',
     keywords:
       'upcoming hackathon, 2027 hackathon, january hackathon, tamilnadu hackathon, tamil nadu hackathon, chennai hackathon, 48 hours hackathon, mega hackathon, AWS hackathon, Sathyabama hackathon',
     startDate: '2027-01-22T09:30:00+05:30',
@@ -176,7 +176,7 @@ export default function HomePage() {
               { tag: 'ONLINE ROUND', val: 'Submit Architecture Blueprint', dot: 'bg-emerald-400' },
               { tag: 'HONORS', val: 'National Trophies & Citations of Merit', dot: 'bg-amber-400' },
               { tag: 'BUILD CLOCK', val: '48 Hours Non-Stop On-Campus', dot: 'bg-cyber-magenta' },
-              { tag: 'TRACKS', val: '5 Technical Tracks · 15 Problems', dot: 'bg-sky-400' },
+              { tag: 'CHALLENGE', val: 'Open Innovation · Software & Hardware', dot: 'bg-sky-400' },
               { tag: 'TEAM SIZE', val: '3–5 Builders per Team (Top 75 Finalists)', dot: 'bg-purple-400' },
               { tag: 'OWNERSHIP', val: '100% Student IP · Zero Equity', dot: 'bg-emerald-400' },
             ].map((item) => (

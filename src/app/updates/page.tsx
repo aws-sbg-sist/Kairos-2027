@@ -14,7 +14,7 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   title: 'Updates & Milestones | KAIROS Jan 2027 Chennai Hackathon',
   description:
-    'Official milestones, interest portal updates, Dec 31 problem drops & Jan 22–24, 2027 schedule updates for KAIROS 2027 in Chennai, Tamil Nadu.',
+    'Official milestones, interest portal updates, Jan 4 Online Round cutoff & Jan 22–24, 2027 schedule updates for KAIROS 2027 Open Innovation (Software & Hardware) in Chennai, Tamil Nadu.',
   keywords: [
     'KAIROS 2027 updates',
     'upcoming hackathon announcements 2027',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ...buildShareMetadata({
     path: '/updates',
     title: 'Updates & Deadlines — KAIROS 2027 Chennai',
-    description: 'Live Step 3 WhatsApp onboarding, Dec 31 problem drops, Jan 4 Online Round cutoff & Top 75 Chennai finale.',
+    description: 'Live Step 3 WhatsApp onboarding, Open Innovation (Software & Hardware) guide, Jan 4 Online Round cutoff & Top 75 Chennai finale.',
     alt: 'KAIROS 2027 Updates & Milestones',
     type: 'article',
   }),
@@ -43,16 +43,6 @@ const MILESTONE_UPDATES = [
     ctaLabel: 'Register Your Interest',
   },
   {
-    dateIso: '2026-12-31',
-    dateLabel: 'December 31, 2026',
-    status: 'UPCOMING',
-    title: 'Special Open Innovation Problem Statements Drop',
-    summary:
-      'Additional problem statements carrying special evaluation weight will be published inside Track 05 (Open Innovation) ahead of the Online Round screening cutoff.',
-    ctaHref: '/tracks/open-enterprise',
-    ctaLabel: 'View Track 05: Open Innovation',
-  },
-  {
     dateIso: '2027-01-04',
     dateLabel: 'January 4, 2027 · 06:00 PM IST',
     status: 'DEADLINE',
@@ -60,7 +50,7 @@ const MILESTONE_UPDATES = [
     summary:
       'Online Round architectural blueprints, abstracts, and working GitHub POC prototypes close for review to shortlist the Top 75 national finalist squads.',
     ctaHref: '/tracks',
-    ctaLabel: 'Inspect All 15 Challenges',
+    ctaLabel: 'Explore Open Innovation Brief',
   },
   {
     dateIso: '2027-01-10',
@@ -68,9 +58,9 @@ const MILESTONE_UPDATES = [
     status: 'SELECTION',
     title: 'Top 75 Finalist Teams Announced for Chennai Finale',
     summary:
-      'Shortlisted 75 engineering teams (225–375 student builders) receive official invitation passes and Chennai OMR transit instructions for Sathyabama Indoor Stadium.',
+      'Shortlisted 75 engineering teams (225–375 student builders) receive official invitation passes and campus check-in details for Sathyabama Indoor Stadium (participants arrive by their own means of transport).',
     ctaHref: '/venue',
-    ctaLabel: 'Read Venue & Transit Guide',
+    ctaLabel: 'View Venue Guide',
   },
   {
     dateIso: '2027-01-22',

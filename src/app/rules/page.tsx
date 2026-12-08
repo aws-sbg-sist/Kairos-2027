@@ -248,7 +248,7 @@ export default function RulesPage() {
                   <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs space-y-2">
                     <span className="font-mono text-emerald-300 font-bold block text-sm">First Aid &amp; Health Support</span>
                     <p className="text-slate-300 leading-relaxed">
-                      Standard first aid kits and basic care supplies are maintained on site with organizing coordinators for routine health needs. For any situation requiring advanced attention, our team is on standby to assist with transit coordination to nearby medical facilities (standing on-site hospital facilities are not guaranteed).
+                      Standard first aid kits and basic care supplies are maintained on site with organizing coordinators for routine health needs. For any situation requiring advanced attention, our team is on standby to assist with emergency coordination to nearby medical facilities (standing on-site hospital facilities are not guaranteed).
                     </p>
                   </div>
                 </div>

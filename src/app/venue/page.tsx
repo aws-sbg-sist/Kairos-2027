@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Bus, Calendar, CheckCircle2, Clock, Mail, MapPin, Shield, Stethoscope, Utensils } from 'lucide-react';
+import { ArrowRight, Calendar, CheckCircle2, Clock, Mail, MapPin, Shield, Stethoscope, Utensils } from 'lucide-react';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/navigation/Footer';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
@@ -13,22 +13,21 @@ import { buildShareMetadata } from '@/lib/og';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Venue & Travel Guide | KAIROS 2027 Chennai Tamil Nadu',
+  title: 'Venue Guide | KAIROS 2027 Chennai Tamil Nadu',
   description:
-    'Sathyabama IST OMR Chennai venue guide, chartered shuttle buses (Central, Airport, CMBT), 7 meals & welfare for KAIROS 2027 48hr hackathon.',
+    'Sathyabama Indoor Stadium (OMR, Chennai) official venue guide, self-arranged arrival policy, 7 meals & 48hr facilities for KAIROS 2027 hackathon.',
   keywords: [
     'Chennai hackathon venue',
     'Sathyabama University hackathon directions',
     'Tamil Nadu 48 hour hackathon venue',
     'OMR Chennai hackathon January 2027',
-    'KAIROS 2027 transport bus routes',
     'college hackathon hospitality Chennai',
   ],
   alternates: { canonical: `${siteUrl}/venue` },
   ...buildShareMetadata({
     path: '/venue',
-    title: 'Venue & Chennai Shuttle Guide — KAIROS 2027',
-    description: 'Sathyabama Indoor Stadium (OMR, Chennai) guide, chartered shuttle buses, 7 meals & 48hr facilities.',
+    title: 'Venue Guide — KAIROS 2027',
+    description: 'Sathyabama Indoor Stadium (OMR, Chennai) venue address, check-in details, 7 meals & 48hr facilities.',
     alt: 'KAIROS 2027 Venue — Sathyabama IST Indoor Stadium, Chennai, Tamil Nadu',
   }),
 };
@@ -40,8 +39,8 @@ export default function VenuePage() {
       a: 'The Offline 48hr Hackathon Grand Finale takes place from January 22–24, 2027 inside Sathyabama Indoor Stadium at Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu 600119.',
     },
     {
-      q: 'Is campus transport available from Chennai railway stations and airport?',
-      a: 'Yes. Chartered Sathyabama shuttle buses coordinate morning pickups for shortlisted Top 75 finalist teams from major Chennai hubs including Chennai Central, Tambaram, Chennai International Airport (MAA), and CMBT (Koyambedu).',
+      q: 'How do participants reach Sathyabama Institute of Science and Technology?',
+      a: 'All participants should reach Sathyabama Institute of Science and Technology (OMR, Chennai) by their own means of transport.',
     },
     {
       q: 'Are meals, rest zones, and medical assistance available during the 48 hours?',
@@ -76,7 +75,7 @@ export default function VenuePage() {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-      { '@type': 'ListItem', position: 2, name: 'Venue & Chennai Transit', item: `${siteUrl}/venue` },
+      { '@type': 'ListItem', position: 2, name: 'Venue Guide', item: `${siteUrl}/venue` },
     ],
   };
 
@@ -102,7 +101,7 @@ export default function VenuePage() {
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
             <Link href="/" className="hover:text-purple-300 transition-colors">Home</Link>
             <span aria-hidden="true">/</span>
-            <span className="text-purple-300 font-mono">Venue &amp; Chennai Travel</span>
+            <span className="text-purple-300 font-mono">Venue Guide</span>
           </nav>
 
           <ScrollReveal direction="up" distance={16} immediate={true}>
@@ -112,15 +111,15 @@ export default function VenuePage() {
                   <MapPin className="w-3.5 h-3.5 text-sky-400" />
                   OMR · CHENNAI · TAMIL NADU 600119
                 </span>
-                <time dateTime="2026-12-05" className="text-slate-400">Updated December 5, 2026</time>
+                <time dateTime="2026-12-08" className="text-slate-400">Updated December 8, 2026</time>
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight leading-tight">
                 <KineticText
                   as="span"
                   immediate={true}
-                  text="KAIROS 2027 Venue & Chennai Transit Guide"
-                  highlightWords={['Chennai', 'Transit', 'Guide']}
+                  text="KAIROS 2027 Official Venue Guide"
+                  highlightWords={['Venue', 'Guide']}
                 />
               </h1>
 
@@ -186,7 +185,7 @@ export default function VenuePage() {
             </SpotlightCard>
           </ScrollReveal>
 
-          {/* Transit Hubs & Welfare Grid */}
+          {/* Arrival Policy & Hospitality Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <ScrollReveal direction="left" distance={18} delay={0.08}>
               <SpotlightCard
@@ -199,29 +198,29 @@ export default function VenuePage() {
                 <section className="space-y-4">
                   <div className="flex items-center gap-3">
                     <div className="p-2.5 rounded-xl bg-sky-500/15 text-sky-400 border border-sky-500/30">
-                      <Bus className="w-5 h-5" />
+                      <MapPin className="w-5 h-5" />
                     </div>
                     <div>
-                      <h2 className="text-lg font-bold text-white">Chennai Chartered Bus Hubs</h2>
-                      <p className="text-xs text-slate-400">Pickup coordination for shortlisted outstation &amp; local teams</p>
+                      <h2 className="text-lg font-bold text-white">Self-Arranged Venue Arrival</h2>
+                      <p className="text-xs text-slate-400">All participants reach the college by their own means of transport</p>
                     </div>
                   </div>
                   <ul className="space-y-2.5 text-sm text-slate-300">
                     <li className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span><strong className="text-white">Chennai Central &amp; Egmore:</strong> Direct morning shuttles serving interstate rail arrivals.</span>
+                      <span><strong className="text-white">Own Means of Transport:</strong> All participants should reach Sathyabama Institute of Science and Technology by their own means of transport.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span><strong className="text-white">Chennai Airport (MAA) &amp; Guindy:</strong> Route pickups connecting domestic &amp; southern corridors.</span>
+                      <span><strong className="text-white">Check-In Window:</strong> Doors open at 09:30 AM IST on Friday, January 22, 2027 at Sathyabama Indoor Stadium.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span><strong className="text-white">Tambaram &amp; CMBT Koyambedu:</strong> Coordinated college fleet shuttles to OMR campus gates.</span>
+                      <span><strong className="text-white">Verified Navigation:</strong> Use the Open Google Maps button above for exact directions to Sathyabama Indoor Stadium (OMR, Chennai).</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span><strong className="text-white">Public MTC / Metro + Bus:</strong> OMR corridor buses (21H, 102, 570 series) stop directly at Sathyabama IST.</span>
+                      <span><strong className="text-white">ID Verification:</strong> Carry valid college ID and government photo ID for smooth entry at campus gates.</span>
                     </li>
                   </ul>
                 </section>
@@ -272,7 +271,7 @@ export default function VenuePage() {
           {/* Venue FAQs */}
           <ScrollReveal direction="up" distance={18}>
             <section className="rounded-3xl border border-slate-800 bg-slate-900/92 p-6 sm:p-8 space-y-5 cyber-edge-card">
-              <h2 className="text-xl sm:text-2xl font-display font-bold text-white">Venue &amp; Travel Questions</h2>
+              <h2 className="text-xl sm:text-2xl font-display font-bold text-white">Venue &amp; Arrival Questions</h2>
               <div className="space-y-4">
                 {venueFaqs.map((item) => (
                   <div key={item.q} className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-purple-500/35 transition-colors space-y-1.5">

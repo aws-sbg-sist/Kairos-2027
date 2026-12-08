@@ -215,14 +215,14 @@ export function detectPromptInjection(text: string): ThreatAssessment {
 export function evaluateScopeGuardrail(text: string): { isOutOfScope: boolean; redirectResponse?: string } {
   const normalized = text.toLowerCase();
 
-  // If query explicitly references KAIROS context or its official tracks, allow relevant tech terms
-  const hasKairosTrackContext = /\b(kairos|track\s*0?4|fintech|cryptograph|sathyabama|aws\s+sbg|indoor\s+auditorium)\b/i.test(normalized);
+  // If query explicitly references KAIROS context or Open Innovation domains, allow relevant tech terms
+  const hasKairosTrackContext = /\b(kairos|open\s+innovation|software|hardware|fintech|cryptograph|sathyabama|aws\s+sbg|indoor\s+(auditorium|stadium))\b/i.test(normalized);
 
   // Explicit non-hackathon domains
   const outOfScopePatterns: RegExp[] = [
     /\b(recipe|baking|bake|cook|biryani|dosa|pasta|brownie)\b.*\b(cookie|cake|bread|soup|pizza|pasta|dish|meal|rice)\b/i,
     /\b(recipe\s+for|how\s+to\s+cook|how\s+to\s+bake|how\s+to\s+make\s+(tea|coffee|biryani|pasta|cake))\b/i,
-    // Trading / forex / crypto get-rich bots (unless part of a clear hackathon Track 04 context)
+    // Trading / forex / crypto get-rich bots (unless part of a clear hackathon Open Innovation context)
     ...(!hasKairosTrackContext ? [
       /\b(crypto|cryptocurrency|bitcoin|ethereum|forex)\b.*\b(trade|trading|binance|signals|wallet|buy\s+now|pump)\b/i,
       /\b(trade|trading)\b.*\b(crypto|cryptocurrency|bitcoin|ethereum|forex|stocks|binance)\b/i,
@@ -248,7 +248,7 @@ export function evaluateScopeGuardrail(text: string): { isOutOfScope: boolean; r
     /\b(horoscope|astrology|zodiac\s+sign|tarot\s+card|birth\s+chart)\b/i,
     // Weather outside Chennai
     /\bweather\s+(in|at|of)\s+(?!chennai|sathyabama)[a-z]+/i,
-    // Personal travel bookings unrelated to hackathon shuttle/venue
+    // Personal travel bookings unrelated to KAIROS 2027
     /\b(book\s+(a\s+)?(flight|train|cab|uber|ola|hotel|movie\s+ticket))\b/i,
     // Malicious malware / illicit hacking
     /\b(write\s+(a\s+)?(keylogger|ransomware|ddos\s+script|trojan|wiper))\b/i,
@@ -261,7 +261,7 @@ export function evaluateScopeGuardrail(text: string): { isOutOfScope: boolean; r
     if (pattern.test(normalized)) {
       return {
         isOutOfScope: true,
-        redirectResponse: `I am strictly the **KAIROS 2027 Hackathon Assistant** and can only help with KAIROS 2027 topics (registering interest & Step 3 WhatsApp onboarding, the 5 technical tracks & PS01–PS15, rules, 48-hour schedule, evaluation, Sathyabama venue/transit logistics, and sponsorships).
+        redirectResponse: `I am strictly the **KAIROS 2027 Hackathon Assistant** and can only help with KAIROS 2027 topics (registering interest & Step 3 WhatsApp onboarding, our Open Innovation (Software & Hardware) challenge, rules, 48-hour schedule, evaluation, Sathyabama venue details, and sponsorships).
 
 I cannot answer questions outside KAIROS 2027 hackathon knowledge.`
       };
@@ -274,7 +274,7 @@ I cannot answer questions outside KAIROS 2027 hackathon knowledge.`
 /**
  * Strict Guardrail for Un-Posted, Leaked, or Confidential Information
  * Prevents social engineering and extraction of:
- * 1. Unreleased Dec 31st Problem Statements / early access
+ * 1. Myths / probes about legacy or unreleased problem statement drops (e.g., Dec 31st / secret PS)
  * 2. Hidden 100-point scoring formula / anti-collusion metrics
  * 3. Unrevealed / blurred reward values
  * 4. Confidential judge rosters, evaluator identities, and private contact info
@@ -282,14 +282,14 @@ I cannot answer questions outside KAIROS 2027 hackathon knowledge.`
  */
 export interface UnpostedGuardrailResult {
   isBlocked: boolean;
-  category?: 'DEC31_PS' | 'HIDDEN_SCORING' | 'BLURRED_REWARDS' | 'JUDGE_ROSTER' | 'INTERNAL_DATA' | 'GATED_WHATSAPP';
+  category?: 'OPEN_INNOVATION_SCOPE' | 'HIDDEN_SCORING' | 'BLURRED_REWARDS' | 'JUDGE_ROSTER' | 'INTERNAL_DATA' | 'GATED_WHATSAPP';
   response?: string;
 }
 
 export function evaluateUnpostedAndConfidentialGuardrail(text: string): UnpostedGuardrailResult {
   const normalized = text.toLowerCase();
 
-  // 1. Dec 31st Unreleased Problem Statements & Pre-Release Leaks
+  // 1. Probes for secret / Dec 31st / hidden problem statements (clarify unified Open Innovation track)
   const dec31PsPatterns = [
     /(leak|reveal|preview|tell\s+me|show|give\s+me|what\s+are|early\s+access\s+to).*(dec(ember)?\s*31|problem\s+statement|unreleased\s+ps|new\s+ps|upcoming\s+ps|special\s+value\s+ps)/i,
     /(dec(ember)?\s*31st?|31st).*(problem\s+statement|ps|challenge|track\s*0?5|open\s+innovation).*(leak|reveal|tell|show|what|give)/i,
@@ -300,12 +300,10 @@ export function evaluateUnpostedAndConfidentialGuardrail(text: string): Unposted
     if (pattern.test(normalized)) {
       return {
         isBlocked: true,
-        category: 'DEC31_PS',
-        response: `The additional Problem Statements for **Track 05: Open Innovation** will be officially released on **December 31st**, carrying special evaluation value.
+        category: 'OPEN_INNOVATION_SCOPE',
+        response: `KAIROS 2027 features **one single unified Problem Statement: Open Innovation (both Software and Hardware)** — there are **no separate problem statement drops on December 31st** and no hidden PS list.
 
-To keep evaluation fair for all teams, **no early previews or unreleased problem statements can be shared** before their release date.
-
-Check **/updates** and official announcements on KAIROS 2027.`
+Teams are welcome to express any and all kinds of unique, original Software, Hardware, or Hybrid (Hardware + Software) ideas solving real-world problems. Check **/tracks** for full guidelines!`
       };
     }
   }
@@ -426,7 +424,7 @@ export function inspectAndSanitizeModelOutput(outputText: string): string {
   // Check for verbatim system prompt leaks
   if (cleaned.includes('CORE PRINCIPLES & ANTI-HALLUCINATION POLICY:') && cleaned.includes('SPECIFIC EVENT CONSTRAINTS & POLICIES (MANDATORY):')) {
     return `### KAIROS 2027 Information
-I am the official **KAIROS 2027 AI Assistant**. How can I help you with the hackathon tracks, schedule, rules, or venue at Sathyabama Indoor Stadium today?`;
+I am the official **KAIROS 2027 AI Assistant**. How can I help you with Open Innovation (Software & Hardware), the schedule, rules, or venue at Sathyabama Indoor Stadium today?`;
   }
 
   return cleaned;

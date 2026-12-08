@@ -37,7 +37,7 @@ console.log(`✓ TEST 1 PASSED: Knowledge Base integrity validated (${KAIROS_KNO
 const queryTests = [
   { query: 'How much is the total prize pool?', expectedCategory: 'Awards' },
   { query: 'When is the hard code freeze and hackathon schedule?', expectedCategory: 'Timeline' },
-  { query: 'Tell me about the Agentic AI and Cloud tracks', expectedCategory: 'Tracks' },
+  { query: 'Tell me about Open Innovation software and hardware tracks', expectedCategory: 'Tracks' },
   { query: 'Is there free food, meals, and hostel stay?', expectedCategory: 'Logistics' },
   { query: 'Where is the indoor auditorium located?', expectedCategory: 'Overview' },
   { query: 'What are the team size limits and eligibility?', expectedCategory: 'Rules' },

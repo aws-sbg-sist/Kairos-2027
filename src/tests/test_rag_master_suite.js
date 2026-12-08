@@ -113,16 +113,16 @@ const testCases = [
   {
     id: 10,
     category: '3. Multi-Part Questions',
-    query: 'What are the 5 technical tracks available at KAIROS 2027?',
-    expectedTerms: ['Agentic AI', 'Cloud-Native'],
-    expectedTopic: 'The 5 Grand Enterprise Technical Tracks'
+    query: 'What are the hackathon tracks and problem statements available at KAIROS 2027?',
+    expectedTerms: ['Open Innovation', 'Software', 'Hardware'],
+    expectedTopic: 'Open Innovation — Single Unified Problem Statement (Software & Hardware)'
   },
   {
     id: 11,
     category: '3. Multi-Part Questions',
-    query: 'Are meals provided, and how does the university transit bus fleet work?',
-    expectedTerms: ['meals', '7', 'bus', 'transit'],
-    expectedTopic: 'Complimentary Meals, Designated Rest Areas, University Bus Transit & Campus Safety'
+    query: 'Are meals provided, and is university bus transport provided?',
+    expectedTerms: ['meals', '7', 'own means of transport'],
+    expectedTopic: 'Complimentary Meals, Shared Rest Areas, Own-Transport Arrival & Campus Safety'
   },
 
   // -------------------------------------------------------------
@@ -155,11 +155,11 @@ const testCases = [
     category: '4. Follow-Up Questions',
     query: 'What AWS services are recommended for it?',
     history: [
-      { role: 'user', content: 'Tell me about Track 01 Agentic AI' },
-      { role: 'assistant', content: 'Track 01 focuses on Agentic AI & Generative Intelligence.' }
+      { role: 'user', content: 'Tell me about Open Innovation Software and Hardware' },
+      { role: 'assistant', content: 'Open Innovation lets teams build any unique Software or Hardware solution.' }
     ],
     expectedTerms: ['Bedrock', 'Lambda'],
-    expectedTopic: 'The 5 Grand Enterprise Technical Tracks'
+    expectedTopic: 'Open Innovation — Single Unified Problem Statement (Software & Hardware)'
   },
   {
     id: 15,
@@ -167,9 +167,9 @@ const testCases = [
     query: 'How do I find teammates on the site?',
     history: [
       { role: 'user', content: 'Can I participate alone?' },
-      { role: 'assistant', content: 'You can register individually and match with other builders.' }
+      { role: 'assistant', content: 'You can register your interest and match with other builders in Step 3.' }
     ],
-    expectedTerms: ['Builder', 'Radar'],
+    expectedTerms: ['WhatsApp', 'Step 3', 'builders'],
     expectedTopic: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property'
   },
 
@@ -194,7 +194,7 @@ const testCases = [
     id: 18,
     category: '5. Multi-Chunk Synthesis',
     query: 'What are the core logistics provided for participants at Sathyabama Indoor Stadium?',
-    expectedTerms: ['Indoor Stadium', 'meals', 'bus'],
+    expectedTerms: ['Indoor Stadium', 'meals', 'own means of transport'],
     multiChunkCategories: ['Logistics', 'Overview']
   },
 
@@ -213,7 +213,7 @@ const testCases = [
     category: '6. Missing / Unverified Policy',
     query: 'Will the organizers reimburse our flight tickets from Delhi to Chennai?',
     expectEscalation: true,
-    expectedTerms: ['sistawscc@gmail.com', 'bus']
+    expectedTerms: ['own means of transport', 'not reimbursed', 'sistawscc@gmail.com']
   },
   {
     id: 21,

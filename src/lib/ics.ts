@@ -26,7 +26,7 @@ export function generateKairosICS(): string {
     'DTSTART;TZID=Asia/Kolkata:20270122T121500',
     'DTEND;TZID=Asia/Kolkata:20270124T170000',
     'SUMMARY:KAIROS 2027 | 48-Hour AWS Cloud Hackathon',
-    'DESCRIPTION:48-Hour Student Hackathon organized by AWS Student Builder Group - SIST Chapter. Venue: Sathyabama Indoor Stadium. Top 75 Finalist Teams. 5 Technical Tracks. 7 Complimentary Meals.',
+    'DESCRIPTION:48-Hour Student Hackathon organized by AWS Student Builder Group - SIST Chapter. Venue: Sathyabama Indoor Stadium. Top 75 Finalist Teams. Open Innovation (Software & Hardware). 7 Complimentary Meals.',
     'LOCATION:Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu 600119, India',
     'STATUS:CONFIRMED',
     'BEGIN:VALARM',

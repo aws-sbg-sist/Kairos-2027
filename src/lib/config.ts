@@ -45,7 +45,7 @@ export const EVENT_CONFIG = {
     checkInDate: '2027-01-22T09:30:00+05:30',
     startDate: '2027-01-22T12:15:00+05:30', // 48-Hour Sprint Commences (Clock Start)
     codeFreezeDate: '2027-01-24T12:15:00+05:30', // Hard Code Freeze (48 Hours)
-    endDate: '2027-01-24T17:00:00+05:30', // Bus Dispersal
+    endDate: '2027-01-24T17:00:00+05:30', // Valedictory & Dispersal
     valedictoryDate: '2027-01-24T16:00:00+05:30',
     timezone: 'Asia/Kolkata',
     displayRange: 'January 22–24, 2027 (Offline 48hr Hackathon)',
@@ -63,7 +63,7 @@ export const EVENT_CONFIG = {
     cashPrizePool: 'Championship Trophies & Honors',
     totalPrizesWithCredits: 'Championship Trophies, Medals & Citations of Merit',
     mealsProvided: '7 Meals, Midnight Coffee & Snacks, Swag & Rest Areas',
-    travelSupport: 'Chartered Chennai Shuttle Buses & Campus EV Shuttles',
+    travelSupport: 'Participants reach the college by their own means of transport',
   },
   disclaimer: {
     aws: 'AWS Student Builder Group Sathyabama is an independent student organization supported by the AWS Student Builder Groups program. Amazon Web Services, AWS, and the AWS logo are trademarks of Amazon.com, Inc. or its affiliates.',
@@ -94,83 +94,28 @@ export const EVENT_CONFIG = {
 
 export const TECHNICAL_TRACKS = [
   {
-    id: 'agentic-ai',
+    id: 'open-innovation',
     number: '01',
-    title: 'Agentic AI & Generative Intelligence',
-    shortTitle: 'Agentic AI & GenAI',
-    shortDescription: 'Build research agents, natural-language workflow automation, or a multimodal assistant that understands text, images, and audio.',
-    longDescription: 'Go beyond single prompt-response interfaces. Build coordinated multi-agent systems that interact with external tools, APIs, and live data environments to automate end-to-end workflows while maintaining reliable grounding and clear operational limits.',
-    themes: [
-      'Multi-agent collaborative workflows & task routing',
-      'Production-grade hybrid RAG with reranking & provenance',
-      'Autonomous self-healing DevOps & CI/CD agents',
-      'Multimodal intelligence (vision, spatial audio, and sensory streams)'
-    ],
-    recommendedStacks: ['Amazon Bedrock', 'AWS Lambda', 'Amazon OpenSearch', 'LangChain / LlamaIndex', 'Claude 3.5 Sonnet', 'FastAPI'],
-    iconName: 'Cpu'
-  },
-  {
-    id: 'cloud-native',
-    number: '02',
-    title: 'Cloud-Native, High-Throughput & Distributed Systems',
-    shortTitle: 'Cloud-Native & Distributed',
-    shortDescription: 'Tackle cloud resource optimization, distributed real-time event processing, or automated recovery from service failures.',
-    longDescription: 'Build resilient backend systems that withstand high traffic, network partitions, and cascading failures. Focus on serverless durability, low-latency stream processing, distributed transactions, and system observability.',
-    themes: [
-      'Ultra-low-latency event architectures (EventBridge, SQS, Kafka)',
-      'High-concurrency distributed state management & idempotency',
-      'Edge compute orchestration & microVM runtimes (Firecracker)',
-      'Full-stack OpenTelemetry observability, SLO tracking & distributed tracing'
-    ],
-    recommendedStacks: ['Amazon ECS / EKS', 'Amazon DynamoDB', 'Amazon EventBridge', 'AWS Fargate', 'Go / Rust', 'PostgreSQL'],
-    iconName: 'Server'
-  },
-  {
-    id: 'edge-iot',
-    number: '03',
-    title: 'Autonomous Edge IoT & Sustainable Green Energy',
-    shortTitle: 'Edge IoT & Clean Energy',
-    shortDescription: 'Create energy monitoring, local environmental early warnings, or renewable generation and battery optimization systems.',
-    longDescription: 'Solve practical infrastructure and civic challenges through reliable software and IoT integration. Tackle resource distribution, renewable microgrid balancing, environmental monitoring, and community utilities.',
-    themes: [
-      'Smart grid balancing & renewable energy demand response',
-      'Real-time municipal resource monitoring (water, waste, transit)',
-      'Precision agricultural logistics and soil sensor monitoring',
-      'Autonomous edge inference on microcontrollers (ESP32/Raspberry Pi)'
-    ],
-    recommendedStacks: ['AWS IoT Core', 'AWS Greengrass', 'Amazon Timestream', 'ESP32 / Raspberry Pi', 'MQTT', 'TimescaleDB'],
-    iconName: 'Leaf'
-  },
-  {
-    id: 'fintech-trust',
-    number: '04',
-    title: 'FinTech, Trust & Cryptographic Security',
-    shortTitle: 'FinTech & Cryptography',
-    shortDescription: 'Explore explainable fraud detection, privacy-preserving document verification, or cryptographically verifiable certificates.',
-    longDescription: 'Build reliable payment verification, explainable anomaly detection, and tamper-evident audit trails with strict data privacy.',
-    themes: [
-      'Explainable fraud pattern recognition using graph and behavioral analysis',
-      'Automated double-entry reconciliation & ledger consistency',
-      'Privacy-preserving financial KYC through zero-knowledge proofs & DID',
-      'Cross-border digital settlement protocols with FX hedging'
-    ],
-    recommendedStacks: ['AWS KMS', 'Amazon Cognito', 'AWS GuardDuty', 'Amazon Aurora Serverless', 'Python / Polars', 'Redis'],
-    iconName: 'ShieldCheck'
-  },
-  {
-    id: 'open-enterprise',
-    number: '05',
-    title: 'Open Innovation',
+    title: 'Open Innovation — Software & Hardware',
     shortTitle: 'Open Innovation',
-    shortDescription: 'Tackle civic tech, campus tools, and open software challenges. More PS release on Dec 31.',
-    longDescription: 'Build practical civic software, campus tools, and open solutions that streamline everyday student, administrative, or community workflows.',
+    shortDescription:
+      'One unified problem statement welcoming any and all unique, original Software, Hardware, or Hybrid ideas solving real-world problems.',
+    longDescription:
+      'Build any Software, Hardware, or Hybrid (Hardware + Software) solution to a real-world problem — from Agentic AI, Cloud-Native Systems, FinTech, and Cyber Defense to Robotics, Edge IoT, Clean Energy, HealthTech, and Civic Tools. The more unique, original, and impactful the idea, the better. AWS Cloud integration is strongly encouraged, though not strictly mandatory.',
     themes: [
-      'Open-ended high-impact problem solving & civic innovation',
-      'Institutional document automation & intelligent OCR pipelines',
-      'Intelligent student lifecycle & university logistics automation',
-      'Accessible multilingual civic tech platforms'
+      'Pure Software & AI Systems (Agents, Cloud, FinTech, Security, SaaS, Web/Mobile)',
+      'Hardware & Hybrid Builds (Robotics, ESP32/Raspberry Pi, Edge IoT, Clean Energy + Cloud UI)',
+      'Zero topic limits — express any unique, original real-world technical solution',
+      'AWS integration strongly encouraged for architectural depth (Bedrock, Lambda, ECS, IoT Core)'
     ],
-    recommendedStacks: ['Amazon S3', 'Amazon Textract', 'Amazon SageMaker', 'API Gateway', 'Next.js', 'PyTorch'],
+    recommendedStacks: [
+      'Amazon Bedrock',
+      'AWS Lambda / ECS',
+      'AWS IoT Core',
+      'DynamoDB / PostgreSQL',
+      'ESP32 / Raspberry Pi',
+      'Next.js / FastAPI'
+    ],
     iconName: 'Layers'
   }
 ];
@@ -231,19 +176,19 @@ export const JUDGING_CRITERIA = [
     category: 'Problem Understanding',
     points: 15,
     percentage: '15%',
-    description: 'Clear framing of the real bottleneck, edge cases, and constraints of the chosen problem statement.'
+    description: 'Clear framing of the real bottleneck, target users, edge cases, and constraints of your problem.'
   },
   {
     category: 'Innovation',
     points: 15,
     percentage: '15%',
-    description: 'Original engineering ideas and sound technical judgment rather than thin prompt wrappers or boilerplate clones.'
+    description: 'Original, unique engineering ideas and sound technical judgment rather than thin prompt wrappers or boilerplate clones.'
   },
   {
     category: 'Technical Implementation',
     points: 15,
     percentage: '15%',
-    description: 'Clean architecture on AWS services (Bedrock, ECS, Lambda, DynamoDB), code quality, error handling, and security basics.'
+    description: 'Clean Software or Hardware + Software architecture (AWS services like Bedrock, ECS, Lambda, DynamoDB, or IoT Core strongly encouraged), code quality, error handling, and security basics.'
   },
   {
     category: 'Presentation & Demo',
@@ -328,7 +273,7 @@ export const EVENT_SCHEDULE = [
       {
         time: '10:00 PM',
         title: 'Campus Overnight Protocol',
-        desc: 'Campus gates and hall perimeter secured for overnight participant safety. Campus EV shuttles run to rest areas.',
+        desc: 'Campus gates and hall perimeter secured for overnight participant safety. Shared rest spaces remain open next to the arena.',
         category: 'SECURITY'
       }
     ]
@@ -444,8 +389,8 @@ export const EVENT_SCHEDULE = [
       },
       {
         time: '05:00 PM',
-        title: 'Return Shuttle Buses Depart',
-        desc: 'Chartered buses depart for Chennai Central (MAS), Tambaram (TBM), Chennai Airport (MAA), and Koyambedu (CMBT).',
+        title: 'Closing Ceremony Concludes & Dispersal',
+        desc: 'Event wraps up cleanly at Sathyabama Indoor Stadium; participants depart via their own travel arrangements.',
         category: 'DEPARTURE'
       }
     ]
@@ -482,7 +427,7 @@ export const PROPOSED_SPONSOR_TIERS = [
       '6x6 ft demo booth in the venue foyer',
       '1 Grand Jury seat for final evaluation',
       'Branding on stage backdrop and lanyards',
-      'Custom track or API challenge bounty option',
+      'Custom domain or API challenge bounty option',
       'Opt-in resumes from Top 250 semi-finalist teams'
     ],
     recommendedFor: 'Developer tools, database, and infrastructure companies driving API adoption.'
@@ -495,7 +440,7 @@ export const PROPOSED_SPONSOR_TIERS = [
     description: 'Campus visibility, evaluation participation, and direct finalist resume access.',
     highlights: [
       '5-minute briefing slot for participating teams',
-      'Custom challenge prompt within a track',
+      'Custom challenge bounty inside Open Innovation',
       'Standee placement at venue entrance and corridors',
       '1 evaluator slot during Saturday Checkpoint 2',
       'Logo on stage backdrop and website sponsors page',
@@ -505,18 +450,18 @@ export const PROPOSED_SPONSOR_TIERS = [
   },
   {
     id: 'track',
-    name: 'Technical Track Partner',
+    name: 'Innovation Category Partner',
     amount: '₹5,000',
-    statusBadge: 'Track Sponsor',
-    description: 'Sponsor one of the five KAIROS 2027 engineering tracks.',
+    statusBadge: 'Category Sponsor',
+    description: 'Sponsor a specialized Software or Hardware bounty inside KAIROS 2027 Open Innovation.',
     highlights: [
-      'Track naming sponsor for 1 of 5 technical tracks',
-      'Align problem statements with your SDK or API',
-      'Recognition during opening ceremony and track awards',
-      'Logo on track banners and website track pages',
-      'Opt-in finalist resumes within your sponsored track'
+      'Sponsored Software or Hardware bounty category inside Open Innovation',
+      'Align a special prize prompt with your SDK, cloud, or hardware kit',
+      'Recognition during opening ceremony and category awards',
+      'Logo on event banners and website challenge & sponsors pages',
+      'Opt-in finalist resumes aligned with your sponsored category'
     ],
-    recommendedFor: 'Domain API providers, SaaS tools, and developer communities.'
+    recommendedFor: 'Domain API providers, hardware dev-kit brands, and developer communities.'
   },
   {
     id: 'in_kind',
@@ -611,12 +556,12 @@ export const FAQS = [
     a: 'You own 100% of your code, blueprints, and intellectual property. Zero equity or IP claims are made by the organizers, university, or sponsors.'
   },
   {
-    q: 'Do outstation students get On-Duty (OD) letters, meals & campus travel?',
-    a: 'Yes. Seven meal services, midnight snacks, and chartered Sathyabama pickup buses from Chennai Central, Tambaram, Airport, and CMBT are arranged for finalists. Email sistawscc@gmail.com for OD verification.'
+    q: 'Do participants get On-Duty (OD) letters, meals, and how do we reach the college?',
+    a: 'All participants should reach Sathyabama Institute of Science and Technology by their own means of transport. Seven meal services, midnight snacks, and shared rest spaces are provided during the event. Email sistawscc@gmail.com for OD verification.'
   },
   {
-    q: 'What is KAIROS 2027 and which hackathon tracks are featured?',
-    a: 'KAIROS 2027 is a 48-hour AWS Cloud hackathon in Chennai, Tamil Nadu running January 22–24, 2027 across 5 engineering tracks and 15 problem statements: Agentic AI & GenAI, Cloud-Native & Distributed Systems, Edge IoT & Clean Energy, FinTech & Cryptography, and Open Innovation.'
+    q: 'What is KAIROS 2027 and what can we build?',
+    a: 'KAIROS 2027 is a 48-hour AWS Student Builder Group hackathon in Chennai, Tamil Nadu running January 22–24, 2027 under one unified problem statement: Open Innovation (both Software & Hardware). Teams are welcome to express any and all kinds of unique, original ideas solving real-world problems — AWS Cloud integration is strongly encouraged though not mandatory.'
   },
   {
     q: 'What should finalists bring to Sathyabama Indoor Stadium?',

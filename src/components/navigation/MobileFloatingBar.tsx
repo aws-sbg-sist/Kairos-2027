@@ -60,7 +60,7 @@ export const MobileFloatingBar: React.FC = () => {
               className="min-h-[44px] flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/10 text-purple-200 border border-white/10 transition active:scale-[0.96] text-[11px] font-mono font-semibold shrink-0"
             >
               <Layers className="w-3.5 h-3.5 text-purple-400" />
-              <span>5 Tracks</span>
+              <span>Challenge</span>
             </Link>
 
             {/* Center: Primary Register CTA */}

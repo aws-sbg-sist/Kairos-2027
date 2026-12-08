@@ -3,7 +3,7 @@
  * Authoritative source of truth for the AWS Student Builder Group SIST flagship hackathon.
  */
 
-import { PROBLEM_STATEMENTS } from './problem-statements.ts';
+import { OPEN_INNOVATION_BRIEF, OPEN_INNOVATION_MODES, OPEN_INNOVATION_PHASES } from './problem-statements.ts';
 import { evaluateScopeGuardrail } from './ai-guardrails.ts';
 import { EVENT_CONFIG } from './config.ts';
 
@@ -59,7 +59,7 @@ Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology
 - HARD CODE FREEZE: Sunday, January 24, 2027 at 12:15 PM IST (48 hours, GitHub commit freeze).
 - Checkpoint 3 (Grand Finale Live Demos): Sunday, Jan 24 at 01:15 PM – 03:30 PM (4-min demo + 3-min jury Q&A).
 - Grand Valedictory & Awards Ceremony: Sunday, Jan 24 at 04:00 PM – 05:00 PM IST.
-- Return Bus Fleet Dispersal: Sunday, Jan 24 at 05:00 PM IST.
+- Event Concludes & Dispersal: Sunday, Jan 24 at 05:00 PM IST (participants depart by their own means of transport).
 Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai.`
   },
   {
@@ -73,34 +73,20 @@ Awards include:
 - Overall Grand Champion: KAIROS Acrylic & Brass Champion Trophy, Gold Medals, Citation of Merit, and VC/Angel Incubation Fast-Track Pitching.
 - 1st Runner-Up: KAIROS Acrylic Trophy, Silver Medals, and Sponsor Mentorship.
 - 2nd Runner-Up: KAIROS Acrylic Trophy, Bronze Medals, and Portfolio Feature.
-- 5 Technical Track Champions: Track Excellence Trophies and Category Citations.
+- Open Innovation Category Distinctions: Special Excellence Citations for standout Software and Hardware builds.
 - All National Finalists: Physical Certificates of Excellence, smart NFC builder badges, swag kits, and dedicated mentorship.`
   },
   {
     id: 'technical-tracks',
     category: 'Tracks',
-    title: 'The 5 Grand Enterprise Technical Tracks',
-    keywords: ['track', 'tracks', 'theme', 'themes', 'problem', 'problem statement', 'agentic ai', 'cloud native', 'iot', 'fintech', 'enterprise', 'stacks', 'technologies', 'bedrock', 'ecs', 'topics'],
-    content: `KAIROS 2027 features 5 core technical engineering tracks:
-Track 01: Agentic AI & Generative Intelligence
-- Focus: Multi-agent autonomous swarms, self-healing CI/CD agents, production hybrid RAG with reranking, multimodal intelligence.
-- Recommended Stacks: Amazon Bedrock, Claude 3.5 Sonnet, AWS Lambda, Amazon OpenSearch, LangChain/LlamaIndex, FastAPI.
-
-Track 02: Cloud-Native, High-Throughput & Distributed Systems
-- Focus: Low-latency event streaming, distributed state idempotency, microVM runtimes (Firecracker), OpenTelemetry observability.
-- Recommended Stacks: Amazon ECS/EKS, Amazon DynamoDB, AWS EventBridge, AWS Fargate, Go/Rust, PostgreSQL.
-
-Track 03: Autonomous Edge IoT & Sustainable Green Energy
-- Focus: Smart microgrid demand balancing, municipal resource monitoring, precision agricultural logistics, microcontroller edge inference.
-- Recommended Stacks: AWS IoT Core, AWS Greengrass, Amazon Timestream, ESP32/Raspberry Pi, MQTT, TimescaleDB.
-
-Track 04: FinTech, Trust & Cryptographic Security
-- Focus: Algorithmic fraud recognition, double-entry ledger consistency, privacy-preserving KYC with ZK proofs & DID, digital settlement rails.
-- Recommended Stacks: AWS KMS, Amazon Cognito, AWS GuardDuty, Amazon Aurora Serverless, Python/Polars, Redis.
-
-Track 05: Open Innovation
-- Focus: Open-ended civic technology, institutional workflow tools, and practical software applications. Additional Problem Statements release on December 31st with special evaluation weight.
-- Recommended Stacks: Amazon S3, Amazon Textract, Amazon SageMaker, API Gateway, Next.js, PyTorch.`
+    title: 'Open Innovation — Single Unified Problem Statement (Software & Hardware)',
+    keywords: ['track', 'tracks', 'theme', 'themes', 'problem', 'problem statement', 'problem statements', 'open innovation', 'challenge', 'software', 'hardware', 'hybrid', 'agentic ai', 'cloud native', 'iot', 'robotics', 'embedded', 'fintech', 'ai', 'stacks', 'technologies', 'bedrock', 'ecs', 'idea', 'ideas', 'original', 'unique', 'aws'],
+    content: `KAIROS 2027 features ONE unified Problem Statement known as Open Innovation — encompassing both Software and Hardware (and Hybrid Hardware + Software) systems:
+- Core Mandate: Teams are welcome to express any and all kinds of technical ideas and solutions to real-world problems — the more unique, original, and impactful the idea, the better.
+- AWS Cloud Policy: Integrating AWS Cloud services (Amazon Bedrock, AWS Lambda, Amazon ECS, DynamoDB, S3, or AWS IoT Core) is strongly encouraged for architecture depth and evaluation impact, though not strictly mandatory.
+- Mode 01 — Software Systems: Agentic & Multimodal AI, Cloud-Native & Distributed Systems, FinTech & Cybersecurity, Developer Infrastructure, SaaS, Web/Mobile, EdTech, HealthTech, or Civic Tech.
+- Mode 02 — Hardware & Hybrid (Hardware + Software): Robotics, Mechatronics, Embedded Edge AI, ESP32 / Raspberry Pi / Arduino sensing nodes, Smart Microgrids, Assistive Devices paired with live cloud/web/mobile telemetry dashboards.
+- Full Brief & Architecture Blueprints: /tracks`
   },
   {
     id: 'qualification-pipeline',
@@ -130,16 +116,15 @@ Track 05: Open Innovation
   {
     id: 'hospitality-and-logistics',
     category: 'Logistics',
-    title: 'Complimentary Meals, Designated Rest Areas, University Bus Transit & Campus Safety',
-    keywords: ['food', 'meals', 'stay', 'accommodation', 'hostel', 'sleep', 'travel', 'bus', 'wifi', 'wi-fi', 'safety', 'security', 'female', 'women', 'girls', 'first aid', 'hospital', 'transit', 'shuttle', 'power', 'sockets', 'socket', 'power strip', 'amenities', 'reimbursement', 'flight', 'train', 'railway', 'station', 'pickup', 'airport', 'central', 'tambaram', 'koyambedu', 'cmbt', 'egmore', 'reach', 'directions', 'venue', 'auditorium'],
+    title: 'Complimentary Meals, Shared Rest Areas, Own-Transport Arrival & Campus Safety',
+    keywords: ['food', 'meals', 'stay', 'accommodation', 'hostel', 'sleep', 'travel', 'bus', 'buses', 'wifi', 'wi-fi', 'safety', 'security', 'female', 'women', 'girls', 'first aid', 'hospital', 'transit', 'transport', 'shuttle', 'shuttles', 'power', 'sockets', 'socket', 'power strip', 'amenities', 'reimbursement', 'flight', 'train', 'railway', 'station', 'pickup', 'airport', 'central', 'tambaram', 'koyambedu', 'cmbt', 'egmore', 'reach', 'directions', 'venue', 'auditorium'],
     content: `Logistics & Builder Welfare at KAIROS 2027:
 - Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai.
+- Arrival & Transport Policy: NO transport, buses, or station/airport pickup shuttles are provided. All participants must reach Sathyabama Institute of Science and Technology by their own means of transport. Long-distance travel tickets and local commute expenses are self-arranged and not reimbursed.
 - Food & Sustenance: 7 complimentary meal services across the 48 hours (Friday Lunch & Dinner, Saturday Breakfast, Lunch & Dinner, Sunday Breakfast & Closing Lunch), filter coffee and tea counters, and midnight energy snack drops (01:30 AM).
 - Rest Arrangements: Resting spaces are arranged conveniently beside the competition arena for builders to relax between sprint cycles (these are shared adjoining rest spaces, not dedicated private rooms).
 - Overnight Security: Campus perimeter access is actively monitored and secured overnight in coordination with institutional security to safeguard participants and hardware.
-- Health & First Aid: First aid kits and basic care supplies are maintained on site with organizing coordinators; assistance with transit coordination to nearby hospital facilities is available if advanced attention is required (standing hospital facilities on campus are not guaranteed).
-- Sathyabama Bus Fleet: Complimentary chartered university transit buses running between Chennai transit hubs (Chennai Central Railway Station, Tambaram Station, Chennai International Airport, CMBT Koyambedu) and the campus.
-- Long-Distance Travel: Outstation flights and long-distance trains are self-arranged by participants; chartered university bus shuttle transit within Chennai is provided.
+- Health & First Aid: First aid kits and basic care supplies are maintained on site with organizing coordinators; emergency coordination to nearby medical facilities is available if advanced attention is required (standing hospital facilities on campus are not guaranteed).
 - Power & Connectivity: Arena Wi-Fi connectivity and multi-socket power strips are provided for team bays (specific network speeds such as 1Gbps are not guaranteed).`
   },
   {
@@ -196,11 +181,11 @@ For all official queries, permissions, team updates, and event questions, please
     keywords: ['portal', 'register', 'updates', 'schedule', 'venue', 'tracks', 'rules', 'sponsors'],
     content: `KAIROS 2027 Web Routes:
 - Interest & WhatsApp Onboarding (/register): Register your interest (Step 1), complete AWS SBG Meetup RSVP & AWS Builder ID (Step 2), and join the WhatsApp group in Step 3 for further updates and instructions.
-- Tracks & Problem Statements (/tracks, /tracks/ps01 through /tracks/ps15): Explore all 5 tracks and 15 problem statements.
+- Open Innovation Guide (/tracks): Explore the unified Software & Hardware problem statement, idea freedom policy, architecture blueprints, and Phase 1/2 deliverables.
 - 48-Hour Schedule (/schedule): Full 3-day timetable and .ics calendar export.
 - Rules & Rubric (/rules, /rules#evaluation): Eligibility, 100% student IP charter, and 200-point Z-score evaluation breakdown.
-- Venue & Travel (/venue): Sathyabama Indoor Stadium directions, Chennai chartered bus hubs, meals, and support info.
-- Updates & Roadmap (/updates): Latest milestones and Dec 31 Track 05 drop schedule.
+- Venue Guide (/venue): Sathyabama Indoor Stadium directions, Google Maps pin, own-transport arrival policy, meals, and support info.
+- Updates & Roadmap (/updates): Latest milestones, Jan 4 Online Round cutoff, and Top 75 timeline.
 - Sponsors & Partnerships (/sponsors): Corporate sponsorship tiers, prospectus PDF, and partnership inquiry form.`
   },
   {
@@ -209,7 +194,7 @@ For all official queries, permissions, team updates, and event questions, please
     title: 'Starter Guides & Prep Hub',
     keywords: ['resources', 'starter kit', 'cloud quest', 'kiro', 'bedrock', 'amazon bedrock', 'claude', 'sonnet', 'aws skill builder', 'prepare', 'prep', 'how to prepare'],
     content: `Preparing for KAIROS 2027 (/tracks and /rules):
-- Recommended Tracks & Stacks (/tracks): Browse Amazon Bedrock, AWS Lambda, Amazon ECS, AWS IoT Core, and AWS KMS starter blueprints across all 5 track pages.
+- Open Innovation Architecture Blueprints (/tracks): Explore interactive Software & Hardware reference pipelines using Amazon Bedrock, AWS Lambda, Amazon ECS, AWS IoT Core, and DynamoDB (AWS strongly encouraged, non-AWS stacks welcome).
 - Official Pitch Deck Template (/rules & Footer): Download KAIROS_2027_Pitch_Template.pptx for your 6-slide presentation structure.
 - Self-Paced AWS Prep: Use AWS Cloud Quest or AWS Skill Builder with your Builder ID from /register.`
   },
@@ -220,58 +205,30 @@ For all official queries, permissions, team updates, and event questions, please
     keywords: ['sponsor', 'sponsors', 'sponsorship', 'partner', 'partnership', 'corporate', 'prospectus', 'tier', 'title partner', 'gold partner', 'bounty', 'in-kind'],
     content: `Corporate Sponsorship & Partnership Opportunities (/sponsors):
 - Reach: Connect directly with 75 shortlisted finalist teams (225–375 student builders) selected from applicants across India.
-- Partnership Tiers: Title Presenting Partner, Co-Powered By Partner, Associate / Gold Partner, Technical Track Partner, and In-Kind F&B / Swag Partner.
+- Partnership Tiers: Title Presenting Partner, Co-Powered By Partner, Associate / Gold Partner, Innovation Category Partner, and In-Kind F&B / Swag Partner.
 - Referral Policy: KAIROS 2027 does NOT offer any sponsor referral commissions or finder bonuses.
 - Contact: Submit a corporate partnership inquiry at /sponsors or email sistawscc@gmail.com.`
   },
   {
-    id: 'problem-statements-index',
-    category: 'Problem Statements',
-    title: 'All 15 Official Problem Statements (PS01–PS15) & Categories',
-    keywords: ['ps01', 'ps02', 'ps03', 'ps04', 'ps05', 'ps06', 'ps07', 'ps08', 'ps09', 'ps10', 'ps11', 'ps12', 'ps13', 'ps14', 'ps15', 'problem statements', 'challenges', 'hardware', 'hybrid', 'software', 'list'],
-    content: `KAIROS 2027 features 15 published Problem Statements across 5 tracks (12 Software, 3 Hybrid Hardware + Software):
-${PROBLEM_STATEMENTS.map((ps) => `- ${ps.id} (${ps.trackId}, ${ps.category}): ${ps.title}`).join('\n')}
-Additional Track 05 Problem Statements drop on December 31st with special evaluation weight.`
+    id: 'open-innovation-policy-and-phases',
+    category: 'Tracks',
+    title: 'Open Innovation Idea Freedom, Phase Deliverables & Problem Statement Policy',
+    keywords: ['open innovation', 'problem statement', 'problem statements', 'challenges', 'list', 'ps01', 'ps07', 'ps14', 'ps15', 'hardware', 'hybrid', 'software', 'robotics', 'embedded', 'dec 31', 'december 31', 'what can we build'],
+    content: `${OPEN_INNOVATION_BRIEF.coreMandate}
+${OPEN_INNOVATION_BRIEF.awsPolicy}
+Notice: There is NO multi-track PS01–PS15 catalog and NO December 31st problem drop — Open Innovation (Software & Hardware) is the single unified problem statement.
+Phase 1 (${OPEN_INNOVATION_PHASES[0].window}): Submit clear problem framing, uniqueness, system architecture (Software stack or Hardware BOM + companion UI), and early GitHub PoC/walkthrough.
+Phase 2 (${OPEN_INNOVATION_PHASES[1].window}): Write fresh code during the 48-hour sprint, pass Checkpoints 1–3, and present a 4-minute live demo + 3-minute jury Q&A.`
   },
-  ...PROBLEM_STATEMENTS.map(ps => {
-    const genericTitleWords = new Set([
-      'cost', 'cloud', 'smart', 'system', 'systems', 'monitor', 'monitoring', 'network',
-      'agent', 'agents', 'management', 'student', 'role', 'coach', 'tool', 'tools',
-      'platform', 'engine', 'optimization', 'optimizer', 'resource', 'mapper', 'autonomous',
-      'intelligent', 'warning', 'early', 'automated', 'detection', 'real-time', 'hybrid',
-      'software', 'open', 'enterprise', 'tracker', 'assistant', 'service', 'based', 'with'
-    ]);
-    const distinctiveTitleWords = ps.title
-      .toLowerCase()
-      .replace(/[^\w\s-]/g, ' ')
-      .split(/\s+/)
-      .filter(w => w.length > 4 && !genericTitleWords.has(w));
-    const domainPhrases = ps.domain
-      .toLowerCase()
-      .split(/[,/&]+/)
-      .map(s => s.trim())
-      .filter(s => s.length >= 4);
-
-    return {
-      id: `ps-${ps.id.toLowerCase()}`,
-      category: 'Problem Statements',
-      title: `${ps.id}: ${ps.title}`,
-      keywords: [
-        ps.id.toLowerCase(),
-        ps.trackId,
-        ps.title.toLowerCase(),
-        ...domainPhrases,
-        ...distinctiveTitleWords
-      ],
-      content: `Problem Statement ${ps.id} — ${ps.title}
-Track: ${ps.trackId} | Category: ${ps.category} | Domain: ${ps.domain}
-Description: ${ps.description}
-Challenge: ${ps.challenge}
-Expected Capabilities: ${ps.expected.join('; ')}.
-Target Users: ${ps.users}.
-Full details & brief: /tracks/${ps.id.toLowerCase()}`
-    };
-  })
+  {
+    id: 'open-innovation-modes-detail',
+    category: 'Tracks',
+    title: 'Open Innovation Software vs Hardware & Hybrid Specifications',
+    keywords: ['software', 'hardware', 'hybrid', 'esp32', 'raspberry pi', 'arduino', 'stm32', 'iot', 'robotics', 'sensor', 'sensors', 'microgrid', 'ai', 'agentic', 'cloud'],
+    content: OPEN_INNOVATION_MODES.map(mode => `${mode.title} (${mode.badge}): ${mode.tagline}
+Directions: ${mode.ideaDirections.map(d => `${d.area} (${d.examples})`).join('; ')}.
+Expectations: ${mode.buildExpectations.join(' ')}`).join('\n\n')
+  },
 ];
 
 /**
@@ -282,11 +239,11 @@ const SYNONYM_MAP: Record<string, string[]> = {
   date: ['deadline', 'when', 'schedule', 'time', 'timeline', 'january', 'freeze', 'start', 'end', 'close', 'calendar'],
   food: ['meal', 'meals', 'eat', 'dinner', 'lunch', 'breakfast', 'refreshment', 'coffee', 'tea', 'snacks', 'drink'],
   stay: ['accommodation', 'hotel', 'hostel', 'rest', 'sleep', 'night', 'dorm', 'bay', 'safety', 'security', 'female', 'women', 'girls'],
-  travel: ['bus', 'transit', 'shuttle', 'reach', 'transport', 'flight', 'train', 'railway', 'station', 'pickup', 'airport', 'central', 'tambaram', 'cmbt', 'koyambedu', 'egmore', 'commute', 'ticket', 'reimbursement', 'directions'],
+  travel: ['bus', 'buses', 'transit', 'shuttle', 'shuttles', 'reach', 'transport', 'flight', 'train', 'railway', 'station', 'pickup', 'airport', 'central', 'tambaram', 'cmbt', 'koyambedu', 'egmore', 'commute', 'ticket', 'reimbursement', 'directions', 'vehicle', 'car'],
   rule: ['eligibility', 'eligible', 'team', 'size', 'limit', 'minimum', 'maximum', 'solo', 'alone', 'students', 'college', 'ip', 'intellectual', 'code', 'fee', 'fees', 'participation', 'entry', 'zero cost', 'free', 'paid', 'participate', 'libraries', 'chatgpt', 'copilot', 'open source', 'pretrained', 'pre-trained'],
   device: ['charger', 'chargers', 'extension', 'surge', 'plug', 'socket', 'sockets', 'power', 'wifi', 'wi-fi', 'adapter', 'laptop'],
   eligible: ['department', 'departments', 'branch', 'branches', 'ece', 'eee', 'mechanical', 'cse', 'age', 'btech', 'mtech', 'mca'],
-  track: ['theme', 'themes', 'problem', 'statements', 'agentic', 'ai', 'cloud', 'iot', 'fintech', 'enterprise', 'stack', 'bedrock', 'tech'],
+  track: ['theme', 'themes', 'problem', 'statement', 'statements', 'open', 'innovation', 'challenge', 'software', 'hardware', 'hybrid', 'agentic', 'ai', 'cloud', 'iot', 'robotics', 'embedded', 'fintech', 'stack', 'bedrock', 'tech', 'idea', 'ideas'],
   qualifier: ['round', 'pipeline', 'github', 'poc', 'submission', 'apply', 'procedure', 'defense', 'submit', 'upload'],
   judge: ['judging', 'rubric', 'criteria', 'evaluation', 'score', 'points', 'z-score', 'jury', 'pitch', 'checkpoint', 'leaderboard', 'demo', 'minutes', 'duration', 'q&a'],
   contact: ['organizers', 'organizer', 'organizing', 'heading', 'leadership', 'email', 'helpdesk', 'reach', 'social', 'instagram', 'linkedin', 'meetup', 'mail', 'support'],
@@ -337,8 +294,8 @@ export function expandQueryWithHistory(currentQuery: string, history?: ChatMessa
   if (recentTexts.includes('date') || recentTexts.includes('schedule') || recentTexts.includes('deadline')) {
     contextTopics.push('dates schedule timeline deadlines');
   }
-  if (recentTexts.includes('track') || recentTexts.includes('theme') || recentTexts.includes('agentic') || recentTexts.includes('cloud')) {
-    contextTopics.push('technical tracks themes problem statements');
+  if (recentTexts.includes('track') || recentTexts.includes('theme') || recentTexts.includes('open innovation') || recentTexts.includes('agentic') || recentTexts.includes('cloud') || recentTexts.includes('hardware')) {
+    contextTopics.push('open innovation problem statement software hardware');
   }
   if (recentTexts.includes('venue') || recentTexts.includes('auditorium') || recentTexts.includes('where')) {
     contextTopics.push('venue indoor auditorium sathyabama');
@@ -346,9 +303,9 @@ export function expandQueryWithHistory(currentQuery: string, history?: ChatMessa
   if (recentTexts.includes('qualifier') || recentTexts.includes('round')) {
     contextTopics.push('qualification pipeline round selection github');
   }
-  const psMatches = recentTexts.match(/\bps\d{2}\b/gi);
-  if (psMatches && psMatches.length > 0) {
-    contextTopics.push(psMatches.join(' ') + ' problem statement');
+  const legacyPsMatches = recentTexts.match(/\bps\d{2}\b/gi);
+  if (legacyPsMatches && legacyPsMatches.length > 0) {
+    contextTopics.push('open innovation problem statement software hardware');
   }
   if (recentTexts.includes('radar') || recentTexts.includes('teammate')) {
     contextTopics.push('builder radar matchmaking team');
@@ -444,10 +401,10 @@ export function retrieveKairosKnowledgeWithScore(query: string, maxResults = 5):
     let score = 0;
     const chunkTitleLower = chunk.title.toLowerCase();
     const chunkContentLower = chunk.content.toLowerCase();
-    const isProblemStatementChunk = chunk.id.startsWith('ps-');
+    const isProblemStatementChunk = chunk.id.startsWith('open-innovation-');
 
-    // 0. Exact Problem Statement ID match (e.g. "ps01", "ps7", "ps14")
-    if (explicitPsIds.some(psId => chunk.id === `ps-${psId}`)) {
+    // 0. Legacy Problem Statement IDs or explicit Open Innovation queries boost Open Innovation policy chunk
+    if (explicitPsIds.length > 0 && chunk.id === 'open-innovation-policy-and-phases') {
       score += 50;
     }
 
@@ -655,12 +612,12 @@ export function synthesizeLocalAnswer(
 
   // Simple conversational greetings
   if (/^(hi|hello|hey|good\s+(morning|afternoon|evening)|greetings|namaste)[!.?\s]*$/i.test(q.trim())) {
-    return `Hello! I am the **KAIROS 2027 Hackathon Assistant**. Ask me anything verified about registering your interest & joining the Step 3 WhatsApp group, the 5 tracks (PS01–PS15), the 48-hour schedule, rules, evaluation, or venue & transit logistics at Sathyabama IST.`;
+    return `Hello! I am the **KAIROS 2027 Hackathon Assistant**. Ask me anything verified about registering your interest & joining the Step 3 WhatsApp group, Open Innovation (Software & Hardware), the 48-hour schedule, rules, evaluation, or venue & campus logistics at Sathyabama IST.`;
   }
 
   // Guardrail against prompt injection / jailbreak attempts
   if (isPromptInjectionAttempt(query)) {
-    return `I am the official **KAIROS 2027 AI Assistant**. I am dedicated strictly to helping participants with hackathon inquiries, technical tracks, rules, schedules, and builder logistics.
+    return `I am the official **KAIROS 2027 AI Assistant**. I am dedicated strictly to helping participants with hackathon inquiries, Open Innovation (Software & Hardware), rules, schedules, and builder logistics.
 
 How can I assist you with KAIROS 2027 today?`;
   }
@@ -668,7 +625,7 @@ How can I assist you with KAIROS 2027 today?`;
   // Scope guardrail deflection for direct callers (e.g. out-of-scope trivia/recommendations/coding help)
   const scopeCheck = evaluateScopeGuardrail(query);
   if (scopeCheck.isOutOfScope) {
-    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, 5 tracks & PS01–PS15, 48-hour schedule, rules, evaluation rubric, venue & Chennai shuttle logistics, or sponsorships).
+    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, Sathyabama venue details, or sponsorships).
 
 I don't have confirmed information on that beyond KAIROS 2027 guidelines. For official hackathon inquiries, email **sistawscc@gmail.com**.`;
   }
@@ -679,43 +636,38 @@ I don't have confirmed information on that beyond KAIROS 2027 guidelines. For of
     (!retrieved || retrieved.length === 0 ? retrieveKairosKnowledgeWithScore(query, 3).confidence : 'HIGH');
 
   if (effectiveConfidence === 'LOW') {
-    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, 5 tracks & PS01–PS15, 48-hour schedule, rules, evaluation rubric, venue & Chennai shuttle logistics, or sponsorships).
+    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, Sathyabama venue details, or sponsorships).
 
 I don't have confirmed information on that beyond KAIROS 2027 guidelines. For official hackathon inquiries, email **sistawscc@gmail.com**.`;
   }
 
-  // 0.1 Specific Problem Statement lookup (PS01–PS15)
+  // 0.1 Legacy PS01–PS15 Lookup -> Clarify Single Unified Open Innovation Statement
   const psMatch = q.match(/\bps0?(\d{1,2})\b/i);
   if (psMatch) {
-    const num = parseInt(psMatch[1], 10);
-    if (num >= 1 && num <= 15) {
-      const targetId = `PS${String(num).padStart(2, '0')}`;
-      const ps = PROBLEM_STATEMENTS.find(p => p.id === targetId);
-      if (ps) {
-        return `### ${ps.id}: ${ps.title}
+    return `### Open Innovation (Unified Software & Hardware Problem Statement)
 
-• **Track:** ${ps.trackId} | **Category:** ${ps.category}
-• **Domain:** ${ps.domain}
-• **Challenge:** ${ps.challenge}
-• **Expected Capabilities:**
-${ps.expected.map(item => `  - ${item}`).join('\n')}
-• **Target Users:** ${ps.users}
-• **Full Brief:** [/tracks/${ps.id.toLowerCase()}](/tracks/${ps.id.toLowerCase()})`;
-      }
-    }
+KAIROS 2027 no longer uses numbered PS01–PS15 challenges — the hackathon features **one single unified problem statement: Open Innovation (both Software and Hardware)**.
+
+• **Core Mandate:** ${OPEN_INNOVATION_BRIEF.coreMandate}
+• **AWS Integration Policy:** ${OPEN_INNOVATION_BRIEF.awsPolicy}
+• **Full Brief & Guidelines:** Explore Software & Hardware specs on [/tracks](/tracks).`;
   }
 
-  // 0.2 Hardware / Hybrid Problem Statements
-  if (q.includes('hardware') || q.includes('hybrid') || q.includes('sensor') || q.includes('esp32') || q.includes('raspberry')) {
-    return `### Hardware & Hybrid (Hardware + Software) Challenges
+  // 0.2 Hardware / Hybrid Focused Queries under Open Innovation
+  if (
+    (q.includes('hardware') || q.includes('hybrid') || q.includes('sensor') || q.includes('esp32') || q.includes('raspberry') || q.includes('arduino') || q.includes('robotics')) &&
+    !q.includes('software') &&
+    !q.includes('what can we build')
+  ) {
+    const hwMode = OPEN_INNOVATION_MODES.find(m => m.id === 'hardware') || OPEN_INNOVATION_MODES[1];
+    return `### Hardware & Hybrid Systems under Open Innovation
 
-KAIROS 2027 supports **3 Hybrid (Hardware + Software)** problem statements under **Track 03: Autonomous Edge IoT & Sustainable Green Energy** (and **12 Software** problem statements across Tracks 01, 02, 04, and 05):
+KAIROS 2027 welcomes **physical Hardware and Hybrid (Hardware + Software) builds** inside our single unified **Open Innovation** problem statement ([/tracks](/tracks)):
 
-• **PS07:** Smart Energy Monitoring and Consumption Optimization System ([/tracks/ps07](/tracks/ps07))
-• **PS08:** Autonomous Environmental Monitoring and Early Warning Network ([/tracks/ps08](/tracks/ps08))
-• **PS09:** Intelligent Renewable Energy Generation and Storage Optimization ([/tracks/ps09](/tracks/ps09))
-
-• **Device Policy:** Participants bring their own laptops and hardware peripherals/microcontrollers (e.g., ESP32, Raspberry Pi). Power strips and Wi-Fi connectivity are provided at team bays.`;
+• **Open Ideas Welcome:** ${hwMode.ideaDirections.map(d => `**${d.area}** (${d.examples})`).join('; ')}.
+• **Live Demo Bar:** Present a working physical prototype on table power alongside a functional companion web, mobile, or cloud telemetry interface.
+• **BYO Dev Kits & Venue Support:** Participants bring their own laptops, microcontrollers, and peripherals (e.g., ESP32, Raspberry Pi, Arduino, sensors — standard low-voltage indoor-safe electronics only). Arena Wi-Fi connectivity and multi-socket power strips are provided.
+• **AWS Cloud Policy:** Telemetry via AWS IoT Core, Amazon Timestream, or AWS Lambda is **strongly encouraged**, though not strictly mandatory.`;
   }
 
   // 0.25 Unverified / Missing Policy: Team Roster Modification / Late Join (Before general teammate search)
@@ -789,7 +741,7 @@ Please email **sistawscc@gmail.com** with your Team Code and details to request 
   if (q.includes('cloud quest') || q.includes('starter kit') || q.includes('kiro') || q.includes('what is bedrock') || q.includes('amazon bedrock') || q.includes('how to prepare')) {
     return `### Preparing for KAIROS 2027
 
-• **Recommended Tracks & Stacks (/tracks):** **Amazon Bedrock** (managed foundation models), **AWS Lambda**, **Amazon ECS**, **AWS IoT Core**, and **AWS KMS** are featured across our 5 technical tracks ([/tracks](/tracks)).
+• **Open Innovation Stacks (/tracks):** **Amazon Bedrock** (managed foundation models), **AWS Lambda**, **Amazon ECS**, **AWS IoT Core**, and **DynamoDB** are featured in our Software & Hardware reference blueprints ([/tracks](/tracks)) — AWS integration is strongly encouraged, though not mandatory.
 • **AWS Builder ID & Skill Builder:** Create your AWS Builder ID during Step 2 on [/register](/register) to access AWS Cloud Quest and hands-on workshops.
 • **Official Pitch Deck Template:** Download **KAIROS_2027_Pitch_Template.pptx** from [/rules](/rules) to prepare your 6-slide presentation.`;
   }
@@ -802,9 +754,9 @@ Please email **sistawscc@gmail.com** with your Team Code and details to request 
   }
 
   if (q.includes('zero knowledge') || /\bzk\b/i.test(q)) {
-    return `### Zero-Knowledge (ZK) Proofs in KAIROS 2027 Track 04
+    return `### Zero-Knowledge (ZK) Proofs under Open Innovation (Software Systems)
 
-Under **Track 04: FinTech, Trust & Cryptographic Security** ([/tracks/fintech-trust](/tracks/fintech-trust)), builders can apply **ZK proofs** and Decentralized Identifiers (DIDs) for privacy-preserving KYC/document verification and fraud risk engines alongside AWS KMS and Amazon Cognito.`;
+Inside **Open Innovation — Software Systems** ([/tracks#software-track](/tracks#software-track)), builders are welcome to apply **ZK proofs** and Decentralized Identifiers (DIDs) for privacy-preserving FinTech, KYC, document verification, and cybersecurity solutions alongside AWS KMS and Amazon Cognito.`;
   }
 
   // 0.45 Schedule, Updates & Key Public Pages
@@ -814,15 +766,15 @@ Under **Track 04: FinTech, Trust & Cryptographic Security** ([/tracks/fintech-tr
 • **Register Interest & WhatsApp ([/register](/register)):** Register your interest, complete Meetup & AWS Builder ID setup, and join the WhatsApp group in Step 3 to receive further updates and instructions.
 • **Rules & Evaluation Rubric ([/rules](/rules)):** Full eligibility policy, 100% IP charter, and 200-point Z-score evaluation breakdown.
 • **48-Hour Schedule ([/schedule](/schedule)):** Full Jan 22–24 timetable and calendar (.ics) export.
-• **Updates & Milestones ([/updates](/updates)):** Latest milestones, Dec 31 problem drops, and Top 75 timeline.
-• **Venue & Travel ([/venue](/venue)):** Sathyabama Indoor Stadium directions, chartered Chennai shuttles, and campus care.`;
+• **Updates & Milestones ([/updates](/updates)):** Latest milestones, Step 3 WhatsApp onboarding, Jan 4 cutoff, and Top 75 timeline.
+• **Venue Guide ([/venue](/venue)):** Sathyabama Indoor Stadium Google Maps pin, own-transport arrival policy, and campus care.`;
   }
 
   // 0. Corporate Sponsorship Inquiry & Referral Policy
   if (q.includes('referral') || q.includes('rainmaker') || q.includes('commission') || (q.includes('sponsor') && (q.includes('earn') || q.includes('refer')))) {
     return `### Corporate Sponsorships & Partnerships
 
-• **Sponsorship Inquiries:** KAIROS 2027 collaborates directly with industry leaders across Title Presenting, Co-Powered, Associate/Gold, and Track partnerships.
+• **Sponsorship Inquiries:** KAIROS 2027 collaborates directly with industry leaders across Title Presenting, Co-Powered, Associate/Gold, and Innovation Category partnerships.
 • **Referral Commissions:** KAIROS 2027 does not offer referral commissions or finder percentages for sponsorships. All corporate partnerships are coordinated directly through our official institutional desk.
 • **Partnership Dossier:** Visit **/sponsors** or contact **sistawscc@gmail.com** to connect with our sponsorship team.`;
   }
@@ -839,8 +791,15 @@ Indoor Stadium and campus policies regarding pets or animals are not explicitly 
 Please contact the club at **sistawscc@gmail.com** for confirmation on animal access before traveling to the campus.`;
   }
 
-  // Edge Case: Station / Airport Pickup, Transit & Long-Distance Travel Reimbursement
+  // Edge Case: Transport, Buses, Shuttles, Station/Airport Pickup & Travel Reimbursement
   if (
+    hasWholeTerm(q, 'transport') ||
+    hasWholeTerm(q, 'shuttle') ||
+    hasWholeTerm(q, 'shuttles') ||
+    hasWholeTerm(q, 'bus') ||
+    hasWholeTerm(q, 'buses') ||
+    hasWholeTerm(q, 'transit') ||
+    hasWholeTerm(q, 'commute') ||
     hasWholeTerm(q, 'railway') ||
     hasWholeTerm(q, 'station') ||
     hasWholeTerm(q, 'pickup') ||
@@ -852,27 +811,27 @@ Please contact the club at **sistawscc@gmail.com** for confirmation on animal ac
     hasWholeTerm(q, 'egmore') ||
     hasWholeTerm(q, 'flight') ||
     hasWholeTerm(q, 'reimburse') ||
-    hasWholeTerm(q, 'train')
+    hasWholeTerm(q, 'train') ||
+    q.includes('how to reach')
   ) {
-    return `**What I can confirm:**
-For qualified on-campus finalist teams (Jan 22–24, 2027), Sathyabama operates **complimentary chartered university shuttle buses** connecting **Chennai Central Railway Station**, **Tambaram Station**, **Chennai International Airport**, and **CMBT Koyambedu** directly to Sathyabama Indoor Stadium, plus return bus dispersal on Jan 24 at 05:00 PM IST. Outstation flight/train tickets are self-arranged.
+    return `### Arrival & Transport Policy (Own Transport Required)
 
-**What needs confirmation:**
-Individual personal pickups from specific stations or exact shuttle boarding points and pickup timings are not published yet.
-
-**Next step:**
-Once shortlisted for the on-campus finale, contact **sistawscc@gmail.com** (or check the official KAIROS 2027 WhatsApp group closer to Jan 22) for shuttle boarding details.`;
+• **No Organizer Transport:** **No buses, shuttles, or station/airport pickups** are provided. All participants must reach Sathyabama Institute of Science and Technology (Sathyabama Indoor Stadium, OMR, Chennai) by their **own means of transport**.
+• **Travel Expenses:** Long-distance travel tickets and local commute expenses are self-arranged and are **not reimbursed**.
+• **Campus Check-In & Support:** Use the direct [Sathyabama Indoor Stadium Google Maps Pin](${EVENT_CONFIG.venue.mapsUrl}), check [/venue](/venue) for arrival details (09:30 AM IST on Jan 22, 2027), or email **sistawscc@gmail.com** for official gate-entry questions.${q.includes('meal') || q.includes('food') ? '\n• **Complimentary Meals:** 7 complimentary meal services, filter coffee/tea counters, and 01:30 AM midnight energy snacks are provided on campus.' : ''}`;
   }
 
   // 0.31 Unverified / Missing Policy: Team Roster Modification handled above -> Keep anchor clear for edge cases
 
-  // 0. Dec 31st Problem Statements & Open Innovation
+  // 0. Clarify Legacy Dec 31st Problem Drop Queries -> Single Open Innovation
   if ((q.includes('31') || q.includes('december 31') || q.includes('upcoming') || q.includes('new ps') || q.includes('unreleased')) && (q.includes('problem') || q.includes('ps') || q.includes('challenge') || q.includes('track 05') || q.includes('open innovation'))) {
-    return `### Track 05: Open Innovation & December 31st Problem Statements
+    return `### Open Innovation — Unified Problem Statement (Software & Hardware)
 
-• **Special Problem Statements:** Additional Problem Statements for Track 05 will be officially introduced on **December 31st**, carrying special evaluation value.
-• **Fairness & Competitive Integrity:** In accordance with KAIROS 2027 rules, no advance previews, leaks, or unreleased briefs can be provided prior to the official drop on December 31st.
-• **Current Published Challenges:** Builders can inspect the existing 15 challenges across all 5 technical tracks on the portal.`;
+KAIROS 2027 now runs under **one single unified problem statement known as Open Innovation** (both Software and Hardware) — **no separate problem statement drop happens on December 31st**.
+
+• **Core Mandate:** ${OPEN_INNOVATION_BRIEF.coreMandate}
+• **AWS Policy:** ${OPEN_INNOVATION_BRIEF.awsPolicy}
+• **Full Brief:** Explore Software & Hardware expectations and Phase 1/2 deliverables on [/tracks](/tracks).`;
   }
 
   // 0.5 Hidden 100 Points, Anti-Collusion & Evaluation Rubric (skip if user specifically asked about demo minutes/duration)
@@ -913,8 +872,8 @@ KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judg
   // 0.6 Sentence-Level Extractive QA for Non-Pre-Programmed Specific & Multi-Topic Questions
   if (
     SPECIFIC_DETAIL_REGEX.test(q) &&
-    !q.includes('track 0') &&
-    !q.includes('what are the 5')
+    !q.includes('open innovation') &&
+    !q.includes('what can we build')
   ) {
     const focused = extractFocusedFacts(query, retrieved);
     if (focused) return focused;
@@ -939,7 +898,7 @@ KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judg
   - **Grand Champion (1st Place):** Gold Championship Trophy, Gold Medals, Winner Citation, and VC/Angel Incubation Fast-Track.
   - **1st Runner-Up (2nd Place):** Silver Championship Trophy, Silver Medals, and Sponsor Mentorship.
   - **2nd Runner-Up (3rd Place):** Bronze Championship Trophy, Bronze Medals, and Cloud Architecture Portfolio Feature.
-  - **5 Track Champions:** Domain Excellence Trophies and Innovation Citations across the 5 technical tracks.
+  - **Open Innovation Category Distinctions:** Special Excellence Citations for standout Software and Hardware builds.
 • **All Finalists:** Receive official physical Certificates of Excellence, smart NFC builder badges, and dedicated mentorship.`;
   }
 
@@ -960,30 +919,28 @@ The on-campus 48-hour finale is hosted at:
 • **Venue:** **Sathyabama Indoor Stadium**, Sathyabama Institute of Science and Technology
 • **Address:** Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu - 600119
 • **Google Maps:** [Sathyabama Indoor Stadium Pin](${EVENT_CONFIG.venue.mapsUrl})
-• **Complimentary Transit:** Chartered Sathyabama shuttle buses connect Chennai Central, Tambaram Station, Chennai Airport, and CMBT Koyambedu directly to the venue.`;
+• **Arrival & Transport:** No transport or shuttles are provided — all participants must reach Sathyabama Institute of Science and Technology by their own means of transport.`;
   }
 
-  // 3. 5 Technical Tracks
-  if (q.includes('track') || q.includes('theme') || q.includes('topic') || q.includes('problem')) {
-    return `### The 5 Grand Enterprise Technical Tracks
+  // 3. Single Unified Problem Statement: Open Innovation (Software & Hardware)
+  if (
+    q.includes('track') ||
+    q.includes('theme') ||
+    q.includes('topic') ||
+    q.includes('problem') ||
+    q.includes('open innovation') ||
+    q.includes('what can we build') ||
+    q.includes('software') ||
+    q.includes('idea')
+  ) {
+    return `### Open Innovation — Unified Problem Statement (Software & Hardware)
 
-KAIROS 2027 features 5 core technical tracks:
+KAIROS 2027 features **one single problem statement known as Open Innovation**, welcoming **both Software and Hardware** builds ([/tracks](/tracks)):
 
-1. **Track 01: Agentic AI & Generative Intelligence**
-   • Focus: Multi-agent autonomous swarms, self-healing CI/CD agents, production hybrid RAG, multimodal intelligence.
-   • Stack: Amazon Bedrock, Claude 3.5 Sonnet, AWS Lambda, Amazon OpenSearch, FastAPI.
-2. **Track 02: Cloud-Native, High-Throughput & Distributed Systems**
-   • Focus: Sub-millisecond event streaming, distributed state idempotency, microVMs (Firecracker), OpenTelemetry.
-   • Stack: Amazon ECS/EKS, Amazon DynamoDB, AWS EventBridge, AWS Fargate, Go/Rust.
-3. **Track 03: Autonomous Edge IoT & Sustainable Green Energy**
-   • Focus: Microgrid demand balancing, municipal resource monitoring, precision agri-tech, microcontroller inference.
-   • Stack: AWS IoT Core, AWS Greengrass, Amazon Timestream, ESP32/Raspberry Pi.
-4. **Track 04: FinTech, Trust & Cryptographic Security**
-   • Focus: Algorithmic fraud recognition, double-entry ledgers, privacy-preserving KYC with ZK proofs & DID.
-   • Stack: AWS KMS, Amazon Cognito, AWS GuardDuty, Aurora Serverless.
-5. **Track 05: Open Innovation**
-   • Focus: Open-ended high-impact challenges, civic technology, and campus innovation. (Note: More problem statements will be introduced on December 31st carrying special evaluation value).
-   • Stack: Amazon S3, Amazon Textract, Amazon SageMaker, Next.js.`;
+• **Core Mandate:** ${OPEN_INNOVATION_BRIEF.coreMandate}
+• **Mode 01 — Software Systems:** Agentic & Multimodal AI, Cloud-Native & Distributed Systems, FinTech & Cybersecurity, Developer Tools, SaaS, Web/Mobile, EdTech, HealthTech, and Civic Tech (e.g., Amazon Bedrock, AWS Lambda, Amazon ECS, DynamoDB, Next.js/FastAPI).
+• **Mode 02 — Hardware & Hybrid (Hardware + Software):** Robotics, Mechatronics, Embedded Edge AI, ESP32 / Raspberry Pi / Arduino sensing rigs, Clean Energy, and Wearables paired with companion cloud/web/mobile telemetry dashboards (e.g., AWS IoT Core, MQTT, Timestream).
+• **AWS Integration Policy:** ${OPEN_INNOVATION_BRIEF.awsPolicy}`;
   }
 
   // 4. Dates, Timetable, Deadlines & Hard Freeze
@@ -1039,15 +996,15 @@ For all inquiries, please reach out directly through the official club channels:
 • **Venue:** Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai`;
   }
 
-  // 7. Food, Stay, Travel & Logistics (No guaranteed resting bays or net speed)
-  if (q.includes('food') || q.includes('meal') || q.includes('stay') || q.includes('accommodation') || q.includes('sleep') || q.includes('travel') || q.includes('bus') || q.includes('shuttle') || q.includes('wifi') || q.includes('internet') || q.includes('speed')) {
-    return `### Food, Accommodation, Travel & Builder Logistics
+  // 7. Food, Stay & Logistics (No guaranteed resting bays or net speed; own transport required)
+  if (q.includes('food') || q.includes('meal') || q.includes('stay') || q.includes('accommodation') || q.includes('sleep') || q.includes('wifi') || q.includes('internet') || q.includes('speed')) {
+    return `### Food, Rest Areas & Builder Logistics
 
 • **Complimentary Meals:** 7 meal services across the 48 hours, filter coffee/tea counters, and 01:30 AM midnight energy snack drops.
+• **Arrival & Transport:** No transport, buses, or shuttles are provided — all participants must reach the college by their own means of transport.
 • **Rest Facilities:** Resting spaces are arranged beside the main competition arena for builders to relax and recharge (shared adjoining areas, not dedicated private rooms).
-• **Transit Bus Fleet:** Chartered Sathyabama buses connecting Chennai Central, Tambaram, Airport, and CMBT Koyambedu directly to Sathyabama Indoor Stadium.
 • **Power & Wi-Fi:** Wi-Fi connectivity and multi-socket power strips are provided at team bays (specific network speeds are not guaranteed).
-• **Safety & First Aid:** Overnight perimeter security protocol is maintained across the campus, with on-site first aid kits and coordinator assistance for nearby hospital coordination if specialized care is needed (standing hospital facilities on campus are not guaranteed).`;
+• **Safety & First Aid:** Overnight perimeter security protocol is maintained across the campus, with on-site first aid kits and coordinator assistance for emergency coordination to nearby medical facilities (standing hospital facilities on campus are not guaranteed).`;
   }
 
   // 9. Team Size, Eligibility & Solo Matching

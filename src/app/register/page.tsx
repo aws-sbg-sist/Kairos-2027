@@ -974,7 +974,7 @@ export default function RegisterPage() {
                         Join the KAIROS 2027 WhatsApp Group
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        Join the WhatsApp group in Step 3 below to receive further updates and instructions on Online Round announcements, problem statements, and team formation.
+                        Join the WhatsApp group in Step 3 below to receive further updates and instructions on Online Round announcements, Open Innovation (Software &amp; Hardware), and team formation.
                       </p>
                     </div>
 
@@ -1068,7 +1068,7 @@ export default function RegisterPage() {
                       href="/tracks"
                       className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 hover:text-white transition-colors"
                     >
-                      Explore 5 Technical Tracks →
+                      Explore Open Innovation →
                     </Link>
                     <Link
                       href="/"

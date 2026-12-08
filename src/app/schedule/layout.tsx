@@ -7,7 +7,7 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   title: '48-Hour Schedule (Jan 22–24, 2027) | KAIROS Tamil Nadu',
   description:
-    'Hour-by-hour 48-hour hackathon schedule for Jan 22–24, 2027 at Sathyabama IST, Chennai: coding sprints, checkpoints, meals & shuttle transit.',
+    'Hour-by-hour 48-hour hackathon schedule for Jan 22–24, 2027 at Sathyabama IST, Chennai: coding sprints, checkpoints, meals & stage demos.',
   keywords: [
     'January 2027 hackathon schedule',
     '48 hours hackathon timetable Chennai',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   ...buildShareMetadata({
     path: '/schedule',
     title: '48-Hour Schedule (Jan 22–24) — KAIROS 2027',
-    description: '48-hour hackathon timetable (Jan 22–24, 2027), Online Round cutoff, 3 checkpoints & Chennai shuttle timings.',
+    description: '48-hour hackathon timetable (Jan 22–24, 2027), Online Round cutoff, 3 checkpoints & stage finale timings.',
     alt: 'Offline 48hr Hackathon Schedule - KAIROS 2027 Chennai',
   }),
 };

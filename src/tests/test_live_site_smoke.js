@@ -106,8 +106,6 @@ async function run() {
     const publicRoutes = [
       '/',
       '/tracks',
-      '/tracks/agentic-ai',
-      '/tracks/ps01',
       '/schedule',
       '/rules',
       '/venue',
@@ -143,15 +141,33 @@ async function run() {
     passed++;
     console.log('[PASS] Homepage Awards section, Step 3 WhatsApp copy, and meal terminology verified');
 
-    // 1b. /venue Open Google Maps button links directly to Indoor Stadium pin (without blocked maps.app.goo.gl shortener)
+    // 1b. /venue Open Google Maps button links directly to Indoor Stadium pin and states own-transport arrival policy
     total++;
     const venueRes = await httpReq(`${BASE_URL}/venue`);
     assert.ok(venueRes.body.includes('https://www.google.com/maps/place/Sathyabama+University+Indoor+Stadium/@12.8711842,80.2206614'), '/venue must link Open Google Maps to direct canonical Indoor Stadium place URL');
     assert.ok(!venueRes.body.includes('maps.app.goo.gl'), '/venue must not rely on maps.app.goo.gl shortlinks that time out on restricted networks');
     assert.ok(!venueRes.body.includes('maps.google.com/?q=Sathyabama'), '/venue must not use legacy campus-wide maps query link');
+    assert.ok(/own means of transport/i.test(venueRes.body), '/venue must state participants reach by their own means of transport');
+    assert.ok(!/\bbus\b|\bbuses\b|\bshuttle\b|\bshuttles\b|chartered|CMBT|Tambaram|Chennai Central/i.test(venueRes.body), '/venue must not contain transport/bus/shuttle details');
     passed++;
     assert.ok(!/buffet/i.test(venueRes.body), '/venue must say meals instead of buffet');
-    console.log('[PASS] /venue Google Maps button links directly to Sathyabama Indoor Stadium pin');
+    console.log('[PASS] /venue Google Maps button links directly to Sathyabama Indoor Stadium pin with zero transport promises');
+
+    // 1c. /tracks renders unified Open Innovation (Software & Hardware) & legacy subroutes redirect cleanly
+    total++;
+    const tracksRes = await httpReq(`${BASE_URL}/tracks`);
+    assert.ok(tracksRes.body.includes('Open Innovation'), '/tracks must render unified Open Innovation brief');
+    assert.ok(tracksRes.body.includes('Software') && tracksRes.body.includes('Hardware'), '/tracks must detail both Software & Hardware modes');
+    assert.ok(tracksRes.body.includes('Strongly encouraged') || tracksRes.body.includes('strongly encouraged'), '/tracks must document encouraged AWS integration policy');
+    assert.ok(!/\bPS01\b|\bPS15\b|December 31st/i.test(tracksRes.body), '/tracks must not retain legacy PS01-PS15 or Dec 31 problem drops');
+
+    for (const legacyRoute of ['/tracks/ps01', '/tracks/agentic-ai']) {
+      const redirectRes = await httpReq(`${BASE_URL}${legacyRoute}`);
+      assert.ok(redirectRes.statusCode >= 300 && redirectRes.statusCode < 400, `${legacyRoute} expected redirect, got ${redirectRes.statusCode}`);
+      assert.ok(String(redirectRes.headers.location || '').endsWith('/tracks'), `${legacyRoute} must redirect to /tracks`);
+    }
+    passed++;
+    console.log('[PASS] /tracks renders Open Innovation (Software & Hardware) & legacy /tracks/* redirect cleanly to /tracks');
 
     // 2. Schedule page contains Day 1, Day 2, Day 3 table cells cleanly (no bare "Day" cells)
     total++;
@@ -243,7 +259,7 @@ async function run() {
     passed++;
     console.log('[PASS] POST /api/chatbot signs HttpOnly session cookie, ignores spoofed header, and answers grounded queries');
 
-    // 8. /api/chatbot transit pickup query must NEVER match PS14 and must give confirmed shuttle + contact boundary
+    // 8. /api/chatbot transport query must NEVER match PS14/Open Innovation and must clarify no buses/own transport
     total++;
     const stationRes = await httpReq(`${BASE_URL}/api/chatbot`, {
       method: 'POST',
@@ -252,12 +268,12 @@ async function run() {
         message: 'Can someone pick me from railway station',
       }),
     });
-    assert.strictEqual(stationRes.statusCode, 200, `Transit chatbot query expected 200, got ${stationRes.statusCode}`);
+    assert.strictEqual(stationRes.statusCode, 200, `Transport chatbot query expected 200, got ${stationRes.statusCode}`);
     const stationReply = String(stationRes.json?.reply || '');
-    assert.ok(!/ps14|skill-gap/i.test(stationReply), `Transit query leaked PS14: ${stationReply}`);
-    assert.ok(stationReply.includes('Chennai Central') && stationReply.includes('sistawscc@gmail.com'), 'Transit reply must explain shuttle stations & confirmation email');
+    assert.ok(!/ps14|skill-gap|open innovation|chartered/i.test(stationReply), `Transport query leaked unrelated track or legacy shuttle promise: ${stationReply}`);
+    assert.ok(/own means of transport/i.test(stationReply) && stationReply.includes('sistawscc@gmail.com'), 'Transport reply must state own transport policy & support email');
     passed++;
-    console.log('[PASS] POST /api/chatbot answers railway pickup strictly with shuttle transit + confirmation boundary (zero PS14 leak)');
+    console.log('[PASS] POST /api/chatbot answers railway pickup strictly with own-transport policy (zero shuttle/track leak)');
 
     // 9. /api/chatbot strictly rejects out-of-scope / unrelated general trivia queries
     total++;

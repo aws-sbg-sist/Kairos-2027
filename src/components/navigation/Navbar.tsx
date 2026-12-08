@@ -63,7 +63,7 @@ export const Navbar: React.FC = () => {
   }, [mobileMenuOpen]);
 
   const navLinks: NavLinkItem[] = [
-    { label: 'Tracks', href: '/tracks' },
+    { label: 'Open Innovation', href: '/tracks' },
     { label: 'Schedule', href: '/schedule' },
     { label: 'Venue', href: '/venue' },
     { label: 'Updates', href: '/updates' },

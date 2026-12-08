@@ -50,6 +50,11 @@ const nextConfig = {
         destination: 'https://www.kairos2027.in/:path*',
         permanent: true,
       },
+      {
+        source: '/tracks/:path+',
+        destination: '/tracks',
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

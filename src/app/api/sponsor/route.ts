@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
       (lowerTier.includes('title') ? 'title' :
       lowerTier.includes('powered') ? 'powered_by' :
       lowerTier.includes('gold') || lowerTier.includes('associate') ? 'gold' :
-      lowerTier.includes('track') ? 'track' :
+      lowerTier.includes('track') || lowerTier.includes('category') || lowerTier.includes('innovation') ? 'track' :
       lowerTier.includes('kind') ? 'in_kind' : 'custom');
 
     const inquiry = await db.addSponsorInquiry({
