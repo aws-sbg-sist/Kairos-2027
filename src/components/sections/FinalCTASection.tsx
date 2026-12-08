@@ -65,7 +65,7 @@ export const FinalCTASection: React.FC = () => {
           </span>
           <span className="px-3 py-1.5 rounded-full bg-amber-950/35 border border-amber-500/40 hover:border-amber-400/70 text-amber-300 font-bold flex items-center gap-1.5 shadow-sm transition-all hover:-translate-y-0.5">
             <Trophy className="w-3.5 h-3.5" />
-            <span>National Trophies</span>
+            <span>₹1 Lakh Prize Pool</span>
           </span>
         </div>
 

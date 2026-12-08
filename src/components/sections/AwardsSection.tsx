@@ -1,10 +1,9 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Lock, X, ArrowRight, Clock } from 'lucide-react';
+import { Trophy, ArrowRight, Clock } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
@@ -18,91 +17,26 @@ interface AwardsSectionProps {
 }
 
 export const AwardsSection: React.FC<AwardsSectionProps> = () => {
-  const [showNotification, setShowNotification] = useState<boolean>(false);
-  const toastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { isOpen: regOpen } = useRegistrationWindow();
-
-  const handleRewardsClick = () => {
-    sound?.playClick();
-    haptics?.medium();
-    setShowNotification(true);
-    if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);
-    toastTimeoutRef.current = setTimeout(() => {
-      setShowNotification(false);
-    }, 4500);
-  };
-
-  useEffect(() => {
-    return () => {
-      if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);
-    };
-  }, []);
 
   return (
     <section id="awards" className="relative py-16 lg:py-24 overflow-hidden bg-[#09090d]/72 neon-section-divider">
-      {/* Floating Interactive Toast Notification */}
-      <AnimatePresence>
-        {showNotification && (
-          <div className="fixed top-24 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
-            <motion.div
-              initial={{ opacity: 0, y: -20, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.95 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-              className="w-[92vw] max-w-md pointer-events-auto"
-            >
-              <div className="p-4 rounded-2xl bg-slate-950/95 border-2 border-amber-400/80 text-white shadow-2xl shadow-amber-950/60 backdrop-blur-xl flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0 mt-0.5">
-                  <Lock className="w-5 h-5 text-amber-300" />
-                </div>
-                <div className="flex-1 min-w-0 pr-2">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
-                      Rewards Locked
-                    </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-                  </div>
-                  <p className="text-xs sm:text-sm font-semibold text-white leading-snug">
-                    Rewards and accolades will unlock once online rounds are over.
-                  </p>
-                  <p className="text-[11px] text-slate-300 mt-1 leading-normal">
-                    All podium honors, category accolades, and prizes will be officially revealed once Online Round evaluations conclude.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    sound?.playClick();
-                    setShowNotification(false);
-                  }}
-                  className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors shrink-0"
-                  aria-label="Dismiss notification"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <ScrollReveal direction="up" distance={16}>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="space-y-2.5 max-w-2xl">
               <span className="text-xs font-mono uppercase tracking-widest text-amber-300/90 block">
-                Championship Honors &amp; Mentorship
+                Official Competition Prize Pool
               </span>
               <KineticText
-                text="Awards &amp; Recognition"
-                highlightWords={['Recognition']}
+                text="₹1 Lakh Prize Pool"
+                highlightWords={['₹1', 'Lakh']}
                 highlightClassName="text-amber-300"
                 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight"
               />
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Championship trophies, track citations, smart NFC event badges, and startup mentorship for top student teams.
+                ₹1,00,000 total prize pool for KAIROS 2027 builders competing under Open Innovation (Software &amp; Hardware).
               </p>
             </div>
 
@@ -156,9 +90,9 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               <div className="p-5 bg-[#0d0d13] border-t border-white/10 grid grid-cols-3 gap-3 text-center">
                 <div>
                   <span className="font-display font-bold text-base sm:text-lg text-amber-300 block tabular-nums">
-                    <AnimatedCounter value={5} suffix=" Tracks" duration={1.4} />
+                    <AnimatedCounter value={1} prefix="₹" suffix=" Lakh" duration={1.4} />
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">Track Honors</span>
+                  <span className="text-[11px] font-mono text-slate-400">Prize Pool</span>
                 </div>
                 <div className="border-x border-white/10">
                   <span className="font-display font-bold text-base sm:text-lg text-white block tabular-nums">
@@ -168,45 +102,69 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                 </div>
                 <div>
                   <span className="font-display font-bold text-base sm:text-lg text-emerald-400 block tabular-nums">
-                    <AnimatedCounter value={3} prefix="Top " suffix=" Trophies" duration={1.8} />
+                    <AnimatedCounter value={48} suffix=" Hours" duration={1.8} />
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">Podium Finishes</span>
+                  <span className="text-[11px] font-mono text-slate-400">Build Sprint</span>
                 </div>
               </div>
             </SpotlightCard>
           </ScrollReveal>
 
-          {/* Right: Locked Rewards & Accolades Card (No underlying prize details exposed) */}
+          {/* Right: Unlocked ₹1 Lakh Prize Pool Showcase Card */}
           <ScrollReveal direction="right" distance={20} delay={0.08} className="lg:col-span-7 flex">
-            <div
-              role="button"
-              tabIndex={0}
-              onClick={handleRewardsClick}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  handleRewardsClick();
-                }
-              }}
-              className="relative flex-1 w-full rounded-2xl border border-white/15 bg-[#090910] min-h-[280px] sm:min-h-[340px] p-8 sm:p-10 flex flex-col items-center justify-center text-center overflow-hidden cursor-pointer group/rewards focus:outline-none focus:ring-2 focus:ring-amber-400/50 transition-all duration-300 hover:border-amber-400/40 hover:bg-[#0d0d16] shadow-xl shadow-black/50"
+            <SpotlightCard
+              enableTilt={true}
+              beamBorder={true}
+              maxTilt={3}
+              spotlightColor="rgba(245, 158, 11, 0.22)"
+              borderColor="rgba(251, 191, 36, 0.45)"
+              className="flex-1 w-full rounded-2xl border border-amber-400/25 bg-[#090910] min-h-[280px] sm:min-h-[340px] p-8 sm:p-10 flex flex-col items-center justify-center text-center shadow-xl shadow-black/50"
+              contentClassName="flex flex-col items-center justify-center w-full"
             >
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.08)_0%,transparent_65%)]" />
-              <div className="relative z-10 flex flex-col items-center justify-center">
-                <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center mb-3.5 shadow-xl shadow-amber-950/70 group-hover/rewards:scale-110 transition-transform">
-                  <Lock className="w-6 h-6 text-amber-300" />
-                </div>
-                <h3 className="text-base sm:text-lg font-bold font-display text-white tracking-wide mb-1.5">
-                  Rewards &amp; Accolades Locked
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-300 max-w-sm font-sans mb-3.5 leading-relaxed">
-                  Podium rankings, trophies, and accolades will unlock once online rounds are over.
-                </p>
-                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold text-amber-300 bg-amber-500/15 border border-amber-400/40 group-hover/rewards:border-amber-300/80 group-hover/rewards:bg-amber-500/25 transition-all shadow-lg shadow-amber-950/50">
-                  <Lock className="w-3.5 h-3.5" />
-                  <span>Click to view unlock details</span>
-                </span>
+              <div className="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center mb-4 shadow-xl shadow-amber-950/60">
+                <Trophy className="w-8 h-8 text-amber-300" aria-hidden="true" />
               </div>
-            </div>
+
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-mono font-bold uppercase tracking-wider mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span>Unlocked · Prize Pool Confirmed</span>
+              </span>
+
+              <div className="text-4xl sm:text-5xl font-display font-black text-amber-300 tracking-tight tabular-nums">
+                ₹1,00,000
+              </div>
+              <h3 className="text-lg sm:text-xl font-bold font-display text-white tracking-wide mt-1 mb-2.5">
+                ₹1 Lakh Prize Pool
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 max-w-md font-sans mb-6 leading-relaxed">
+                Compete in the 48-hour Chennai finale under Open Innovation (both Software and Hardware) for a ₹1 Lakh total prize pool.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="/register"
+                  onClick={() => {
+                    sound?.playClick();
+                    haptics?.medium();
+                  }}
+                  className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs font-mono transition shadow-lg shadow-amber-950/50"
+                >
+                  <span>{regOpen ? 'Register Your Interest' : 'Opens 12 AM IST'}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/tracks"
+                  onClick={() => {
+                    sound?.playClick();
+                    haptics?.light();
+                  }}
+                  className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-slate-200 hover:text-white font-mono text-xs font-semibold transition"
+                >
+                  <span>Explore Open Innovation</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </SpotlightCard>
           </ScrollReveal>
         </div>
       </div>

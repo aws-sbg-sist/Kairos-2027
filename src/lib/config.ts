@@ -60,8 +60,8 @@ export const EVENT_CONFIG = {
     onCampusFinalists: 'Top 75 On-Campus Finalist Teams',
     organizingCadre: 'Student Organizers & Volunteers',
     evaluationCriteria: 'Working Code, Cloud Architecture & Technical Defense',
-    cashPrizePool: 'Championship Trophies & Honors',
-    totalPrizesWithCredits: 'Championship Trophies, Medals & Citations of Merit',
+    cashPrizePool: '₹1 Lakh Prize Pool',
+    totalPrizesWithCredits: '₹1 Lakh (₹1,00,000) Total Prize Pool',
     mealsProvided: '7 Meals, Midnight Coffee & Snacks, Swag & Rest Areas',
     travelSupport: 'Participants reach the college by their own means of transport',
   },
@@ -122,40 +122,13 @@ export const TECHNICAL_TRACKS = [
 
 export const PRIZE_POOL_CARDS = [
   {
-    position: '1st Place: Overall Champion',
-    cashPrize: 'Overall Champion Trophy',
+    position: 'KAIROS 2027 Total Prize Pool',
+    cashPrize: '₹1,00,000 (₹1 Lakh)',
     perks: [
-      'KAIROS Acrylic & Brass Champion Trophy',
-      'VC / Angel Incubation Fast-Track Pitching',
-      'Direct Tech Interview Fast-Track',
-      'Winner Citations & Gold Medals',
-      'Swag Kit & Winner Certificates'
+      '₹1 Lakh Total Prize Pool for KAIROS 2027 Open Innovation (Software & Hardware)'
     ],
     highlight: true,
-    badge: 'Grand Champion'
-  },
-  {
-    position: '2nd Place: First Runner-Up',
-    cashPrize: 'First Runner-Up Trophy & Honors',
-    perks: [
-      '1st Runner-Up Acrylic Trophy',
-      'Priority Sponsor Interview Opportunities',
-      'Citations of Merit & Silver Medals',
-      'Swag Kit & Runner-Up Certificates'
-    ],
-    highlight: false,
-    badge: 'First Runner-Up'
-  },
-  {
-    position: '3rd Place: Second Runner-Up',
-    cashPrize: 'Second Runner-Up Trophy & Honors',
-    perks: [
-      '2nd Runner-Up Acrylic Trophy',
-      'Citations of Merit & Bronze Medals',
-      'Swag Kit & Honors Certificates'
-    ],
-    highlight: false,
-    badge: 'Second Runner-Up'
+    badge: '₹1 Lakh Prize Pool'
   }
 ];
 
@@ -377,13 +350,13 @@ export const EVENT_SCHEDULE = [
       {
         time: '03:30 PM – 04:00 PM',
         title: 'Jury Deliberation & Final Tabulation',
-        desc: 'Jury finalizes podium and track awards under 200-point Z-score normalization.',
+        desc: 'Jury finalizes Open Innovation results under 200-point Z-score normalization.',
         category: 'DELIBERATION'
       },
       {
         time: '04:00 PM – 05:00 PM',
         title: 'Closing Ceremony & Awards',
-        desc: 'University leadership remarks and presentation of track citations and champion trophies.',
+        desc: 'Closing ceremony and ₹1 Lakh prize pool awards presentation at Sathyabama Indoor Stadium.',
         category: 'CEREMONY',
         highlight: true
       },

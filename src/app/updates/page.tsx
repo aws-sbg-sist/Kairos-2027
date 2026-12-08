@@ -68,7 +68,7 @@ const MILESTONE_UPDATES = [
     status: 'GRAND FINALE',
     title: 'Offline 48-Hour Hackathon at Sathyabama Indoor Stadium, Chennai',
     summary:
-      'Top 75 finalist teams build non-stop for 48 hours on AWS Cloud with 3 evaluation checkpoints, catered meals, and national trophy honors.',
+      'Top 75 finalist teams build non-stop for 48 hours on AWS Cloud with 3 evaluation checkpoints, catered meals, and a ₹1 Lakh prize pool.',
     ctaHref: '/schedule',
     ctaLabel: 'View Full 48-Hour Timetable',
   },

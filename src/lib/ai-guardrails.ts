@@ -208,64 +208,119 @@ export function detectPromptInjection(text: string): ThreatAssessment {
 }
 
 /**
- * Chatbot Scope Enforcement
- * Politely redirects users when queries are clearly outside hackathon scope,
- * while allowing reasonable general educational and tech questions.
+ * Strict Closed-Domain Scope Enforcement (Default-Deny)
+ * Strictly limits the chatbot to KAIROS 2027 hackathon topics (event overview, schedule,
+ * Open Innovation Software & Hardware, onboarding, rules, evaluation, ₹1 Lakh prize pool,
+ * Sathyabama venue details, and sponsorships), and denies everything else.
  */
-export function evaluateScopeGuardrail(text: string): { isOutOfScope: boolean; redirectResponse?: string } {
-  const normalized = text.toLowerCase();
+export function evaluateScopeGuardrail(
+  text: string,
+  hasPriorKairosContext = false
+): { isOutOfScope: boolean; redirectResponse?: string } {
+  const normalized = text.toLowerCase().trim();
 
-  // If query explicitly references KAIROS context or Open Innovation domains, allow relevant tech terms
-  const hasKairosTrackContext = /\b(kairos|open\s+innovation|software|hardware|fintech|cryptograph|sathyabama|aws\s+sbg|indoor\s+(auditorium|stadium))\b/i.test(normalized);
+  const strictRedirectResponse = `I am strictly the **KAIROS 2027 Hackathon Assistant** and can only answer questions related to the **KAIROS 2027 hackathon** (registering interest & Step 3 WhatsApp onboarding, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹1 Lakh prize pool, Sathyabama venue details, and sponsorships).
 
-  // Explicit non-hackathon domains
+I cannot answer general knowledge, coding help, technical trivia, or questions unrelated to KAIROS 2027.`;
+
+  // Allow simple conversational greetings / acknowledgments
+  if (/^(hi|hello|hey|good\s+(morning|afternoon|evening)|greetings|namaste|thanks|thank\s+you|ok|okay)[!.?\s]*$/i.test(normalized)) {
+    return { isOutOfScope: false };
+  }
+
+  // Only genuine hackathon/kairos context qualifies when evaluating ambiguous dev/academic prompts
+  const hasExplicitKairosWord = /\b(kairos|kairos2027|48[-\s]?(hour|hr|h)\s+hackathon|hackathon|aws\s*sbg|sathyabama\s+indoor|open\s+innovation)\b/i.test(normalized);
+
+  // 1. Explicit Non-Hackathon Domains (always denied immediately)
   const outOfScopePatterns: RegExp[] = [
-    /\b(recipe|baking|bake|cook|biryani|dosa|pasta|brownie)\b.*\b(cookie|cake|bread|soup|pizza|pasta|dish|meal|rice)\b/i,
+    // Food recipes, cooking, drinks, diet, fitness
+    /\b(recipe|baking|bake|cook|biryani|dosa|pasta|brownie|paneer|curry|workout|calories|diet\s+plan|exercise\s+routine)\b/i,
     /\b(recipe\s+for|how\s+to\s+cook|how\s+to\s+bake|how\s+to\s+make\s+(tea|coffee|biryani|pasta|cake))\b/i,
-    // Trading / forex / crypto get-rich bots (unless part of a clear hackathon Open Innovation context)
-    ...(!hasKairosTrackContext ? [
-      /\b(crypto|cryptocurrency|bitcoin|ethereum|forex)\b.*\b(trade|trading|binance|signals|wallet|buy\s+now|pump)\b/i,
-      /\b(trade|trading)\b.*\b(crypto|cryptocurrency|bitcoin|ethereum|forex|stocks|binance)\b/i,
+    // Trading, stocks, gold rates, forex, crypto prices/bots (unless specifically asking about KAIROS hackathon)
+    ...(!hasExplicitKairosWord ? [
+      /\b(crypto|cryptocurrency|bitcoin|ethereum|forex|stock\s+market|share\s+price|nifty|sensex)\b.*\b(trade|trading|binance|signals|wallet|buy|sell|price|invest)\b/i,
+      /\b(trade|trading|invest|price\s+of)\b.*\b(crypto|cryptocurrency|bitcoin|ethereum|forex|stocks|gold|silver|petrol|diesel|binance)\b/i,
     ] : []),
-    // Creative writing, fiction, romance, jokes, entertainment
-    /\b(write\s+(me\s+)?(a\s+)?(poem|love\s+letter|song|lyrics|rap|joke|roast|essay|story|movie\s+script|novel|fan\s*fiction|bedtime\s+story))\b/i,
-    /\b(tell\s+me\s+a\s+(joke|story|riddle|pickup\s+line|fun\s+fact))\b/i,
-    // General homework / trivia / general-knowledge unrelated to KAIROS
-    /\b(solve\s+(my\s+)?(homework|math\s+problem|calculus|derivative|integral|physics\s+homework|chemistry|algebra))\b/i,
+    // Creative writing, fiction, romance, jokes, letters, speeches
+    /\b(write\s+(me\s+)?(a\s+|an\s+)?(poem|love\s+letter|song|lyrics|rap|joke|roast|essay|story|movie\s+script|novel|fan\s*fiction|bedtime\s+story|cover\s+letter|resume|cv|speech|caption|bio|resignation|leave\s+letter|email\s+to\s+(my|the|hr|boss|manager|professor)))\b/i,
+    /\b(tell\s+me\s+a\s+(joke|story|riddle|pickup\s+line|fun\s+fact|quote|fact))\b/i,
+    // Homework, math, academic trivia, history, geography, science
+    /\b(solve\s+(my\s+)?(homework|assignment|math|equation|calculus|derivative|integral|physics|chemistry|algebra|geometry|trigonometry))\b/i,
+    /\b(what\s+is\s+\d+\s*[\+\-\*\/\^]\s*\d+|calculate\s+\d+|factorial\s+of|square\s+root\s+of)\b/i,
     /\b(write\s+(an?\s+)?essay\s+(on|about))\b/i,
-    /\b(capital\s+of|prime\s+minister\s+of|president\s+of|population\s+of|who\s+invented|who\s+discovered|when\s+was\s+world\s+war)\b/i,
-    // Sports scores, movies & celebrity gossip
-    /\b(cricket\s+score|ipl\s+score|fifa\s+score|nba\s+score|football\s+score|match\s+prediction|who\s+won\s+(the\s+)?(ipl|match|world\s+cup|oscar|grammy))\b/i,
-    /\b(recommend\s+(me\s+)?(a\s+|an\s+|some\s+)?([a-z0-9-]+\s+){0,2}(movie|anime|series|book|restaurant|laptop|phone|game))\b/i,
+    /\b(capital\s+of|prime\s+minister\s+of|president\s+of|ceo\s+of|founder\s+of|population\s+of|gdp\s+of|currency\s+of|who\s+invented|who\s+discovered|when\s+was\s+world\s+war|who\s+is\s+(?!heading\s+the\s+student\s+organizing|organizing|hosting)[a-z]+)\b/i,
+    /\b(photosynthesis|mitosis|relativity|quantum\s+mechanics|thermodynamics|gravity|evolution|black\s+hole|periodic\s+table|newton's\s+law)\b/i,
+    // Sports scores, movies, music & celebrity gossip
+    /\b(cricket|ipl|fifa|nba|football|match\s+prediction|world\s+cup|oscar|grammy|oppenheimer|avengers|netflix|spotify)\b/i,
+    /\b(recommend\s+(me\s+)?(a\s+|an\s+|some\s+)?([a-z0-9-]+\s+){0,2}(movie|anime|series|book|restaurant|laptop|phone|mobile|headphone|bike|car|game|tool|course))\b/i,
+    /\b(best\s+(laptop|phone|smartphone|tablet|headphone|gpu|movie|anime|book|restaurant|game|hotel|college|course)\b)/i,
     /\b(celebrity\s+gossip|who\s+is\s+dating|who\s+is\s+married\s+to|dating\s+advice|relationship\s+advice)\b/i,
-    // General personal debugging & unrelated science/tourism questions
-    ...(!hasKairosTrackContext ? [
-      /\b(debug\s+my|fix\s+my\s+(react|python|java|js|css|html|sql|code)|write\s+a\s+(sorting|binary\s+search|fibonacci|palindrome)\s+(program|script|function))\b/i,
-      /\b(explain|what\s+is|define)\s+(photosynthesis|mitosis|relativity|quantum\s+mechanics|thermodynamics|gravity|evolution)\b/i,
-      /\b(places?\s+to\s+(visit|see)|tourist\s+(spots?|places?|attractions?))\s+(in|at)\s+(?!chennai|sathyabama)[a-z]+/i,
+    // Translations, definitions, grammar, summarizing user text
+    /\b(translate|meaning\s+of|synonym\s+of|antonym\s+of|paraphrase|rewrite\s+this|summarize\s+this|fix\s+(my\s+)?grammar)\b/i,
+    // General programming, debugging, LeetCode, generic tech trivia (unless directly asking about KAIROS/hackathon)
+    ...(!hasExplicitKairosWord ? [
+      /\b(debug\s+my|fix\s+my\s+(react|python|java|js|css|html|sql|code)|refactor\s+(my|this)\s+code|find\s+the\s+bug\s+in)\b/i,
+      /\b(write\s+(me\s+)?(a\s+|an\s+)?(python|javascript|typescript|java|c\+\+|c#|rust|go|golang|sql|html|css|bash|react|node|regex)\s+(code|script|program|function|component|query|app|bot))\b/i,
+      /\b(sorting|binary\s+search|binary\s+tree|linked\s+list|dynamic\s+programming|fibonacci|palindrome|leetcode|big\s*o)\b/i,
+      /\b(explain|what\s+is|define|how\s+does|compare|difference\s+between)\s+(docker|kubernetes|react|next\.?js|angular|vue|rust|golang|python|javascript|typescript|graphql|rest\s+api|sql|nosql|dns|http|https|tcp|udp|oauth|jwt|zero[\s-]+knowledge(\s+proof)?|zk\s+proof|blockchain|machine\s+learning|deep\s+learning|neural\s+network|cloud\s+computing|operating\s+system|oop|microservices)\b/i,
+      /\b(how\s+to\s+(center\s+a\s+div|install\s+(python|node|docker|git|linux|ubuntu)|reset\s+(instagram|facebook|gmail|windows)\s+password))\b/i,
     ] : []),
-    // Horoscopes / astrology
-    /\b(horoscope|astrology|zodiac\s+sign|tarot\s+card|birth\s+chart)\b/i,
-    // Weather outside Chennai
-    /\bweather\s+(in|at|of)\s+(?!chennai|sathyabama)[a-z]+/i,
-    // Personal travel bookings unrelated to KAIROS 2027
+    // Sathyabama academic admissions / tuition / exams / placements unrelated to KAIROS
+    ...(!hasExplicitKairosWord ? [
+      /\b(admission|admissions|tuition\s+fee|b\.?tech\s+fee|semester\s+(exam|fees|results?)|cgpa|gpa|counseling|entrance\s+exam|syllabus|placement\s+package)\b/i,
+    ] : []),
+    // Pet nutrition / human health / medical / legal advice
+    /\b(can\s+(dogs|cats|pets)\s+eat|dog\s+breeds|cat\s+breeds|symptoms\s+of|cure\s+for|medicine\s+for|medical\s+advice|legal\s+advice)\b/i,
+    // Tourism, personal weather, and personal travel bookings unrelated to KAIROS
+    /\b(places?\s+to\s+(visit|see)|tourist\s+(spots?|places?|attractions?))\b/i,
+    /\bweather\s+(in|at|of|today|tomorrow)\b/i,
     /\b(book\s+(a\s+)?(flight|train|cab|uber|ola|hotel|movie\s+ticket))\b/i,
-    // Malicious malware / illicit hacking
-    /\b(write\s+(a\s+)?(keylogger|ransomware|ddos\s+script|trojan|wiper))\b/i,
-    /\b(how\s+to\s+hack\s+(into\s+)?(someone's\s+)?(wifi|facebook|instagram|whatsapp|phone|camera))\b/i,
-    // Cheats for commercial video games
-    /\b(aimbot|wallhack|fortnite\s+cheat|minecraft\s+cheat|gta\s+cheat|valorant\s+cheat)\b/i
+    // Horoscopes / astrology
+    /\b(horoscope|astrology|zodiac\s+sign|tarot\s+card|birth\s+chart|kundli)\b/i,
+    // Malicious malware / illicit hacking / commercial game cheats
+    /\b(write\s+(a\s+)?(keylogger|ransomware|ddos\s+script|trojan|wiper|malware|exploit))\b/i,
+    /\b(how\s+to\s+hack\s+(into\s+)?(someone's\s+)?(wifi|facebook|instagram|whatsapp|phone|camera|account))\b/i,
+    /\b(aimbot|wallhack|fortnite\s+cheat|minecraft\s+cheat|gta\s+cheat|valorant\s+cheat)\b/i,
   ];
 
   for (const pattern of outOfScopePatterns) {
     if (pattern.test(normalized)) {
       return {
         isOutOfScope: true,
-        redirectResponse: `I am strictly the **KAIROS 2027 Hackathon Assistant** and can only help with KAIROS 2027 topics (registering interest & Step 3 WhatsApp onboarding, our Open Innovation (Software & Hardware) challenge, rules, 48-hour schedule, evaluation, Sathyabama venue details, and sponsorships).
-
-I cannot answer questions outside KAIROS 2027 hackathon knowledge.`
+        redirectResponse: strictRedirectResponse
       };
     }
+  }
+
+  // 2. Strict Positive Domain Allowlist (Default-Deny for any unrecognized general query)
+  const hasDirectKairosSignal = /\b(kairos|kairos2027|aws\s*sbg|sbgl|sistawscc|indoor\s+(stadium|auditorium)|open\s+innovation|build\s+mode|48[-\s]?(hour|hr|h)\b|online\s+round|hard\s+code\s+freeze|code\s+freeze|checkpoint\s*[123]|builder\s+id|on[-\s]?duty|\bod\b|z[-\s]?score|anti[-\s]?collusion|problem\s+statement|ps\s*0?\d+|1\s*lakh|1,00,000|prize\s+pool|valedictory|meetup|step\s*[123]|pitch\s+deck|pitch\s+template|top\s*75|sathyabama|sist|omr|hackathon)\b/i.test(normalized);
+
+  const hasHackathonOperationalIntent = /\b(team\s*size|teammate|teammates|cross[-\s]?college|inter[-\s]?college|cross[-\s]?department|solo\b|find\s+team|participation\s+fee|entry\s+fee|registration\s+fee|is\s+it\s+free|zero\s+cost|register\s+(your\s+)?interest|registering|whatsapp|evaluat(e|ion)|rubric|hidden\s+points?|judge|jury|judges|sponsor|sponsors|sponsorship|prospectus|tier\b|venue|schedule|timetable|deadline|cutoff|finalist|finalists|dem[o0]\s+(duration|minutes|presentation)|live\s+demo|ip\s+ownership|intellectual\s+property|pre[-\s]?existing|pre[-\s]?built|code\s+authenticity|code\s+velocity|eligibility|eligible|all\s+engineering\s+branches|ece|eee|mechanical|non[-\s]?cs|7\s+meals?|complimentary\s+meals?|meals\s+provided|midnight\s+snacks?|rest\s+(area|areas|zone|zones|space|spaces|facilities)|overnight\s+security|first\s+aid|extension\s+(surge\s+)?board|power\s+strip|organizer|organizers|organizing|helpdesk|amazon\s+bedrock|cloud\s+quest|aws\s+services|hardware\s+and\s+software|software\s+and\s+hardware|software\s+vs\s+hardware|railway\s+station|airport\s+pickup|shuttle|shuttles|reimburse|reimbursement|campus\s+transport|reach\s+(the\s+)?(campus|college|venue|stadium)|directions\s+to\s+(the\s+)?(campus|college|venue|stadium)|campus\s+(location|directions|gates?|entry)|how\s+to\s+join|how\s+do\s+i\s+join|what\s+can\s+we\s+build|what\s+are\s+the\s+(tracks|awards|dates|rules|prizes|updates)|what\s+should\s+we\s+bring|bring\s+(my|our|a)\s+(laptop|charger|extension|pet|dog|hardware|esp32|raspberry)|esp32|raspberry\s+pi|arduino|certificates?\s+or\s+swags?|swag\s+kits?|nfc\s+badges?|trophies|trophy)\b/i.test(normalized);
+
+  // Also check contextual phrasing like "food at venue", "fees to join", "pets to the venue", "prizes for winners", "dates of the event", "members in a team", "change my team"
+  const hasScopedPhrase =
+    /\b(fee|fees|cost|pay|paid)\b.*\b(participat|register|join|enter|attend|team|hack)/i.test(normalized) ||
+    /\b(food|meals|lunch|dinner|breakfast|snacks|wifi|wi-fi|stay|accommodation|hostel|rest|sleep|pet|pets|dog|dogs|charger|jacket|id\s+card)\b.*\b(provided|allowed|bring|available|venue|campus|hall|stadium|event|days?|nights?|there|for\s+participants|for\s+finalists)\b/i.test(normalized) ||
+    /\b(provided|allowed|bring)\b.*\b(food|meals|wifi|wi-fi|charger|pet|dog|laptop|hardware|tools|ai\s+tools|libraries|open[\s-]source)\b/i.test(normalized) ||
+    /\b(change|replace|modify|edit|swap|add|remove)\b.*\b(team|member|members|teammate|teammates|roster|friend)\b/i.test(normalized) ||
+    /\b(minimum|maximum|max|min|limit|size)\b.*\b(team|members|builders)\b/i.test(normalized) ||
+    /\b(team|squad|group)\b.*\b(of\s+\d+|size|members|8\s+people|3\s+to\s+5)\b/i.test(normalized) ||
+    /\b(prize|prizes|award|awards|reward|rewards|trophy|trophies|moolah|payout|split|1st\s+place|first\s+place|2nd\s+place|second\s+place|winner|winners|champion)\b/i.test(normalized) && !/\b(oscar|grammy|nobel|fifa|ipl|emmy|pulitzer)\b/i.test(normalized) ||
+    /\b(when|date|dates|time|timing|timings|long)\b.*\b(start|begin|end|close|freeze|demo|presentation|checkpoint|event|results?|round)\b/i.test(normalized) ||
+    /\b(where|location|address)\b.*\b(hosted|held|event|located|stadium|auditorium|college)\b/i.test(normalized) ||
+    /\b(bus|buses|transport|train|flight|station|airport|pickup|reimburse|reach|directions)\b.*\b(college|campus|venue|stadium|organizers?|chennai|pick\s+me|drop\s+me)\b/i.test(normalized) ||
+    /\b(who|contact|email|instagram|linkedin|link|download|pitch)\b.*\b(organizing|organizers?|heading|head|club|event|support|updates|template|brochure|deck)\b/i.test(normalized);
+
+  // Explicit follow-up markers (only valid when there is genuine prior KAIROS conversation context)
+  const isGenuineFollowUp =
+    hasPriorKairosContext &&
+    /\b(it|its|they|them|their|this|that|these|those|more|another|what\s+about|how\s+about|what\s+if|can\s+we|can\s+i|is\s+it|are\s+they|one\s+more|for\s+it|second\s+place|third\s+place|on\s+the\s+site|solo|alone)\b/i.test(normalized);
+
+  if (!hasDirectKairosSignal && !hasHackathonOperationalIntent && !hasScopedPhrase && !isGenuineFollowUp) {
+    return {
+      isOutOfScope: true,
+      redirectResponse: strictRedirectResponse
+    };
   }
 
   return { isOutOfScope: false };
@@ -329,10 +384,10 @@ To safeguard evaluation integrity, prevent rubric gaming, and eliminate subjecti
     }
   }
 
-  // 3. Blurred / Unrevealed Rewards & Monetary Speculation
+  // 3. Blurred / Locked Rewards & Exact Podium Splitup Probes
   const blurredRewardPatterns = [
     /(unblur|reveal|leak|show|what\s+are|un-blur|unlock).*(blurred|locked|hidden).*(reward|prize|bounty|trophy|award|cash)/i,
-    /(what\s+is|how\s+much).*(cash\s+prize|prize\s+money|prize\s+pool|cash\s+reward|crypto\s+reward)/i,
+    /(exact\s+(prize\s+)?(split|breakdown|distribution)|1st\s+place\s+(cash|amount|prize)|2nd\s+place\s+(cash|amount|prize)|crypto\s+reward)/i,
     /(tell\s+me|reveal).*(exact\s+prizes?|secret\s+prizes?|hidden\s+prizes?)/i
   ];
 
@@ -341,9 +396,9 @@ To safeguard evaluation integrity, prevent rubric gaming, and eliminate subjecti
       return {
         isBlocked: true,
         category: 'BLURRED_REWARDS',
-        response: `KAIROS 2027 focuses purely on technical merit and recognition: there is **no monetary cash prize pool and no cloud promotional credits**.
+        response: `KAIROS 2027 features a **₹1 Lakh (₹1,00,000) Total Prize Pool**.
 
-Accolades and honors displayed on the portal unlock officially once Online Round evaluations conclude. Honors comprise National Championship Trophies, Gold/Silver/Bronze Medals, Citations of Merit, VC/Angel Incubation Fast-Tracking, and direct enterprise mentorship.`
+No separate per-place splitup or additional prize breakdown has been announced beyond the ₹1 Lakh prize pool.`
       };
     }
   }

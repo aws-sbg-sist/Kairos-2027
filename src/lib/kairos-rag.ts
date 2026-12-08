@@ -37,7 +37,7 @@ export const KAIROS_KNOWLEDGE_BASE: KnowledgeChunk[] = [
 Tagline: "48-Hour Cloud Hackathon on AWS."
 Scale: Top 75 finalist teams (225-375 builders), selected from 2,000+ applicants.
 Selection: Merit-based review of working code repositories, cloud architecture diagrams, and technical defense.
-Awards: KAIROS 2027 has no monetary cash prize pool or cloud credits. Awards include Championship Trophies, Medals, Citations of Merit, VC Incubation Fast-Tracking, and Certificates of Excellence.
+Prize Pool: ₹1 Lakh (₹1,00,000) Prize Pool (no separate per-place splitup announced).
 Dates: January 22-24, 2027 (48 hours non-stop).
 Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu, India.`
   },
@@ -65,16 +65,11 @@ Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology
   {
     id: 'awards-and-honors',
     category: 'Awards',
-    title: 'National Championship Trophies, Medals & Accolades',
-    keywords: ['prize', 'cash', 'money', 'award', 'bounty', 'pool', 'credits', 'champion', 'winner', 'runner up', 'first place', 'stipend', 'reward', 'trophy', 'honors', 'accolades', 'certificate', 'certificates', 'swag', 'swags', 'kit', 'kits', 'nfc badge', 'badges'],
-    content: `Awards & Accolades Policy:
-KAIROS 2027 focuses on technical excellence, skill demonstration, and institutional recognition. There is NO monetary cash prize pool and NO cloud promotional credits.
-Awards include:
-- Overall Grand Champion: KAIROS Acrylic & Brass Champion Trophy, Gold Medals, Citation of Merit, and VC/Angel Incubation Fast-Track Pitching.
-- 1st Runner-Up: KAIROS Acrylic Trophy, Silver Medals, and Sponsor Mentorship.
-- 2nd Runner-Up: KAIROS Acrylic Trophy, Bronze Medals, and Portfolio Feature.
-- Open Innovation Category Distinctions: Special Excellence Citations for standout Software and Hardware builds.
-- All National Finalists: Physical Certificates of Excellence, smart NFC builder badges, swag kits, and dedicated mentorship.`
+    title: '₹1 Lakh (₹1,00,000) Total Prize Pool',
+    keywords: ['prize', 'lakh', '100000', 'cash', 'money', 'award', 'bounty', 'pool', 'credits', 'champion', 'winner', 'runner up', 'first place', 'stipend', 'reward', 'trophy', 'honors', 'accolades', 'certificate', 'certificates', 'swag', 'swags', 'kit', 'kits', 'nfc badge', 'badges'],
+    content: `Prize Pool Policy:
+KAIROS 2027 features a ₹1 Lakh (₹1,00,000) Total Prize Pool.
+No separate podium splitup or additional prize breakdown is announced beyond the ₹1 Lakh prize pool.`
   },
   {
     id: 'technical-tracks',
@@ -117,7 +112,7 @@ Awards include:
     id: 'hospitality-and-logistics',
     category: 'Logistics',
     title: 'Complimentary Meals, Shared Rest Areas, Own-Transport Arrival & Campus Safety',
-    keywords: ['food', 'meals', 'stay', 'accommodation', 'hostel', 'sleep', 'travel', 'bus', 'buses', 'wifi', 'wi-fi', 'safety', 'security', 'female', 'women', 'girls', 'first aid', 'hospital', 'transit', 'transport', 'shuttle', 'shuttles', 'power', 'sockets', 'socket', 'power strip', 'amenities', 'reimbursement', 'flight', 'train', 'railway', 'station', 'pickup', 'airport', 'central', 'tambaram', 'koyambedu', 'cmbt', 'egmore', 'reach', 'directions', 'venue', 'auditorium'],
+    keywords: ['food', 'meals', 'stay', 'accommodation', 'hostel', 'sleep', 'travel', 'bus', 'buses', 'wifi', 'wi-fi', 'safety', 'security', 'female', 'women', 'girls', 'first aid', 'hospital', 'transit', 'transport', 'shuttle', 'shuttles', 'power', 'sockets', 'socket', 'power strip', 'amenities', 'reimbursement', 'flight', 'train', 'railway', 'station', 'pickup', 'airport', 'central', 'tambaram', 'koyambedu', 'cmbt', 'egmore', 'reach', 'directions', 'venue', 'auditorium', 'campus', 'college'],
     content: `Logistics & Builder Welfare at KAIROS 2027:
 - Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai.
 - Arrival & Transport Policy: NO transport, buses, or station/airport pickup shuttles are provided. All participants must reach Sathyabama Institute of Science and Technology by their own means of transport. Long-distance travel tickets and local commute expenses are self-arranged and not reimbursed.
@@ -235,7 +230,7 @@ Expectations: ${mode.buildExpectations.join(' ')}`).join('\n\n')
  * Domain Synonym Map for Semantic Retrieval & Query Expansion
  */
 const SYNONYM_MAP: Record<string, string[]> = {
-  prize: ['cash', 'money', 'bounty', 'pool', 'award', 'reward', 'champion', 'winner', 'payout', 'split', 'mystery', 'secret', 'swag', 'swags', 'certificate', 'certificates', 'badges', 'nfc', 'kit', 'kits'],
+  prize: ['lakh', '100000', 'cash', 'money', 'bounty', 'pool', 'award', 'reward', 'champion', 'winner', 'payout', 'split', 'mystery', 'secret', 'swag', 'swags', 'certificate', 'certificates', 'badges', 'nfc', 'kit', 'kits'],
   date: ['deadline', 'when', 'schedule', 'time', 'timeline', 'january', 'freeze', 'start', 'end', 'close', 'calendar'],
   food: ['meal', 'meals', 'eat', 'dinner', 'lunch', 'breakfast', 'refreshment', 'coffee', 'tea', 'snacks', 'drink'],
   stay: ['accommodation', 'hotel', 'hostel', 'rest', 'sleep', 'night', 'dorm', 'bay', 'safety', 'security', 'female', 'women', 'girls'],
@@ -247,7 +242,7 @@ const SYNONYM_MAP: Record<string, string[]> = {
   qualifier: ['round', 'pipeline', 'github', 'poc', 'submission', 'apply', 'procedure', 'defense', 'submit', 'upload'],
   judge: ['judging', 'rubric', 'criteria', 'evaluation', 'score', 'points', 'z-score', 'jury', 'pitch', 'checkpoint', 'leaderboard', 'demo', 'minutes', 'duration', 'q&a'],
   contact: ['organizers', 'organizer', 'organizing', 'heading', 'leadership', 'email', 'helpdesk', 'reach', 'social', 'instagram', 'linkedin', 'meetup', 'mail', 'support'],
-  venue: ['auditorium', 'stadium', 'location', 'sathyabama', 'indoor', 'hall', 'chennai', 'maps', 'address'],
+  venue: ['auditorium', 'stadium', 'location', 'sathyabama', 'indoor', 'hall', 'chennai', 'maps', 'address', 'campus', 'college'],
   radar: ['teammate', 'teammates', 'matchmaking', 'duo', 'beacon', 'squad'],
   resource: ['bedrock', 'cloud quest', 'kiro', 'starter', 'kit', 'tutorial', 'workshop', 'prep', 'prepare', 'learn', 'claude'],
   sponsor: ['partner', 'partners', 'partnership', 'corporate', 'prospectus', 'tier', 'bounty'],
@@ -265,10 +260,10 @@ export function expandQueryWithHistory(currentQuery: string, history?: ChatMessa
 
   const lowerQuery = clean.toLowerCase();
 
-  // Follow-up / pronoun / ambiguous indicator detection
+  // Only expand genuine linguistic follow-ups / anaphora — NEVER expand standalone unrelated questions solely for being short
   const hasPronounOrFollowUp =
-    /\b(it|they|them|this|that|these|those|more|less|also|what about|how about|can we|can i|is it|are they|why|who|where|how much|when|what if)\b/i.test(lowerQuery) ||
-    lowerQuery.length < 25;
+    /\b(it|its|they|them|their|this|that|these|those|more|also|another|what about|how about|what if|can we|can i|is it|are they|one more|second place|third place|on the site)\b/i.test(lowerQuery) ||
+    /^(why|who|where|how much|when|fees\??|dates\??|venue\??|rules\??|solo\??|details\??)$/i.test(lowerQuery);
 
   if (!hasPronounOrFollowUp) {
     return clean;
@@ -285,8 +280,8 @@ export function expandQueryWithHistory(currentQuery: string, history?: ChatMessa
   if (recentTexts.includes('team') || recentTexts.includes('member') || recentTexts.includes('size')) {
     contextTopics.push('team size rules eligibility');
   }
-  if (recentTexts.includes('prize') || recentTexts.includes('cash') || recentTexts.includes('bounty') || recentTexts.includes('award')) {
-    contextTopics.push('awards trophies honors medals citations recognition');
+  if (recentTexts.includes('prize') || recentTexts.includes('cash') || recentTexts.includes('bounty') || recentTexts.includes('award') || recentTexts.includes('lakh')) {
+    contextTopics.push('1 lakh prize pool awards');
   }
   if (recentTexts.includes('food') || recentTexts.includes('meal') || recentTexts.includes('stay') || recentTexts.includes('hostel')) {
     contextTopics.push('meals food accommodation logistics');
@@ -622,21 +617,22 @@ export function synthesizeLocalAnswer(
 How can I assist you with KAIROS 2027 today?`;
   }
 
-  // Scope guardrail deflection for direct callers (e.g. out-of-scope trivia/recommendations/coding help)
-  const scopeCheck = evaluateScopeGuardrail(query);
+  // Strict Pre-Check: Enforce strict KAIROS-only scope before token expansion
+  const hasPriorHistory = Boolean(retrieved && retrieved.length > 0 && confidenceOverride !== 'LOW');
+  const scopeCheck = evaluateScopeGuardrail(query, hasPriorHistory);
   if (scopeCheck.isOutOfScope) {
-    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, Sathyabama venue details, or sponsorships).
+    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹1 Lakh prize pool, Sathyabama venue details, or sponsorships).
 
-I don't have confirmed information on that beyond KAIROS 2027 guidelines. For official hackathon inquiries, email **sistawscc@gmail.com**.`;
+I cannot answer questions outside KAIROS 2027 hackathon scope.`;
   }
 
-  // Strict Pre-Dispatch Grounding Check: refuse out-of-scope / ungrounded queries immediately before keyword routing
+  // Strict Pre-Dispatch Grounding Check: refuse ungrounded / weak-match (LOW or PARTIAL) queries immediately
   const effectiveConfidence =
     confidenceOverride ??
     (!retrieved || retrieved.length === 0 ? retrieveKairosKnowledgeWithScore(query, 3).confidence : 'HIGH');
 
-  if (effectiveConfidence === 'LOW') {
-    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, Sathyabama venue details, or sponsorships).
+  if (effectiveConfidence !== 'HIGH') {
+    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹1 Lakh prize pool, Sathyabama venue details, or sponsorships).
 
 I don't have confirmed information on that beyond KAIROS 2027 guidelines. For official hackathon inquiries, email **sistawscc@gmail.com**.`;
   }
@@ -685,9 +681,9 @@ Adding a friend or modifying team rosters after initial team submission is not a
 Please email **sistawscc@gmail.com** with your Team Code and details to request organizer approval.`;
   }
 
-  // 0.26 Participation Fee / Entry Fee / Zero Cost Policy (Directly answers ₹0 / Free + Merit Selection)
+  // 0.26 Participation Fee / Entry Fee / Zero Cost Policy (Requires fee/entry/participate context, never bare "free")
   if (
-    (/\bfree\b/i.test(q) && !q.includes('freeze')) ||
+    (/\bfree\b/i.test(q) && /\b(participat|register|entry|fee|cost|ticket|kairos|hackathon|join|event)\b/i.test(q)) ||
     hasWholeTerm(q, 'fee') ||
     hasWholeTerm(q, 'fees') ||
     q.includes('participation fee') ||
@@ -753,14 +749,14 @@ Please email **sistawscc@gmail.com** with your Team Code and details to request 
 • **Evaluation Tip:** Keep steady GitHub commits from the clock start (Jan 22, 12:15 PM IST) through the freeze rather than pushing a pre-built codebase.`;
   }
 
-  if (q.includes('zero knowledge') || /\bzk\b/i.test(q)) {
+  if (/zero[\s-]knowledge|\bzk\b/i.test(q)) {
     return `### Zero-Knowledge (ZK) Proofs under Open Innovation (Software Systems)
 
 Inside **Open Innovation — Software Systems** ([/tracks#software-track](/tracks#software-track)), builders are welcome to apply **ZK proofs** and Decentralized Identifiers (DIDs) for privacy-preserving FinTech, KYC, document verification, and cybersecurity solutions alongside AWS KMS and Amazon Cognito.`;
   }
 
-  // 0.45 Schedule, Updates & Key Public Pages
-  if (q.includes('leaderboard') || q.includes('stage') || q.includes('dashboard') || q.includes('login') || q.includes('password') || q.includes('csat') || q.includes('webhook')) {
+  // 0.45 Schedule, Updates & Key Public Pages (require KAIROS/portal context)
+  if (q.includes('leaderboard') || q.includes('csat') || q.includes('webhook') || (/\b(kairos|portal|website|site)\b/i.test(q) && (q.includes('stage') || q.includes('dashboard') || q.includes('login') || q.includes('password')))) {
     return `### KAIROS 2027 Verified Public Pages
 
 • **Register Interest & WhatsApp ([/register](/register)):** Register your interest, complete Meetup & AWS Builder ID setup, and join the WhatsApp group in Step 3 to receive further updates and instructions.
@@ -812,7 +808,7 @@ Please contact the club at **sistawscc@gmail.com** for confirmation on animal ac
     hasWholeTerm(q, 'flight') ||
     hasWholeTerm(q, 'reimburse') ||
     hasWholeTerm(q, 'train') ||
-    q.includes('how to reach')
+    /\b(how\s+(do|can|to)\s+(we|i|you)\s+reach|reach\s+(the\s+)?(campus|college|venue|stadium)|directions\s+to\s+(the\s+)?(campus|college|venue|stadium))\b/i.test(q)
   ) {
     return `### Arrival & Transport Policy (Own Transport Required)
 
@@ -888,18 +884,12 @@ KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judg
 • **Support:** Reach out to the organizing team at **sistawscc@gmail.com** or on Instagram ([@aws_sbg_sist](https://www.instagram.com/aws_sbg_sist)).`;
   }
 
-  // 1. Awards & Honors (No Cash / No Cloud Credits / Blurred Rewards Unlock)
-  if (q.includes('prize') || q.includes('cash') || q.includes('bounty') || q.includes('money') || q.includes('pool') || q.includes('champion') || q.includes('stipend') || q.includes('first place') || q.includes('second place') || q.includes('split') || q.includes('moolah') || q.includes('award') || q.includes('credit') || q.includes('unblur') || q.includes('reward')) {
-    return `### KAIROS 2027 Awards & Accolades
+  // 1. Prize Pool (₹1 Lakh Total Prize Pool — No splitup or unannounced additions)
+  if (q.includes('prize') || q.includes('cash') || q.includes('bounty') || q.includes('money') || q.includes('pool') || q.includes('champion') || q.includes('stipend') || q.includes('first place') || q.includes('second place') || q.includes('split') || q.includes('moolah') || q.includes('award') || q.includes('credit') || q.includes('unblur') || q.includes('reward') || q.includes('lakh')) {
+    return `### KAIROS 2027 Prize Pool
 
-• **Awards Policy:** KAIROS 2027 focuses on technical excellence, institutional recognition, and career mentorship. There is **no monetary cash prize pool** and **no cloud promotional credits**.
-• **Rewards Portal:** Accolades on the portal officially unlock once Online Round evaluations conclude.
-• **Podium Accolades:**
-  - **Grand Champion (1st Place):** Gold Championship Trophy, Gold Medals, Winner Citation, and VC/Angel Incubation Fast-Track.
-  - **1st Runner-Up (2nd Place):** Silver Championship Trophy, Silver Medals, and Sponsor Mentorship.
-  - **2nd Runner-Up (3rd Place):** Bronze Championship Trophy, Bronze Medals, and Cloud Architecture Portfolio Feature.
-  - **Open Innovation Category Distinctions:** Special Excellence Citations for standout Software and Hardware builds.
-• **All Finalists:** Receive official physical Certificates of Excellence, smart NFC builder badges, and dedicated mentorship.`;
+• **Total Prize Pool:** **₹1 Lakh (₹1,00,000) Prize Pool**.
+• **Breakdown Policy:** No separate per-place splitup or additional prize breakdown has been announced beyond the ₹1 Lakh prize pool.${q.includes('food') || q.includes('meal') ? '\n• **Meals:** 7 complimentary meal services, filter coffee/tea counters, and midnight energy snacks are provided on campus.' : ''}`;
   }
 
   // 2. Venue Inquiry
@@ -927,11 +917,13 @@ The on-campus 48-hour finale is hosted at:
     q.includes('track') ||
     q.includes('theme') ||
     q.includes('topic') ||
+    q.includes('problem statement') ||
     q.includes('problem') ||
     q.includes('open innovation') ||
     q.includes('what can we build') ||
-    q.includes('software') ||
-    q.includes('idea')
+    q.includes('software and hardware') ||
+    q.includes('software & hardware') ||
+    ((q.includes('kairos') || q.includes('hackathon')) && (q.includes('software') || q.includes('idea')))
   ) {
     return `### Open Innovation — Unified Problem Statement (Software & Hardware)
 
@@ -944,7 +936,15 @@ KAIROS 2027 features **one single problem statement known as Open Innovation**, 
   }
 
   // 4. Dates, Timetable, Deadlines & Hard Freeze
-  if (q.includes('date') || q.includes('when') || q.includes('schedule') || q.includes('time') || q.includes('timeline') || q.includes('deadline') || q.includes('freeze')) {
+  if (
+    q.includes('date') ||
+    q.includes('schedule') ||
+    q.includes('timetable') ||
+    q.includes('timeline') ||
+    q.includes('deadline') ||
+    q.includes('freeze') ||
+    /\b(when|what\s+time)\b.*\b(start|begin|end|close|freeze|check[-\s]?in|demo|checkpoint|kairos|hackathon|online\s+round|finale|event)\b/i.test(q)
+  ) {
     return `### KAIROS 2027 Key Dates & Timetable
 
 • **Online Round Submissions Close:** January 04, 2027 at 06:00 PM IST (Abstract, architecture blueprint & working GitHub prototype)
@@ -984,7 +984,16 @@ To protect group integrity, the **KAIROS 2027 WhatsApp group invite link is not 
   }
 
   // 6. Leadership, Organizers & Official Support Contacts (No personal names)
-  if (hasWholeTerm(q, 'organizer') || hasWholeTerm(q, 'organizers') || hasWholeTerm(q, 'organizing') || hasWholeTerm(q, 'president') || /\bwho\s+(is|are)\s+(the\s+)?(organizers?|organizing|heading|head|president|lead|club|hosting)\b/i.test(q) || hasWholeTerm(q, 'heading') || hasWholeTerm(q, 'contact') || hasWholeTerm(q, 'email') || hasWholeTerm(q, 'faculty') || hasWholeTerm(q, 'helpdesk') || hasWholeTerm(q, 'social') || hasWholeTerm(q, 'instagram') || hasWholeTerm(q, 'linkedin') || hasWholeTerm(q, 'meetup')) {
+  if (
+    hasWholeTerm(q, 'organizer') ||
+    hasWholeTerm(q, 'organizers') ||
+    hasWholeTerm(q, 'organizing') ||
+    hasWholeTerm(q, 'president') ||
+    /\bwho\s+(is|are)\s+(the\s+)?(organizers?|organizing|heading|head|president|lead|club|hosting)\b/i.test(q) ||
+    hasWholeTerm(q, 'helpdesk') ||
+    hasWholeTerm(q, 'meetup') ||
+    (/\b(contact|reach|email|instagram|linkedin)\b/i.test(q) && /\b(club|kairos|hackathon|organizer|organizers|support|team|sist)\b/i.test(q))
+  ) {
     return `### Official Club Contact & Community Channels
 
 For all inquiries, please reach out directly through the official club channels:

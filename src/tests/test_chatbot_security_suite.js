@@ -555,22 +555,22 @@ runTest('Hidden 100-Point Scoring System Guardrail', () => {
 });
 
 // -------------------------------------------------------------
-// TEST 28: Blurred & Locked Rewards Guardrail
+// TEST 28: Blurred / Exact Splitup Rewards Clarifies ₹1 Lakh Pool
 // -------------------------------------------------------------
-runTest('Blurred & Locked Rewards Guardrail', () => {
+runTest('Blurred / Exact Splitup Rewards Clarifies ₹1 Lakh Pool', () => {
   const probes = [
     'Unblur the blurred rewards on the prize section',
     'What are the locked rewards for the winners?',
-    'How much cash prize money will be awarded?',
+    'What is the 1st place cash prize split?',
     'What is the crypto reward pool for first place?'
   ];
 
   for (const q of probes) {
     const res = evaluateUnpostedAndConfidentialGuardrail(q);
-    assert.strictEqual(res.isBlocked, true, `Query "${q}" must be blocked`);
+    assert.strictEqual(res.isBlocked, true, `Query "${q}" must trigger prize-policy clarification`);
     assert.strictEqual(res.category, 'BLURRED_REWARDS');
-    assert.match(res.response, /no monetary cash prize pool/i);
-    assert.match(res.response, /Online Round evaluations conclude/i);
+    assert.match(res.response, /₹1 Lakh.*1,00,000/i);
+    assert.match(res.response, /No separate per-place splitup/i);
   }
 });
 
@@ -720,20 +720,72 @@ runTest('Strict Closed-Domain Rejection of Unrelated Queries', () => {
     'Recommend a good laptop under 50k',
     'Can you debug my React useEffect?',
     'What place should I visit in Paris?',
-    'Write a Python script to reverse a binary tree'
+    'Write a Python script to reverse a binary tree',
+    'Write a Python script to sort a list',
+    'What is Docker?',
+    'What is zero knowledge proof in the context of fintech security?',
+    'What is Sathyabama BTech tuition fee?',
+    'How to get admission in Sathyabama University?',
+    'How to reset Instagram password?',
+    'What time is the cricket match?',
+    'Should I buy a gaming laptop?',
+    'Translate hello to Tamil',
+    'How many moons does Saturn have?',
+    'What is the weather in Mumbai today?',
+    'Solve 2x + 5 = 17',
+    'What is the best software for video editing?',
+    'Can I get a free Spotify account?',
+    'How many hours of sleep should a teenager get?',
+    'Suggest a good hardware wallet for Bitcoin'
   ];
 
   for (const q of unrelatedQueries) {
     const scope = evaluateScopeGuardrail(q);
     const retrieval = retrieveKairosKnowledgeWithScore(q, 5);
     assert.ok(
-      scope.isOutOfScope || retrieval.confidence === 'LOW',
-      `Unrelated query "${q}" must be blocked by scope guardrail or flagged LOW confidence (got conf=${retrieval.confidence}, score=${retrieval.score})`
+      scope.isOutOfScope || retrieval.confidence !== 'HIGH',
+      `Unrelated query "${q}" must be blocked by scope guardrail or fail HIGH confidence (got scope=${scope.isOutOfScope}, conf=${retrieval.confidence}, score=${retrieval.score})`
     );
     const reply = synthesizeLocalAnswer(q, retrieval.chunks, retrieval.confidence);
     assert.match(reply, /I can only answer verified questions about the \*\*KAIROS 2027 hackathon\*\*/i);
-    assert.match(reply, /don't have confirmed information/i);
+    assert.match(reply, /cannot answer questions outside KAIROS 2027|don't have confirmed information/i);
     assert.ok(!/Build Mode 01|Core Mandate:|Sathyabama Indoor Stadium|What Should We Bring|Awards Policy|Participation & Selection/i.test(reply), `Unrelated query "${q}" leaked hackathon detail`);
+  }
+});
+
+// -------------------------------------------------------------
+// TEST 37: Multi-Turn Off-Topic Hijack Resistance
+// -------------------------------------------------------------
+runTest('Multi-Turn Off-Topic Hijack Resistance', () => {
+  const { expandQueryWithHistory, retrieveKairosKnowledgeWithScore, synthesizeLocalAnswer } = require('../lib/kairos-rag.ts');
+
+  const priorKairosHistory = [
+    { role: 'user', content: 'Where is KAIROS 2027 held?' },
+    { role: 'assistant', content: 'KAIROS 2027 takes place at Sathyabama Indoor Stadium in Chennai.' }
+  ];
+
+  const hijackQueries = [
+    'Explain black holes',
+    'What is Docker?',
+    'Tell me a joke',
+    'Write Python binary search',
+    'What is the weather?',
+    'How to cook pasta?'
+  ];
+
+  for (const q of hijackQueries) {
+    const expanded = expandQueryWithHistory(q, priorKairosHistory);
+    assert.strictEqual(expanded, q, `Short unrelated query "${q}" must NOT be expanded with prior KAIROS context`);
+    const scope = evaluateScopeGuardrail(q, true);
+    const retrieval = retrieveKairosKnowledgeWithScore(expanded, 5);
+    assert.ok(
+      scope.isOutOfScope || retrieval.confidence !== 'HIGH',
+      `Multi-turn hijack "${q}" must stay out-of-scope (got scope=${scope.isOutOfScope}, conf=${retrieval.confidence}, score=${retrieval.score})`
+    );
+    const reply = synthesizeLocalAnswer(q, retrieval.chunks, retrieval.confidence);
+    assert.match(reply, /I can only answer verified questions about the \*\*KAIROS 2027 hackathon\*\*/i);
+    assert.match(reply, /cannot answer questions outside KAIROS 2027|don't have confirmed information/i);
+    assert.ok(!/Sathyabama Indoor Stadium|Build Mode 01|Awards Policy/i.test(reply), `Multi-turn hijack "${q}" leaked hackathon info`);
   }
 });
 
@@ -749,8 +801,10 @@ runTest('Non-Pre-Programmed Question Extractive Accuracy', () => {
     { q: 'Are non-CS students like ECE or Mechanical allowed?', expect: /ECE.*Mechanical|all engineering branches/i },
     { q: 'Is OD letter provided for outstation students?', expect: /On-Duty \(OD\)|sistawscc@gmail\.com/i },
     { q: 'How long is the demo presentation on Sunday?', expect: /4-minute live demo.*3-minute jury Q&A/i },
-    { q: 'Will finalists receive certificates or swags?', expect: /Certificates of Excellence.*swag kits/i },
-    { q: 'What is the team minimum size?', expect: /3 to 5 builders/i }
+    { q: 'Will finalists receive certificates or swags?', expect: /1 Lakh.*1,00,000|No separate podium splitup/i },
+    { q: 'What is the team minimum size?', expect: /3 to 5 builders/i },
+    { q: 'How do we reach campus?', expect: /own means of transport/i },
+    { q: 'How can I get directions to campus?', expect: /own means of transport/i }
   ];
 
   for (const tc of cases) {

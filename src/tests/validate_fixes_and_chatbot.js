@@ -36,8 +36,8 @@ assert(Array.isArray(KAIROS_KNOWLEDGE_BASE) && KAIROS_KNOWLEDGE_BASE.length >= 8
 const prizeChunks = retrieveKairosKnowledge('What is the total cash prize pool?');
 assert(prizeChunks.length > 0, 'Should retrieve knowledge chunks for prize query');
 const prizeAnswer = synthesizeLocalAnswer('What is the total cash prize pool?', prizeChunks);
-assert(prizeAnswer.toLowerCase().includes('no monetary cash prize') || prizeAnswer.includes('Awards & Accolades'), 'Prize answer must clarify no monetary cash prize pool policy');
-console.log('✓ TEST 2 PASSED: RAG retrieval & answer synthesis for Prizes verified.');
+assert(prizeAnswer.includes('1 Lakh') || prizeAnswer.includes('1,00,000'), 'Prize answer must state the ₹1 Lakh prize pool');
+console.log('✓ TEST 2 PASSED: RAG retrieval & answer synthesis for ₹1 Lakh Prize Pool verified.');
 
 // Test Tracks / Open Innovation Query
 const trackChunks = retrieveKairosKnowledge('tell me about open innovation software and hardware ideas');

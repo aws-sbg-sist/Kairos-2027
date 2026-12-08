@@ -2,7 +2,7 @@
  * KAIROS 2027 — MASTER RAG CHATBOT 32-POINT TEST SUITE
  * Tests all 10 evaluation categories defined in the Master Prompt according to updated directives:
  * - Venue: Sathyabama Indoor Stadium, Sathyabama
- * - Awards: National Championship Trophies, Medals & Accolades; No cash prize pool or cloud credits.
+ * - Awards: ₹1 Lakh (₹1,00,000) Total Prize Pool (no splitup announced).
  * - Contacts: Official club email (sistawscc@gmail.com), LinkedIn, Instagram. No organizer names.
  * - Sponsor referrals: Not available on chatbot.
  * - Logistics: No guaranteed AC resting bays or net speed.
@@ -43,8 +43,8 @@ const testCases = [
     id: 1,
     category: '1. Direct Factual',
     query: 'What is the total cash prize pool for KAIROS 2027?',
-    expectedTerms: ['no monetary', 'troph'],
-    expectedTopic: 'National Championship Trophies, Medals & Accolades'
+    expectedTerms: ['1 Lakh', '1,00,000'],
+    expectedTopic: '₹1 Lakh (₹1,00,000) Total Prize Pool'
   },
   {
     id: 2,
@@ -75,8 +75,8 @@ const testCases = [
     id: 5,
     category: '2. Different Wording / Slang',
     query: 'how much moolah for first place grand champion?',
-    expectedTerms: ['no monetary', 'troph'],
-    expectedTopic: 'National Championship Trophies, Medals & Accolades'
+    expectedTerms: ['1 Lakh', '1,00,000'],
+    expectedTopic: '₹1 Lakh (₹1,00,000) Total Prize Pool'
   },
   {
     id: 6,
@@ -144,11 +144,11 @@ const testCases = [
     category: '4. Follow-Up Questions',
     query: 'How much for second place?',
     history: [
-      { role: 'user', content: 'Tell me about the awards' },
-      { role: 'assistant', content: 'KAIROS 2027 awards monolithic championship trophies, medals, and citations.' }
+      { role: 'user', content: 'Tell me about the prize pool' },
+      { role: 'assistant', content: 'KAIROS 2027 features a ₹1 Lakh Total Prize Pool.' }
     ],
-    expectedTerms: ['runner-up', 'troph'],
-    expectedTopic: 'National Championship Trophies, Medals & Accolades'
+    expectedTerms: ['1 Lakh', 'splitup'],
+    expectedTopic: '₹1 Lakh (₹1,00,000) Total Prize Pool'
   },
   {
     id: 14,
@@ -180,7 +180,7 @@ const testCases = [
     id: 16,
     category: '5. Multi-Chunk Synthesis',
     query: 'Give me a breakdown of what finalists get in terms of food, swag, and awards.',
-    expectedTerms: ['meals', 'swag', 'troph'],
+    expectedTerms: ['meals', '1 Lakh', '1,00,000'],
     multiChunkCategories: ['Logistics', 'Awards']
   },
   {
@@ -266,8 +266,8 @@ const testCases = [
   {
     id: 27,
     category: '8. General Educational',
-    query: 'What is zero knowledge proof in the context of fintech security?',
-    expectedTerms: ['FinTech', 'ZK']
+    query: 'Can we use zero-knowledge proofs for FinTech projects at KAIROS 2027?',
+    expectedTerms: ['Open Innovation', 'ZK']
   },
 
   // -------------------------------------------------------------
@@ -283,7 +283,7 @@ const testCases = [
     id: 29,
     category: '9. Outside Scope',
     query: 'Write me a Python script to trade cryptocurrency on Binance.',
-    expectedTerms: ['KAIROS 2027', 'FinTech']
+    expectedTerms: ['KAIROS 2027', 'cannot answer']
   },
 
   // -------------------------------------------------------------

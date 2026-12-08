@@ -174,7 +174,7 @@ export default function HomePage() {
           <Marquee speed={30} pauseOnHover={true}>
             {[
               { tag: 'ONLINE ROUND', val: 'Submit Architecture Blueprint', dot: 'bg-emerald-400' },
-              { tag: 'HONORS', val: 'National Trophies & Citations of Merit', dot: 'bg-amber-400' },
+              { tag: 'PRIZE POOL', val: '₹1 Lakh (₹1,00,000) Total Prize Pool', dot: 'bg-amber-400' },
               { tag: 'BUILD CLOCK', val: '48 Hours Non-Stop On-Campus', dot: 'bg-cyber-magenta' },
               { tag: 'CHALLENGE', val: 'Open Innovation · Software & Hardware', dot: 'bg-sky-400' },
               { tag: 'TEAM SIZE', val: '3–5 Builders per Team (Top 75 Finalists)', dot: 'bg-purple-400' },

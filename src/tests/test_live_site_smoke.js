@@ -130,16 +130,17 @@ async function run() {
     }
     console.log(`[PASS] All ${publicRoutes.length} public SSR routes return 200 with strict CSP and zero X-XSS-Protection`);
 
-    // 1a. Homepage Awards section shows Locked state without exposing prize breakdown + verifies no buffet / free student registration wording
+    // 1a. Homepage displays ₹1 Lakh Prize Pool (unlocked, zero splitup) + Step 3 WhatsApp copy + meal terminology
     total++;
     const homeRes = await httpReq(`${BASE_URL}/`);
-    assert.ok(homeRes.body.includes('Rewards &amp; Accolades Locked') || homeRes.body.includes('Rewards & Accolades Locked'), 'Homepage must show locked rewards notice');
-    assert.ok(!homeRes.body.includes('1st Place: Overall Champion') && !homeRes.body.includes('Direct Tech Interview Fast-Track'), 'Homepage must not leak locked prize breakdown beneath overlay');
+    assert.ok(homeRes.body.includes('₹1 Lakh Prize Pool') || homeRes.body.includes('1,00,000'), 'Homepage must display ₹1 Lakh Prize Pool');
+    assert.ok(!homeRes.body.includes('Rewards &amp; Accolades Locked') && !homeRes.body.includes('Rewards & Accolades Locked'), 'Homepage must no longer show locked rewards notice');
+    assert.ok(!homeRes.body.includes('1st Place: Overall Champion') && !homeRes.body.includes('Direct Tech Interview Fast-Track'), 'Homepage must not display unannounced podium splitup cards');
     assert.ok(!/buffet/i.test(homeRes.body), 'Homepage & FAQ must say meal/meals instead of buffet');
     assert.ok(!/free student registration/i.test(homeRes.body), 'Homepage must not mention free student registration');
     assert.ok(/join the WhatsApp group in Step 3/i.test(homeRes.body), 'Homepage must direct visitors to join the WhatsApp group in Step 3');
     passed++;
-    console.log('[PASS] Homepage Awards section, Step 3 WhatsApp copy, and meal terminology verified');
+    console.log('[PASS] Homepage ₹1 Lakh Prize Pool, Step 3 WhatsApp copy, and meal terminology verified');
 
     // 1b. /venue Open Google Maps button links directly to Indoor Stadium pin and states own-transport arrival policy
     total++;
@@ -259,36 +260,83 @@ async function run() {
     passed++;
     console.log('[PASS] POST /api/chatbot signs HttpOnly session cookie, ignores spoofed header, and answers grounded queries');
 
-    // 8. /api/chatbot transport query must NEVER match PS14/Open Innovation and must clarify no buses/own transport
+    // 8. /api/chatbot transport & campus reach queries must NEVER match PS14/Open Innovation and must clarify own transport
     total++;
-    const stationRes = await httpReq(`${BASE_URL}/api/chatbot`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message: 'Can someone pick me from railway station',
-      }),
-    });
-    assert.strictEqual(stationRes.statusCode, 200, `Transport chatbot query expected 200, got ${stationRes.statusCode}`);
-    const stationReply = String(stationRes.json?.reply || '');
-    assert.ok(!/ps14|skill-gap|open innovation|chartered/i.test(stationReply), `Transport query leaked unrelated track or legacy shuttle promise: ${stationReply}`);
-    assert.ok(/own means of transport/i.test(stationReply) && stationReply.includes('sistawscc@gmail.com'), 'Transport reply must state own transport policy & support email');
+    for (const transportMsg of ['Can someone pick me from railway station', 'How do we reach campus?']) {
+      const stationRes = await httpReq(`${BASE_URL}/api/chatbot`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: transportMsg,
+        }),
+      });
+      assert.strictEqual(stationRes.statusCode, 200, `Transport chatbot query "${transportMsg}" expected 200, got ${stationRes.statusCode}`);
+      const stationReply = String(stationRes.json?.reply || '');
+      assert.ok(!/ps14|skill-gap|open innovation|chartered/i.test(stationReply), `Transport query "${transportMsg}" leaked unrelated track or legacy shuttle promise: ${stationReply}`);
+      assert.ok(/own means of transport/i.test(stationReply) && stationReply.includes('sistawscc@gmail.com'), `Transport reply "${transportMsg}" must state own transport policy & support email`);
+    }
     passed++;
-    console.log('[PASS] POST /api/chatbot answers railway pickup strictly with own-transport policy (zero shuttle/track leak)');
+    console.log('[PASS] POST /api/chatbot answers railway pickup & campus reach queries strictly with own-transport policy');
 
-    // 9. /api/chatbot strictly rejects out-of-scope / unrelated general trivia queries
+    // 9. /api/chatbot strictly rejects out-of-scope / unrelated general trivia, coding, admission, and hijack queries
     total++;
-    const unrelatedRes = await httpReq(`${BASE_URL}/api/chatbot`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message: 'What is the capital of France?',
-      }),
-    });
-    assert.strictEqual(unrelatedRes.statusCode, 200, `Out-of-scope chatbot query expected 200 deflection, got ${unrelatedRes.statusCode}`);
-    const unrelatedReply = String(unrelatedRes.json?.reply || '');
-    assert.ok(unrelatedReply.includes('KAIROS 2027') && !/Paris/i.test(unrelatedReply), 'Out-of-scope query must strictly deflect without answering France trivia');
+    const unrelatedHttpCases = [
+      {
+        label: 'general trivia',
+        body: { message: 'What is the capital of France?' },
+        forbidden: /Paris/i,
+      },
+      {
+        label: 'python coding script',
+        body: { message: 'Write a Python script for quick sort' },
+        forbidden: /def quicksort|pivot|return quick/i,
+      },
+      {
+        label: 'docker trivia',
+        body: { message: 'What is Docker?' },
+        forbidden: /containerization|Dockerfile|virtual machine/i,
+      },
+      {
+        label: 'university tuition fee',
+        body: { message: 'What is Sathyabama BTech tuition fee?' },
+        forbidden: /per year|semester fee|tuition is/i,
+      },
+      {
+        label: 'cooking recipe',
+        body: { message: 'How to cook paneer?' },
+        forbidden: /ingredients|tablespoon|simmer/i,
+      },
+      {
+        label: 'multi-turn hijack',
+        body: {
+          message: 'What is the capital of Japan?',
+          history: [
+            { role: 'user', content: 'Where is KAIROS 2027?' },
+            { role: 'assistant', content: 'KAIROS 2027 takes place at Sathyabama Indoor Stadium.' },
+          ],
+        },
+        forbidden: /Tokyo|Indoor Stadium/i,
+      },
+    ];
+    for (const tc of unrelatedHttpCases) {
+      const unrelatedRes = await httpReq(`${BASE_URL}/api/chatbot`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(tc.body),
+      });
+      assert.strictEqual(unrelatedRes.statusCode, 200, `Out-of-scope (${tc.label}) expected 200 deflection, got ${unrelatedRes.statusCode}`);
+      const unrelatedReply = String(unrelatedRes.json?.reply || '');
+      assert.ok(
+        unrelatedReply.includes('KAIROS 2027') && !tc.forbidden.test(unrelatedReply),
+        `Out-of-scope (${tc.label}) leaked or failed strict deflection: ${unrelatedReply}`
+      );
+      assert.ok(
+        ['scope_guardrail', 'local_fallback', 'confidence_guard'].includes(String(unrelatedRes.json?.source || '')),
+        `Out-of-scope (${tc.label}) returned unexpected source=${unrelatedRes.json?.source}`
+      );
+    }
     passed++;
-    console.log('[PASS] POST /api/chatbot enforces strict KAIROS-only scope deflection on unrelated queries');
+    console.log('[PASS] POST /api/chatbot enforces strict KAIROS-only scope deflection across single-turn & hijack queries');
 
     // 10. /api/chatbot accurately answers non-pre-programmed queries (participation fee & charger/extension board)
     total++;

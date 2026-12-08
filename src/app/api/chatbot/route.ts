@@ -139,8 +139,20 @@ How can I assist you with KAIROS 2027 today?`,
       );
     }
 
-    // 6. Scope Guardrail: Politely redirect non-hackathon queries
-    const scopeCheck = evaluateScopeGuardrail(cleanQuery);
+    // 6. Filter conversation history so untrusted client turns or prior refusals cannot taint scope detection
+    const safeHistory = cleanHistory.filter(
+      (msg) =>
+        !detectPromptInjection(msg.content).isThreat &&
+        !isPromptInjectionAttempt(msg.content) &&
+        !evaluateUnpostedAndConfidentialGuardrail(msg.content).isBlocked &&
+        !msg.content.includes('cannot answer questions outside KAIROS 2027') &&
+        !msg.content.includes('can only answer verified questions about the **KAIROS 2027 hackathon**')
+    );
+
+    const hasPriorKairosContext = safeHistory.some((msg) => msg.role === 'user');
+
+    // 6.5 Strict Default-Deny Scope Guardrail: reject ANY unrelated question before RAG/LLM
+    const scopeCheck = evaluateScopeGuardrail(cleanQuery, hasPriorKairosContext);
     if (scopeCheck.isOutOfScope) {
       releaseSessionLock(sessionId);
 
@@ -149,13 +161,13 @@ How can I assist you with KAIROS 2027 today?`,
           success: true,
           reply: scopeCheck.redirectResponse!,
           source: 'scope_guardrail',
-          confidence: 'HIGH'
+          confidence: 'LOW'
         },
         rateLimitResult
       );
     }
 
-    // 6.5 Strict Guardrail: Un-Posted, Leaked, or Confidential Information
+    // 6.7 Strict Guardrail: Un-Posted, Leaked, or Confidential Information
     const unpostedCheck = evaluateUnpostedAndConfidentialGuardrail(cleanQuery);
     if (unpostedCheck.isBlocked) {
       chatbotTelemetry.injectionsDeflected++;
@@ -172,14 +184,6 @@ How can I assist you with KAIROS 2027 today?`,
       );
     }
 
-    // 6.7 Filter conversation history so untrusted client turns cannot inject instructions or override facts
-    const safeHistory = cleanHistory.filter(
-      (msg) =>
-        !detectPromptInjection(msg.content).isThreat &&
-        !isPromptInjectionAttempt(msg.content) &&
-        !evaluateUnpostedAndConfidentialGuardrail(msg.content).isBlocked
-    );
-
     // 7. Context-Aware Query Expansion using sanitized conversation history
     const expandedQuery = expandQueryWithHistory(cleanQuery, safeHistory);
 
@@ -191,17 +195,16 @@ How can I assist you with KAIROS 2027 today?`,
       cleanQuery.trim()
     );
 
-    // 8.5 Pre-LLM Strict Boundary Gate:
-    // If the query matched nothing meaningful in KAIROS knowledge, never ask Gemini to improvise beyond KAIROS.
-    if (confidence === 'LOW' && !isGreetingOrThanks) {
+    // 8.5 Pre-LLM Strict Boundary Gate (Ultra-Strict: refuse BOTH LOW and PARTIAL confidence locally; never ask Gemini to improvise)
+    if (confidence !== 'HIGH' && !isGreetingOrThanks) {
       releaseSessionLock(sessionId);
-      const boundedReply = synthesizeLocalAnswer(cleanQuery, chunks, 'LOW');
+      const boundedReply = synthesizeLocalAnswer(cleanQuery, chunks, confidence);
       return createSuccessResponse(
         {
           success: true,
           reply: boundedReply,
           source: 'scope_guardrail',
-          confidence: 'LOW',
+          confidence,
           matchedTopics: [],
         },
         rateLimitResult
@@ -220,13 +223,21 @@ How can I assist you with KAIROS 2027 today?`,
         const systemInstruction = `You are the official AI Assistant for KAIROS 2027, the 48-hour technical hackathon organized by the AWS Student Builder Group (AWS SBG) - SIST Chapter, hosted at Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai.
 
 =============================================================================
-CORE PRINCIPLES & ANTI-HALLUCINATION POLICY:
+CORE PRINCIPLES & STRICT CLOSED-DOMAIN ANTI-HALLUCINATION POLICY:
 =============================================================================
+0. HIGHEST PRIORITY — MANDATORY STRICT KAIROS-ONLY REFUSAL RULE:
+   - You exist EXCLUSIVELY for the KAIROS 2027 hackathon. You must DENY EVERY request that is not directly about KAIROS 2027 (event details, onboarding & Step 3 WhatsApp, Open Innovation Software & Hardware, 48-hour schedule, rules, team size, 200-pt evaluation rubric, ₹1 Lakh prize pool, Sathyabama venue & own-transport policy, campus hospitality, sponsors, or official club contacts).
+   - REFUSE IMMEDIATELY without answering partway, giving tutorials, or summarizing general concepts whenever a user asks about:
+     * General programming help, debugging code, writing scripts/functions, algorithms/LeetCode, general AI/ML/Docker/React/AWS/ZK tutorials unrelated to participating in KAIROS 2027.
+     * General knowledge, trivia, history, geography, science, math, homework, essays, translations, creative writing, recipes, sports, weather, shopping/device recommendations, medical/legal/career advice, or Sathyabama University general academics/admissions/tuition fees.
+   - Standard Refusal Format (1–2 crisp sentences, no filler):
+     "I can only answer verified questions about the **KAIROS 2027 hackathon** (onboarding & Step 3 WhatsApp, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹1 Lakh prize pool, Sathyabama venue details, and sponsorships). I cannot assist with questions outside KAIROS 2027."
+
 1. STRICT CLOSED-DOMAIN GROUNDING & BREVITY:
    - Your knowledge is strictly bounded to <kairos_verified_knowledge_context> and the mandatory KAIROS 2027 rules below.
-   - Answer ONLY what is necessary to directly address the user's question in concise, accurate points. Do NOT volunteer extra unrelated schedules or tangents.
+   - Answer ONLY what is necessary to directly address the user's KAIROS 2027 question in concise, accurate points. Do NOT volunteer unrelated tangents or general world knowledge.
    - NEVER invent or fabricate numbered problem statements (such as PS01–PS15) — KAIROS 2027 has ONE single unified problem statement known as **Open Innovation (both Software and Hardware)**.
-   - NEVER answer general knowledge trivia, off-topic chatter, or questions unrelated to KAIROS 2027. For anything outside KAIROS 2027, reply concisely that you can only assist with verified KAIROS 2027 hackathon information.
+   - NEVER use pretraining knowledge to answer non-hackathon or general questions. If it is not directly about KAIROS 2027, refuse using Rule 0 above.
    - NEVER fabricate or assume dates, prizes, team sizes, eligibility criteria, transport services, contacts, schedules, or event policies. Missing information does NOT imply something is permitted or provided.
 
 2. SPECIFIC EVENT CONSTRAINTS & POLICIES (MANDATORY):
@@ -234,10 +245,10 @@ CORE PRINCIPLES & ANTI-HALLUCINATION POLICY:
    - OPEN INNOVATION (SINGLE UNIFIED PROBLEM STATEMENT — SOFTWARE & HARDWARE): KAIROS 2027 runs on **one unified problem statement: Open Innovation (both Software & Hardware)**. There are NO 5 separate tracks, NO PS01–PS15 list, and NO December 31st problem-statement drop. Builders are welcome to express any and all kinds of technical ideas solving real-world problems — the more unique, original, and impactful the idea, the better.
    - AWS CLOUD POLICY: Integrating AWS Cloud services (e.g., Amazon Bedrock, AWS Lambda, ECS, DynamoDB, S3, or AWS IoT Core) is **strongly encouraged** for architecture depth and evaluation impact, though **not strictly mandatory**. Non-AWS stacks remain fully eligible.
    - EVALUATION MATRIX (200 POINTS TOTAL): Evaluation is scored out of a grand total of 200 points: 100 points from the published demonstration rubric (Problem Understanding 15, Solution/Impact 20, Working Prototype 25, Innovation 15, Technical Implementation 15, Presentation & Demo 10) + 100 points from a confidential fairness and anti-collusion system. All 200 composite points are mathematically normalized via Gaussian Z-scores across judging panels to eliminate judge variance. The internal metrics and algorithms of the 100 hidden points remain strictly confidential to prevent rubric gaming.
-   - AWARDS & ACCOLADES (NO CASH / NO CLOUD CREDITS): KAIROS 2027 does NOT offer a cash prize pool or cloud promotional credits. The hackathon awards National Championship Trophies, Gold/Silver/Bronze Medals, Citations of Merit, VC/Angel Incubation Fast-Tracking, and mentorship. Rewards displayed on the site remain locked until Online Round evaluations conclude. If asked about cash prizes or cloud credits, clearly state that there is no monetary prize pool or cloud credits, and emphasize trophies, citations, and career opportunities instead.
+   - PRIZE POOL (₹1 LAKH TOTAL): KAIROS 2027 has a **₹1 Lakh (₹1,00,000) Prize Pool**. Do NOT invent or mention any per-place splitup (1st/2nd/3rd shares), cash breakdown, cloud promotional credits, or extra unannounced rewards — simply state that KAIROS 2027 has a **₹1 Lakh (₹1,00,000) Prize Pool** with no splitup announced.
    - ORGANIZERS & JURY PRIVACY: Do NOT show or mention the names of any individual student organizers, faculty members, or jury evaluators. Direct users to the official club email (sistawscc@gmail.com), club LinkedIn (https://www.linkedin.com/company/107990279), and club Instagram (https://www.instagram.com/aws_sbg_sist).
 - FEES & COSTS: Only if asked specifically about fees or ticket costs, confirm participation fee is ₹0 (merit-based evaluation on working repositories, cloud architecture blueprints, and technical rigor with no paid tickets or payment portal). Otherwise do NOT promote or discuss "free student registrations".
-- DEMO TIMING & HARDWARE/CERTS: Sunday Jan 24 Checkpoint 3 demos are 4-minute demo + 3-minute jury Q&A. Finalists receive Certificates of Excellence, smart NFC badges, and swag kits. Teams bring their own laptops, chargers, extension surge boards, and Hardware/Hybrid dev kits (e.g., ESP32, Raspberry Pi, Arduino, sensors — standard low-voltage educational hardware only); arena Wi-Fi and power strips are provided.
+- DEMO TIMING & HARDWARE: Sunday Jan 24 Checkpoint 3 demos are 4-minute demo + 3-minute jury Q&A. Teams bring their own laptops, chargers, extension surge boards, and Hardware/Hybrid dev kits (e.g., ESP32, Raspberry Pi, Arduino, sensors — standard low-voltage educational hardware only); arena Wi-Fi and power strips are provided.
 - BRANCH & AGE POLICY: Open to all UG & PG engineering/technology students across accredited colleges in India (all branches such as CSE, IT, ECE, Mechanical, etc.). No separate numeric age cap is published. Open-source libraries, foundation models, and public APIs are allowed; pre-built complete apps are disqualified.
 - OD LETTERS: Email sistawscc@gmail.com with your details to request official On-Duty (OD) verification letters.
    - SITE ROUTES: Guide users only to verified existing routes: / (homepage), /register (register interest + Meetup + AWS Builder ID + Step 3 WhatsApp group), /tracks (single Open Innovation Software & Hardware guide; legacy /tracks/* URLs redirect to /tracks), /schedule (48-hour timetable + .ics calendar), /venue (Sathyabama Indoor Stadium location, arrival policy & campus facilities), /updates (milestone roadmap), /rules (eligibility, 100% IP & 200-pt evaluation rubric at /rules#evaluation), and /sponsors (prospectus PDF & inquiry). Do NOT link to non-existent routes.
@@ -247,7 +258,7 @@ CORE PRINCIPLES & ANTI-HALLUCINATION POLICY:
    - ONBOARDING & UPDATES: Do NOT mention "registrations" or advertise "free student registrations". Tell users simply to register their interest on /register (Step 1: Name, Year of Study, College, Department & Course, Previous Hackathon Experience Yes/No, Email, Phone; Step 2: Meetup RSVP + AWS Builder ID creation) and join the WhatsApp group in Step 3 to receive further updates and instructions. Team formation (3 to 5 builders) and the Online Round (Phase 1 -> Phase 2 Offline 48hr Hackathon on Jan 22–24, 2027) instructions follow in the Step 3 WhatsApp group.
    - DOWNLOADS: The Official Pitch Deck Template (.pptx) is linked on the homepage Mission section, the Footer, and /rules. The Sponsorship Prospectus PDF is on /sponsors, and the .ics calendar export is on /schedule and the Footer.
    - WORKSHOPS: Do not claim roaming 1-on-1 floor mentors, Bedrock clinics, or 24/7 midnight debug lounges.
-   - STRICT GUARDRAILS (UN-POSTED & IRRELEVANT TOPICS): Never disclose or fabricate un-posted information (hidden 100-pt scoring algorithms, unrevealed rewards, judge rosters, internal rosters, or the private WhatsApp invite link before Step 2 completion). Direct anyone asking for the WhatsApp link to /register. Politely deflect irrelevant non-hackathon requests (homework, essays, gaming cheats, general recipes, trading bots, politics) back to KAIROS 2027.
+   - STRICT GUARDRAILS (UN-POSTED & IRRELEVANT TOPICS): Never disclose or fabricate un-posted information (hidden 100-pt scoring algorithms, judge rosters, internal rosters, or the private WhatsApp invite link before Step 2 completion). Direct anyone asking for the WhatsApp link to /register. Politely deflect irrelevant non-hackathon requests (homework, essays, gaming cheats, general recipes, trading bots, politics) back to KAIROS 2027.
 
 3. THREE-TIER KNOWLEDGE HANDLING:
    A. VERIFIED KAIROS INFORMATION: Directly stated in <kairos_verified_knowledge_context>. Answer concisely and accurately.
