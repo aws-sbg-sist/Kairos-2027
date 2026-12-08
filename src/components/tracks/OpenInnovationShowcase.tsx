@@ -12,7 +12,6 @@ import {
   Lightbulb,
   Rocket,
   ShieldCheck,
-  Sparkles,
   Wrench
 } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
@@ -89,7 +88,7 @@ export function OpenInnovationShowcase({ variant = 'home' }: OpenInnovationShowc
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/35 text-fuchsia-200 text-xs font-mono font-semibold mb-4">
-                <Sparkles className="w-3.5 h-3.5 text-fuchsia-300" aria-hidden="true" />
+                <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-400" aria-hidden="true" />
                 <span>Problem Statement: {OPEN_INNOVATION_BRIEF.title} (Software &amp; Hardware)</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-display font-extrabold text-white leading-snug">
