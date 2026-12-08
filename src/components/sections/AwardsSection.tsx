@@ -79,7 +79,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
             >
               <div className="relative w-full aspect-[4/3] overflow-hidden">
                 <Image
-                  src="/assets/visuals/trophy-pass.jpg"
+                  src="/assets/visuals/trophy-pass.png"
                   alt="KAIROS 2027 Championship Trophy and Smart NFC Builder Badge"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
