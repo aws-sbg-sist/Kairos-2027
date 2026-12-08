@@ -157,7 +157,7 @@ export const KeyboardShortcutsModal: React.FC = () => {
   const shortcuts = [
     { key: singleKeyEnabled ? '?' : 'Alt+/', label: 'Open or close shortcuts menu', icon: Command },
     { key: `${prefix}M`, label: 'Toggle UI sound effects', icon: Volume2 },
-    { key: `${prefix}R`, label: 'Go to Registration', icon: ArrowRight },
+    { key: `${prefix}R`, label: 'Register Your Interest', icon: ArrowRight },
     { key: `${prefix}K`, label: 'Go to 5 Hackathon Tracks', icon: Layers },
     { key: `${prefix}S`, label: 'Go to 48-Hour Schedule', icon: Calendar },
     { key: `${prefix}V`, label: 'Go to Chennai Venue Guide', icon: MapPin },

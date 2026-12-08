@@ -39,7 +39,7 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight"
               />
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Start with individual interest registration now, submit your team abstract and prototype in the Online Round, and qualify for the 48-hour Chennai finals.
+                Register your interest and join the WhatsApp group in Step 3 to receive further updates and instructions for team formation and the Online Round.
               </p>
             </div>
 
@@ -177,7 +177,7 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                         >
                           {regOpen ? (
                             <>
-                              <span>Register Interest</span>
+                              <span>Register Your Interest</span>
                               <ArrowRight className="w-3.5 h-3.5 text-purple-300 shrink-0 group-hover/btn:translate-x-1 transition-transform" />
                             </>
                           ) : (

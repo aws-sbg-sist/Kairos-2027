@@ -132,13 +132,16 @@ async function run() {
     }
     console.log(`[PASS] All ${publicRoutes.length} public SSR routes return 200 with strict CSP and zero X-XSS-Protection`);
 
-    // 1a. Homepage Awards section shows Locked state without rendering podium prize rows underneath
+    // 1a. Homepage Awards section shows Locked state without exposing prize breakdown + verifies no buffet / free student registration wording
     total++;
     const homeRes = await httpReq(`${BASE_URL}/`);
     assert.ok(homeRes.body.includes('Rewards &amp; Accolades Locked') || homeRes.body.includes('Rewards & Accolades Locked'), 'Homepage must show locked rewards notice');
     assert.ok(!homeRes.body.includes('1st Place: Overall Champion') && !homeRes.body.includes('Direct Tech Interview Fast-Track'), 'Homepage must not leak locked prize breakdown beneath overlay');
+    assert.ok(!/buffet/i.test(homeRes.body), 'Homepage & FAQ must say meal/meals instead of buffet');
+    assert.ok(!/free student registration/i.test(homeRes.body), 'Homepage must not mention free student registration');
+    assert.ok(/join the WhatsApp group in Step 3/i.test(homeRes.body), 'Homepage must direct visitors to join the WhatsApp group in Step 3');
     passed++;
-    console.log('[PASS] Homepage Awards section renders locked notice cleanly without exposing prize breakdown');
+    console.log('[PASS] Homepage Awards section, Step 3 WhatsApp copy, and meal terminology verified');
 
     // 1b. /venue Open Google Maps button links directly to Indoor Stadium pin (without blocked maps.app.goo.gl shortener)
     total++;
@@ -147,6 +150,7 @@ async function run() {
     assert.ok(!venueRes.body.includes('maps.app.goo.gl'), '/venue must not rely on maps.app.goo.gl shortlinks that time out on restricted networks');
     assert.ok(!venueRes.body.includes('maps.google.com/?q=Sathyabama'), '/venue must not use legacy campus-wide maps query link');
     passed++;
+    assert.ok(!/buffet/i.test(venueRes.body), '/venue must say meals instead of buffet');
     console.log('[PASS] /venue Google Maps button links directly to Sathyabama Indoor Stadium pin');
 
     // 2. Schedule page contains Day 1, Day 2, Day 3 table cells cleanly (no bare "Day" cells)
@@ -282,7 +286,7 @@ async function run() {
     assert.strictEqual(feeRes.statusCode, 200);
     const feeReply = String(feeRes.json?.reply || '');
     assert.ok(/100% Free|₹0|no entry fee/i.test(feeReply), `Participation fee reply must state ₹0 / Free directly: ${feeReply}`);
-    assert.ok(!/^• 7 complimentary buffet/m.test(feeReply), 'Participation fee reply must lead with fee policy, not buffet meals');
+    assert.ok(!/^• 7 complimentary (?:buffet )?meals/i.test(feeReply), 'Participation fee reply must lead with fee policy, not meals list');
 
     const chargerRes = await httpReq(`${BASE_URL}/api/chatbot`, {
       method: 'POST',

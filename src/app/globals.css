@@ -326,32 +326,30 @@ h6,
   display: inline-block;
 }
 
-/* Glowing text gradients with subtle live holographic shimmer */
-@keyframes gradientFlow {
-  0% {
-    background-position: 0% 50%;
+/* Glowing text gradients with GPU-composited continuous spectrum shift (zero main-thread repaints) */
+@keyframes kairosColorCycle {
+  0%, 100% {
+    filter: hue-rotate(-42deg) saturate(1.1);
   }
   50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+    filter: hue-rotate(56deg) saturate(1.16);
   }
 }
 
 .gradient-text-kairos {
   background: linear-gradient(
     120deg,
-    var(--gradient-kairos-start) 0%,
-    var(--gradient-kairos-mid1) 24%,
-    var(--gradient-kairos-mid2) 52%,
-    #38bdf8 76%,
-    var(--gradient-kairos-mid2) 92%,
-    var(--gradient-kairos-end) 100%
+    var(--gradient-kairos-mid1) 0%,
+    var(--gradient-kairos-mid2) 28%,
+    #38bdf8 58%,
+    var(--gradient-kairos-end) 84%,
+    var(--gradient-kairos-mid2) 100%
   );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  animation: kairosColorCycle 5.5s ease-in-out infinite;
+  will-change: filter;
 }
 
 .text-glow-kairos {
@@ -1345,5 +1343,7 @@ a[role="button"]:not(:disabled):active,
   .cyber-beam-border::before,
   .cyber-nebula-orb {
     animation: none !important;
+    filter: none !important;
+    will-change: auto !important;
   }
 }

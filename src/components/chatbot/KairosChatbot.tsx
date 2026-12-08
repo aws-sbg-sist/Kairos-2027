@@ -21,7 +21,7 @@ const INITIAL_MESSAGES: Message[] = [
 I am the official AWS Student Builder Group AI Assistant. Ask me anything about:
 • **National Championship Trophies, Medals & Citations of Merit**
 • **5 Technical Tracks** (Agentic AI, Cloud-Native, IoT, FinTech, Open Innovation)
-• **Dual-Phase Selection** & Nationwide Registration
+• **Register Your Interest** & Step 3 WhatsApp Updates
 • **Complimentary Meals & Transit Bus Fleet**
 • **Venue:** Sathyabama Indoor Stadium, Chennai
 
@@ -33,7 +33,7 @@ What would you like to know?`,
 const SUGGESTED_PROMPTS = [
   'Awards & trophies?',
   'What are the 5 tracks?',
-  'How does registration work?',
+  'How do I join & get updates?',
   'Full 48-hour schedule?',
   'Where is the venue?',
   'Meals & transit buses?',

@@ -366,7 +366,7 @@ export default function RegisterPage() {
               {isGateOpen ? (
                 <>
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>Interest Registrations Live</span>
+                  <span>Interest Intake Live</span>
                 </>
               ) : (
                 <>
@@ -377,11 +377,11 @@ export default function RegisterPage() {
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
-              Register for <span className="gradient-text-kairos">KAIROS 2027</span>
+              Register Your Interest for <span className="gradient-text-kairos">KAIROS 2027</span>
             </h1>
 
             <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
-              Submit your individual interest details below. Online Round dates and 3–5 member team formation will be announced on WhatsApp.
+              Register your interest below and join the WhatsApp group in Step 3 to receive further updates and instructions.
             </p>
           </div>
 
@@ -401,10 +401,10 @@ export default function RegisterPage() {
                     Opens Tonight · 12:00 AM IST
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-display font-black text-white">
-                    Interest Registration Unlocks at Midnight
+                    Interest Portal Unlocks at Midnight
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
-                    Keep your college details, email, and phone number ready. The 3-step individual onboarding opens automatically when the clock strikes 12:00 AM IST.
+                    Keep your college details, email, and phone number ready. Register your interest at 12:00 AM IST and join the WhatsApp group in Step 3 to receive further updates and instructions.
                   </p>
                 </div>
 
@@ -448,7 +448,7 @@ export default function RegisterPage() {
             </div>
           ) : (
             <div className="space-y-6">
-              <h2 className="sr-only">Registration Progress &amp; Form</h2>
+              <h2 className="sr-only">Interest Onboarding Progress &amp; Form</h2>
               {/* 3-Step Visual Stepper */}
               <div className="grid grid-cols-3 gap-1.5 sm:gap-4 p-1.5 sm:p-3 rounded-2xl bg-aws-squidInk/95 border border-white/10">
                 {stepsMeta.map((s) => {
@@ -506,9 +506,9 @@ export default function RegisterPage() {
                     <ShieldCheck className="w-5 h-5 text-purple-300 shrink-0 mt-0.5" />
                     <div className="text-xs sm:text-sm text-slate-200 leading-relaxed">
                       <strong className="text-white block mb-0.5">
-                        Step 1 of 3: Individual Interest Registration
+                        Step 1 of 3: Register Your Interest
                       </strong>
-                      No team is required right now. This step records your individual interest, and details on team formation and the Online Round will follow.
+                      No team is required right now. Complete Step 1, finish Step 2, and join the WhatsApp group in Step 3 to receive further updates and instructions.
                     </div>
                   </div>
 
@@ -730,7 +730,7 @@ export default function RegisterPage() {
                       Step 2 of 3: Meetup &amp; AWS Builder ID
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                      Complete both signups below to move to Step 3 and view the KAIROS 2027 WhatsApp group link.
+                      Complete both signups below to move to Step 3 and join the KAIROS 2027 WhatsApp group for further updates and instructions.
                     </p>
                   </div>
 
@@ -915,7 +915,7 @@ export default function RegisterPage() {
                           <span>Saving Verification...</span>
                         ) : (
                           <>
-                            <span>Proceed to WhatsApp Group Link</span>
+                            <span>Proceed to Step 3: WhatsApp Group</span>
                             <ArrowRight className="w-4 h-4" />
                           </>
                         )}
@@ -949,7 +949,7 @@ export default function RegisterPage() {
 
                     {registrationId && (
                       <span className="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-950/70 text-emerald-300 border border-emerald-500/40">
-                        REGISTRATION ID: {registrationId}
+                        REFERENCE ID: {registrationId}
                       </span>
                     )}
 
@@ -958,7 +958,7 @@ export default function RegisterPage() {
                     </h2>
 
                     <p className="text-sm sm:text-base text-slate-300 max-w-lg mx-auto leading-relaxed">
-                      Your individual interest details, Meetup membership, and AWS Builder ID setup have been recorded. Team formation &amp; Online Round dates will be announced shortly.
+                      Your interest details, Meetup membership, and AWS Builder ID setup have been recorded. Join the WhatsApp group below in Step 3 to receive further updates and instructions.
                     </p>
                   </div>
 
@@ -974,7 +974,7 @@ export default function RegisterPage() {
                         Join the KAIROS 2027 WhatsApp Group
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        All Online Round announcements, problem statement releases, and team formation instructions will be posted here first.
+                        Join the WhatsApp group in Step 3 below to receive further updates and instructions on Online Round announcements, problem statements, and team formation.
                       </p>
                     </div>
 

@@ -117,13 +117,13 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
             >
               {regOpen ? (
                 <>
-                  <span>Register Interest Now</span>
+                  <span>Register Your Interest</span>
                   <ArrowRight className="w-3.5 h-3.5 text-amber-300" />
                 </>
               ) : (
                 <>
                   <Clock className="w-3.5 h-3.5 text-amber-300" />
-                  <span>Registrations Open 12 AM IST</span>
+                  <span>Opens 12 AM IST</span>
                 </>
               )}
             </Link>

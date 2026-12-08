@@ -115,7 +115,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: 'Individual interest registrations open tonight at 12:00 AM IST.',
+        error: 'Interest submissions open tonight at 12:00 AM IST.',
         code: 'REGISTRATIONS_LOCKED',
         opensAt: regWindow.opensAt,
         remainingMs: regWindow.remainingMs,
@@ -130,7 +130,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: 'The registration deadline has passed. Registrations are closed.',
+          error: 'This onboarding window has closed.',
           code: 'REGISTRATION_DEADLINE_EXCEEDED',
         },
         { status: 403 }
@@ -247,7 +247,7 @@ export async function POST(req: NextRequest) {
           {
             success: false,
             error:
-              'This email is already registered for KAIROS 2027 Individual Interest Registration. For support, email sistawscc@gmail.com.',
+              'Interest has already been submitted with this email address. Join the WhatsApp group in Step 3 or email sistawscc@gmail.com for support.',
             code: 'EMAIL_ALREADY_REGISTERED',
           },
           { status: 409 }
@@ -302,7 +302,7 @@ export async function POST(req: NextRequest) {
           registrationId: entryId,
           fullName,
           email,
-          message: 'Details updated! Proceed to Step 2 to complete Meetup & AWS Builder ID registration.',
+          message: 'Details updated! Proceed to Step 2 and join the WhatsApp group in Step 3 for further updates and instructions.',
         },
         { status: 200 }
       );
@@ -382,7 +382,7 @@ export async function POST(req: NextRequest) {
         registrationId: entryId,
         fullName,
         email,
-        message: 'Details saved! Complete Meetup & AWS Builder ID registration to unlock the final step.',
+        message: 'Details saved! Complete Step 2 to unlock the WhatsApp group in Step 3 for further updates and instructions.',
       },
       { status: 201 }
     );
@@ -398,7 +398,7 @@ export async function POST(req: NextRequest) {
   } catch (err: any) {
     console.error('[API Register Step 1 Error]:', err);
     return NextResponse.json(
-      { success: false, error: 'Failed to record registration.' },
+      { success: false, error: 'Failed to save your details.' },
       { status: 500 }
     );
   }

@@ -58,7 +58,7 @@ export default function HomePage() {
       },
       {
         '@type': 'VirtualLocation',
-        name: 'KAIROS 2027 Phase 1 Online Round & Interest Registration Portal',
+        name: 'KAIROS 2027 Interest Portal',
         url: `${siteUrl}/register`,
       },
     ],
@@ -100,7 +100,7 @@ export default function HomePage() {
     },
     offers: {
       '@type': 'Offer',
-      name: 'Free National Hackathon Registration & Online Round Qualifier Entry',
+      name: 'KAIROS 2027 Interest Portal & Online Round Entry',
       price: '0',
       priceCurrency: 'INR',
       availability: 'https://schema.org/InStock',
@@ -108,7 +108,7 @@ export default function HomePage() {
       validThrough: '2027-01-04T18:00:00+05:30',
       url: `${siteUrl}/register`,
       description:
-        'Free national individual interest registration and Online Round qualification toward the January 22–24, 2027 Chennai 48-hour finale.',
+        'Register your interest and join the WhatsApp group in Step 3 to receive further updates and instructions toward the January 22–24, 2027 Chennai 48-hour finale.',
     },
     organizer: {
       '@type': 'Organization',

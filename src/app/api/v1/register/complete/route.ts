@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: 'Individual interest registrations open tonight at 12:00 AM IST.',
+        error: 'Interest submissions open tonight at 12:00 AM IST.',
         code: 'REGISTRATIONS_LOCKED',
         opensAt: regWindow.opensAt,
       },
@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: 'The registration deadline has passed. Registrations are closed.',
+          error: 'This onboarding window has closed.',
           code: 'REGISTRATION_DEADLINE_EXCEEDED',
         },
         { status: 403 }
@@ -117,7 +117,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Please open and complete both the Meetup.com registration link and the AWS Builder ID link before continuing.',
+          error: 'Please open and complete both the Meetup.com and AWS Builder ID links before continuing.',
         },
         { status: 400 }
       );
@@ -127,7 +127,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Please check both confirmation boxes verifying you have registered on Meetup and created your AWS Builder ID.',
+          error: 'Please check both confirmation boxes verifying you have joined Meetup and created your AWS Builder ID.',
         },
         { status: 400 }
       );
@@ -232,7 +232,7 @@ export async function POST(req: NextRequest) {
         fullName: existing?.fullName || session.fullName,
         email: session.email,
         whatsappUrl: getWhatsappGroupInviteUrl(),
-        message: 'Meetup & AWS Builder ID confirmed! You can now join the official KAIROS 2027 WhatsApp group.',
+        message: 'Meetup & AWS Builder ID confirmed! Join the official KAIROS 2027 WhatsApp group in Step 3 to receive further updates and instructions.',
       },
       { status: 200 }
     );

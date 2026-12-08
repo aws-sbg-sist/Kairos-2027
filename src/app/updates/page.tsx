@@ -14,7 +14,7 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   title: 'Updates & Milestones | KAIROS Jan 2027 Chennai Hackathon',
   description:
-    'Official milestones, free registration status, Dec 31 problem drops & Jan 22–24, 2027 schedule updates for KAIROS 2027 in Chennai, Tamil Nadu.',
+    'Official milestones, interest portal updates, Dec 31 problem drops & Jan 22–24, 2027 schedule updates for KAIROS 2027 in Chennai, Tamil Nadu.',
   keywords: [
     'KAIROS 2027 updates',
     'upcoming hackathon announcements 2027',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ...buildShareMetadata({
     path: '/updates',
     title: 'Updates & Deadlines — KAIROS 2027 Chennai',
-    description: 'Live registration status, Dec 31 problem drops, Jan 4 Online Round cutoff & Top 75 Chennai finale.',
+    description: 'Live Step 3 WhatsApp onboarding, Dec 31 problem drops, Jan 4 Online Round cutoff & Top 75 Chennai finale.',
     alt: 'KAIROS 2027 Updates & Milestones',
     type: 'article',
   }),
@@ -36,11 +36,11 @@ const MILESTONE_UPDATES = [
     dateIso: '2026-12-05',
     dateLabel: 'December 5, 2026',
     status: 'LIVE NOW',
-    title: 'Individual Interest Registration Open',
+    title: 'Register Your Interest & Join WhatsApp Community',
     summary:
-      'Individual interest registration is open free for engineering and technology students across India at kairos2027.in/register. Complete your profile, AWS SBG SIST Meetup RSVP, and AWS Builder ID setup to join the official WhatsApp announcement group.',
+      'Register your interest at kairos2027.in/register, complete your AWS SBG SIST Meetup RSVP and AWS Builder ID setup, and join the WhatsApp group in Step 3 to receive further updates and instructions.',
     ctaHref: '/register',
-    ctaLabel: 'Complete Interest Registration',
+    ctaLabel: 'Register Your Interest',
   },
   {
     dateIso: '2026-12-31',
@@ -227,7 +227,7 @@ export default function UpdatesPage() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                 <p className="text-xs sm:text-sm text-slate-200">
-                  Register interest now so Online Round submission windows and team formation links are sent directly to registered participants.
+                  Register your interest and join the WhatsApp group in Step 3 to receive further updates and instructions.
                 </p>
               </div>
               <Link
@@ -235,7 +235,7 @@ export default function UpdatesPage() {
                 data-cursor-label="REGISTER"
                 className="min-h-[44px] px-5 py-2.5 rounded-xl btn-primary-themed text-xs font-bold text-white shrink-0 inline-flex items-center justify-center gap-1.5 shine-hover"
               >
-                <span>Register Free</span>
+                <span>Register Your Interest</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </section>

@@ -168,7 +168,7 @@ export const Navbar: React.FC = () => {
               }}
               className="relative group px-4 py-2 rounded-lg text-xs font-bold text-white btn-primary-themed shadow-md shadow-purple-900/40 transition-transform active:scale-[0.96] flex items-center gap-1.5 whitespace-nowrap shine-hover"
             >
-              <span>{regOpen ? 'Register Now' : 'Opens 12 AM IST'}</span>
+              <span>{regOpen ? 'Register Interest' : 'Opens 12 AM IST'}</span>
               {regOpen ? (
                 <ArrowUpRight className="w-3.5 h-3.5 text-purple-100" />
               ) : (
@@ -272,7 +272,7 @@ export const Navbar: React.FC = () => {
                     ) : (
                       <Clock className="w-3.5 h-3.5 text-purple-200" />
                     )}
-                    <span>{regOpen ? 'Register Interest Now' : 'Registrations Open 12 AM IST'}</span>
+                    <span>{regOpen ? 'Register Your Interest' : 'Opens 12 AM IST'}</span>
                   </Link>
                 </div>
               </motion.div>

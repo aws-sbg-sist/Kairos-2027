@@ -3,7 +3,7 @@ export const EVENT_CONFIG = {
   edition: 'Grand Edition',
   tagline: '48-Hour AWS Student Hackathon in Chennai, Tamil Nadu (Jan 22–24, 2027).',
   subtitle: '48 Hours of AWS Cloud & AI Engineering at Sathyabama IST, Chennai (Teams of 3-5).',
-  notificationBar: 'INDIVIDUAL INTEREST REGISTRATIONS OPEN NOW • 48-HOUR AWS CLOUD HACKATHON • SATHYABAMA CHENNAI',
+  notificationBar: 'REGISTER YOUR INTEREST & JOIN WHATSAPP IN STEP 3 FOR FURTHER UPDATES • 48-HOUR AWS CLOUD HACKATHON • SATHYABAMA CHENNAI',
   registrationsOpen: false, // Team Portal remains locked until Online Round opens
   individualRegistrationForcedOpen:
     process.env.NEXT_PUBLIC_FORCE_INDIVIDUAL_REG_OPEN === 'true' ||
@@ -259,7 +259,7 @@ export const DUAL_PHASE_PIPELINE = [
     title: 'Online Round',
     dates: 'Interest Live · Opens Soon',
     scale: '2,000+ Expected Applicants',
-    description: 'Individual interest registration is live now on /register. Next, teams of 3–5 submit their abstract, cloud architecture diagram, and working GitHub prototype for screening.',
+    description: 'Register your interest at /register and join the WhatsApp group in Step 3 to receive further updates and instructions for team formation and Online Round screening.',
     badge: 'Online Screening',
     status: 'ACTIVE_NOW'
   },
@@ -308,7 +308,7 @@ export const EVENT_SCHEDULE = [
       },
       {
         time: '01:00 PM – 02:30 PM',
-        title: 'Lunch Buffet',
+        title: 'Lunch',
         desc: 'Hot lunch served at campus dining halls. Filter coffee and tea counter opens.',
         category: 'MEALS'
       },
@@ -321,8 +321,8 @@ export const EVENT_SCHEDULE = [
       },
       {
         time: '08:30 PM – 10:00 PM',
-        title: 'Dinner Buffet',
-        desc: 'Hot dinner buffet served at campus dining halls.',
+        title: 'Dinner',
+        desc: 'Hot dinner served at campus dining halls.',
         category: 'MEALS'
       },
       {
@@ -353,8 +353,8 @@ export const EVENT_SCHEDULE = [
       },
       {
         time: '01:00 PM – 02:30 PM',
-        title: 'Lunch Buffet',
-        desc: 'Hot lunch buffet at campus dining halls.',
+        title: 'Lunch',
+        desc: 'Hot lunch served at campus dining halls.',
         category: 'MEALS'
       },
       {
@@ -366,8 +366,8 @@ export const EVENT_SCHEDULE = [
       },
       {
         time: '08:30 PM – 10:00 PM',
-        title: 'Dinner Buffet',
-        desc: 'Hot dinner buffet.',
+        title: 'Dinner',
+        desc: 'Hot dinner served at campus dining halls.',
         category: 'MEALS'
       },
       {
@@ -595,12 +595,12 @@ export const FAQS = [
     a: 'KAIROS 2027 is open to all undergraduate and postgraduate engineering and technology students across Tamil Nadu and India. Teams must have 3 to 5 members. Cross-college, cross-department, and cross-year teams are welcome.'
   },
   {
-    q: 'How does the registration and selection process work?',
-    a: 'Interested students submit individual interest registration at kairos2027.in/register, join the official AWS SBG SIST Meetup chapter, and create an AWS Builder ID. Online Round timelines, 3–5 member team formation, and project submissions follow to shortlist the Top 75 teams for the January 2027 48-hour Chennai hackathon.'
+    q: 'How do I participate and stay updated?',
+    a: 'Register your interest at kairos2027.in/register, complete the AWS SBG SIST Meetup and AWS Builder ID steps, and join the WhatsApp group in Step 3 to receive further updates and instructions.'
   },
   {
     q: 'What deliverables are required in the Online Round?',
-    a: 'Registered teams submit a working GitHub repository with clear commit history, cloud architecture diagrams, and a brief demo walkthrough. Evaluators review system clarity, architecture choices, and working prototypes to select the Top 75 finalists.'
+    a: 'Participating teams submit a working GitHub repository with clear commit history, cloud architecture diagrams, and a brief demo walkthrough. Evaluators review system clarity, architecture choices, and working prototypes to select the Top 75 finalists.'
   },
   {
     q: 'What are the dates and venue for the January 2027 48-hour Chennai hackathon?',
@@ -612,15 +612,15 @@ export const FAQS = [
   },
   {
     q: 'Do outstation students get On-Duty (OD) letters, meals & campus travel?',
-    a: 'Yes. Seven buffet meal services, midnight snacks, and chartered Sathyabama pickup buses from Chennai Central, Tambaram, Airport, and CMBT are arranged for finalists. Email sistawscc@gmail.com for OD verification.'
+    a: 'Yes. Seven meal services, midnight snacks, and chartered Sathyabama pickup buses from Chennai Central, Tambaram, Airport, and CMBT are arranged for finalists. Email sistawscc@gmail.com for OD verification.'
   },
   {
     q: 'What is KAIROS 2027 and which hackathon tracks are featured?',
     a: 'KAIROS 2027 is a 48-hour AWS Cloud hackathon in Chennai, Tamil Nadu running January 22–24, 2027 across 5 engineering tracks and 15 problem statements: Agentic AI & GenAI, Cloud-Native & Distributed Systems, Edge IoT & Clean Energy, FinTech & Cryptography, and Open Innovation.'
   },
   {
-    q: 'Is KAIROS 2027 free to enter?',
-    a: 'Yes. Individual interest registration and Phase 1 Online Round entry are 100% free (zero entry fee) for engineering and technology students across India.'
+    q: 'What should finalists bring to Sathyabama Indoor Stadium?',
+    a: 'Every finalist must bring their own laptop, charger, extension surge board, valid college ID card, government photo ID, printed On-Duty letter if required, and warm outerwear for air-conditioned halls. Arena Wi-Fi and power strips are provided.'
   }
 ];
 

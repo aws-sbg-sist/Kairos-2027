@@ -18,7 +18,7 @@ export async function GET() {
           registrationDeadline: EVENT_CONFIG.dates.onlineRoundDeadline,
           announcementBanner: individualRegistration.isOpen
             ? EVENT_CONFIG.notificationBar
-            : 'INDIVIDUAL INTEREST REGISTRATIONS OPEN TONIGHT AT 12:00 AM IST • KAIROS 2027 CHENNAI',
+            : 'INTEREST SUBMISSIONS OPEN TONIGHT AT 12:00 AM IST • KAIROS 2027 CHENNAI',
           individualRegistrationOpen: individualRegistration.isOpen,
           individualRegistrationOpensAt: individualRegistration.opensAt,
           teamRegistrationsOpen: EVENT_CONFIG.registrationsOpen,
@@ -37,7 +37,7 @@ export async function GET() {
           demoSandboxMode: false,
           announcementBanner: individualRegistration.isOpen
             ? EVENT_CONFIG.notificationBar
-            : 'INDIVIDUAL INTEREST REGISTRATIONS OPEN TONIGHT AT 12:00 AM IST • KAIROS 2027 CHENNAI',
+            : 'INTEREST SUBMISSIONS OPEN TONIGHT AT 12:00 AM IST • KAIROS 2027 CHENNAI',
           registrationDeadline: EVENT_CONFIG.dates.onlineRoundDeadline,
           leaderboardPublished: false,
           individualRegistrationOpen: individualRegistration.isOpen,

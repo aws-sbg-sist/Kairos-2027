@@ -261,7 +261,7 @@ export function evaluateScopeGuardrail(text: string): { isOutOfScope: boolean; r
     if (pattern.test(normalized)) {
       return {
         isOutOfScope: true,
-        redirectResponse: `I am strictly the **KAIROS 2027 Hackathon Assistant** and can only help with KAIROS 2027 topics (registration, the 5 technical tracks & PS01–PS15, rules, 48-hour schedule, evaluation, Sathyabama venue/transit logistics, and sponsorships).
+        redirectResponse: `I am strictly the **KAIROS 2027 Hackathon Assistant** and can only help with KAIROS 2027 topics (registering interest & Step 3 WhatsApp onboarding, the 5 technical tracks & PS01–PS15, rules, 48-hour schedule, evaluation, Sathyabama venue/transit logistics, and sponsorships).
 
 I cannot answer questions outside KAIROS 2027 hackathon knowledge.`
       };
@@ -396,12 +396,12 @@ In accordance with strict competition governance and conflict-of-interest recusa
       return {
         isBlocked: true,
         category: 'GATED_WHATSAPP',
-        response: `The official **KAIROS 2027 WhatsApp group link** is reserved for registered participants and **cannot be shared directly via chat**.
+        response: `The official **KAIROS 2027 WhatsApp group link** is shared in Step 3 after you register your interest and **cannot be shared directly via chat**.
 
-To join the WhatsApp group:
-1. Visit [/register](/register) and submit your Individual Interest details (**Step 1**).
+To join the WhatsApp group in Step 3 for further updates and instructions:
+1. Visit [/register](/register) and submit your interest details (**Step 1**).
 2. Join our Meetup chapter and create your AWS Builder ID (**Step 2**).
-3. You will receive the official WhatsApp group invite directly on **Step 3** upon completion.`
+3. Join the official WhatsApp group shown directly on **Step 3** to receive further updates and instructions.`
       };
     }
   }

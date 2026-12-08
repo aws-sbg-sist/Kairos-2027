@@ -317,32 +317,32 @@ export function buildRegistrationConfirmationEmail(data: {
   awsBuilderId?: string;
 }): EmailPayload {
   const regId = data.registrationId || `REG-${Date.now().toString(36).toUpperCase()}`;
-  const subject = `KAIROS 2027 — Individual Interest Registration Confirmed [${regId}]`;
+  const subject = `KAIROS 2027 — Interest Confirmed [${regId}]`;
   const safeName = escapeHtml(data.fullName);
   const safeInstitution = data.institution ? escapeHtml(data.institution) : '';
   const safeDept = data.departmentAndCourse ? escapeHtml(data.departmentAndCourse) : '';
 
   const html = wrapKairosEmail({
     title: subject,
-    preheader: `Your individual interest registration for KAIROS 2027 has been confirmed (${regId}).`,
-    badgeText: 'INDIVIDUAL INTEREST CONFIRMED',
+    preheader: `Your interest for KAIROS 2027 has been confirmed (${regId}).`,
+    badgeText: 'INTEREST CONFIRMED',
     bodyHtml: `
       <p>Hello <strong>${safeName}</strong>,</p>
       <p>Thank you for registering your interest in <strong>KAIROS 2027</strong> — India's national 48-hour AWS Cloud Hackathon at Sathyabama IST, Chennai (22–24 January 2027).</p>
-      <p>Your individual details, Meetup RSVP confirmation, and AWS Builder ID have been recorded. <strong>Team formation (3 to 5 builders) and Online Round dates will be announced shortly.</strong></p>
+      <p>Your details, Meetup confirmation, and AWS Builder ID have been recorded. <strong>Join the WhatsApp group in Step 3 to receive further updates and instructions.</strong></p>
     `,
     secondaryInfoBox: `
-      <div style="font-size: 13px; color: #94a3b8; font-family: monospace;">REGISTRATION REFERENCE: <strong style="color: #ffffff;">${escapeHtml(regId)}</strong></div>
+      <div style="font-size: 13px; color: #94a3b8; font-family: monospace;">REFERENCE ID: <strong style="color: #ffffff;">${escapeHtml(regId)}</strong></div>
       ${safeInstitution ? `<div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">COLLEGE: <strong style="color: #ffffff;">${safeInstitution}</strong></div>` : ''}
       ${safeDept ? `<div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">DEPT &amp; COURSE: <strong style="color: #c084fc;">${safeDept}</strong></div>` : ''}
-      <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">PHASE: <strong style="color: #34d399;">Individual Interest Recorded (Online Round Announced Later)</strong></div>
+      <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">NEXT STEP: <strong style="color: #34d399;">Join WhatsApp Group in Step 3 for Updates &amp; Instructions</strong></div>
       <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">GRAND FINALE: <strong style="color: #ffffff;">22–24 January 2027 · Sathyabama Indoor Stadium, Chennai</strong></div>
     `,
     actionUrl: `${APP_BASE_URL}/tracks`,
     actionLabel: 'Explore 5 Innovation Tracks',
   });
 
-  const text = `Hello ${data.fullName},\n\nYour Individual Interest Registration for KAIROS 2027 has been confirmed!\n\nRegistration ID: ${regId}${data.institution ? `\nCollege: ${data.institution}` : ''}${data.departmentAndCourse ? `\nDepartment & Course: ${data.departmentAndCourse}` : ''}\nEvent Dates: 22–24 January 2027\nVenue: Sathyabama Indoor Stadium, Chennai\n\nExplore tracks: ${APP_BASE_URL}/tracks\n\nAWS Student Builder Group (SIST Chapter)`;
+  const text = `Hello ${data.fullName},\n\nYour interest for KAIROS 2027 has been confirmed!\n\nReference ID: ${regId}${data.institution ? `\nCollege: ${data.institution}` : ''}${data.departmentAndCourse ? `\nDepartment & Course: ${data.departmentAndCourse}` : ''}\nNext step: Join the WhatsApp group in Step 3 on ${APP_BASE_URL}/register to receive further updates and instructions.\nEvent Dates: 22–24 January 2027\nVenue: Sathyabama Indoor Stadium, Chennai\n\nExplore tracks: ${APP_BASE_URL}/tracks\n\nAWS Student Builder Group (SIST Chapter)`;
 
   return {
     to: data.to,

@@ -15,7 +15,7 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   title: 'Venue & Travel Guide | KAIROS 2027 Chennai Tamil Nadu',
   description:
-    'Sathyabama IST OMR Chennai venue guide, chartered shuttle buses (Central, Airport, CMBT), buffet meals & welfare for KAIROS 2027 48hr hackathon.',
+    'Sathyabama IST OMR Chennai venue guide, chartered shuttle buses (Central, Airport, CMBT), 7 meals & welfare for KAIROS 2027 48hr hackathon.',
   keywords: [
     'Chennai hackathon venue',
     'Sathyabama University hackathon directions',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   ...buildShareMetadata({
     path: '/venue',
     title: 'Venue & Chennai Shuttle Guide — KAIROS 2027',
-    description: 'Sathyabama Indoor Stadium (OMR, Chennai) guide, free shuttle buses, 7 buffet meals & 48hr facilities.',
+    description: 'Sathyabama Indoor Stadium (OMR, Chennai) guide, chartered shuttle buses, 7 meals & 48hr facilities.',
     alt: 'KAIROS 2027 Venue — Sathyabama IST Indoor Stadium, Chennai, Tamil Nadu',
   }),
 };
@@ -45,7 +45,7 @@ export default function VenuePage() {
     },
     {
       q: 'Are meals, rest zones, and medical assistance available during the 48 hours?',
-      a: 'Seven complimentary buffet meal services and midnight refreshments are provided across the 48-hour sprint. Resting facilities are arranged beside the main competition space for short breaks (not separate private rooms), alongside a campus first-aid medical station.',
+      a: 'Seven complimentary meal services and midnight refreshments are provided across the 48-hour sprint. Resting facilities are arranged beside the main competition space for short breaks (not separate private rooms), alongside a campus first-aid medical station.',
     },
   ];
 

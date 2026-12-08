@@ -146,7 +146,7 @@ const jsonDb = {
     if (existing) {
       return {
         success: false,
-        error: 'This email address is already on the KAIROS 2027 registration list.',
+        error: 'This email address has already submitted interest for KAIROS 2027.',
       };
     }
 

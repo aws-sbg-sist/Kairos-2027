@@ -74,7 +74,7 @@ export const HeroSection: React.FC = () => {
 
             <ScrollReveal direction="up" distance={16} delay={0.18} immediate={true}>
               <p id="hero-description" className="text-base sm:text-lg text-slate-200 max-w-xl mx-auto lg:mx-0 leading-relaxed speakable-answer">
-                A 48-hour hackathon in Chennai, Tamil Nadu on January 22–24, 2027 at Sathyabama Indoor Stadium. Five AWS Cloud &amp; AI tracks, teams of 3–5, and free student registration.
+                A 48-hour hackathon in Chennai, Tamil Nadu on January 22–24, 2027 at Sathyabama Indoor Stadium. Five AWS Cloud &amp; AI tracks and teams of 3–5 — register your interest and join the WhatsApp group in Step 3 to receive further updates and instructions.
               </p>
             </ScrollReveal>
 
@@ -92,13 +92,13 @@ export const HeroSection: React.FC = () => {
                   >
                     {regOpen ? (
                       <>
-                        <span>Register Interest Now</span>
+                        <span>Register Your Interest</span>
                         <ArrowRight className="w-4 h-4 text-purple-100 shrink-0 group-hover:translate-x-1 transition-transform" />
                       </>
                     ) : (
                       <>
                         <Clock className="w-4 h-4 text-purple-200 shrink-0" />
-                        <span>Register (Opens Tonight 12 AM IST)</span>
+                        <span>Opens Tonight 12 AM IST</span>
                       </>
                     )}
                   </Link>

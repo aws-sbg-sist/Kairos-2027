@@ -270,7 +270,7 @@ export default async function TrackOrProblemStatementPage({ params }: { params: 
                   <ArrowLeft className="w-4 h-4" /> All 5 Tracks &amp; 15 Challenges
                 </Link>
                 <Link href="/register" className="min-h-[46px] inline-flex items-center gap-2 rounded-xl btn-primary-themed px-5 py-3 text-sm font-bold text-white shine-hover">
-                  <span>Register Free Interest</span>
+                  <span>Register Your Interest</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -406,7 +406,7 @@ export default async function TrackOrProblemStatementPage({ params }: { params: 
             <div className="mt-10 pt-7 border-t border-white/10 flex flex-wrap gap-4 items-center justify-between">
               <Link href="/tracks" className="text-sm text-slate-300 hover:text-white">Browse other statements</Link>
               <Link href="/register" className="inline-flex items-center gap-2 rounded-xl btn-primary-themed px-5 py-3 text-sm font-bold text-white shine-hover">
-                Register interest for this hackathon <ArrowRight className="w-4 h-4" />
+                Register your interest &amp; join Step 3 WhatsApp <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </article>

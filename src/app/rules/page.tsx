@@ -157,7 +157,7 @@ export default function RulesPage() {
             </div>
             </ScrollReveal>
 
-            {/* Rule 2: Eligibility & Dual Registration */}
+            {/* Rule 2: Eligibility & Community Verification */}
             <ScrollReveal direction="up" distance={20}>
             <div className="p-8 rounded-3xl bg-slate-900/92 border border-slate-800 shadow-xl cyber-edge-card">
               <div className="flex items-center gap-3 mb-6">
@@ -165,7 +165,7 @@ export default function RulesPage() {
                   <Users className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-white">2. Team Formation & Dual Registration</h2>
+                  <h2 className="text-xl font-bold text-white">2. Team Formation &amp; Community Verification</h2>
                   <p className="text-xs text-slate-400">Merit-based admission with mandatory AWS SBGL community compliance</p>
                 </div>
               </div>
@@ -210,7 +210,7 @@ export default function RulesPage() {
                   <strong>College Identification:</strong> Every team member must present a valid physical college ID card issued by their accredited institution during red-carpet check-in on Friday, January 22, 2027.
                 </p>
                 <p>
-                  <strong>Dual Registration Protocol:</strong> Every team leader and member must RSVP on the official <Link href="https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/" target="_blank" className="text-purple-400 underline font-semibold">AWS Student Builder Group SIST Meetup</Link> page. This ensures compliance with global AWS Student Builder Group community tracking standards.
+                  <strong>Community Verification Protocol:</strong> Every team leader and member must RSVP on the official <Link href="https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/" target="_blank" className="text-purple-400 underline font-semibold">AWS Student Builder Group SIST Meetup</Link> page. This ensures compliance with global AWS Student Builder Group community tracking standards.
                 </p>
               </div>
             </div>
@@ -409,7 +409,7 @@ export default function RulesPage() {
             <div id="faq" className="p-8 rounded-3xl bg-slate-900/92 border border-slate-800 shadow-xl cyber-edge-card">
               <div className="mb-6">
                 <h2 className="text-xl font-bold text-white">6. Complete Participant FAQ</h2>
-                <p className="text-xs text-slate-400 mt-1">Full answers on team composition, qualifier deliverables, venue welfare, and registration</p>
+                <p className="text-xs text-slate-400 mt-1">Full answers on team composition, qualifier deliverables, venue welfare, and onboarding steps</p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {FAQS.map((item, idx) => (

@@ -36,7 +36,7 @@ export const MobileFloatingBar: React.FC = () => {
         <motion.div
           key="mobile-dock"
           role="region"
-          aria-label="Mobile Quick Registration Dock"
+          aria-label="Mobile Quick Action Dock"
           initial={{ opacity: 0, y: 32, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 32, scale: 0.96 }}
@@ -74,7 +74,7 @@ export const MobileFloatingBar: React.FC = () => {
             >
               {regOpen ? (
                 <>
-                  <span>Register Now</span>
+                  <span>Register Interest</span>
                   <ArrowRight className="w-3.5 h-3.5 text-purple-100 shrink-0" />
                 </>
               ) : (

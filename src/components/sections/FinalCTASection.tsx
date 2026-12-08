@@ -45,7 +45,7 @@ export const FinalCTASection: React.FC = () => {
 
           <ScrollReveal direction="up" distance={14} delay={0.12}>
             <p className="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
-              Submit your individual interest registration for KAIROS 2027 (Jan 22–24, 2027), join the AWS SBG Meetup and AWS Builder ID steps, and get updates when team formation opens.
+              Register your interest for KAIROS 2027 (Jan 22–24, 2027), complete the Meetup and AWS Builder ID steps, and join the WhatsApp group in Step 3 to receive further updates and instructions.
             </p>
           </ScrollReveal>
         </div>
@@ -82,13 +82,13 @@ export const FinalCTASection: React.FC = () => {
             >
               {regOpen ? (
                 <>
-                  <span>Register Interest Now</span>
+                  <span>Register Your Interest</span>
                   <ArrowRight className="w-4 h-4 text-purple-100 shrink-0 group-hover:translate-x-1 transition-transform" />
                 </>
               ) : (
                 <>
                   <Clock className="w-4 h-4 text-purple-200 shrink-0" />
-                  <span>Register (Opens Tonight 12 AM IST)</span>
+                  <span>Opens Tonight 12 AM IST</span>
                 </>
               )}
             </Link>

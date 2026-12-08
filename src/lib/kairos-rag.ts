@@ -47,7 +47,7 @@ Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology
     title: 'Key Dates, Deadlines and Event Schedule',
     keywords: ['dates', 'deadline', 'when', 'schedule', 'timeline', 'registration close', 'freeze', 'january', 'hours', 'starts', 'ends', 'timetable'],
     content: `Key Timelines for KAIROS 2027:
-- Online Round Registration & Submission Closes: January 04, 2027 at 06:00 PM IST (Teams submit project abstract, cloud architecture blueprint, and working GitHub prototype).
+- Online Round Submission Closes: January 04, 2027 at 06:00 PM IST (Teams submit project abstract, cloud architecture blueprint, and working GitHub prototype).
 - Finalist Announcement (Top 75 Teams): January 8–10, 2027.
 - Grand Finale Check-In: Friday, January 22, 2027 at 09:30 AM IST (Kit distribution, smart NFC badge, onboarding).
 - Inauguration & Plenary: Jan 22, 2027 at 10:45 AM – 12:00 PM IST (Keynote by AWS Leadership).
@@ -105,10 +105,10 @@ Track 05: Open Innovation
   {
     id: 'qualification-pipeline',
     category: 'Process',
-    title: 'Dual-Phase Merit Qualification Pipeline & Registration Steps',
+    title: 'Dual-Phase Merit Qualification Pipeline & Onboarding Steps',
     keywords: ['qualifier', 'online round', 'grand finale', 'selection', 'how to join', 'steps', 'pipeline', 'github', 'submission', 'apply', 'procedure', 'defense', 'register', 'registration', 'builder id', 'whatsapp'],
     content: `The KAIROS 2027 onboarding & selection pipeline:
-- Individual Interest Registration (Opens Dec 05, 2026 at 12:00 AM IST): Interested students submit their individual details (name, year of study, college name, department & course, prior hackathon experience, email, phone), join the AWS SBG SIST chapter on Meetup.com, and create their AWS Builder ID. Completing both steps unlocks access to the official KAIROS 2027 WhatsApp community for announcements. Team formation is not required at this stage.
+- Register Interest & Join WhatsApp (Step 1 to Step 3 at /register): Interested students register their interest at /register (Step 1: personal and college details), join the AWS SBG SIST Meetup chapter and create an AWS Builder ID (Step 2), and join the official WhatsApp group in Step 3 to receive further updates and instructions. Team formation is not required at this stage.
 - Phase 1 (Online Round, Announced Soon – Jan 04, 2027): Teams of 3–5 builders form teams and submit project abstracts, cloud architecture diagrams, and working GitHub repository prototypes for technical review.
 - Phase 2 (Offline 48hr Hackathon, Jan 22–24, 2027): The Top 75 teams receive on-campus passes to gather at Sathyabama Indoor Stadium in Chennai for 48 hours of building.`
   },
@@ -118,14 +118,14 @@ Track 05: Open Innovation
     title: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property',
     keywords: ['rules', 'eligibility', 'team size', 'who can apply', 'college', 'students', 'guidelines', 'members', 'solo', 'individual', 'code', 'ip', 'intellectual property', 'pre-existing', 'pre-built', 'originality', 'code authenticity', 'disqualified', 'authored during', 'teammate', 'teammates', 'find teammates', 'participation fee', 'entry fee', 'registration fee', 'fee', 'fees', 'zero cost', 'cost to participate', 'no fee', 'free to join', 'free to participate', 'where do we pay', 'age limit', 'branch', 'branches', 'department', 'departments', 'ece', 'eee', 'mechanical', 'open source', 'libraries', 'ai tools', 'chatgpt', 'copilot', 'pre-trained'],
     content: `Rules & Eligibility for KAIROS 2027:
-- Eligibility & Branches: All registered undergraduate and postgraduate engineering and technology students across accredited institutions in India (all engineering branches such as CSE, IT, ECE, EEE, Mechanical, AI/DS, etc. are welcome; no separate numeric age cap is published beyond current UG/PG enrollment).
+- Eligibility & Branches: Undergraduate and postgraduate engineering and technology students across accredited institutions in India (all engineering branches such as CSE, IT, ECE, EEE, Mechanical, AI/DS, etc. are welcome; no separate numeric age cap is published beyond current UG/PG enrollment).
 - Team Size: Strictly 3 to 5 builders per team. Teams can be formed across different departments or across different colleges/universities (inter-college teams are fully permitted!).
-- Solo / Duo Builders: Individual builders or 2-person teams can register and assemble teammates before the Online Round submission deadline.
+- Solo / Duo Builders: Individual builders or 2-person teams can register their interest and join the WhatsApp group in Step 3 to find teammates and receive further updates and instructions.
 - Selection Policy: Merit-based evaluation conducted on working repositories, cloud architecture blueprints, and technical defense.
 - AI Tools & Code Authenticity: All project code must be authored during the 48-hour hackathon. Pre-existing codebases or pre-built complete apps are strictly disqualified. Open-source libraries, foundation models, pre-trained weights, and public APIs are fully allowed.
 - Hardware & Devices: Contestants bring their own laptops and hardware peripherals (organizers provide Wi-Fi and power strips, not hardware kits/components).
 - Intellectual Property (IP): Participants retain 100% ownership of their source code, models, and blueprints. Zero equity or IP claims are made by AWS, Sathyabama, or sponsors.
-- Participation Fee & Entry Policy: Participation and registration fee is ₹0 (100% free entry with no paid ticket tiers). Advancement is strictly merit-based, evaluated on working code repositories, cloud architecture blueprints, and technical rigor.`
+- Participation Fee & Entry Policy: Participation fee is ₹0 (100% free entry with no paid ticket tiers or payment portal). Advancement is strictly merit-based, evaluated on working code repositories, cloud architecture blueprints, and technical rigor.`
   },
   {
     id: 'hospitality-and-logistics',
@@ -134,7 +134,7 @@ Track 05: Open Innovation
     keywords: ['food', 'meals', 'stay', 'accommodation', 'hostel', 'sleep', 'travel', 'bus', 'wifi', 'wi-fi', 'safety', 'security', 'female', 'women', 'girls', 'first aid', 'hospital', 'transit', 'shuttle', 'power', 'sockets', 'socket', 'power strip', 'amenities', 'reimbursement', 'flight', 'train', 'railway', 'station', 'pickup', 'airport', 'central', 'tambaram', 'koyambedu', 'cmbt', 'egmore', 'reach', 'directions', 'venue', 'auditorium'],
     content: `Logistics & Builder Welfare at KAIROS 2027:
 - Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai.
-- Food & Sustenance: 7 complimentary buffet meal services across the 48 hours (Friday Lunch & Dinner, Saturday Breakfast, Lunch & Dinner, Sunday Breakfast & Closing Lunch), filter coffee and tea counters, and midnight energy snack drops (01:30 AM).
+- Food & Sustenance: 7 complimentary meal services across the 48 hours (Friday Lunch & Dinner, Saturday Breakfast, Lunch & Dinner, Sunday Breakfast & Closing Lunch), filter coffee and tea counters, and midnight energy snack drops (01:30 AM).
 - Rest Arrangements: Resting spaces are arranged conveniently beside the competition arena for builders to relax between sprint cycles (these are shared adjoining rest spaces, not dedicated private rooms).
 - Overnight Security: Campus perimeter access is actively monitored and secured overnight in coordination with institutional security to safeguard participants and hardware.
 - Health & First Aid: First aid kits and basic care supplies are maintained on site with organizing coordinators; assistance with transit coordination to nearby hospital facilities is available if advanced attention is required (standing hospital facilities on campus are not guaranteed).
@@ -178,13 +178,13 @@ For all official queries, permissions, team updates, and event questions, please
     content: `Frequently Asked Questions & Special Policies:
 - Where is the venue? Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai.
 - What are the dates and venue for the Offline 48hr Hackathon? Friday, January 22 to Sunday, January 24, 2027 (48 continuous non-stop hours) at Sathyabama Institute of Science and Technology, Chennai.
-- How does the registration and selection process work? Starting Dec 05, 2026 at 12:00 AM IST, participants submit Individual Interest Registration (personal details, Meetup chapter signup, and AWS Builder ID setup), which unlocks the official WhatsApp announcement group. Online Round registration, 3–5 builder team formation, and project abstract submission will be announced afterward to select the Top 75 teams for the Offline 48hr Hackathon.
+- How do I participate and get updates? Register your interest at /register (Step 1), complete Meetup and AWS Builder ID setup (Step 2), and join the WhatsApp group in Step 3 to receive further updates and instructions on team formation and the Online Round.
 - What deliverables are required in the Online Round? Teams submit a working GitHub repository with clear commit history, cloud architecture blueprints, and a brief video demonstration.
 - Can members be from different colleges? YES. Cross-college and cross-department teams are fully welcome!
-- Can I participate alone / solo? The competition requires teams of 3 to 5 builders. However, you can register as an individual or 2-person duo and assemble teammates before the Online Round submission deadline.
-- Can team members be changed after registration? Any modifications to team rosters must be officially requested via email to sistawscc@gmail.com before the Online Round registration deadline (Jan 04, 2027), subject to organizer approval.
+- Can I participate alone / solo? The competition requires teams of 3 to 5 builders. Register your interest and join the WhatsApp group in Step 3 to connect with teammates and receive further instructions.
+- Can team members be changed later? Any modifications to team rosters must be officially requested via email to sistawscc@gmail.com before the Online Round submission cutoff (Jan 04, 2027), subject to organizer approval.
 - What should we bring? Every participant must bring their own laptop, charger, extension surge board, valid college ID card, government photo ID, printed On-Duty letter if required, and warm outerwear (jacket/sweater) for air-conditioned halls.
-- Are On-Duty (OD) attendance letters provided? YES. Email sistawscc@gmail.com with your registration details and college/department info for OD verification letters.
+- Are On-Duty (OD) attendance letters provided? YES. Email sistawscc@gmail.com with your interest details and college/department info for OD verification letters.
 - Is the official pitch template downloadable? YES. Download KAIROS_2027_Pitch_Template.pptx directly from /rules or the homepage Mission section.
 - Who owns the intellectual property (IP)? You own 100% of your code, blueprints, and intellectual property. Zero equity or IP claims are made by the organizers, university, or sponsors.
 - Venue Google Maps Link: ${EVENT_CONFIG.venue.mapsUrl}`
@@ -192,15 +192,15 @@ For all official queries, permissions, team updates, and event questions, please
   {
     id: 'portal-tools-and-navigation',
     category: 'Portal',
-    title: 'Site Navigation, Registration & Event Updates',
+    title: 'Site Navigation, Onboarding & Event Updates',
     keywords: ['portal', 'register', 'updates', 'schedule', 'venue', 'tracks', 'rules', 'sponsors'],
     content: `KAIROS 2027 Web Routes:
-- Registration (/register): Individual Interest registration (personal details, AWS SBG Meetup RSVP, AWS Builder ID, and WhatsApp group onboarding).
+- Interest & WhatsApp Onboarding (/register): Register your interest (Step 1), complete AWS SBG Meetup RSVP & AWS Builder ID (Step 2), and join the WhatsApp group in Step 3 for further updates and instructions.
 - Tracks & Problem Statements (/tracks, /tracks/ps01 through /tracks/ps15): Explore all 5 tracks and 15 problem statements.
 - 48-Hour Schedule (/schedule): Full 3-day timetable and .ics calendar export.
 - Rules & Rubric (/rules, /rules#evaluation): Eligibility, 100% student IP charter, and 200-point Z-score evaluation breakdown.
 - Venue & Travel (/venue): Sathyabama Indoor Stadium directions, Chennai chartered bus hubs, meals, and support info.
-- Updates & Roadmap (/updates): Latest registration milestones and Dec 31 Track 05 drop schedule.
+- Updates & Roadmap (/updates): Latest milestones and Dec 31 Track 05 drop schedule.
 - Sponsors & Partnerships (/sponsors): Corporate sponsorship tiers, prospectus PDF, and partnership inquiry form.`
   },
   {
@@ -655,7 +655,7 @@ export function synthesizeLocalAnswer(
 
   // Simple conversational greetings
   if (/^(hi|hello|hey|good\s+(morning|afternoon|evening)|greetings|namaste)[!.?\s]*$/i.test(q.trim())) {
-    return `Hello! I am the **KAIROS 2027 Hackathon Assistant**. Ask me anything verified about registration, the 5 tracks (PS01–PS15), the 48-hour schedule, rules, evaluation, or venue & transit logistics at Sathyabama IST.`;
+    return `Hello! I am the **KAIROS 2027 Hackathon Assistant**. Ask me anything verified about registering your interest & joining the Step 3 WhatsApp group, the 5 tracks (PS01–PS15), the 48-hour schedule, rules, evaluation, or venue & transit logistics at Sathyabama IST.`;
   }
 
   // Guardrail against prompt injection / jailbreak attempts
@@ -668,7 +668,7 @@ How can I assist you with KAIROS 2027 today?`;
   // Scope guardrail deflection for direct callers (e.g. out-of-scope trivia/recommendations/coding help)
   const scopeCheck = evaluateScopeGuardrail(query);
   if (scopeCheck.isOutOfScope) {
-    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (registration, 5 tracks & PS01–PS15, 48-hour schedule, rules, evaluation rubric, venue & Chennai shuttle logistics, or sponsorships).
+    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, 5 tracks & PS01–PS15, 48-hour schedule, rules, evaluation rubric, venue & Chennai shuttle logistics, or sponsorships).
 
 I don't have confirmed information on that beyond KAIROS 2027 guidelines. For official hackathon inquiries, email **sistawscc@gmail.com**.`;
   }
@@ -679,7 +679,7 @@ I don't have confirmed information on that beyond KAIROS 2027 guidelines. For of
     (!retrieved || retrieved.length === 0 ? retrieveKairosKnowledgeWithScore(query, 3).confidence : 'HIGH');
 
   if (effectiveConfidence === 'LOW') {
-    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (registration, 5 tracks & PS01–PS15, 48-hour schedule, rules, evaluation rubric, venue & Chennai shuttle logistics, or sponsorships).
+    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, 5 tracks & PS01–PS15, 48-hour schedule, rules, evaluation rubric, venue & Chennai shuttle logistics, or sponsorships).
 
 I don't have confirmed information on that beyond KAIROS 2027 guidelines. For official hackathon inquiries, email **sistawscc@gmail.com**.`;
   }
@@ -730,7 +730,7 @@ Team sizes must remain strictly between 3 and 5 members, and Online Round team s
 Adding a friend or modifying team rosters after initial team submission is not automatically approved via the portal and must be vetted by the organizing committee.
 
 **Next step:**
-Please email **sistawscc@gmail.com** with your Team Code and registration details to request organizer approval.`;
+Please email **sistawscc@gmail.com** with your Team Code and details to request organizer approval.`;
   }
 
   // 0.26 Participation Fee / Entry Fee / Zero Cost Policy (Directly answers ₹0 / Free + Merit Selection)
@@ -748,9 +748,9 @@ Please email **sistawscc@gmail.com** with your Team Code and registration detail
   ) {
     return `### Participation Fee & Selection Process
 
-• **Participation Fee:** **₹0 (100% Free).** Individual registration and Phase 1 Online Round participation carry no entry fee, ticket cost, or payment portal.
+• **Participation Fee:** **₹0 (100% Free).** There is no entry fee, ticket cost, or payment portal.
 • **Merit-Based Selection:** Teams of **3 to 5 builders** qualify purely through technical evaluation of working GitHub code repositories, cloud architecture blueprints, and technical defense.
-• **On-Campus Finalist Support:** Shortlisted Top 75 teams receive 48-hour venue workspace, 7 complimentary meals, Chennai shuttle buses, smart NFC badges, swag kits, and retain **100% IP ownership**.`;
+• **How to Join:** Register your interest at [/register](/register) and join the WhatsApp group in **Step 3** to receive further updates and instructions.`;
   }
 
   // 0.27 On-Duty (OD) Verification Letters (Check BEFORE download templates!)
@@ -758,7 +758,7 @@ Please email **sistawscc@gmail.com** with your Team Code and registration detail
     return `### On-Duty (OD) Attendance Letters
 
 • **Availability:** YES — participating students who need college attendance verification can request official On-Duty (OD) support.
-• **Next step:** Email **sistawscc@gmail.com** with your full name, registration confirmation details, college name, and department so the organizing desk can assist with verification.`;
+• **Next step:** Email **sistawscc@gmail.com** with your full name, college name, and department so the organizing desk can assist with verification.`;
   }
 
   // 0.28 Code Authenticity & Pre-Existing Project Rules
@@ -780,8 +780,8 @@ Please email **sistawscc@gmail.com** with your Team Code and registration detail
   if (q.includes('radar') || q.includes('teammate') || q.includes('find team') || q.includes('matchmaking') || q.includes('beacon') || q.includes('invite code')) {
     return `### Team Formation & Finding Teammates
 
-• **Individual Registration First (/register):** Register individually now at [/register](/register) and join the official KAIROS 2027 WhatsApp community in Step 3 to connect with other participants looking for teammates.
-• **Online Round Team Formation:** Team creation and Online Round submission instructions will be shared directly in the official WhatsApp announcement group.
+• **Register Interest First (/register):** Register your interest at [/register](/register) and join the WhatsApp group in **Step 3** to connect with teammates and receive further updates and instructions.
+• **Online Round Team Formation:** Team creation and Online Round submission instructions will be shared directly in the Step 3 WhatsApp group.
 • **Required Team Size:** **3 to 5 builders** per team (cross-college and cross-department teams are welcome).`;
   }
 
@@ -811,10 +811,10 @@ Under **Track 04: FinTech, Trust & Cryptographic Security** ([/tracks/fintech-tr
   if (q.includes('leaderboard') || q.includes('stage') || q.includes('dashboard') || q.includes('login') || q.includes('password') || q.includes('csat') || q.includes('webhook')) {
     return `### KAIROS 2027 Verified Public Pages
 
-• **Individual Registration ([/register](/register)):** Live now — submit your details, Meetup RSVP, and AWS Builder ID to join the WhatsApp community.
+• **Register Interest & WhatsApp ([/register](/register)):** Register your interest, complete Meetup & AWS Builder ID setup, and join the WhatsApp group in Step 3 to receive further updates and instructions.
 • **Rules & Evaluation Rubric ([/rules](/rules)):** Full eligibility policy, 100% IP charter, and 200-point Z-score evaluation breakdown.
 • **48-Hour Schedule ([/schedule](/schedule)):** Full Jan 22–24 timetable and calendar (.ics) export.
-• **Updates & Milestones ([/updates](/updates)):** Latest registration status, Dec 31 problem drops, and Top 75 timeline.
+• **Updates & Milestones ([/updates](/updates)):** Latest milestones, Dec 31 problem drops, and Top 75 timeline.
 • **Venue & Travel ([/venue](/venue)):** Sathyabama Indoor Stadium directions, chartered Chennai shuttles, and campus care.`;
   }
 
@@ -1002,20 +1002,28 @@ KAIROS 2027 features 5 core technical tracks:
   if (q.includes('participation') && (q.includes('cost') || q.includes('free') || q.includes('pay'))) {
     return `### Participation Fee & Selection Process
 
-• **Participation Fee:** **₹0 (100% Free).** Individual registration and Phase 1 Online Round entry have no charges or paid tickets.
+• **Participation Fee:** **₹0 (100% Free).** Participation carries no charges or paid tickets. Register your interest at [/register](/register) and join the WhatsApp group in **Step 3** to receive further updates and instructions.
 • **Merit-Based Selection:** Teams of **3 to 5 builders** are evaluated purely on technical architecture, problem-solving, working code repositories, and live defense.`;
   }
 
-  // 5b. WhatsApp Invite Guardrail & Onboarding Guidance
-  if (q.includes('whatsapp') || q.includes('group link') || q.includes('chat link')) {
-    return `### Official WhatsApp Community Access
+  // 5b. How to Join / Updates / WhatsApp Invite Onboarding Guidance
+  if (
+    q.includes('whatsapp') ||
+    q.includes('group link') ||
+    q.includes('chat link') ||
+    q.includes('how to join') ||
+    q.includes('how do i join') ||
+    q.includes('get updates') ||
+    (q.includes('register') && !q.includes('close') && !q.includes('deadline'))
+  ) {
+    return `### Register Your Interest & Join Step 3 WhatsApp
 
-To protect group integrity and ensure every participant has an active AWS Builder ID and Meetup registration, the **KAIROS 2027 WhatsApp group invite link is not shared directly in chat**.
+To protect group integrity, the **KAIROS 2027 WhatsApp group invite link is not shared directly in chat**.
 
-**How to unlock access:**
-1. Complete **Step 1** (Individual Interest Details) at [/register](/register).
+**How to join and receive further updates & instructions:**
+1. Visit [/register](/register) and complete **Step 1** to register your interest.
 2. Complete **Step 2** by joining our [AWS SBG SIST Meetup page](https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/) and creating your [AWS Builder ID](https://builder.aws.com?inviteId=7640a224-17f9-4f2d-92b3-0a03e16ab972).
-3. Once completed, **Step 3** automatically reveals the official WhatsApp group link!`;
+3. Join the official WhatsApp group unlocked in **Step 3** to receive further updates and instructions!`;
   }
 
   // 6. Leadership, Organizers & Official Support Contacts (No personal names)
@@ -1035,7 +1043,7 @@ For all inquiries, please reach out directly through the official club channels:
   if (q.includes('food') || q.includes('meal') || q.includes('stay') || q.includes('accommodation') || q.includes('sleep') || q.includes('travel') || q.includes('bus') || q.includes('shuttle') || q.includes('wifi') || q.includes('internet') || q.includes('speed')) {
     return `### Food, Accommodation, Travel & Builder Logistics
 
-• **Complimentary Meals:** 7 buffet meal services across the 48 hours, filter coffee/tea counters, and 01:30 AM midnight energy snack drops.
+• **Complimentary Meals:** 7 meal services across the 48 hours, filter coffee/tea counters, and 01:30 AM midnight energy snack drops.
 • **Rest Facilities:** Resting spaces are arranged beside the main competition arena for builders to relax and recharge (shared adjoining areas, not dedicated private rooms).
 • **Transit Bus Fleet:** Chartered Sathyabama buses connecting Chennai Central, Tambaram, Airport, and CMBT Koyambedu directly to Sathyabama Indoor Stadium.
 • **Power & Wi-Fi:** Wi-Fi connectivity and multi-socket power strips are provided at team bays (specific network speeds are not guaranteed).
@@ -1049,8 +1057,8 @@ For all inquiries, please reach out directly through the official club channels:
 • **Team Size:** **3 to 5 builders** per team.
 • **Selection:** Strict merit-based evaluation based on working code repositories, cloud architecture blueprints, and virtual technical defense.
 • **Cross-College Teams:** Fully allowed! Students from different colleges and departments can team up together without restriction.
-• **Solo / 2-Member Builders:** Individual builders and duos can assemble 3 to 5 members before the Online Round registration cutoff.
-• **Eligibility:** Registered undergraduate and postgraduate engineering and technology students across India.`;
+• **Solo / 2-Member Builders:** Individual builders and duos can register their interest and join the WhatsApp group in Step 3 to connect with teammates before the Online Round cutoff.
+• **Eligibility:** Undergraduate and postgraduate engineering and technology students across India.`;
   }
 
   // 13. Extractive Multi-Chunk Grounded Fallback (Never dump raw unrelated walls of text)
@@ -1064,5 +1072,5 @@ For all inquiries, please reach out directly through the official club channels:
 
 ${primaryChunk.content}
 
-*Ask about specific KAIROS 2027 tracks, registration, schedule, or logistics, or email **sistawscc@gmail.com** for unconfirmed queries.*`;
+*Ask about specific KAIROS 2027 tracks, onboarding, schedule, or logistics, or email **sistawscc@gmail.com** for unconfirmed queries.*`;
 }
