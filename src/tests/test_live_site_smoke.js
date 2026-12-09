@@ -219,8 +219,14 @@ async function run() {
     const prospectusLegacyDocs = await httpReq(`${BASE_URL}/docs/KAIROS_2027_Sponsorship_Prospectus.pdf`);
     assert.strictEqual(prospectusLegacyDocs.statusCode, 200, 'Legacy /docs/ prospectus rewrite must return 200');
     assert.ok(prospectusLegacyDocs.body.startsWith('%PDF-'), 'Legacy /docs/ rewrite must return valid PDF bytes');
+
+    const pitchPptxRes = await httpReq(`${BASE_URL}/assets/downloads/KAIROS_2027_Pitch_Template.pptx`);
+    assert.strictEqual(pitchPptxRes.statusCode, 200, 'Pitch deck PPTX download must return 200');
+    assert.ok(pitchPptxRes.body.startsWith('PK'), 'Pitch deck PPTX response must be valid OpenXML ZIP bytes');
+    const diskPptxSize = fs.statSync(path.join(process.cwd(), 'public', 'assets', 'downloads', 'KAIROS_2027_Pitch_Template.pptx')).size;
+    assert.strictEqual(Number(pitchPptxRes.headers['content-length']), diskPptxSize, 'Pitch deck HTTP content-length must match file on disk');
     passed++;
-    console.log('[PASS] Prospectus PDF downloads reliably across /api/prospectus, static asset path, and /docs/ rewrite');
+    console.log('[PASS] Prospectus PDF and Pitch Deck PPTX download cleanly over HTTP');
 
     // 4. Legacy /admin deflects with 307 -> / and retired /portal returns 404
     total++;

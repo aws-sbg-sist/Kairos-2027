@@ -190,7 +190,7 @@ For all official queries, permissions, team updates, and event questions, please
     keywords: ['resources', 'starter kit', 'cloud quest', 'kiro', 'bedrock', 'amazon bedrock', 'claude', 'sonnet', 'aws skill builder', 'prepare', 'prep', 'how to prepare'],
     content: `Preparing for KAIROS 2027 (/tracks and /rules):
 - Open Innovation Architecture Blueprints (/tracks): Explore interactive Software & Hardware reference pipelines using Amazon Bedrock, AWS Lambda, Amazon ECS, AWS IoT Core, and DynamoDB (AWS strongly encouraged, non-AWS stacks welcome).
-- Official Pitch Deck Template (/rules & Footer): Download KAIROS_2027_Pitch_Template.pptx for your 6-slide presentation structure.
+- Official Pitch Deck Template (/rules & Footer): Download KAIROS_2027_Pitch_Template.pptx for your 10-slide presentation structure.
 - Self-Paced AWS Prep: Use AWS Cloud Quest or AWS Skill Builder with your Builder ID from /register.`
   },
   {
@@ -739,7 +739,7 @@ Please email **sistawscc@gmail.com** with your Team Code and details to request 
 
 • **Open Innovation Stacks (/tracks):** **Amazon Bedrock** (managed foundation models), **AWS Lambda**, **Amazon ECS**, **AWS IoT Core**, and **DynamoDB** are featured in our Software & Hardware reference blueprints ([/tracks](/tracks)) — AWS integration is strongly encouraged, though not mandatory.
 • **AWS Builder ID & Skill Builder:** Create your AWS Builder ID during Step 2 on [/register](/register) to access AWS Cloud Quest and hands-on workshops.
-• **Official Pitch Deck Template:** Download **KAIROS_2027_Pitch_Template.pptx** from [/rules](/rules) to prepare your 6-slide presentation.`;
+• **Official Pitch Deck Template:** Download **KAIROS_2027_Pitch_Template.pptx** from [/rules](/rules) to prepare your 10-slide presentation.`;
   }
 
   if ((q.includes('velocity') || q.includes('best practice')) && (q.includes('48-hour') || q.includes('hackathon') || q.includes('code'))) {
@@ -879,7 +879,7 @@ KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judg
   if (q.includes('download') || q.includes('pitch deck') || q.includes('ppt') || q.includes('template') || q.includes('brochure')) {
     return `### KAIROS 2027 Official Templates & Downloads
 
-• **Official Pitch Deck Template:** Teams can download the official 6-slide PowerPoint template (**KAIROS_2027_Pitch_Template.pptx**) directly from the homepage Mission section, [/rules](/rules), or the site footer.
+• **Official Pitch Deck Template:** Teams can download the official 10-slide PowerPoint template (**KAIROS_2027_Pitch_Template.pptx**) directly from the homepage Mission section, [/rules](/rules), or the site footer.
 • **Brochure Notice:** Participant guidelines, tracks, and FAQs are maintained live across the official web portal, while corporate partners can download the **Sponsorship Prospectus PDF** directly on [/sponsors](/sponsors).
 • **Support:** Reach out to the organizing team at **sistawscc@gmail.com** or on Instagram ([@aws_sbg_sist](https://www.instagram.com/aws_sbg_sist)).`;
   }
