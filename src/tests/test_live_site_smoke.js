@@ -146,17 +146,17 @@ async function run() {
     }
     console.log(`[PASS] All ${publicRoutes.length} public SSR routes return 200 with strict CSP and zero X-XSS-Protection`);
 
-    // 1a. Homepage displays ₹1 Lakh Prize Pool (unlocked, zero splitup) + Step 3 WhatsApp copy + meal terminology
+    // 1a. Homepage displays ₹14 Lakhs Total Prize Pool (₹1L cash + ~₹13L ElevenLabs credits, zero splitup) + Step 3 WhatsApp copy + meal terminology
     total++;
     const homeRes = await httpReq(`${BASE_URL}/`);
-    assert.ok(homeRes.body.includes('₹1 Lakh Prize Pool') || homeRes.body.includes('1,00,000'), 'Homepage must display ₹1 Lakh Prize Pool');
+    assert.ok(homeRes.body.includes('₹14 Lakhs Total Prize Pool') && homeRes.body.includes('1,00,000') && homeRes.body.includes('13 Lakhs'), 'Homepage must display ₹14 Lakhs Total Prize Pool with ₹1L cash + ~₹13L ElevenLabs credits');
     assert.ok(!homeRes.body.includes('Rewards &amp; Accolades Locked') && !homeRes.body.includes('Rewards & Accolades Locked'), 'Homepage must no longer show locked rewards notice');
     assert.ok(!homeRes.body.includes('1st Place: Overall Champion') && !homeRes.body.includes('Direct Tech Interview Fast-Track'), 'Homepage must not display unannounced podium splitup cards');
     assert.ok(!/buffet/i.test(homeRes.body), 'Homepage & FAQ must say meal/meals instead of buffet');
     assert.ok(!/free student registration/i.test(homeRes.body), 'Homepage must not mention free student registration');
     assert.ok(/join the WhatsApp group in Step 3/i.test(homeRes.body), 'Homepage must direct visitors to join the WhatsApp group in Step 3');
     passed++;
-    console.log('[PASS] Homepage ₹1 Lakh Prize Pool, Step 3 WhatsApp copy, and meal terminology verified');
+    console.log('[PASS] Homepage ₹14 Lakhs Total Prize Pool, Step 3 WhatsApp copy, and meal terminology verified');
 
     // 1b. /venue Open Google Maps button links directly to Indoor Stadium pin and states own-transport arrival policy
     total++;

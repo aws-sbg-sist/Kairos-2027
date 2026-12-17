@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Trophy, ArrowRight, Clock, BookOpen, ExternalLink, Sparkles } from 'lucide-react';
+import { Trophy, ArrowRight, Clock, BookOpen, ExternalLink, Gift } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
@@ -32,13 +32,13 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                 Official Competition Prize Pool
               </span>
               <KineticText
-                text="₹1 Lakh Prize Pool"
-                highlightWords={['₹1', 'Lakh']}
+                text="₹14 Lakhs Total Prize Pool"
+                highlightWords={['₹14', 'Lakhs']}
                 highlightClassName="text-amber-300"
                 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight"
               />
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                ₹1,00,000 total prize pool for KAIROS 2027 builders competing under Open Innovation (Software &amp; Hardware).
+                ₹14,00,000 total prize pool (₹1,00,000 cash pool + ~₹13,00,000 in ElevenLabs AI voice credits across up to 375 on-campus finalists and winners) for KAIROS 2027 Open Innovation (Software &amp; Hardware).
               </p>
             </div>
 
@@ -92,9 +92,9 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               <div className="p-5 bg-[#0d0d13] border-t border-white/10 grid grid-cols-3 gap-3 text-center">
                 <div>
                   <span className="font-display font-bold text-base sm:text-lg text-amber-300 block tabular-nums">
-                    <AnimatedCounter value={1} prefix="₹" suffix=" Lakh" duration={1.4} />
+                    <AnimatedCounter value={14} prefix="₹" suffix=" Lakhs" duration={1.4} />
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">Prize Pool</span>
+                  <span className="text-[11px] font-mono text-slate-400">Total Prize Pool</span>
                 </div>
                 <div className="border-x border-white/10">
                   <span className="font-display font-bold text-base sm:text-lg text-white block tabular-nums">
@@ -133,13 +133,18 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               </span>
 
               <div className="text-4xl sm:text-5xl font-display font-black text-amber-300 tracking-tight tabular-nums">
-                ₹1,00,000
+                ₹14,00,000
               </div>
-              <h3 className="text-lg sm:text-xl font-bold font-display text-white tracking-wide mt-1 mb-2.5">
-                ₹1 Lakh Prize Pool
+              <h3 className="text-lg sm:text-xl font-bold font-display text-white tracking-wide mt-1 mb-2">
+                ₹14 Lakhs Total Prize Pool
               </h3>
+              <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-slate-200 mb-3">
+                <span className="text-amber-300 font-semibold">₹1 Lakh Cash Pool</span>
+                <span className="text-slate-500">+</span>
+                <span className="text-sky-300 font-semibold">~₹13 Lakhs ElevenLabs Credits</span>
+              </div>
               <p className="text-xs sm:text-sm text-slate-300 max-w-md font-sans mb-6 leading-relaxed">
-                Compete in the 48-hour Chennai finale under Open Innovation (both Software and Hardware) for a ₹1 Lakh total prize pool.
+                Compete in the 48-hour Chennai finale under Open Innovation (both Software and Hardware) for ₹1,00,000 in cash prizes plus ElevenLabs AI voice credits for every finalist and winning team.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3">
@@ -187,7 +192,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                 </a>
                 <div className="space-y-1">
                   <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-sky-300">
-                    <Sparkles className="w-3.5 h-3.5 text-sky-300" />
+                    <Gift className="w-3.5 h-3.5 text-sky-300" />
                     <span>Official Sponsor Rewards · {ELEVENLABS_SPONSOR.headline}</span>
                   </div>
                   <h3 className="text-lg sm:text-xl font-display font-bold text-white">

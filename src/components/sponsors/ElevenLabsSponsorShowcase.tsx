@@ -10,7 +10,6 @@ import {
   Gift,
   MessageSquare,
   PlayCircle,
-  Sparkles,
   Trophy,
   Award,
   ShieldCheck,
@@ -123,7 +122,7 @@ export const ElevenLabsSponsorShowcase: React.FC<ElevenLabsSponsorShowcaseProps>
             {ELEVENLABS_SPONSOR.rewards.map((reward) => {
               const isScale = reward.id === 'scale';
               const isPro = reward.id === 'pro';
-              const Icon = isScale ? Sparkles : isPro ? Trophy : Award;
+              const Icon = isScale ? Award : isPro ? Trophy : Gift;
 
               return (
                 <div

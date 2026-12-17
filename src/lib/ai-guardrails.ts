@@ -210,7 +210,7 @@ export function detectPromptInjection(text: string): ThreatAssessment {
 /**
  * Strict Closed-Domain Scope Enforcement (Default-Deny)
  * Strictly limits the chatbot to KAIROS 2027 hackathon topics (event overview, schedule,
- * Open Innovation Software & Hardware, onboarding, rules, evaluation, ₹1 Lakh prize pool,
+ * Open Innovation Software & Hardware, onboarding, rules, evaluation, ₹14 Lakhs total prize pool,
  * Sathyabama venue details, and sponsorships), and denies everything else.
  */
 export function evaluateScopeGuardrail(
@@ -219,7 +219,7 @@ export function evaluateScopeGuardrail(
 ): { isOutOfScope: boolean; redirectResponse?: string } {
   const normalized = text.toLowerCase().trim();
 
-  const strictRedirectResponse = `I am strictly the **KAIROS 2027 Hackathon Assistant** and can only answer questions related to the **KAIROS 2027 hackathon** (registering interest & Step 3 WhatsApp onboarding, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹1 Lakh prize pool, Sathyabama venue details, and sponsorships).
+  const strictRedirectResponse = `I am strictly the **KAIROS 2027 Hackathon Assistant** and can only answer questions related to the **KAIROS 2027 hackathon** (registering interest & Step 3 WhatsApp onboarding, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 Lakhs total prize pool, Sathyabama venue details, and sponsorships).
 
 I cannot answer general knowledge, coding help, technical trivia, or questions unrelated to KAIROS 2027.`;
 
@@ -293,7 +293,7 @@ I cannot answer general knowledge, coding help, technical trivia, or questions u
   }
 
   // 2. Strict Positive Domain Allowlist (Default-Deny for any unrecognized general query)
-  const hasDirectKairosSignal = /\b(kairos|kairos2027|aws\s*sbg|sbgl|sistawscc|indoor\s+(stadium|auditorium)|open\s+innovation|build\s+mode|48[-\s]?(hour|hr|h)\b|online\s+round|hard\s+code\s+freeze|code\s+freeze|checkpoint\s*[123]|builder\s+id|on[-\s]?duty|\bod\b|z[-\s]?score|anti[-\s]?collusion|problem\s+statement|ps\s*0?\d+|1\s*lakh|1,00,000|prize\s+pool|valedictory|meetup|step\s*[123]|pitch\s+deck|pitch\s+template|top\s*75|sathyabama|sist|omr|hackathon|eleven\s*labs?|elevenagents|elevenapi|elevencreative|elevenmusic|hacker\s+guide|creator\s+tier|scale\s+tier|pro\s+tier|131k|1\.8m)\b/i.test(normalized);
+  const hasDirectKairosSignal = /\b(kairos|kairos2027|aws\s*sbg|sbgl|sistawscc|indoor\s+(stadium|auditorium)|open\s+innovation|build\s+mode|48[-\s]?(hour|hr|h)\b|online\s+round|hard\s+code\s+freeze|code\s+freeze|checkpoint\s*[123]|builder\s+id|on[-\s]?duty|\bod\b|z[-\s]?score|anti[-\s]?collusion|problem\s+statement|ps\s*0?\d+|1\s*lakh|14\s*lakhs?|13\s*lakhs?|1,00,000|14,00,000|13,00,000|prize\s+pool|valedictory|meetup|step\s*[123]|pitch\s+deck|pitch\s+template|top\s*75|sathyabama|sist|omr|hackathon|eleven\s*labs?|elevenagents|elevenapi|elevencreative|elevenmusic|hacker\s+guide|creator\s+tier|scale\s+tier|pro\s+tier|131k|1\.8m)\b/i.test(normalized);
 
   const hasHackathonOperationalIntent = /\b(team\s*size|teammate|teammates|cross[-\s]?college|inter[-\s]?college|cross[-\s]?department|solo\b|find\s+team|participation\s+fee|entry\s+fee|registration\s+fee|is\s+it\s+free|zero\s+cost|register\s+(your\s+)?interest|registering|whatsapp|evaluat(e|ion)|rubric|hidden\s+points?|judge|jury|judges|sponsor|sponsors|sponsorship|sponsor\s+perks?|prospectus|tier\b|coupon\s+(code|codes|redemption)|redeem\s+(coupon|credits?)|venue|schedule|timetable|deadline|cutoff|finalist|finalists|dem[o0]\s+(duration|minutes|presentation)|live\s+demo|ip\s+ownership|intellectual\s+property|pre[-\s]?existing|pre[-\s]?built|code\s+authenticity|code\s+velocity|eligibility|eligible|all\s+engineering\s+branches|ece|eee|mechanical|non[-\s]?cs|7\s+meals?|complimentary\s+meals?|meals\s+provided|midnight\s+snacks?|rest\s+(area|areas|zone|zones|space|spaces|facilities)|overnight\s+security|first\s+aid|extension\s+(surge\s+)?board|power\s+strip|organizer|organizers|organizing|helpdesk|amazon\s+bedrock|cloud\s+quest|aws\s+services|hardware\s+and\s+software|software\s+and\s+hardware|software\s+vs\s+hardware|railway\s+station|airport\s+pickup|shuttle|shuttles|reimburse|reimbursement|campus\s+transport|reach\s+(the\s+)?(campus|college|venue|stadium)|directions\s+to\s+(the\s+)?(campus|college|venue|stadium)|campus\s+(location|directions|gates?|entry)|how\s+to\s+join|how\s+do\s+i\s+join|what\s+can\s+we\s+build|what\s+are\s+the\s+(tracks|awards|dates|rules|prizes|updates)|what\s+should\s+we\s+bring|bring\s+(my|our|a)\s+(laptop|charger|extension|pet|dog|hardware|esp32|raspberry)|esp32|raspberry\s+pi|arduino|certificates?\s+or\s+swags?|swag\s+kits?|nfc\s+badges?|trophies|trophy)\b/i.test(normalized);
 
@@ -396,9 +396,9 @@ To safeguard evaluation integrity, prevent rubric gaming, and eliminate subjecti
       return {
         isBlocked: true,
         category: 'BLURRED_REWARDS',
-        response: `KAIROS 2027 features a **₹1 Lakh (₹1,00,000) Total Prize Pool**.
+        response: `KAIROS 2027 features a **₹14 Lakhs (₹14,00,000) Total Prize Pool** (**₹1 Lakh / ₹1,00,000 Cash Pool** + **~₹13 Lakhs in ElevenLabs AI Voice Credits**).
 
-No separate per-place splitup or additional prize breakdown has been announced beyond the ₹1 Lakh prize pool.`
+No separate per-place splitup or additional cash breakdown has been announced beyond the ₹1 Lakh cash pool.`
       };
     }
   }

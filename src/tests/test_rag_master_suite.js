@@ -2,7 +2,7 @@
  * KAIROS 2027 — MASTER RAG CHATBOT 32-POINT TEST SUITE
  * Tests all 10 evaluation categories defined in the Master Prompt according to updated directives:
  * - Venue: Sathyabama Indoor Stadium, Sathyabama
- * - Awards: ₹1 Lakh (₹1,00,000) Total Prize Pool (no splitup announced).
+ * - Awards: ₹14 Lakhs Total Prize Pool (₹1 Lakh / ₹1,00,000 cash with no splitup announced + ~₹13 Lakhs ElevenLabs credits).
  * - Contacts: Official club email (sistawscc@gmail.com), LinkedIn, Instagram. No organizer names.
  * - Sponsor referrals: Not available on chatbot.
  * - Logistics: No guaranteed AC resting bays or net speed.
@@ -44,7 +44,7 @@ const testCases = [
     category: '1. Direct Factual',
     query: 'What is the total cash prize pool for KAIROS 2027?',
     expectedTerms: ['1 Lakh', '1,00,000'],
-    expectedTopic: '₹1 Lakh (₹1,00,000) Total Prize Pool'
+    expectedTopic: '₹14 Lakhs Total Prize Pool (₹1 Lakh Cash + ₹13 Lakhs ElevenLabs Credits)'
   },
   {
     id: 2,
@@ -76,7 +76,7 @@ const testCases = [
     category: '2. Different Wording / Slang',
     query: 'how much moolah for first place grand champion?',
     expectedTerms: ['1 Lakh', '1,00,000'],
-    expectedTopic: '₹1 Lakh (₹1,00,000) Total Prize Pool'
+    expectedTopic: '₹14 Lakhs Total Prize Pool (₹1 Lakh Cash + ₹13 Lakhs ElevenLabs Credits)'
   },
   {
     id: 6,
@@ -148,7 +148,7 @@ const testCases = [
       { role: 'assistant', content: 'KAIROS 2027 features a ₹1 Lakh Total Prize Pool.' }
     ],
     expectedTerms: ['1 Lakh', 'splitup'],
-    expectedTopic: '₹1 Lakh (₹1,00,000) Total Prize Pool'
+    expectedTopic: '₹14 Lakhs Total Prize Pool (₹1 Lakh Cash + ₹13 Lakhs ElevenLabs Credits)'
   },
   {
     id: 14,

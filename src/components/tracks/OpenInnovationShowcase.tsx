@@ -15,7 +15,7 @@ import {
   Wrench,
   BookOpen,
   ExternalLink,
-  Sparkles
+  Award
 } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
@@ -403,7 +403,7 @@ export function OpenInnovationShowcase({ variant = 'home' }: OpenInnovationShowc
                 </a>
                 <div className="space-y-1.5 max-w-2xl">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-sky-300">
-                    <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                    <Award className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Special Category &amp; Builder Credits · ElevenLabs</span>
                   </span>
                   <h3 className="text-lg sm:text-xl font-display font-bold text-white">

@@ -10,7 +10,7 @@
 - **How to join?** Register interest at https://www.kairos2027.in/register (Step 1), complete AWS SBG SIST Meetup RSVP & AWS Builder ID creation (Step 2), and join the WhatsApp group in Step 3 to receive further updates and instructions.
 - **Who can participate?** All undergraduate and postgraduate engineering and technology students across Tamil Nadu and India (cross-college and cross-year teams of 3–5 builders).
 - **Participation Fee:** `₹0` (100% merit-based selection).
-- **Prize Pool:** ₹1 Lakh (₹1,00,000) total prize pool (no separate podium cash splitup announced), plus confirmed sponsor perks from **ElevenLabs** worth $22 to $897 per person.
+- **Prize Pool:** ₹14 Lakhs (₹14,00,000) total prize pool — ₹1 Lakh (₹1,00,000) cash pool (no separate podium cash splitup announced) plus ~₹13 Lakhs in ElevenLabs AI voice credits across up to 375 on-campus finalists and winning teams (individual ElevenLabs tiers worth $22 to $897 per person).
 - **Intellectual Property:** 100% student ownership — zero equity or IP claimed by organizers, university, or sponsors.
 - **Arrival Policy:** All participants reach Sathyabama Institute of Science and Technology by their own means of transport (no buses or shuttles provided). Seven complimentary meal services, midnight snacks, and shared adjoining rest zones are provided during the event.
 - **Canonical Website:** https://www.kairos2027.in
@@ -51,7 +51,7 @@
 
 ## Official Public Pages
 
-- [Homepage](https://www.kairos2027.in/): Overview, competition pipeline, Open Innovation (Software & Hardware), ₹1 Lakh prize pool, ElevenLabs sponsor perks, FAQs, and onboarding links.
+- [Homepage](https://www.kairos2027.in/): Overview, competition pipeline, Open Innovation (Software & Hardware), ₹14 Lakhs total prize pool (₹1L cash + ₹13L ElevenLabs credits), ElevenLabs sponsor perks, FAQs, and onboarding links.
 - [Register Interest](https://www.kairos2027.in/register): 3-step individual interest onboarding, Meetup RSVP, AWS Builder ID setup, and Step 3 WhatsApp link.
 - [Venue & Arrival Guide](https://www.kairos2027.in/venue): Sathyabama Indoor Stadium directions, own-transport policy, 7 meals, shared rest spaces, and first-aid support.
 - [Updates & Milestones](https://www.kairos2027.in/updates): Official milestone announcements including ElevenLabs sponsorship, Jan 4 cutoff, and Top 75 dates.

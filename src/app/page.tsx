@@ -182,7 +182,7 @@ export default function HomePage() {
           <Marquee speed={30} pauseOnHover={true}>
             {[
               { tag: 'ONLINE ROUND', val: 'Submit Architecture Blueprint', dot: 'bg-emerald-400' },
-              { tag: 'PRIZE POOL', val: '₹1 Lakh (₹1,00,000) Total Prize Pool', dot: 'bg-amber-400' },
+              { tag: 'PRIZE POOL', val: '₹14 Lakhs Total Prize Pool (₹1L Cash + ₹13L ElevenLabs Credits)', dot: 'bg-amber-400' },
               { tag: 'OFFICIAL SPONSOR', val: 'ElevenLabs · $22–$897/Person in AI Voice Credits & Winner Tiers', dot: 'bg-sky-400' },
               { tag: 'BUILD CLOCK', val: '48 Hours Non-Stop On-Campus', dot: 'bg-cyber-magenta' },
               { tag: 'CHALLENGE', val: 'Open Innovation · Software & Hardware', dot: 'bg-sky-400' },

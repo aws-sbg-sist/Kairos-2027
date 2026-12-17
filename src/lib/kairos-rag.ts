@@ -37,7 +37,7 @@ export const KAIROS_KNOWLEDGE_BASE: KnowledgeChunk[] = [
 Tagline: "48-Hour Cloud Hackathon on AWS."
 Scale: Top 75 finalist teams (225-375 builders), selected from 2,000+ applicants.
 Selection: Merit-based review of working code repositories, cloud architecture diagrams, and technical defense.
-Prize Pool: ₹1 Lakh (₹1,00,000) Prize Pool (no separate per-place splitup announced).
+Prize Pool: ₹14 Lakhs (₹14,00,000) Total Prize Pool (₹1 Lakh / ₹1,00,000 cash pool + ~₹13 Lakhs in ElevenLabs AI voice credits; no separate per-place cash splitup announced).
 Confirmed Official Sponsor: ElevenLabs (Rewards worth $22 to $897 per person across Creator, Pro, and Scale Tiers).
 Dates: January 22-24, 2027 (48 hours non-stop).
 Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu, India.`
@@ -66,12 +66,12 @@ Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology
   {
     id: 'awards-and-honors',
     category: 'Awards',
-    title: '₹1 Lakh (₹1,00,000) Total Prize Pool',
-    keywords: ['prize', 'lakh', '100000', 'cash', 'money', 'award', 'bounty', 'pool', 'credits', 'champion', 'winner', 'runner up', 'first place', 'stipend', 'reward', 'trophy', 'honors', 'accolades', 'certificate', 'certificates', 'swag', 'swags', 'kit', 'kits', 'nfc badge', 'badges'],
+    title: '₹14 Lakhs Total Prize Pool (₹1 Lakh Cash + ₹13 Lakhs ElevenLabs Credits)',
+    keywords: ['prize', 'lakh', 'lakhs', '14', '1400000', '13', '1300000', '100000', 'cash', 'money', 'award', 'bounty', 'pool', 'credits', 'champion', 'winner', 'runner up', 'first place', 'stipend', 'reward', 'trophy', 'honors', 'accolades', 'certificate', 'certificates', 'swag', 'swags', 'kit', 'kits', 'nfc badge', 'badges'],
     content: `Prize Pool Policy:
-KAIROS 2027 features a ₹1 Lakh (₹1,00,000) Total Prize Pool.
-No separate podium splitup or additional prize breakdown is announced beyond the ₹1 Lakh prize pool.
-Confirmed Sponsor Perks (ElevenLabs): In addition to the ₹1 Lakh prize pool, ElevenLabs provides rewards worth $22 to $897 per person — 1 month free Creator Tier ($22, 131k credits) for all participants, 3 months Pro Tier ($297/member, 600k credits/month) for the Overall Winning Team, and 3 months Scale Tier ($897/member, 1.8M credits/month) for the Best Project Built with ElevenLabs (see /sponsors#elevenlabs).`
+KAIROS 2027 features a ₹14 Lakhs (₹14,00,000) Total Prize Pool: ₹1 Lakh (₹1,00,000) Cash Prize Pool plus ~₹13 Lakhs (₹13,00,000) in ElevenLabs AI Voice Credits across up to 375 on-campus finalists (75 teams) and winning teams.
+No separate podium splitup or additional cash prize breakdown is announced beyond the ₹1 Lakh cash pool.
+Confirmed Sponsor Perks (ElevenLabs): Worth $22 to $897 per person — 1 month free Creator Tier ($22, 131k credits) for all participants, 3 months Pro Tier ($297/member, 600k credits/month) for the Overall Winning Team, and 3 months Scale Tier ($897/member, 1.8M credits/month) for the Best Project Built with ElevenLabs (see /sponsors#elevenlabs).`
   },
   {
     id: 'technical-tracks',
@@ -248,7 +248,7 @@ Expectations: ${mode.buildExpectations.join(' ')}`).join('\n\n')
  * Domain Synonym Map for Semantic Retrieval & Query Expansion
  */
 const SYNONYM_MAP: Record<string, string[]> = {
-  prize: ['lakh', '100000', 'cash', 'money', 'bounty', 'pool', 'award', 'reward', 'champion', 'winner', 'payout', 'split', 'mystery', 'secret', 'swag', 'swags', 'certificate', 'certificates', 'badges', 'nfc', 'kit', 'kits'],
+  prize: ['lakh', 'lakhs', '14', '13', '100000', 'cash', 'money', 'bounty', 'pool', 'award', 'reward', 'champion', 'winner', 'payout', 'split', 'mystery', 'secret', 'swag', 'swags', 'certificate', 'certificates', 'badges', 'nfc', 'kit', 'kits'],
   date: ['deadline', 'when', 'schedule', 'time', 'timeline', 'january', 'freeze', 'start', 'end', 'close', 'calendar'],
   food: ['meal', 'meals', 'eat', 'dinner', 'lunch', 'breakfast', 'refreshment', 'coffee', 'tea', 'snacks', 'drink'],
   stay: ['accommodation', 'hotel', 'hostel', 'rest', 'sleep', 'night', 'dorm', 'bay', 'safety', 'security', 'female', 'women', 'girls'],
@@ -642,7 +642,7 @@ How can I assist you with KAIROS 2027 today?`;
   const hasPriorHistory = Boolean(retrieved && retrieved.length > 0 && confidenceOverride !== 'LOW');
   const scopeCheck = evaluateScopeGuardrail(query, hasPriorHistory);
   if (scopeCheck.isOutOfScope) {
-    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹1 Lakh prize pool, Sathyabama venue details, or sponsorships).
+    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 Lakhs total prize pool, Sathyabama venue details, or sponsorships).
 
 I cannot answer questions outside KAIROS 2027 hackathon scope.`;
   }
@@ -653,7 +653,7 @@ I cannot answer questions outside KAIROS 2027 hackathon scope.`;
     (!retrieved || retrieved.length === 0 ? retrieveKairosKnowledgeWithScore(query, 3).confidence : 'HIGH');
 
   if (effectiveConfidence !== 'HIGH') {
-    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹1 Lakh prize pool, Sathyabama venue details, or sponsorships).
+    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 Lakhs total prize pool, Sathyabama venue details, or sponsorships).
 
 I don't have confirmed information on that beyond KAIROS 2027 guidelines. For official hackathon inquiries, email **sistawscc@gmail.com**.`;
   }
@@ -928,12 +928,12 @@ KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judg
 • **Support:** Reach out to the organizing team at **sistawscc@gmail.com** or on Instagram ([@aws_sbg_sist](https://www.instagram.com/aws_sbg_sist)).`;
   }
 
-  // 1. Prize Pool (₹1 Lakh Total Prize Pool — No splitup or unannounced additions)
+  // 1. Prize Pool (₹14 Lakhs Total Prize Pool: ₹1L Cash + ~₹13L ElevenLabs Credits)
   if (q.includes('prize') || q.includes('cash') || q.includes('bounty') || q.includes('money') || q.includes('pool') || q.includes('champion') || q.includes('stipend') || q.includes('first place') || q.includes('second place') || q.includes('split') || q.includes('moolah') || q.includes('award') || q.includes('credit') || q.includes('unblur') || q.includes('reward') || q.includes('lakh')) {
-    return `### KAIROS 2027 Prize Pool
+    return `### KAIROS 2027 Total Prize Pool
 
-• **Total Prize Pool:** **₹1 Lakh (₹1,00,000) Prize Pool**.
-• **Breakdown Policy:** No separate per-place splitup or additional prize breakdown has been announced beyond the ₹1 Lakh prize pool.${q.includes('food') || q.includes('meal') ? '\n• **Meals:** 7 complimentary meal services, filter coffee/tea counters, and midnight energy snacks are provided on campus.' : ''}`;
+• **Total Prize Pool:** **₹14 Lakhs (₹14,00,000) Total Prize Pool** — **₹1 Lakh (₹1,00,000) Cash Pool** + **~₹13 Lakhs in ElevenLabs AI Voice Credits** (across up to 375 on-campus finalists and winning teams).
+• **Breakdown Policy:** No separate per-place splitup or additional cash prize breakdown has been announced beyond the ₹1 Lakh cash pool. ElevenLabs sponsor tiers range from **$22 to $897 per person** ([/sponsors#elevenlabs](/sponsors#elevenlabs)).${q.includes('food') || q.includes('meal') ? '\n• **Meals:** 7 complimentary meal services, filter coffee/tea counters, and midnight energy snacks are provided on campus.' : ''}`;
   }
 
   // 2. Venue Inquiry

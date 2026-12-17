@@ -60,8 +60,8 @@ export const EVENT_CONFIG = {
     onCampusFinalists: 'Top 75 On-Campus Finalist Teams',
     organizingCadre: 'Student Organizers & Volunteers',
     evaluationCriteria: 'Working Code, Cloud Architecture & Technical Defense',
-    cashPrizePool: '₹1 Lakh Prize Pool',
-    totalPrizesWithCredits: '₹1 Lakh (₹1,00,000) Total Prize Pool',
+    cashPrizePool: '₹1 Lakh Cash Prize Pool',
+    totalPrizesWithCredits: '₹14 Lakhs (₹14,00,000) Total Prize Pool (₹1L Cash + ₹13L ElevenLabs Credits)',
     mealsProvided: '7 Meals, Midnight Coffee & Snacks, Swag & Rest Areas',
     travelSupport: 'Participants reach the college by their own means of transport',
   },
@@ -123,12 +123,12 @@ export const TECHNICAL_TRACKS = [
 export const PRIZE_POOL_CARDS = [
   {
     position: 'KAIROS 2027 Total Prize Pool',
-    cashPrize: '₹1,00,000 (₹1 Lakh)',
+    cashPrize: '₹14,00,000 (₹14 Lakhs)',
     perks: [
-      '₹1 Lakh Total Prize Pool for KAIROS 2027 Open Innovation (Software & Hardware)'
+      '₹1,00,000 (₹1 Lakh) Cash Pool + ~₹13,00,000 (₹13 Lakhs) in ElevenLabs AI Voice Credits for KAIROS 2027 Open Innovation (Software & Hardware)'
     ],
     highlight: true,
-    badge: '₹1 Lakh Prize Pool'
+    badge: '₹14 Lakhs Total Prize Pool'
   }
 ];
 
@@ -356,7 +356,7 @@ export const EVENT_SCHEDULE = [
       {
         time: '04:00 PM – 05:00 PM',
         title: 'Closing Ceremony & Awards',
-        desc: 'Closing ceremony and ₹1 Lakh prize pool awards presentation at Sathyabama Indoor Stadium.',
+        desc: 'Closing ceremony and ₹14 Lakhs total prize pool (₹1 Lakh cash pool + ElevenLabs AI voice credits) awards presentation at Sathyabama Indoor Stadium.',
         category: 'CEREMONY',
         highlight: true
       },

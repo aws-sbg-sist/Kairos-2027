@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { EVENT_CONFIG, JURY_AND_MENTORS_SHOWCASE, ECOSYSTEM_LOCKUPS } from '@/lib/config';
-import { ArrowRight, Users, Building2, Award, Sparkles } from 'lucide-react';
+import { ArrowRight, Users, Building2, Award } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
@@ -106,7 +106,7 @@ export const MentorsAndPartnersSection: React.FC = () => {
         <div className="pt-4 border-t border-white/10 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+              <Award className="w-3.5 h-3.5 text-emerald-400" />
               <span>Confirmed Official Sponsor</span>
             </div>
             <Link
