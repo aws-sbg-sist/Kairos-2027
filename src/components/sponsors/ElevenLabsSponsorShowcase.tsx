@@ -4,15 +4,9 @@ import React from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
-  BookOpen,
-  CheckCircle2,
-  ExternalLink,
   Gift,
-  MessageSquare,
-  PlayCircle,
   Trophy,
   Award,
-  ShieldCheck,
 } from 'lucide-react';
 import { ELEVENLABS_SPONSOR } from '@/lib/config';
 import { ElevenLabsBrandMark } from './ElevenLabsBrandMark';
@@ -74,23 +68,8 @@ export const ElevenLabsSponsorShowcase: React.FC<ElevenLabsSponsorShowcaseProps>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:self-center">
-            <a
-              href={ELEVENLABS_SPONSOR.hackerGuideUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                sound?.playClick();
-                haptics?.light();
-              }}
-              className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 hover:border-sky-400/50 text-xs font-mono font-semibold text-white transition shine-hover"
-            >
-              <BookOpen className="w-4 h-4 text-sky-300 shrink-0" />
-              <span>ElevenLabs Hacker Guide</span>
-              <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-            </a>
-
-            {!isFull && (
+          {!isFull && (
+            <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:self-center">
               <Link
                 href="/sponsors#elevenlabs"
                 onClick={() => {
@@ -99,11 +78,11 @@ export const ElevenLabsSponsorShowcase: React.FC<ElevenLabsSponsorShowcaseProps>
                 }}
                 className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl btn-primary-themed text-xs font-bold text-white shadow-lg shadow-purple-950/40 transition shine-hover"
               >
-                <span>Redemption &amp; Details</span>
+                <span>View Sponsor Perks</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         {/* 3-Tier Sponsor Rewards Breakdown */}
@@ -111,7 +90,7 @@ export const ElevenLabsSponsorShowcase: React.FC<ElevenLabsSponsorShowcaseProps>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-purple-300">
               <Gift className="w-4 h-4 text-purple-400" />
-              <span>Participant &amp; Winner Coupon Breakdown</span>
+              <span>Participant &amp; Winner Reward Tiers</span>
             </div>
             <span className="text-[11px] font-mono text-slate-400">
               Creator Tier · Pro Tier · Scale Tier
@@ -202,126 +181,6 @@ export const ElevenLabsSponsorShowcase: React.FC<ElevenLabsSponsorShowcaseProps>
             {ELEVENLABS_SPONSOR.totalValueNote}
           </p>
         </div>
-
-        {/* Full-Variant Coupon Redemption Guide & Developer Links */}
-        {isFull && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 border-t border-white/10">
-            {/* 5-Step Coupon Redemption */}
-            <div className="lg:col-span-7 rounded-2xl bg-slate-950/85 border border-slate-800 p-5 sm:p-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h4 className="text-base sm:text-lg font-display font-bold text-white flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Participant Coupon Redemption Guide</span>
-                </h4>
-                <a
-                  href={ELEVENLABS_SPONSOR.redemptionVideoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-mono text-sky-300 hover:text-white inline-flex items-center gap-1.5 underline decoration-sky-500/40"
-                >
-                  <PlayCircle className="w-3.5 h-3.5" />
-                  <span>Watch Video Tutorial</span>
-                </a>
-              </div>
-
-              <ol className="space-y-2.5 text-xs sm:text-sm text-slate-200">
-                {ELEVENLABS_SPONSOR.redemptionSteps.map((stepText, idx) => (
-                  <li key={idx} className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-purple-950/80 border border-purple-400/40 text-purple-200 text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      {idx + 1}
-                    </span>
-                    <span className="leading-relaxed">{stepText}</span>
-                  </li>
-                ))}
-              </ol>
-
-              <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-start gap-2.5 text-xs text-slate-300">
-                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span>{ELEVENLABS_SPONSOR.emailVerificationNote}</span>
-              </div>
-            </div>
-
-            {/* Official ElevenLabs Builder Resources */}
-            <div className="lg:col-span-5 rounded-2xl bg-slate-950/85 border border-slate-800 p-5 sm:p-6 flex flex-col justify-between gap-5">
-              <div className="space-y-3">
-                <h4 className="text-base sm:text-lg font-display font-bold text-white">
-                  Official Builder Resources
-                </h4>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Build lifelike voice synthesis, real-time transcription, sound effects, dubbing, and multi-language conversational agents with ElevenAgents and ElevenAPI — and compete for the <strong className="text-white">Best Project Built with ElevenLabs</strong> award.
-                </p>
-
-                <div className="space-y-2 pt-1 text-xs font-mono">
-                  <a
-                    href={ELEVENLABS_SPONSOR.discordUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full min-h-[42px] px-4 py-2.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-400/40 text-indigo-200 hover:text-white flex items-center justify-between transition"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <MessageSquare className="w-4 h-4" />
-                      <span>Join ElevenLabs Discord (#coupon-codes)</span>
-                    </span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-
-                  <a
-                    href={ELEVENLABS_SPONSOR.hackerGuideUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full min-h-[42px] px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-slate-200 hover:text-white flex items-center justify-between transition"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <BookOpen className="w-4 h-4 text-sky-300" />
-                      <span>Open ElevenLabs Hacker Guide</span>
-                    </span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-
-                  <a
-                    href={ELEVENLABS_SPONSOR.redemptionVideoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full min-h-[42px] px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-slate-200 hover:text-white flex items-center justify-between transition"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <PlayCircle className="w-4 h-4 text-rose-300" />
-                      <span>Coupon Redemption Video Tutorial</span>
-                    </span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-white/10 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-slate-400">
-                <a
-                  href={ELEVENLABS_SPONSOR.signUpUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white underline decoration-white/20"
-                >
-                  ElevenLabs Sign Up ↗
-                </a>
-                <a
-                  href={ELEVENLABS_SPONSOR.apiDocsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white underline decoration-white/20"
-                >
-                  ElevenAPI Docs ↗
-                </a>
-                <a
-                  href={ELEVENLABS_SPONSOR.agentsQuickstartUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white underline decoration-white/20"
-                >
-                  ElevenAgents Quickstart ↗
-                </a>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </SpotlightCard>
   );

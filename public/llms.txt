@@ -10,7 +10,7 @@
 - **How to join?** Register interest at https://www.kairos2027.in/register (Step 1), complete AWS SBG SIST Meetup RSVP & AWS Builder ID creation (Step 2), and join the WhatsApp group in Step 3 to receive further updates and instructions.
 - **Who can participate?** All undergraduate and postgraduate engineering and technology students across Tamil Nadu and India (cross-college and cross-year teams of 3–5 builders).
 - **Participation Fee:** `₹0` (100% merit-based selection).
-- **Prize Pool:** ₹14 Lakhs (₹14,00,000) total prize pool — ₹1 Lakh (₹1,00,000) cash pool (no separate podium cash splitup announced) plus ~₹13 Lakhs in ElevenLabs AI voice credits across up to 375 on-campus finalists and winning teams (individual ElevenLabs tiers worth $22 to $897 per person).
+- **Prize Pool:** ₹14 Lakhs (₹14,00,000) total prize pool (no separate splitup announced).
 - **Intellectual Property:** 100% student ownership — zero equity or IP claimed by organizers, university, or sponsors.
 - **Arrival Policy:** All participants reach Sathyabama Institute of Science and Technology by their own means of transport (no buses or shuttles provided). Seven complimentary meal services, midnight snacks, and shared adjoining rest zones are provided during the event.
 - **Canonical Website:** https://www.kairos2027.in
@@ -18,19 +18,12 @@
 ## Confirmed Official Sponsor: ElevenLabs
 
 - **Sponsor:** [ElevenLabs](https://elevenlabs.io) (Official Sponsor — AI Voice & Audio Platform)
-- **Headline Offer:** Rewards worth **$22 to $897 per person** (Participant & Winner Coupons)
+- **Headline Offer:** Rewards worth **$22 to $897 per person** (Participant & Winner Perks)
 - **Reward Breakdown:**
   1. **All Participants — Creator Tier:** 1 month free · **$22 per participant** · **131k credits**
   2. **Overall Winning Team — Pro Tier:** 3 months · **$297 per team member** · **600k credits / month**
   3. **Best Project Built with ElevenLabs — Scale Tier:** 3 months · **$897 per team member** · **1.8M credits / month**
-- **Coupon Redemption Steps:**
-  1. Join the ElevenLabs Discord server (https://discord.com/invite/VnBvbbcdEC)
-  2. Access the `#coupon-codes` channel
-  3. Click "Start Redemption"
-  4. Select KAIROS 27 and enter your registration email (emails are verified at least 72 hours before the event and deleted afterwards)
-  5. Receive your unique coupon code from the bot
-- **Video Tutorial:** https://youtu.be/S143_JtCtV8
-- **ElevenLabs Hacker Guide:** https://docs.google.com/document/d/1mCh5MtOzBw0aJpurQVUmIVFfPMAHW3MjNemE-LNiMto/edit?usp=sharing
+- **Distribution:** Participant credits and winner awards are coordinated directly with verified participants by the KAIROS 2027 organizing team.
 - **Brand Guidelines:** https://elevenlabs.io/brand
 - **Details Page:** https://www.kairos2027.in/sponsors#elevenlabs
 
@@ -51,14 +44,14 @@
 
 ## Official Public Pages
 
-- [Homepage](https://www.kairos2027.in/): Overview, competition pipeline, Open Innovation (Software & Hardware), ₹14 Lakhs total prize pool (₹1L cash + ₹13L ElevenLabs credits), ElevenLabs sponsor perks, FAQs, and onboarding links.
+- [Homepage](https://www.kairos2027.in/): Overview, competition pipeline, Open Innovation (Software & Hardware), ₹14 Lakhs total prize pool, ElevenLabs sponsor perks, FAQs, and onboarding links.
 - [Register Interest](https://www.kairos2027.in/register): 3-step individual interest onboarding, Meetup RSVP, AWS Builder ID setup, and Step 3 WhatsApp link.
 - [Venue & Arrival Guide](https://www.kairos2027.in/venue): Sathyabama Indoor Stadium directions, own-transport policy, 7 meals, shared rest spaces, and first-aid support.
 - [Updates & Milestones](https://www.kairos2027.in/updates): Official milestone announcements including ElevenLabs sponsorship, Jan 4 cutoff, and Top 75 dates.
-- [Open Innovation (Software & Hardware)](https://www.kairos2027.in/tracks): Full Software & Hardware specification, architecture blueprints, and ElevenLabs Hacker Guide link.
+- [Open Innovation (Software & Hardware)](https://www.kairos2027.in/tracks): Full Software & Hardware specification, architecture blueprints, and ElevenLabs sponsor category overview.
 - [48-Hour Schedule](https://www.kairos2027.in/schedule): IST timetable for January 22–24, 2027 and `.ics` calendar export.
 - [Rules & Student IP Charter](https://www.kairos2027.in/rules): Eligibility, teams of 3–5 policy, 100% student IP ownership, 200-point Z-score evaluation rubric, and FAQs.
-- [Sponsors & Partnerships](https://www.kairos2027.in/sponsors): Confirmed sponsor ElevenLabs details & coupon redemption guide, corporate sponsorship tiers, and prospectus PDF.
+- [Sponsors & Partnerships](https://www.kairos2027.in/sponsors): Confirmed sponsor ElevenLabs tier overview, corporate sponsorship tiers, and prospectus PDF.
 
 ## Organizer & Verification Contact
 

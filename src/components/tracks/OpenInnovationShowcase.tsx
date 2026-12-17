@@ -13,8 +13,6 @@ import {
   Rocket,
   ShieldCheck,
   Wrench,
-  BookOpen,
-  ExternalLink,
   Award
 } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
@@ -388,7 +386,7 @@ export function OpenInnovationShowcase({ variant = 'home' }: OpenInnovationShowc
             ))}
           </div>
 
-          {/* ElevenLabs Sponsor Special Prize & Hacker Guide */}
+          {/* ElevenLabs Sponsor Special Category */}
           <ScrollReveal direction="up" distance={18}>
             <div className="rounded-3xl border border-sky-400/35 bg-[#0d0d14]/94 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
               <div className="flex flex-col sm:flex-row sm:items-center gap-5">
@@ -410,26 +408,16 @@ export function OpenInnovationShowcase({ variant = 'home' }: OpenInnovationShowc
                     Build with ElevenLabs AI Voice &amp; Compete for Scale Tier ($897/Member)
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Every participant gets 1 month free of Creator Tier ($22 value, 131k credits) to build speech, audio, or conversational agents with ElevenAPI and ElevenAgents. The Best Project Built with ElevenLabs wins 3 months of Scale Tier ($897 per member, 1.8M credits/month).
+                    Every participant gets 1 month free of Creator Tier ($22 value, 131k credits) to build AI voice, audio, or conversational experiences. The Best Project Built with ElevenLabs wins 3 months of Scale Tier ($897 per member, 1.8M credits/month).
                   </p>
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <a
-                  href={ELEVENLABS_SPONSOR.hackerGuideUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 px-4 py-2.5 text-xs font-mono font-semibold text-white transition"
-                >
-                  <BookOpen className="w-3.5 h-3.5 text-sky-300" aria-hidden="true" />
-                  <span>ElevenLabs Hacker Guide</span>
-                  <ExternalLink className="w-3 h-3 text-slate-400" aria-hidden="true" />
-                </a>
                 <Link
                   href="/sponsors#elevenlabs"
                   className="min-h-[44px] inline-flex items-center gap-2 rounded-xl btn-primary-themed px-4 py-2.5 text-xs font-mono font-bold text-white transition"
                 >
-                  <span>Redeem Credits</span>
+                  <span>Sponsor Details</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </div>

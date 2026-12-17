@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Trophy, ArrowRight, Clock, BookOpen, ExternalLink, Gift } from 'lucide-react';
+import { Trophy, ArrowRight, Clock, Gift } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
@@ -38,7 +38,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight"
               />
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                ₹14,00,000 total prize pool (₹1,00,000 cash pool + ~₹13,00,000 in ElevenLabs AI voice credits across up to 375 on-campus finalists and winners) for KAIROS 2027 Open Innovation (Software &amp; Hardware).
+                ₹14,00,000 (₹14 Lakhs) total prize pool for KAIROS 2027 Open Innovation (Software &amp; Hardware) across Top 75 on-campus finalist teams.
               </p>
             </div>
 
@@ -112,7 +112,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
             </SpotlightCard>
           </ScrollReveal>
 
-          {/* Right: Unlocked ₹1 Lakh Prize Pool Showcase Card */}
+          {/* Right: Unlocked ₹14 Lakhs Total Prize Pool Showcase Card */}
           <ScrollReveal direction="right" distance={20} delay={0.08} className="lg:col-span-7 flex">
             <SpotlightCard
               enableTilt={true}
@@ -135,16 +135,11 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               <div className="text-4xl sm:text-5xl font-display font-black text-amber-300 tracking-tight tabular-nums">
                 ₹14,00,000
               </div>
-              <h3 className="text-lg sm:text-xl font-bold font-display text-white tracking-wide mt-1 mb-2">
+              <h3 className="text-lg sm:text-xl font-bold font-display text-white tracking-wide mt-1 mb-3">
                 ₹14 Lakhs Total Prize Pool
               </h3>
-              <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-slate-200 mb-3">
-                <span className="text-amber-300 font-semibold">₹1 Lakh Cash Pool</span>
-                <span className="text-slate-500">+</span>
-                <span className="text-sky-300 font-semibold">~₹13 Lakhs ElevenLabs Credits</span>
-              </div>
               <p className="text-xs sm:text-sm text-slate-300 max-w-md font-sans mb-6 leading-relaxed">
-                Compete in the 48-hour Chennai finale under Open Innovation (both Software and Hardware) for ₹1,00,000 in cash prizes plus ElevenLabs AI voice credits for every finalist and winning team.
+                Compete in the 48-hour Chennai finale under Open Innovation (both Software and Hardware) across Top 75 national finalist teams for the ₹14 Lakhs total prize pool.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3">
@@ -196,7 +191,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                     <span>Official Sponsor Rewards · {ELEVENLABS_SPONSOR.headline}</span>
                   </div>
                   <h3 className="text-lg sm:text-xl font-display font-bold text-white">
-                    ElevenLabs Participant &amp; Winner Coupons
+                    ElevenLabs Participant &amp; Winner Perks
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300">
                     Every builder unlocks 1 month free Creator Tier access, plus extra paid-tier awards for the Overall Winning Team and Best Project Built with ElevenLabs.
@@ -205,23 +200,12 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                <a
-                  href={ELEVENLABS_SPONSOR.hackerGuideUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => sound?.playClick()}
-                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-xs font-mono font-semibold text-slate-200 hover:text-white transition"
-                >
-                  <BookOpen className="w-3.5 h-3.5 text-sky-300" />
-                  <span>Hacker Guide</span>
-                  <ExternalLink className="w-3 h-3 text-slate-400" />
-                </a>
                 <Link
                   href="/sponsors#elevenlabs"
                   onClick={() => sound?.playClick()}
                   className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/35 border border-purple-400/40 text-xs font-mono font-bold text-purple-200 hover:text-white transition"
                 >
-                  <span>Claim Instructions</span>
+                  <span>View Sponsor Perks</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

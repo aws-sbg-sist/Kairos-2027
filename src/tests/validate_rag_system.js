@@ -58,9 +58,14 @@ console.log(`✓ TEST 2 PASSED: Semantic token retrieval precision verified acro
 // ---------------------------------------------------------------------
 // TEST 3: Deterministic Local RAG Synthesis Fallback
 // ---------------------------------------------------------------------
-const prizeChunks = retrieveKairosKnowledge('What is the total cash prize pool?');
-const prizeSynthesis = synthesizeLocalAnswer('What is the total cash prize pool?', prizeChunks);
-assert(prizeSynthesis.includes('1 Lakh') || prizeSynthesis.includes('1,00,000'), 'Prize synthesis must state the ₹1 Lakh prize pool');
+const prizeChunks = retrieveKairosKnowledge('What is the total prize pool?');
+const prizeSynthesis = synthesizeLocalAnswer('What is the total prize pool?', prizeChunks);
+assert(
+  (prizeSynthesis.includes('14 Lakhs') || prizeSynthesis.includes('14,00,000')) &&
+    !prizeSynthesis.includes('1 Lakh Cash') &&
+    !prizeSynthesis.includes('13 Lakhs'),
+  'Prize synthesis must state the ₹14 Lakhs total prize pool without cash/credit breakdown'
+);
 
 const dateChunks = retrieveKairosKnowledge('What are the dates of the hackathon?');
 const dateSynthesis = synthesizeLocalAnswer('What are the dates of the hackathon?', dateChunks);
@@ -70,7 +75,7 @@ const venueChunks = retrieveKairosKnowledge('Where is the hackathon venue locate
 const venueSynthesis = synthesizeLocalAnswer('Where is the hackathon venue located?', venueChunks);
 assert(venueSynthesis.includes('Indoor Stadium'), 'Venue synthesis must specify Indoor Stadium');
 
-console.log('✓ TEST 3 PASSED: Deterministic Local RAG Fallback accurately synthesizes structured answers with ₹1 Lakh prize pool and Indoor Stadium.');
+console.log('✓ TEST 3 PASSED: Deterministic Local RAG Fallback accurately synthesizes structured answers with ₹14 Lakhs prize pool and Indoor Stadium.');
 
 // ---------------------------------------------------------------------
 // TEST 4: Live Gemini LLM Grounding & RAG Generation
@@ -93,7 +98,7 @@ async function testLiveGeminiRAG() {
   const retrieved = retrieveKairosKnowledge(testPrompt, 3);
   const context = retrieved.map((c, i) => `[Source ${i + 1}: ${c.title}]\n${c.content}`).join('\n\n');
 
-  const systemInstruction = `You are the official AI Assistant for KAIROS 2027 at Sathyabama Indoor Stadium, Sathyabama. The event features a ₹1 Lakh (₹1,00,000) prize pool with no podium splitup announced. Do not show organizer names.
+  const systemInstruction = `You are the official AI Assistant for KAIROS 2027 at Sathyabama Indoor Stadium, Sathyabama. The event features a ₹14 Lakhs (₹14,00,000) total prize pool with no separate breakdown announced. Do not show organizer names.
 Format your answer using markdown with clear bullet points.
 
 AUTHORITATIVE KAIROS CONTEXT:
@@ -134,7 +139,7 @@ ${context}`;
   }
 
   assert(liveSuccess, 'At least one candidate Gemini model must respond successfully with the provided API key');
-  assert(responseText.toLowerCase().includes('lakh') || responseText.includes('1,00,000') || responseText.includes('Indoor Stadium'), 'Generated answer must reflect context figures and venue');
+  assert(responseText.toLowerCase().includes('lakh') || responseText.includes('14,00,000') || responseText.includes('Indoor Stadium'), 'Generated answer must reflect context figures and venue');
   console.log(`✓ TEST 4 PASSED: Live Gemini RAG generation successful via [${successfulModel}].`);
   console.log(`  Sample Response: "${responseText.substring(0, 85).replace(/\n/g, ' ')}..."`);
 }

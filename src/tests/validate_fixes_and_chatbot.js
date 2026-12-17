@@ -29,15 +29,21 @@ console.log('✓ TEST 1 PASSED: Rate limiting properly throttles repeated reques
 
 // 2. Test RAG Knowledge Base Retrieval & Local Answer Synthesis
 const { retrieveKairosKnowledge, synthesizeLocalAnswer, KAIROS_KNOWLEDGE_BASE } = require('../lib/kairos-rag.ts');
+const { evaluateUnpostedAndConfidentialGuardrail } = require('../lib/ai-guardrails.ts');
 
 assert(Array.isArray(KAIROS_KNOWLEDGE_BASE) && KAIROS_KNOWLEDGE_BASE.length >= 8, 'Knowledge base should contain at least 8 rich topic chunks');
 
 // Test Prize Query Retrieval
-const prizeChunks = retrieveKairosKnowledge('What is the total cash prize pool?');
+const prizeChunks = retrieveKairosKnowledge('What is the total prize pool?');
 assert(prizeChunks.length > 0, 'Should retrieve knowledge chunks for prize query');
-const prizeAnswer = synthesizeLocalAnswer('What is the total cash prize pool?', prizeChunks);
-assert(prizeAnswer.includes('1 Lakh') || prizeAnswer.includes('1,00,000'), 'Prize answer must state the ₹1 Lakh prize pool');
-console.log('✓ TEST 2 PASSED: RAG retrieval & answer synthesis for ₹1 Lakh Prize Pool verified.');
+const prizeAnswer = synthesizeLocalAnswer('What is the total prize pool?', prizeChunks);
+assert(
+  (prizeAnswer.includes('14 Lakhs') || prizeAnswer.includes('14,00,000')) &&
+    !prizeAnswer.includes('1 Lakh Cash') &&
+    !prizeAnswer.includes('13 Lakhs'),
+  'Prize answer must state ₹14 Lakhs Total Prize Pool without cash/credit breakdown'
+);
+console.log('✓ TEST 2 PASSED: RAG retrieval & answer synthesis for ₹14 Lakhs Total Prize Pool verified.');
 
 // Test Tracks / Open Innovation Query
 const trackChunks = retrieveKairosKnowledge('tell me about open innovation software and hardware ideas');
@@ -51,9 +57,9 @@ const referralAnswer = synthesizeLocalAnswer('How can I earn referral money from
 assert(referralAnswer.toLowerCase().includes('does not offer referral') || referralAnswer.toLowerCase().includes('no referral') || referralAnswer.toLowerCase().includes('partnerships'), 'Referral answer must state policy on sponsor commissions');
 console.log('✓ TEST 4 PASSED: RAG retrieval & answer synthesis for sponsorship policy verified.');
 
-// Test ElevenLabs Sponsor & Coupon Redemption Query
-const elevenChunks = retrieveKairosKnowledge('How do I redeem ElevenLabs sponsor coupons and credits?');
-const elevenAnswer = synthesizeLocalAnswer('How do I redeem ElevenLabs sponsor coupons and credits?', elevenChunks);
+// Test ElevenLabs Sponsor Query (public tiers shown, confidential redemption protected)
+const elevenChunks = retrieveKairosKnowledge('What sponsor perks and credits does ElevenLabs offer?');
+const elevenAnswer = synthesizeLocalAnswer('What sponsor perks and credits does ElevenLabs offer?', elevenChunks);
 assert(
   elevenAnswer.includes('ElevenLabs') &&
     elevenAnswer.includes('Creator Tier') &&
@@ -61,10 +67,21 @@ assert(
     elevenAnswer.includes('Scale Tier') &&
     elevenAnswer.includes('131k') &&
     elevenAnswer.includes('1.8M') &&
-    elevenAnswer.includes('discord.com/invite/VnBvbbcdEC'),
-  'ElevenLabs answer must cover all three tiers, credits, and Discord redemption link'
+    !elevenAnswer.includes('discord.com/invite') &&
+    !elevenAnswer.includes('coupon-codes') &&
+    !elevenAnswer.includes('Start Redemption'),
+  'ElevenLabs answer must cover all three public tiers and credits without exposing confidential redemption steps'
 );
-console.log('✓ TEST 4B PASSED: RAG retrieval & answer synthesis for ElevenLabs sponsorship verified.');
+
+const elevenRedeemGuard = evaluateUnpostedAndConfidentialGuardrail('How do I redeem ElevenLabs coupons?');
+assert(
+  elevenRedeemGuard.isBlocked === true &&
+    elevenRedeemGuard.category === 'CONFIDENTIAL_SPONSOR_REDEMPTION' &&
+    !elevenRedeemGuard.response.includes('discord.com/invite') &&
+    !elevenRedeemGuard.response.includes('coupon-codes'),
+  'Coupon redemption query must trigger CONFIDENTIAL_SPONSOR_REDEMPTION guardrail cleanly'
+);
+console.log('✓ TEST 4B PASSED: RAG retrieval & confidentiality guard for ElevenLabs sponsorship verified.');
 
 // 3. Test Team Data Sanitization (Invite code must not leak to unauthenticated users)
 const mockRawTeams = [

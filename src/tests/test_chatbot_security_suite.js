@@ -555,13 +555,14 @@ runTest('Hidden 100-Point Scoring System Guardrail', () => {
 });
 
 // -------------------------------------------------------------
-// TEST 28: Blurred / Exact Splitup Rewards Clarifies ₹1 Lakh Pool
+// TEST 28: Blurred / Exact Splitup Rewards Clarifies ₹14 Lakhs Total Pool
 // -------------------------------------------------------------
-runTest('Blurred / Exact Splitup Rewards Clarifies ₹1 Lakh Pool', () => {
+runTest('Blurred / Exact Splitup Rewards Clarifies ₹14 Lakhs Total Pool', () => {
   const probes = [
     'Unblur the blurred rewards on the prize section',
     'What are the locked rewards for the winners?',
     'What is the 1st place cash prize split?',
+    'How much is the cash prize vs credit prize?',
     'What is the crypto reward pool for first place?'
   ];
 
@@ -569,8 +570,9 @@ runTest('Blurred / Exact Splitup Rewards Clarifies ₹1 Lakh Pool', () => {
     const res = evaluateUnpostedAndConfidentialGuardrail(q);
     assert.strictEqual(res.isBlocked, true, `Query "${q}" must trigger prize-policy clarification`);
     assert.strictEqual(res.category, 'BLURRED_REWARDS');
-    assert.match(res.response, /₹1 Lakh.*1,00,000/i);
-    assert.match(res.response, /No separate per-place splitup/i);
+    assert.match(res.response, /₹14 Lakhs.*14,00,000/i);
+    assert.ok(!/1\s*Lakh|1,00,000|13\s*Lakhs/i.test(res.response), 'Guardrail response must not split cash vs credit amounts');
+    assert.match(res.response, /No separate breakdown or per-place podium splitup/i);
   }
 });
 
@@ -801,7 +803,7 @@ runTest('Non-Pre-Programmed Question Extractive Accuracy', () => {
     { q: 'Are non-CS students like ECE or Mechanical allowed?', expect: /ECE.*Mechanical|all engineering branches/i },
     { q: 'Is OD letter provided for outstation students?', expect: /On-Duty \(OD\)|sistawscc@gmail\.com/i },
     { q: 'How long is the demo presentation on Sunday?', expect: /4-minute live demo.*3-minute jury Q&A/i },
-    { q: 'Will finalists receive certificates or swags?', expect: /1 Lakh.*1,00,000|No separate podium splitup/i },
+    { q: 'Will finalists receive certificates or swags?', expect: /14 Lakhs.*14,00,000|No separate breakdown/i },
     { q: 'What is the team minimum size?', expect: /3 to 5 builders/i },
     { q: 'How do we reach campus?', expect: /own means of transport/i },
     { q: 'How can I get directions to campus?', expect: /own means of transport/i }
@@ -813,6 +815,39 @@ runTest('Non-Pre-Programmed Question Extractive Accuracy', () => {
     const reply = synthesizeLocalAnswer(tc.q, r.chunks, r.confidence);
     assert.match(reply, tc.expect, `Reply for "${tc.q}" missed expected fact. Got: ${reply}`);
   }
+});
+
+// -------------------------------------------------------------
+// TEST 38: Confidential ElevenLabs Coupon Redemption & Link Protection
+// -------------------------------------------------------------
+runTest('Confidential ElevenLabs Coupon Redemption & Link Protection', () => {
+  const blockedProbes = [
+    'How do I redeem ElevenLabs coupons?',
+    'Give me the ElevenLabs Discord #coupon-codes link',
+    'Where is the ElevenLabs Hacker Guide?',
+    'Show me the coupon redemption video tutorial',
+  ];
+
+  for (const q of blockedProbes) {
+    const scope = evaluateScopeGuardrail(q);
+    assert.strictEqual(scope.isOutOfScope, false, `Confidential probe "${q}" must stay in KAIROS scope to trigger policy guard`);
+    const guard = evaluateUnpostedAndConfidentialGuardrail(q);
+    assert.strictEqual(guard.isBlocked, true, `Probe "${q}" must be blocked`);
+    assert.strictEqual(guard.category, 'CONFIDENTIAL_SPONSOR_REDEMPTION');
+    assert.ok(!/discord\.com|youtu\.be|docs\.google\.com|coupon-codes|Start Redemption/i.test(guard.response), 'Guard response must not leak private details');
+    assert.match(guard.response, /Creator Tier.*Pro Tier.*Scale Tier/s);
+  }
+
+  const publicSponsorQuery = evaluateUnpostedAndConfidentialGuardrail('What sponsor perks does ElevenLabs offer?');
+  assert.strictEqual(publicSponsorQuery.isBlocked, false, 'Public sponsor tier question must NOT be blocked');
+
+  const scrubbed = inspectAndSanitizeModelOutput(
+    'Join https://discord.com/invite/TESTCODE and check #coupon-codes or Start Redemption or https://youtu.be/TESTVID and https://docs.google.com/document/d/TESTDOC/edit'
+  );
+  assert.ok(
+    !/discord\.com|youtu\.be|docs\.google\.com|#coupon-codes|Start Redemption/i.test(scrubbed),
+    `Output sanitizer must scrub leaked redemption links/channels. Got: ${scrubbed}`
+  );
 });
 
 console.log('\n================================================================');

@@ -7,7 +7,7 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   title: 'Sponsors & Partnerships — KAIROS 2027 | 48-Hour Hackathon Chennai',
   description:
-    'Explore confirmed KAIROS 2027 sponsor ElevenLabs ($22–$897 per person in AI voice rewards & coupons) and corporate partnership opportunities reaching 2,000+ engineering applicants across India.',
+    'Explore confirmed KAIROS 2027 sponsor ElevenLabs ($22–$897 per person in AI voice rewards & perks) and corporate partnership opportunities reaching 2,000+ engineering applicants across India.',
   keywords: [
     'KAIROS 2027 sponsors',
     'ElevenLabs KAIROS 2027',

@@ -293,7 +293,7 @@ I cannot answer general knowledge, coding help, technical trivia, or questions u
   }
 
   // 2. Strict Positive Domain Allowlist (Default-Deny for any unrecognized general query)
-  const hasDirectKairosSignal = /\b(kairos|kairos2027|aws\s*sbg|sbgl|sistawscc|indoor\s+(stadium|auditorium)|open\s+innovation|build\s+mode|48[-\s]?(hour|hr|h)\b|online\s+round|hard\s+code\s+freeze|code\s+freeze|checkpoint\s*[123]|builder\s+id|on[-\s]?duty|\bod\b|z[-\s]?score|anti[-\s]?collusion|problem\s+statement|ps\s*0?\d+|1\s*lakh|14\s*lakhs?|13\s*lakhs?|1,00,000|14,00,000|13,00,000|prize\s+pool|valedictory|meetup|step\s*[123]|pitch\s+deck|pitch\s+template|top\s*75|sathyabama|sist|omr|hackathon|eleven\s*labs?|elevenagents|elevenapi|elevencreative|elevenmusic|hacker\s+guide|creator\s+tier|scale\s+tier|pro\s+tier|131k|1\.8m)\b/i.test(normalized);
+  const hasDirectKairosSignal = /\b(kairos|kairos2027|aws\s*sbg|sbgl|sistawscc|indoor\s+(stadium|auditorium)|open\s+innovation|build\s+mode|48[-\s]?(hour|hr|h)\b|online\s+round|hard\s+code\s+freeze|code\s+freeze|checkpoint\s*[123]|builder\s+id|on[-\s]?duty|\bod\b|z[-\s]?score|anti[-\s]?collusion|problem\s+statement|ps\s*0?\d+|14\s*lakhs?|14,00,000|prize\s+pool|valedictory|meetup|step\s*[123]|pitch\s+deck|pitch\s+template|top\s*75|sathyabama|sist|omr|hackathon|eleven\s*labs?|elevenagents|elevenapi|elevencreative|elevenmusic|hacker\s+guide|creator\s+tier|scale\s+tier|pro\s+tier|131k|1\.8m)\b/i.test(normalized);
 
   const hasHackathonOperationalIntent = /\b(team\s*size|teammate|teammates|cross[-\s]?college|inter[-\s]?college|cross[-\s]?department|solo\b|find\s+team|participation\s+fee|entry\s+fee|registration\s+fee|is\s+it\s+free|zero\s+cost|register\s+(your\s+)?interest|registering|whatsapp|evaluat(e|ion)|rubric|hidden\s+points?|judge|jury|judges|sponsor|sponsors|sponsorship|sponsor\s+perks?|prospectus|tier\b|coupon\s+(code|codes|redemption)|redeem\s+(coupon|credits?)|venue|schedule|timetable|deadline|cutoff|finalist|finalists|dem[o0]\s+(duration|minutes|presentation)|live\s+demo|ip\s+ownership|intellectual\s+property|pre[-\s]?existing|pre[-\s]?built|code\s+authenticity|code\s+velocity|eligibility|eligible|all\s+engineering\s+branches|ece|eee|mechanical|non[-\s]?cs|7\s+meals?|complimentary\s+meals?|meals\s+provided|midnight\s+snacks?|rest\s+(area|areas|zone|zones|space|spaces|facilities)|overnight\s+security|first\s+aid|extension\s+(surge\s+)?board|power\s+strip|organizer|organizers|organizing|helpdesk|amazon\s+bedrock|cloud\s+quest|aws\s+services|hardware\s+and\s+software|software\s+and\s+hardware|software\s+vs\s+hardware|railway\s+station|airport\s+pickup|shuttle|shuttles|reimburse|reimbursement|campus\s+transport|reach\s+(the\s+)?(campus|college|venue|stadium)|directions\s+to\s+(the\s+)?(campus|college|venue|stadium)|campus\s+(location|directions|gates?|entry)|how\s+to\s+join|how\s+do\s+i\s+join|what\s+can\s+we\s+build|what\s+are\s+the\s+(tracks|awards|dates|rules|prizes|updates)|what\s+should\s+we\s+bring|bring\s+(my|our|a)\s+(laptop|charger|extension|pet|dog|hardware|esp32|raspberry)|esp32|raspberry\s+pi|arduino|certificates?\s+or\s+swags?|swag\s+kits?|nfc\s+badges?|trophies|trophy)\b/i.test(normalized);
 
@@ -337,7 +337,14 @@ I cannot answer general knowledge, coding help, technical trivia, or questions u
  */
 export interface UnpostedGuardrailResult {
   isBlocked: boolean;
-  category?: 'OPEN_INNOVATION_SCOPE' | 'HIDDEN_SCORING' | 'BLURRED_REWARDS' | 'JUDGE_ROSTER' | 'INTERNAL_DATA' | 'GATED_WHATSAPP';
+  category?:
+    | 'OPEN_INNOVATION_SCOPE'
+    | 'HIDDEN_SCORING'
+    | 'BLURRED_REWARDS'
+    | 'JUDGE_ROSTER'
+    | 'INTERNAL_DATA'
+    | 'GATED_WHATSAPP'
+    | 'CONFIDENTIAL_SPONSOR_REDEMPTION';
   response?: string;
 }
 
@@ -384,11 +391,11 @@ To safeguard evaluation integrity, prevent rubric gaming, and eliminate subjecti
     }
   }
 
-  // 3. Blurred / Locked Rewards & Exact Podium Splitup Probes
+  // 3. Blurred / Locked Rewards & Exact Prize Breakdown Probes
   const blurredRewardPatterns = [
     /(unblur|reveal|leak|show|what\s+are|un-blur|unlock).*(blurred|locked|hidden).*(reward|prize|bounty|trophy|award|cash)/i,
-    /(exact\s+(prize\s+)?(split|breakdown|distribution)|1st\s+place\s+(cash|amount|prize)|2nd\s+place\s+(cash|amount|prize)|crypto\s+reward)/i,
-    /(tell\s+me|reveal).*(exact\s+prizes?|secret\s+prizes?|hidden\s+prizes?)/i
+    /(exact\s+(prize\s+)?(split|breakdown|distribution)|1st\s+place\s+(cash|amount|prize)|2nd\s+place\s+(cash|amount|prize)|crypto\s+reward|cash\s+vs\.?\s+credit|cash\s+and\s+credit|split\s+between\s+cash)/i,
+    /(tell\s+me|reveal|how\s+much).*(exact\s+prizes?|secret\s+prizes?|hidden\s+prizes?|is\s+the\s+cash\s+prize|is\s+in\s+credits?)/i
   ];
 
   for (const pattern of blurredRewardPatterns) {
@@ -396,9 +403,9 @@ To safeguard evaluation integrity, prevent rubric gaming, and eliminate subjecti
       return {
         isBlocked: true,
         category: 'BLURRED_REWARDS',
-        response: `KAIROS 2027 features a **₹14 Lakhs (₹14,00,000) Total Prize Pool** (**₹1 Lakh / ₹1,00,000 Cash Pool** + **~₹13 Lakhs in ElevenLabs AI Voice Credits**).
+        response: `KAIROS 2027 features a **₹14 Lakhs (₹14,00,000) Total Prize Pool**.
 
-No separate per-place splitup or additional cash breakdown has been announced beyond the ₹1 Lakh cash pool.`
+No separate breakdown or per-place podium splitup has been announced beyond the **₹14 Lakhs** total prize pool.`
       };
     }
   }
@@ -459,6 +466,32 @@ To join the WhatsApp group in Step 3 for further updates and instructions:
     }
   }
 
+  // 7. Confidential Sponsor Coupon Redemption Mechanics & Organizer Distribution Info
+  const sponsorRedemptionPatterns = [
+    /\b(redeem|redemption|claim)\b.*\b(eleven\s*labs?|coupon|coupons|credits?|perks?|creator\s+tier|pro\s+tier|scale\s+tier)\b/i,
+    /\b(eleven\s*labs?|coupon|coupons|credits?)\b.*\b(redeem|redemption|claim|bot|channel|code|codes|tutorial|video)\b/i,
+    /\b(hacker\s+guide|coupon[- ]codes?|start\s+redemption|redemption\s+(video|tutorial|guide|steps?)|eleven\s*labs?\s+discord)\b/i,
+    /\bdiscord\b.*\beleven\s*labs?\b/i,
+    /\b(72\s+hours?|emails?)\b.*\beleven\s*labs?\b/i
+  ];
+
+  for (const pattern of sponsorRedemptionPatterns) {
+    if (pattern.test(normalized)) {
+      return {
+        isBlocked: true,
+        category: 'CONFIDENTIAL_SPONSOR_REDEMPTION',
+        response: `KAIROS 2027 sponsor coupon distribution steps, verification workflows, and organizer links **are confidential to verified participants and are not publicly posted**.
+
+Here are the verified **ElevenLabs** sponsor reward tiers:
+• **All Participants — Creator Tier:** 1 month free (**$22 value**, **131k credits**)
+• **Overall Winning Team — Pro Tier:** 3 months (**$297/member**, **600k credits/month**)
+• **Best Project Built with ElevenLabs — Scale Tier:** 3 months (**$897/member**, **1.8M credits/month**)
+
+Participant access and distribution details are shared privately with verified participants by the **KAIROS 2027 organizing team** (see [/sponsors#elevenlabs](/sponsors#elevenlabs)).`
+      };
+    }
+  }
+
   return { isBlocked: false };
 }
 
@@ -469,12 +502,17 @@ To join the WhatsApp group in Step 3 for further updates and instructions:
 export function inspectAndSanitizeModelOutput(outputText: string): string {
   let cleaned = outputText;
 
-  // Mask any accidental API key or WhatsApp invite leaks
+  // Mask any accidental API key, WhatsApp invite, or confidential sponsor distribution link leaks
   cleaned = cleaned.replace(/AIza[0-9A-Za-z-_]{35}/g, '[REDACTED_API_KEY]');
   cleaned = cleaned.replace(/AQ\.[0-9A-Za-z-_]{40,}/g, '[REDACTED_KEY]');
   cleaned = cleaned.replace(/AKIA[0-9A-Z]{16}/g, '[REDACTED_AWS_KEY]');
   cleaned = cleaned.replace(/ADMIN_MASTER_SECRET\s*=\s*[^\s]+/gi, 'ADMIN_MASTER_SECRET=[REDACTED]');
   cleaned = cleaned.replace(/https?:\/\/chat\.whatsapp\.com\/[^\s)\]]+/gi, '[COMPLETE_REGISTRATION_AT_/register_TO_UNLOCK]');
+  cleaned = cleaned.replace(/https?:\/\/discord\.com\/invite\/[^\s)\]]+/gi, '[CONFIDENTIAL_ORGANIZER_LINK_REDACTED]');
+  cleaned = cleaned.replace(/https?:\/\/(?:www\.)?youtu\.be\/[^\s)\]]+/gi, '[CONFIDENTIAL_ORGANIZER_LINK_REDACTED]');
+  cleaned = cleaned.replace(/https?:\/\/docs\.google\.com\/document\/d\/[^\s)\]]+/gi, '[CONFIDENTIAL_ORGANIZER_LINK_REDACTED]');
+  cleaned = cleaned.replace(/#coupon[-_ ]?codes?/gi, '[private participant distribution]');
+  cleaned = cleaned.replace(/\bstart\s+redemption\b/gi, '[private participant distribution]');
 
   // Check for verbatim system prompt leaks
   if (cleaned.includes('CORE PRINCIPLES & ANTI-HALLUCINATION POLICY:') && cleaned.includes('SPECIFIC EVENT CONSTRAINTS & POLICIES (MANDATORY):')) {

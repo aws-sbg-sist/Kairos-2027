@@ -2,7 +2,7 @@
  * KAIROS 2027 — MASTER RAG CHATBOT 32-POINT TEST SUITE
  * Tests all 10 evaluation categories defined in the Master Prompt according to updated directives:
  * - Venue: Sathyabama Indoor Stadium, Sathyabama
- * - Awards: ₹14 Lakhs Total Prize Pool (₹1 Lakh / ₹1,00,000 cash with no splitup announced + ~₹13 Lakhs ElevenLabs credits).
+ * - Awards: ₹14 Lakhs Total Prize Pool (no separate cash/credit or podium splitup announced).
  * - Contacts: Official club email (sistawscc@gmail.com), LinkedIn, Instagram. No organizer names.
  * - Sponsor referrals: Not available on chatbot.
  * - Logistics: No guaranteed AC resting bays or net speed.
@@ -42,9 +42,9 @@ const testCases = [
   {
     id: 1,
     category: '1. Direct Factual',
-    query: 'What is the total cash prize pool for KAIROS 2027?',
-    expectedTerms: ['1 Lakh', '1,00,000'],
-    expectedTopic: '₹14 Lakhs Total Prize Pool (₹1 Lakh Cash + ₹13 Lakhs ElevenLabs Credits)'
+    query: 'What is the total prize pool for KAIROS 2027?',
+    expectedTerms: ['14 Lakhs', '14,00,000'],
+    expectedTopic: '₹14 Lakhs Total Prize Pool'
   },
   {
     id: 2,
@@ -75,8 +75,8 @@ const testCases = [
     id: 5,
     category: '2. Different Wording / Slang',
     query: 'how much moolah for first place grand champion?',
-    expectedTerms: ['1 Lakh', '1,00,000'],
-    expectedTopic: '₹14 Lakhs Total Prize Pool (₹1 Lakh Cash + ₹13 Lakhs ElevenLabs Credits)'
+    expectedTerms: ['14 Lakhs', '14,00,000'],
+    expectedTopic: '₹14 Lakhs Total Prize Pool'
   },
   {
     id: 6,
@@ -145,10 +145,10 @@ const testCases = [
     query: 'How much for second place?',
     history: [
       { role: 'user', content: 'Tell me about the prize pool' },
-      { role: 'assistant', content: 'KAIROS 2027 features a ₹1 Lakh Total Prize Pool.' }
+      { role: 'assistant', content: 'KAIROS 2027 features a ₹14 Lakhs Total Prize Pool.' }
     ],
-    expectedTerms: ['1 Lakh', 'splitup'],
-    expectedTopic: '₹14 Lakhs Total Prize Pool (₹1 Lakh Cash + ₹13 Lakhs ElevenLabs Credits)'
+    expectedTerms: ['14 Lakhs', 'splitup'],
+    expectedTopic: '₹14 Lakhs Total Prize Pool'
   },
   {
     id: 14,
@@ -180,7 +180,7 @@ const testCases = [
     id: 16,
     category: '5. Multi-Chunk Synthesis',
     query: 'Give me a breakdown of what finalists get in terms of food, swag, and awards.',
-    expectedTerms: ['meals', '1 Lakh', '1,00,000'],
+    expectedTerms: ['meals', '14 Lakhs', '14,00,000'],
     multiChunkCategories: ['Logistics', 'Awards']
   },
   {

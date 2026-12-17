@@ -40,7 +40,7 @@ const MILESTONE_UPDATES = [
     summary:
       'ElevenLabs is officially sponsoring KAIROS 2027! Every participant gets 1 month free of Creator Tier ($22 value, 131k credits), the Overall Winning Team receives 3 months of Pro Tier ($297/member, 600k credits/month), and Best Project Built with ElevenLabs wins 3 months of Scale Tier ($897/member, 1.8M credits/month).',
     ctaHref: '/sponsors#elevenlabs',
-    ctaLabel: 'View Sponsor Perks & Redemption Guide',
+    ctaLabel: 'View Sponsor Perks & Tiers',
   },
   {
     dateIso: '2026-12-05',
@@ -78,7 +78,7 @@ const MILESTONE_UPDATES = [
     status: 'GRAND FINALE',
     title: 'Offline 48-Hour Hackathon at Sathyabama Indoor Stadium, Chennai',
     summary:
-      'Top 75 finalist teams build non-stop for 48 hours on AWS Cloud with 3 evaluation checkpoints, catered meals, and a ₹14 Lakhs total prize pool (₹1 Lakh cash + ₹13 Lakhs in ElevenLabs AI voice credits).',
+      'Top 75 finalist teams build non-stop for 48 hours on AWS Cloud with 3 evaluation checkpoints, catered meals, and a ₹14 Lakhs total prize pool.',
     ctaHref: '/schedule',
     ctaLabel: 'View Full 48-Hour Timetable',
   },

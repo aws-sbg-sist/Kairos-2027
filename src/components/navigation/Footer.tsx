@@ -146,17 +146,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li><Link href="/sponsors#elevenlabs" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Confirmed Sponsor: ElevenLabs</Link></li>
               <li><Link href="/sponsors" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Sponsorship Prospectus</Link></li>
-              <li>
-                <a
-                  href={ELEVENLABS_SPONSOR.hackerGuideUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[36px] hover:text-white transition-colors inline-flex items-center gap-1.5 text-slate-300"
-                >
-                  <span>ElevenLabs Hacker Guide</span>
-                  <ExternalLink className="w-3 h-3 text-sky-400" />
-                </a>
-              </li>
               <li><Link href="/rules" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">100% Student IP &amp; Rules</Link></li>
               <li>
                 <a

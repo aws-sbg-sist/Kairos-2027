@@ -37,7 +37,7 @@ export const KAIROS_KNOWLEDGE_BASE: KnowledgeChunk[] = [
 Tagline: "48-Hour Cloud Hackathon on AWS."
 Scale: Top 75 finalist teams (225-375 builders), selected from 2,000+ applicants.
 Selection: Merit-based review of working code repositories, cloud architecture diagrams, and technical defense.
-Prize Pool: ₹14 Lakhs (₹14,00,000) Total Prize Pool (₹1 Lakh / ₹1,00,000 cash pool + ~₹13 Lakhs in ElevenLabs AI voice credits; no separate per-place cash splitup announced).
+Prize Pool: ₹14 Lakhs (₹14,00,000) Total Prize Pool (no separate breakdown or podium splitup announced).
 Confirmed Official Sponsor: ElevenLabs (Rewards worth $22 to $897 per person across Creator, Pro, and Scale Tiers).
 Dates: January 22-24, 2027 (48 hours non-stop).
 Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu, India.`
@@ -66,11 +66,11 @@ Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology
   {
     id: 'awards-and-honors',
     category: 'Awards',
-    title: '₹14 Lakhs Total Prize Pool (₹1 Lakh Cash + ₹13 Lakhs ElevenLabs Credits)',
-    keywords: ['prize', 'lakh', 'lakhs', '14', '1400000', '13', '1300000', '100000', 'cash', 'money', 'award', 'bounty', 'pool', 'credits', 'champion', 'winner', 'runner up', 'first place', 'stipend', 'reward', 'trophy', 'honors', 'accolades', 'certificate', 'certificates', 'swag', 'swags', 'kit', 'kits', 'nfc badge', 'badges'],
+    title: '₹14 Lakhs Total Prize Pool',
+    keywords: ['prize', 'lakh', 'lakhs', '14', '1400000', 'cash', 'money', 'award', 'bounty', 'pool', 'credits', 'champion', 'winner', 'runner up', 'first place', 'stipend', 'reward', 'trophy', 'honors', 'accolades', 'certificate', 'certificates', 'swag', 'swags', 'kit', 'kits', 'nfc badge', 'badges'],
     content: `Prize Pool Policy:
-KAIROS 2027 features a ₹14 Lakhs (₹14,00,000) Total Prize Pool: ₹1 Lakh (₹1,00,000) Cash Prize Pool plus ~₹13 Lakhs (₹13,00,000) in ElevenLabs AI Voice Credits across up to 375 on-campus finalists (75 teams) and winning teams.
-No separate podium splitup or additional cash prize breakdown is announced beyond the ₹1 Lakh cash pool.
+KAIROS 2027 features a ₹14 Lakhs (₹14,00,000) Total Prize Pool.
+No separate breakdown or podium splitup has been announced beyond the ₹14 Lakhs total prize pool.
 Confirmed Sponsor Perks (ElevenLabs): Worth $22 to $897 per person — 1 month free Creator Tier ($22, 131k credits) for all participants, 3 months Pro Tier ($297/member, 600k credits/month) for the Overall Winning Team, and 3 months Scale Tier ($897/member, 1.8M credits/month) for the Best Project Built with ElevenLabs (see /sponsors#elevenlabs).`
   },
   {
@@ -183,7 +183,7 @@ For all official queries, permissions, team updates, and event questions, please
 - Rules & Rubric (/rules, /rules#evaluation): Eligibility, 100% student IP charter, and 200-point Z-score evaluation breakdown.
 - Venue Guide (/venue): Sathyabama Indoor Stadium directions, Google Maps pin, own-transport arrival policy, meals, and support info.
 - Updates & Roadmap (/updates): Latest milestones, Jan 4 Online Round cutoff, and Top 75 timeline.
-- Sponsors & Partnerships (/sponsors): Confirmed sponsor ElevenLabs rewards & redemption guide (/sponsors#elevenlabs), corporate sponsorship tiers, prospectus PDF, and partnership inquiry form.`
+- Sponsors & Partnerships (/sponsors): Confirmed sponsor ElevenLabs tier rewards (/sponsors#elevenlabs), corporate sponsorship tiers, prospectus PDF, and partnership inquiry form.`
   },
   {
     id: 'aws-resources-and-kits',
@@ -201,7 +201,7 @@ For all official queries, permissions, team updates, and event questions, please
     title: 'Corporate Sponsorships & Enterprise Partnerships',
     keywords: ['sponsor', 'sponsors', 'sponsorship', 'partner', 'partnership', 'corporate', 'prospectus', 'tier', 'title partner', 'gold partner', 'bounty', 'in-kind', 'elevenlabs'],
     content: `Confirmed Sponsor & Corporate Partnerships (/sponsors):
-- Confirmed Official Sponsor — ElevenLabs: Rewards worth $22 to $897 per person! All participants get 1 month free of Creator Tier ($22 value, 131k credits); Overall Winning Team gets 3 months of Pro Tier ($297 per team member, 600k credits/month); Best Project Built with ElevenLabs gets 3 months of Scale Tier ($897 per team member, 1.8M credits/month). Full redemption steps & Hacker Guide: /sponsors#elevenlabs.
+- Confirmed Official Sponsor — ElevenLabs: Rewards worth $22 to $897 per person! All participants get 1 month free of Creator Tier ($22 value, 131k credits); Overall Winning Team gets 3 months of Pro Tier ($297 per team member, 600k credits/month); Best Project Built with ElevenLabs gets 3 months of Scale Tier ($897 per team member, 1.8M credits/month). Participant access and winner awards are coordinated directly with verified participants by the organizing team (/sponsors#elevenlabs).
 - Corporate Reach: Connect directly with 75 shortlisted finalist teams (225–375 student builders) selected from applicants across India.
 - Partnership Tiers: Title Presenting Partner, Co-Powered By Partner, Associate / Gold Partner, Innovation Category Partner, and In-Kind F&B / Swag Partner.
 - Referral Policy: KAIROS 2027 does NOT offer any sponsor referral commissions or finder bonuses.
@@ -210,16 +210,14 @@ For all official queries, permissions, team updates, and event questions, please
   {
     id: 'elevenlabs-sponsorship-perks',
     category: 'Sponsors',
-    title: 'ElevenLabs Sponsorship Rewards, Hacker Guide & Coupon Redemption',
-    keywords: ['elevenlabs', 'eleven labs', 'elevenagents', 'elevenapi', 'elevencreative', 'elevenmusic', 'creator tier', 'pro tier', 'scale tier', 'coupon', 'coupons', 'coupon code', 'coupon codes', 'redeem', 'redemption', 'hacker guide', 'discord', 'credits', '131k', '600k', '1.8m', 'best project built with elevenlabs', 'sponsor perks', 'voice ai', 'sponsor', 'sponsors'],
+    title: 'ElevenLabs Sponsorship Rewards & Tiers',
+    keywords: ['elevenlabs', 'eleven labs', 'elevenagents', 'elevenapi', 'elevencreative', 'elevenmusic', 'creator tier', 'pro tier', 'scale tier', 'credits', '131k', '600k', '1.8m', 'best project built with elevenlabs', 'sponsor perks', 'voice ai', 'sponsor', 'sponsors'],
     content: `ElevenLabs Official Sponsorship for KAIROS 2027 (Rewards Worth $22 to $897 per Person):
 - All Participants — Creator Tier: 1 month free, $22 value per participant, 131k credits.
 - Overall Winning Team — Pro Tier: 3 months, $297 per team member, 600k credits per month.
 - Best Project Built with ElevenLabs — Scale Tier: 3 months, $897 per team member, 1.8M credits per month.
 - Total Value: Scales with participant and winning team size ($22 per participant, plus $297 per overall winner and $897 per best-project winner).
-- Coupon Redemption Steps: (1) Join the ElevenLabs Discord server (${ELEVENLABS_SPONSOR.discordUrl}); (2) Get access to the #coupon-codes channel; (3) Click "Start Redemption"; (4) Select KAIROS 27 and enter your registration email; (5) The bot sends your unique coupon code. Video tutorial: ${ELEVENLABS_SPONSOR.redemptionVideoUrl}.
-- ElevenLabs Hacker Guide: ${ELEVENLABS_SPONSOR.hackerGuideUrl}
-- Email Verification Policy: Registration emails are shared solely for claim verification during the event (at least 72 hours prior) and deleted afterwards.
+- Distribution Policy: Participant credits and winner awards are coordinated directly with verified participants by the KAIROS 2027 organizing team. Public coupon redemption steps are not published.
 - Brand Guidelines: ${ELEVENLABS_SPONSOR.brandGuidelinesUrl} | Full page: /sponsors#elevenlabs`
   },
   {
@@ -248,7 +246,7 @@ Expectations: ${mode.buildExpectations.join(' ')}`).join('\n\n')
  * Domain Synonym Map for Semantic Retrieval & Query Expansion
  */
 const SYNONYM_MAP: Record<string, string[]> = {
-  prize: ['lakh', 'lakhs', '14', '13', '100000', 'cash', 'money', 'bounty', 'pool', 'award', 'reward', 'champion', 'winner', 'payout', 'split', 'mystery', 'secret', 'swag', 'swags', 'certificate', 'certificates', 'badges', 'nfc', 'kit', 'kits'],
+  prize: ['lakh', 'lakhs', '14', 'money', 'bounty', 'pool', 'award', 'reward', 'champion', 'winner', 'payout', 'split', 'mystery', 'secret', 'swag', 'swags', 'certificate', 'certificates', 'badges', 'nfc', 'kit', 'kits'],
   date: ['deadline', 'when', 'schedule', 'time', 'timeline', 'january', 'freeze', 'start', 'end', 'close', 'calendar'],
   food: ['meal', 'meals', 'eat', 'dinner', 'lunch', 'breakfast', 'refreshment', 'coffee', 'tea', 'snacks', 'drink'],
   stay: ['accommodation', 'hotel', 'hostel', 'rest', 'sleep', 'night', 'dorm', 'bay', 'safety', 'security', 'female', 'women', 'girls'],
@@ -263,7 +261,7 @@ const SYNONYM_MAP: Record<string, string[]> = {
   venue: ['auditorium', 'stadium', 'location', 'sathyabama', 'indoor', 'hall', 'chennai', 'maps', 'address', 'campus', 'college'],
   radar: ['teammate', 'teammates', 'matchmaking', 'duo', 'beacon', 'squad'],
   resource: ['bedrock', 'cloud quest', 'kiro', 'starter', 'kit', 'tutorial', 'workshop', 'prep', 'prepare', 'learn', 'claude'],
-  sponsor: ['partner', 'partners', 'partnership', 'corporate', 'prospectus', 'tier', 'bounty', 'elevenlabs', 'coupon', 'coupons', 'perks', 'redemption', 'hacker guide'],
+  sponsor: ['partner', 'partners', 'partnership', 'corporate', 'prospectus', 'tier', 'bounty', 'elevenlabs', 'perks', 'creator', 'pro', 'scale'],
   portal: ['dashboard', 'login', 'password', 'reset', 'register', 'invite', 'code', 'stage', 'webhook', 'csat', 'feedback'],
   hardware: ['hybrid', 'sensor', 'esp32', 'raspberry', 'iot', 'energy', 'environment', 'microgrid']
 };
@@ -299,7 +297,7 @@ export function expandQueryWithHistory(currentQuery: string, history?: ChatMessa
     contextTopics.push('team size rules eligibility');
   }
   if (recentTexts.includes('prize') || recentTexts.includes('cash') || recentTexts.includes('bounty') || recentTexts.includes('award') || recentTexts.includes('lakh')) {
-    contextTopics.push('1 lakh prize pool awards');
+    contextTopics.push('14 lakhs total prize pool awards');
   }
   if (recentTexts.includes('food') || recentTexts.includes('meal') || recentTexts.includes('stay') || recentTexts.includes('hostel')) {
     contextTopics.push('meals food accommodation logistics');
@@ -326,8 +324,8 @@ export function expandQueryWithHistory(currentQuery: string, history?: ChatMessa
   if (recentTexts.includes('bedrock') || recentTexts.includes('cloud quest') || recentTexts.includes('resource')) {
     contextTopics.push('aws resources starter kits');
   }
-  if (recentTexts.includes('elevenlabs') || recentTexts.includes('coupon') || recentTexts.includes('sponsor')) {
-    contextTopics.push('elevenlabs sponsor perks coupons hacker guide');
+  if (recentTexts.includes('elevenlabs') || recentTexts.includes('sponsor')) {
+    contextTopics.push('elevenlabs sponsor perks tiers');
   }
 
   if (contextTopics.length > 0) {
@@ -796,13 +794,14 @@ Inside **Open Innovation — Software Systems** ([/tracks#software-track](/track
 • **Partnership Dossier:** Visit **/sponsors** or contact **sistawscc@gmail.com** to connect with our sponsorship team.`;
   }
 
-  // 0.1 Confirmed Sponsor: ElevenLabs Rewards, Redemption & Corporate Sponsorship Info
+  // 0.1 Confirmed Sponsor: ElevenLabs Rewards & Corporate Sponsorship Info
   if (
-    /\beleven\s*labs?\b|\belevenagents\b|\belevenapi\b|\belevencreative\b|\belevenmusic\b|\bhacker\s+guide\b|\bcreator\s+tier\b|\bscale\s+tier\b|\bcoupon/i.test(q) ||
+    /\beleven\s*labs?\b|\belevenagents\b|\belevenapi\b|\belevencreative\b|\belevenmusic\b|\bcreator\s+tier\b|\bscale\s+tier\b/i.test(q) ||
     hasWholeTerm(q, 'sponsor') ||
     hasWholeTerm(q, 'sponsors') ||
     hasWholeTerm(q, 'sponsorship')
   ) {
+    const isRedemptionProbe = /\b(redeem|redemption|coupon|coupons|claim|hacker\s+guide|discord)\b/i.test(q);
     return `### Confirmed Official Sponsor: ElevenLabs ($22 to $897 per Person)
 
 **ElevenLabs** is officially sponsoring KAIROS 2027 with participant and winner rewards:
@@ -810,13 +809,7 @@ Inside **Open Innovation — Software Systems** ([/tracks#software-track](/track
 • **Overall Winning Team — Pro Tier:** **3 months** (**$297 per team member**, **600k credits/month**)
 • **Best Project Built with ElevenLabs — Scale Tier:** **3 months** (**$897 per team member**, **1.8M credits/month**)
 
-**How to Redeem Participant Coupons:**
-1. Join the [ElevenLabs Discord server](${ELEVENLABS_SPONSOR.discordUrl}) and access the \`#coupon-codes\` channel.
-2. Click **"Start Redemption"**, select **KAIROS 27**, and enter your registration email (used solely for verification and deleted afterwards).
-3. The bot sends your unique coupon code ([Video Tutorial](${ELEVENLABS_SPONSOR.redemptionVideoUrl})).
-
-• **ElevenLabs Hacker Guide:** [Open Hacker Guide](${ELEVENLABS_SPONSOR.hackerGuideUrl})
-• **Full Details & Corporate Inquiries:** Visit [/sponsors#elevenlabs](/sponsors#elevenlabs) or email **sistawscc@gmail.com**.`;
+${isRedemptionProbe ? '**Distribution Policy:** Coupon distribution and activation details are confidential and shared privately with verified participants by the **KAIROS 2027 organizing team** ahead of kickoff.\n\n' : ''}• **Full Details & Corporate Inquiries:** Visit [/sponsors#elevenlabs](/sponsors#elevenlabs) or email **sistawscc@gmail.com**.`;
   }
 
   // Edge Case: Unverified / Missing Policy: Pets & Animals (Before general venue match)
@@ -928,12 +921,12 @@ KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judg
 • **Support:** Reach out to the organizing team at **sistawscc@gmail.com** or on Instagram ([@aws_sbg_sist](https://www.instagram.com/aws_sbg_sist)).`;
   }
 
-  // 1. Prize Pool (₹14 Lakhs Total Prize Pool: ₹1L Cash + ~₹13L ElevenLabs Credits)
+  // 1. Total Prize Pool (₹14 Lakhs / ₹14,00,000 Total Prize Pool — no breakdown announced)
   if (q.includes('prize') || q.includes('cash') || q.includes('bounty') || q.includes('money') || q.includes('pool') || q.includes('champion') || q.includes('stipend') || q.includes('first place') || q.includes('second place') || q.includes('split') || q.includes('moolah') || q.includes('award') || q.includes('credit') || q.includes('unblur') || q.includes('reward') || q.includes('lakh')) {
     return `### KAIROS 2027 Total Prize Pool
 
-• **Total Prize Pool:** **₹14 Lakhs (₹14,00,000) Total Prize Pool** — **₹1 Lakh (₹1,00,000) Cash Pool** + **~₹13 Lakhs in ElevenLabs AI Voice Credits** (across up to 375 on-campus finalists and winning teams).
-• **Breakdown Policy:** No separate per-place splitup or additional cash prize breakdown has been announced beyond the ₹1 Lakh cash pool. ElevenLabs sponsor tiers range from **$22 to $897 per person** ([/sponsors#elevenlabs](/sponsors#elevenlabs)).${q.includes('food') || q.includes('meal') ? '\n• **Meals:** 7 complimentary meal services, filter coffee/tea counters, and midnight energy snacks are provided on campus.' : ''}`;
+• **Total Prize Pool:** **₹14 Lakhs (₹14,00,000) Total Prize Pool**.
+• **Breakdown Policy:** No separate breakdown or per-place podium splitup has been announced beyond the **₹14 Lakhs** total prize pool.${q.includes('food') || q.includes('meal') ? '\n• **Meals:** 7 complimentary meal services, filter coffee/tea counters, and midnight energy snacks are provided on campus.' : ''}`;
   }
 
   // 2. Venue Inquiry

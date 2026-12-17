@@ -146,10 +146,17 @@ async function run() {
     }
     console.log(`[PASS] All ${publicRoutes.length} public SSR routes return 200 with strict CSP and zero X-XSS-Protection`);
 
-    // 1a. Homepage displays ₹14 Lakhs Total Prize Pool (₹1L cash + ~₹13L ElevenLabs credits, zero splitup) + Step 3 WhatsApp copy + meal terminology
+    // 1a. Homepage displays ₹14 Lakhs Total Prize Pool (zero cash/credit breakdown or splitup) + Step 3 WhatsApp copy + meal terminology
     total++;
     const homeRes = await httpReq(`${BASE_URL}/`);
-    assert.ok(homeRes.body.includes('₹14 Lakhs Total Prize Pool') && homeRes.body.includes('1,00,000') && homeRes.body.includes('13 Lakhs'), 'Homepage must display ₹14 Lakhs Total Prize Pool with ₹1L cash + ~₹13L ElevenLabs credits');
+    assert.ok(homeRes.body.includes('₹14 Lakhs Total Prize Pool') && homeRes.body.includes('14,00,000'), 'Homepage must display ₹14 Lakhs Total Prize Pool');
+    assert.ok(
+      !homeRes.body.includes('Cash Pool') &&
+        !homeRes.body.includes('13 Lakhs') &&
+        !homeRes.body.includes('1,00,000') &&
+        !homeRes.body.includes('cash prizes'),
+      'Homepage must not mention cash prize vs credit prize breakdown'
+    );
     assert.ok(!homeRes.body.includes('Rewards &amp; Accolades Locked') && !homeRes.body.includes('Rewards & Accolades Locked'), 'Homepage must no longer show locked rewards notice');
     assert.ok(!homeRes.body.includes('1st Place: Overall Champion') && !homeRes.body.includes('Direct Tech Interview Fast-Track'), 'Homepage must not display unannounced podium splitup cards');
     assert.ok(!/buffet/i.test(homeRes.body), 'Homepage & FAQ must say meal/meals instead of buffet');
@@ -205,12 +212,20 @@ async function run() {
     assert.ok(!sponsors.body.includes('nwdpzcaxmfvcobnfwdwa.supabase.co'), '/sponsors must never link to dead Supabase storage domain');
     assert.ok(sponsors.body.includes('ElevenLabs') && sponsors.body.includes('elevenlabs-logo-white.svg'), '/sponsors must display ElevenLabs official brand asset');
     assert.ok(sponsors.body.includes('Creator Tier') && sponsors.body.includes('Pro Tier') && sponsors.body.includes('Scale Tier'), '/sponsors must list Creator, Pro, and Scale reward tiers');
-    assert.ok(sponsors.body.includes('discord.com/invite/VnBvbbcdEC') && sponsors.body.includes('docs.google.com/document/d/1mCh5MtOzBw0aJpurQVUmIVFfPMAHW3MjNemE-LNiMto'), '/sponsors must include ElevenLabs Discord & Hacker Guide links');
+    assert.ok(
+      !sponsors.body.includes('discord.com/invite') &&
+        !sponsors.body.includes('#coupon-codes') &&
+        !sponsors.body.includes('Start Redemption') &&
+        !sponsors.body.includes('Hacker Guide') &&
+        !sponsors.body.includes('docs.google.com/document/d/') &&
+        !sponsors.body.includes('Official Builder Resources'),
+      '/sponsors must NOT expose confidential coupon redemption instructions or private sponsor links'
+    );
     const elLogoRes = await httpReq(`${BASE_URL}/assets/sponsors/elevenlabs-logo-white.svg`);
     assert.strictEqual(elLogoRes.statusCode, 200, 'Official ElevenLabs white SVG must return 200');
     assert.ok(elLogoRes.body.includes('<svg'), 'ElevenLabs white logo asset must be valid SVG');
     passed++;
-    console.log('[PASS] /sponsors exposes confirmed ElevenLabs brand showcase, 6/6 label associations, and same-origin prospectus link');
+    console.log('[PASS] /sponsors exposes confirmed ElevenLabs brand showcase without confidential redemption leaks, 6/6 label associations, and same-origin prospectus link');
 
     // 3b. Sponsorship Prospectus downloads cleanly via /api/prospectus, static path, and /docs/ rewrite
     total++;
