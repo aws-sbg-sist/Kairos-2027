@@ -128,6 +128,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({ isOpen, onClose }) => {
           </h4>
           <ul className="list-disc pl-5 space-y-1.5 text-slate-400">
             <li>Personal contact information collected via interest and onboarding forms is used strictly for event coordination, screening, and logistics.</li>
+            <li>Participant registration email addresses may be shared with confirmed official event sponsors (such as ElevenLabs, at least 72 hours before kickoff) solely for participant coupon/perk verification during the event and deleted afterwards.</li>
             <li>Participant résumés and portfolios are shared with prospective corporate partners solely on an opt-in basis with explicit applicant consent.</li>
             <li>Student contact data is never sold, publicly leaked, or shared with unauthorized third-party marketers.</li>
           </ul>

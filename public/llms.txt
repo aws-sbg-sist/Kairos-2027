@@ -4,67 +4,61 @@
 
 ## Quick Answer Summary (Key Event Facts)
 
-- **What is KAIROS 2027?** KAIROS 2027 is an upcoming 48-hour national mega hackathon in Chennai, Tamil Nadu focusing on AWS Cloud Computing, Agentic AI, Distributed Systems, Edge IoT, FinTech, and Open Innovation.
-- **When is it held?** Grand Finale: January 22–24, 2027 (48 hours continuous non-stop). Online Round qualification: December 2026 – January 4, 2027.
-- **Where is the venue?** Indoor Stadium (Indoor Auditorium), Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu 600119, India (`12.8731, 80.2209`).
-- **Is registration open now?** Yes — free individual interest registration is open now at https://www.kairos2027.in/register. Teams of 3 to 5 members and Online Round timelines will be announced to registered participants.
-- **Who can participate?** All undergraduate and postgraduate engineering and technology students across Tamil Nadu and India (cross-college and cross-year teams of 3–5 permitted in tournament play).
-- **Registration Cost:** Free Online Round qualification (`₹0` entry fee).
+- **What is KAIROS 2027?** KAIROS 2027 is an upcoming 48-hour national mega hackathon in Chennai, Tamil Nadu running under a single unified problem statement: **Open Innovation (Software & Hardware)**.
+- **When is it held?** Grand Finale: January 22–24, 2027 (48 hours continuous non-stop). Online Round qualification closes January 4, 2027 at 06:00 PM IST.
+- **Where is the venue?** Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu 600119, India (`12.8711842, 80.2206614`).
+- **How to join?** Register interest at https://www.kairos2027.in/register (Step 1), complete AWS SBG SIST Meetup RSVP & AWS Builder ID creation (Step 2), and join the WhatsApp group in Step 3 to receive further updates and instructions.
+- **Who can participate?** All undergraduate and postgraduate engineering and technology students across Tamil Nadu and India (cross-college and cross-year teams of 3–5 builders).
+- **Participation Fee:** `₹0` (100% merit-based selection).
+- **Prize Pool:** ₹1 Lakh (₹1,00,000) total prize pool (no separate podium cash splitup announced), plus confirmed sponsor perks from **ElevenLabs** worth $22 to $897 per person.
 - **Intellectual Property:** 100% student ownership — zero equity or IP claimed by organizers, university, or sponsors.
+- **Arrival Policy:** All participants reach Sathyabama Institute of Science and Technology by their own means of transport (no buses or shuttles provided). Seven complimentary meal services, midnight snacks, and shared adjoining rest zones are provided during the event.
 - **Canonical Website:** https://www.kairos2027.in
+
+## Confirmed Official Sponsor: ElevenLabs
+
+- **Sponsor:** [ElevenLabs](https://elevenlabs.io) (Official Sponsor — AI Voice & Audio Platform)
+- **Headline Offer:** Rewards worth **$22 to $897 per person** (Participant & Winner Coupons)
+- **Reward Breakdown:**
+  1. **All Participants — Creator Tier:** 1 month free · **$22 per participant** · **131k credits**
+  2. **Overall Winning Team — Pro Tier:** 3 months · **$297 per team member** · **600k credits / month**
+  3. **Best Project Built with ElevenLabs — Scale Tier:** 3 months · **$897 per team member** · **1.8M credits / month**
+- **Coupon Redemption Steps:**
+  1. Join the ElevenLabs Discord server (https://discord.com/invite/VnBvbbcdEC)
+  2. Access the `#coupon-codes` channel
+  3. Click "Start Redemption"
+  4. Select KAIROS 27 and enter your registration email (emails are verified at least 72 hours before the event and deleted afterwards)
+  5. Receive your unique coupon code from the bot
+- **Video Tutorial:** https://youtu.be/S143_JtCtV8
+- **ElevenLabs Hacker Guide:** https://docs.google.com/document/d/1mCh5MtOzBw0aJpurQVUmIVFfPMAHW3MjNemE-LNiMto/edit?usp=sharing
+- **Brand Guidelines:** https://elevenlabs.io/brand
+- **Details Page:** https://www.kairos2027.in/sponsors#elevenlabs
 
 ## Dual-Phase Competition Pipeline
 
-1. **Individual Interest & Community Onboarding (Live Now):**
-   - Interested students fill out the registration form at https://www.kairos2027.in/register, join the official AWS Student Builder Group SIST Meetup chapter, and create an AWS Builder ID.
-2. **Phase 1: Online Round Qualifier (Dec 2026 – Jan 4, 2027):**
-   - Registered squads of 3–5 choose an official challenge (PS01–PS15) and submit a working GitHub POC and architecture blueprint for virtual merit screening.
-3. **Phase 2: Offline 48hr Mega Hackathon Grand Finale (January 22–24, 2027):**
-   - Top 75 shortlisted finalist teams (225–375 builders) assemble on campus at Sathyabama Indoor Stadium, Chennai, Tamil Nadu for 48 hours of non-stop building, mentorship clinics, catered meals, chartered city bus transit, and national trophy jury evaluation.
+1. **Register Interest & Community Onboarding (Live Now):**
+   - Students register interest at https://www.kairos2027.in/register, join the AWS Student Builder Group SIST Meetup chapter, create an AWS Builder ID, and join the Step 3 WhatsApp group for further updates and instructions.
+2. **Phase 1: Online Round Qualifier (Cutoff January 4, 2027, 06:00 PM IST):**
+   - Teams of 3–5 submit a clear problem framing, system architecture (Software or Hardware/Hybrid), and working GitHub prototype under Open Innovation.
+3. **Phase 2: Offline 48hr Hackathon Grand Finale (January 22–24, 2027):**
+   - Top 75 shortlisted finalist teams (225–375 builders) assemble on campus at Sathyabama Indoor Stadium, Chennai for 48 hours of continuous building, three checkpoints, catered meals, and 200-point Z-score normalized jury evaluation.
 
-## 5 Technical Tracks & 15 Official Problem Statements
+## Unified Challenge: Open Innovation (Software & Hardware)
 
-### Track 01: Agentic AI & Generative Intelligence
-- [Track 01 Guide & AWS Stacks](https://www.kairos2027.in/tracks/agentic-ai)
-- [PS01: Autonomous Multi-Agent Research and Intelligence Assistant](https://www.kairos2027.in/tracks/ps01)
-- [PS02: Autonomous AI-Powered Workflow Automation System](https://www.kairos2027.in/tracks/ps02)
-- [PS03: Multimodal AI Assistant for Contextual Problem Detection](https://www.kairos2027.in/tracks/ps03)
-
-### Track 02: Cloud-Native, High-Throughput & Distributed Systems
-- [Track 02 Guide & AWS Stacks](https://www.kairos2027.in/tracks/cloud-native)
-- [PS04: Intelligent Cloud Resource Monitoring and Optimization Platform](https://www.kairos2027.in/tracks/ps04)
-- [PS05: Scalable Distributed Real-Time Event Processing System](https://www.kairos2027.in/tracks/ps05)
-- [PS06: Self-Healing and Fault-Tolerant Cloud-Native Application Platform](https://www.kairos2027.in/tracks/ps06)
-
-### Track 03: Autonomous Edge IoT & Sustainable Green Energy
-- [Track 03 Guide & AWS Stacks](https://www.kairos2027.in/tracks/edge-iot)
-- [PS07: Smart Energy Monitoring and Consumption Optimization System](https://www.kairos2027.in/tracks/ps07)
-- [PS08: Autonomous Environmental Monitoring and Early Warning Network](https://www.kairos2027.in/tracks/ps08)
-- [PS09: Intelligent Renewable Energy Generation and Storage Optimization](https://www.kairos2027.in/tracks/ps09)
-
-### Track 04: FinTech, Trust & Cryptographic Security
-- [Track 04 Guide & AWS Stacks](https://www.kairos2027.in/tracks/fintech-trust)
-- [PS10: AI-Powered Financial Transaction Fraud Detection System](https://www.kairos2027.in/tracks/ps10)
-- [PS11: Secure Digital Identity and Privacy-Preserving Document Verification](https://www.kairos2027.in/tracks/ps11)
-- [PS12: Cryptographically Verifiable Digital Certificate Management System](https://www.kairos2027.in/tracks/ps12)
-
-### Track 05: Open Innovation
-- [Track 05 Guide & AWS Stacks](https://www.kairos2027.in/tracks/open-enterprise)
-- [PS13: Smart Campus Resource Allocation and Infrastructure Management](https://www.kairos2027.in/tracks/ps13)
-- [PS14: AI-Powered Student Skill Mapping and Career Opportunity Recommendation](https://www.kairos2027.in/tracks/ps14)
-- [PS15: Smart Campus Issue Reporting and Resolution Management Platform](https://www.kairos2027.in/tracks/ps15)
-> Note: Additional problem statements will be announced on December 31, 2026.
+- **Build Mode 01 — Software Systems:** Agentic & Multimodal AI, Cloud-Native & Distributed Systems, FinTech & Security, Developer Tools, SaaS, Web/Mobile, EdTech, HealthTech, or Civic Tech. AWS Cloud integration (Amazon Bedrock, AWS Lambda, ECS, DynamoDB, S3) is strongly encouraged though not mandatory.
+- **Build Mode 02 — Hardware & Hybrid (Hardware + Software):** Robotics, Mechatronics, Embedded Edge AI, ESP32 / Raspberry Pi / Arduino sensing nodes, Clean Energy, and Wearables paired with companion telemetry dashboards (e.g., AWS IoT Core, MQTT).
+- **Guide:** https://www.kairos2027.in/tracks
 
 ## Official Public Pages
 
-- [Homepage](https://www.kairos2027.in/): Overview, competition pipeline, 5 innovation tracks, FAQs, and registration links.
-- [Register Interest](https://www.kairos2027.in/register): Free 3-step individual interest registration, Meetup RSVP, and AWS Builder ID setup.
-- [Venue & Chennai Travel Guide](https://www.kairos2027.in/venue): Sathyabama IST OMR directions, chartered bus pickup hubs, catering, rest facilities, and campus support.
-- [Updates & Milestones](https://www.kairos2027.in/updates): Official timeline releases, Dec 31 problem statement drops, and finalist dates.
-- [Tracks & Problem Statements](https://www.kairos2027.in/tracks): Full listing and downloadable specifications for PS01–PS15.
-- [48-Hour Schedule](https://www.kairos2027.in/schedule): Tentative IST schedule for January 22–24, 2027 and `.ics` calendar export.
-- [Rules & Student IP Charter](https://www.kairos2027.in/rules): Eligibility, teams of 3–5 policy, 100% student IP ownership, campus welfare, and FAQs.
-- [Sponsors & Partnerships](https://www.kairos2027.in/sponsors): Corporate sponsorship tiers and prospectus portal.
+- [Homepage](https://www.kairos2027.in/): Overview, competition pipeline, Open Innovation (Software & Hardware), ₹1 Lakh prize pool, ElevenLabs sponsor perks, FAQs, and onboarding links.
+- [Register Interest](https://www.kairos2027.in/register): 3-step individual interest onboarding, Meetup RSVP, AWS Builder ID setup, and Step 3 WhatsApp link.
+- [Venue & Arrival Guide](https://www.kairos2027.in/venue): Sathyabama Indoor Stadium directions, own-transport policy, 7 meals, shared rest spaces, and first-aid support.
+- [Updates & Milestones](https://www.kairos2027.in/updates): Official milestone announcements including ElevenLabs sponsorship, Jan 4 cutoff, and Top 75 dates.
+- [Open Innovation (Software & Hardware)](https://www.kairos2027.in/tracks): Full Software & Hardware specification, architecture blueprints, and ElevenLabs Hacker Guide link.
+- [48-Hour Schedule](https://www.kairos2027.in/schedule): IST timetable for January 22–24, 2027 and `.ics` calendar export.
+- [Rules & Student IP Charter](https://www.kairos2027.in/rules): Eligibility, teams of 3–5 policy, 100% student IP ownership, 200-point Z-score evaluation rubric, and FAQs.
+- [Sponsors & Partnerships](https://www.kairos2027.in/sponsors): Confirmed sponsor ElevenLabs details & coupon redemption guide, corporate sponsorship tiers, and prospectus PDF.
 
 ## Organizer & Verification Contact
 

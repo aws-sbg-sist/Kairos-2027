@@ -20,6 +20,7 @@ const INITIAL_MESSAGES: Message[] = [
 
 I am the official AWS Student Builder Group AI Assistant. Ask me anything about:
 • **₹1 Lakh Prize Pool** (Open Innovation: Software & Hardware)
+• **ElevenLabs Official Sponsor:** $22–$897/person in AI voice credits & winner tiers
 • **Open Innovation (Software & Hardware):** Build any unique, original real-world idea
 • **Register Your Interest** & Step 3 WhatsApp Updates
 • **Complimentary Meals & Shared Rest Zones**
@@ -31,6 +32,7 @@ What would you like to know?`,
 ];
 
 const SUGGESTED_PROMPTS = [
+  'ElevenLabs perks & coupons?',
   'Prize pool details?',
   'Open Innovation (Software & Hardware)?',
   'How do I join & get updates?',

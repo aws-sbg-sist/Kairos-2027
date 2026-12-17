@@ -119,6 +119,7 @@ export const OPEN_INNOVATION_MODES: OpenInnovationMode[] = [
     ],
     recommendedStacks: [
       'Amazon Bedrock',
+      'ElevenLabs API / ElevenAgents',
       'AWS Lambda / ECS',
       'DynamoDB / PostgreSQL',
       'Next.js / FastAPI',
@@ -183,6 +184,7 @@ export const OPEN_INNOVATION_MODES: OpenInnovationMode[] = [
       'ESP32 / Raspberry Pi / Arduino',
       'MQTT / LoRa / BLE',
       'AWS IoT Core / Greengrass',
+      'ElevenLabs Voice / TTS',
       'Amazon Timestream',
       'Edge ML / OpenCV',
       'Companion Web/Mobile UI'

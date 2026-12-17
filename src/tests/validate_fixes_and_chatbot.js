@@ -51,6 +51,21 @@ const referralAnswer = synthesizeLocalAnswer('How can I earn referral money from
 assert(referralAnswer.toLowerCase().includes('does not offer referral') || referralAnswer.toLowerCase().includes('no referral') || referralAnswer.toLowerCase().includes('partnerships'), 'Referral answer must state policy on sponsor commissions');
 console.log('✓ TEST 4 PASSED: RAG retrieval & answer synthesis for sponsorship policy verified.');
 
+// Test ElevenLabs Sponsor & Coupon Redemption Query
+const elevenChunks = retrieveKairosKnowledge('How do I redeem ElevenLabs sponsor coupons and credits?');
+const elevenAnswer = synthesizeLocalAnswer('How do I redeem ElevenLabs sponsor coupons and credits?', elevenChunks);
+assert(
+  elevenAnswer.includes('ElevenLabs') &&
+    elevenAnswer.includes('Creator Tier') &&
+    elevenAnswer.includes('Pro Tier') &&
+    elevenAnswer.includes('Scale Tier') &&
+    elevenAnswer.includes('131k') &&
+    elevenAnswer.includes('1.8M') &&
+    elevenAnswer.includes('discord.com/invite/VnBvbbcdEC'),
+  'ElevenLabs answer must cover all three tiers, credits, and Discord redemption link'
+);
+console.log('✓ TEST 4B PASSED: RAG retrieval & answer synthesis for ElevenLabs sponsorship verified.');
+
 // 3. Test Team Data Sanitization (Invite code must not leak to unauthenticated users)
 const mockRawTeams = [
   {

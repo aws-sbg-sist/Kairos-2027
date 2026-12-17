@@ -26,6 +26,7 @@ import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { EVENT_CONFIG, SPONSOR_TIERS } from '@/lib/config';
 import { CLOUD_ASSETS } from '@/lib/media';
+import { ElevenLabsSponsorShowcase } from '@/components/sponsors/ElevenLabsSponsorShowcase';
 
 export default function SponsorsPage() {
   const [selectedTier, setSelectedTier] = useState<string>('powered_by');
@@ -139,6 +140,14 @@ export default function SponsorsPage() {
 
             <div className="flex flex-wrap items-center justify-center gap-4">
               <a
+                href="#confirmed-sponsors"
+                data-cursor-label="SPONSORS"
+                className="min-h-[48px] inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500/15 border border-emerald-400/40 hover:border-emerald-300 text-emerald-200 hover:text-white font-bold text-sm transition shine-hover active:scale-[0.96]"
+              >
+                <Award className="w-4 h-4 text-emerald-300" />
+                <span>Confirmed Sponsors &amp; Perks</span>
+              </a>
+              <a
                 href={CLOUD_ASSETS.sponsorshipProspectusPdf}
                 download="KAIROS_2027_Sponsorship_Prospectus.pdf"
                 data-cursor-label="PDF"
@@ -157,6 +166,35 @@ export default function SponsorsPage() {
               </a>
             </div>
           </div>
+
+          {/* Confirmed Official Sponsors */}
+          <section
+            id="confirmed-sponsors"
+            aria-labelledby="confirmed-sponsors-heading"
+            className="mb-20 scroll-mt-[calc(6rem+env(safe-area-inset-top,0px))]"
+          >
+            <ScrollReveal direction="up" distance={16} immediate={true}>
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                  <span className="text-xs font-mono uppercase tracking-widest text-emerald-300 font-bold block mb-1.5">
+                    Official Hackathon Sponsors
+                  </span>
+                  <h2 id="confirmed-sponsors-heading" className="text-2xl sm:text-3xl font-display font-black text-white">
+                    Confirmed Partners Supporting KAIROS 2027
+                  </h2>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-400 max-w-md">
+                  Active platform credits, special prize categories, and builder tools unlocked for KAIROS 2027 participants.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <div id="elevenlabs" className="scroll-mt-[calc(6rem+env(safe-area-inset-top,0px))]">
+              <ScrollReveal direction="up" distance={18} immediate={true}>
+                <ElevenLabsSponsorShowcase variant="full" />
+              </ScrollReveal>
+            </div>
+          </section>
 
           {/* ROI Pillars Grid */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-20">

@@ -20,6 +20,12 @@ const requiredAssets = [
   'public/assets/kairos-logo.png',
   'public/assets/kairos-hourglass.png',
   'public/assets/aws-sbg-logo.png',
+  'public/assets/sponsors/elevenlabs-logo-white.svg',
+  'public/assets/sponsors/elevenlabs-logo-white.png',
+  'public/assets/sponsors/elevenlabs-logo-black.svg',
+  'public/assets/sponsors/elevenlabs-logo-black.png',
+  'public/assets/sponsors/elevenlabs-symbol.svg',
+  'public/assets/sponsors/elevenlabs-symbol.png',
   'public/opengraph-image.png',
   'public/assets/downloads/KAIROS_2027_Pitch_Template.pptx',
   'public/assets/downloads/KAIROS_2027_Sponsorship_Prospectus.pdf'

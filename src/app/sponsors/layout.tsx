@@ -5,10 +5,12 @@ import { buildShareMetadata } from '@/lib/og';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Sponsor KAIROS 2027 — 48-Hour Hackathon Chennai India',
+  title: 'Sponsors & Partnerships — KAIROS 2027 | 48-Hour Hackathon Chennai',
   description:
-    'Partner with KAIROS 2027, a premier 48-hour national college hackathon in Chennai, Tamil Nadu reaching 2,000+ engineering applicants across India.',
+    'Explore confirmed KAIROS 2027 sponsor ElevenLabs ($22–$897 per person in AI voice rewards & coupons) and corporate partnership opportunities reaching 2,000+ engineering applicants across India.',
   keywords: [
+    'KAIROS 2027 sponsors',
+    'ElevenLabs KAIROS 2027',
     'sponsor hackathon Chennai 2027',
     'Tamil Nadu mega hackathon sponsorship',
     'KAIROS 2027 sponsorship prospectus',
@@ -17,9 +19,9 @@ export const metadata: Metadata = {
   alternates: { canonical: `${siteUrl}/sponsors` },
   ...buildShareMetadata({
     path: '/sponsors',
-    title: 'Sponsor KAIROS 2027 — Chennai 48hr Hackathon',
-    description: 'Partner with 2,000+ student builders at KAIROS 2027 (Jan 22–24, 2027) at Sathyabama IST, Chennai.',
-    alt: 'Sponsorship Opportunities - KAIROS 2027 Chennai Hackathon',
+    title: 'Sponsors & Partnerships — KAIROS 2027 Chennai',
+    description: 'Confirmed sponsor ElevenLabs rewards ($22–$897/person) plus enterprise sponsorship opportunities at KAIROS 2027 (Jan 22–24, 2027) in Chennai.',
+    alt: 'Confirmed Sponsors & Partnership Opportunities - KAIROS 2027 Chennai Hackathon',
   }),
 };
 

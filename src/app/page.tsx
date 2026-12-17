@@ -9,7 +9,7 @@ import { FAQSection } from '@/components/sections/FAQSection';
 import { FinalCTASection } from '@/components/sections/FinalCTASection';
 import { HomeAwardsSection, HomeFooterWithTerms } from '@/components/home/HomeClientInteractive';
 import { Marquee } from '@/components/animation/Marquee';
-import { FAQS } from '@/lib/config';
+import { FAQS, ELEVENLABS_SPONSOR } from '@/lib/config';
 import { getSiteUrl } from '@/lib/site';
 
 export default function HomePage() {
@@ -131,6 +131,14 @@ export default function HomePage() {
         ],
       },
     },
+    sponsor: [
+      {
+        '@type': 'Organization',
+        name: ELEVENLABS_SPONSOR.name,
+        url: ELEVENLABS_SPONSOR.websiteUrl,
+        logo: `${siteUrl}${ELEVENLABS_SPONSOR.assets.logoWhitePng}`,
+      },
+    ],
     speakable: {
       '@type': 'SpeakableSpecification',
       cssSelector: ['#hero-headline', '#hero-description', '#faq', '.speakable-answer'],
@@ -175,6 +183,7 @@ export default function HomePage() {
             {[
               { tag: 'ONLINE ROUND', val: 'Submit Architecture Blueprint', dot: 'bg-emerald-400' },
               { tag: 'PRIZE POOL', val: '₹1 Lakh (₹1,00,000) Total Prize Pool', dot: 'bg-amber-400' },
+              { tag: 'OFFICIAL SPONSOR', val: 'ElevenLabs · $22–$897/Person in AI Voice Credits & Winner Tiers', dot: 'bg-sky-400' },
               { tag: 'BUILD CLOCK', val: '48 Hours Non-Stop On-Campus', dot: 'bg-cyber-magenta' },
               { tag: 'CHALLENGE', val: 'Open Innovation · Software & Hardware', dot: 'bg-sky-400' },
               { tag: 'TEAM SIZE', val: '3–5 Builders per Team (Top 75 Finalists)', dot: 'bg-purple-400' },

@@ -33,6 +33,16 @@ export const metadata: Metadata = {
 
 const MILESTONE_UPDATES = [
   {
+    dateIso: '2026-12-17',
+    dateLabel: 'December 17, 2026',
+    status: 'SPONSOR CONFIRMED',
+    title: 'ElevenLabs Joins KAIROS 2027 ($22 to $897/Person in AI Voice Rewards)',
+    summary:
+      'ElevenLabs is officially sponsoring KAIROS 2027! Every participant gets 1 month free of Creator Tier ($22 value, 131k credits), the Overall Winning Team receives 3 months of Pro Tier ($297/member, 600k credits/month), and Best Project Built with ElevenLabs wins 3 months of Scale Tier ($897/member, 1.8M credits/month).',
+    ctaHref: '/sponsors#elevenlabs',
+    ctaLabel: 'View Sponsor Perks & Redemption Guide',
+  },
+  {
     dateIso: '2026-12-05',
     dateLabel: 'December 5, 2026',
     status: 'LIVE NOW',
@@ -128,7 +138,7 @@ export default function UpdatesPage() {
                   <Bell className="w-3.5 h-3.5 animate-pulse" />
                   OFFICIAL UPDATES
                 </span>
-                <time dateTime="2026-12-05" className="text-slate-400">Updated December 5, 2026</time>
+                <time dateTime="2026-12-17" className="text-slate-400">Updated December 17, 2026</time>
               </div>
               <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
                 <KineticText

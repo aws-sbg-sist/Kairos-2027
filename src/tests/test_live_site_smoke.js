@@ -195,7 +195,7 @@ async function run() {
     passed++;
     console.log('[PASS] /schedule renders Day 1, Day 2, and Day 3 clearly');
 
-    // 3. Sponsors page links labels via explicit for= attributes and serves same-origin PDF prospectus
+    // 3. Sponsors page links labels via explicit for= attributes, showcases confirmed ElevenLabs sponsor, and serves same-origin PDF prospectus
     total++;
     const sponsors = await httpReq(`${BASE_URL}/sponsors`);
     for (const id of ['sponsor-company', 'sponsor-contact', 'sponsor-email', 'sponsor-phone', 'sponsor-tier', 'sponsor-requirements']) {
@@ -203,8 +203,14 @@ async function run() {
     }
     assert.ok(sponsors.body.includes('href="/api/prospectus"'), '/sponsors prospectus button must use same-origin /api/prospectus');
     assert.ok(!sponsors.body.includes('nwdpzcaxmfvcobnfwdwa.supabase.co'), '/sponsors must never link to dead Supabase storage domain');
+    assert.ok(sponsors.body.includes('ElevenLabs') && sponsors.body.includes('elevenlabs-logo-white.svg'), '/sponsors must display ElevenLabs official brand asset');
+    assert.ok(sponsors.body.includes('Creator Tier') && sponsors.body.includes('Pro Tier') && sponsors.body.includes('Scale Tier'), '/sponsors must list Creator, Pro, and Scale reward tiers');
+    assert.ok(sponsors.body.includes('discord.com/invite/VnBvbbcdEC') && sponsors.body.includes('docs.google.com/document/d/1mCh5MtOzBw0aJpurQVUmIVFfPMAHW3MjNemE-LNiMto'), '/sponsors must include ElevenLabs Discord & Hacker Guide links');
+    const elLogoRes = await httpReq(`${BASE_URL}/assets/sponsors/elevenlabs-logo-white.svg`);
+    assert.strictEqual(elLogoRes.statusCode, 200, 'Official ElevenLabs white SVG must return 200');
+    assert.ok(elLogoRes.body.includes('<svg'), 'ElevenLabs white logo asset must be valid SVG');
     passed++;
-    console.log('[PASS] /sponsors exposes 6/6 explicit <label for=...> / id associations and same-origin prospectus link');
+    console.log('[PASS] /sponsors exposes confirmed ElevenLabs brand showcase, 6/6 label associations, and same-origin prospectus link');
 
     // 3b. Sponsorship Prospectus downloads cleanly via /api/prospectus, static path, and /docs/ rewrite
     total++;

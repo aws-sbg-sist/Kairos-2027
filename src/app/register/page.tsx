@@ -18,9 +18,13 @@ import {
   ShieldCheck,
   Cloud,
   Instagram,
+  BookOpen,
+  Gift,
+  PlayCircle,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { EVENT_CONFIG, getIndividualRegistrationStatus } from '@/lib/config';
+import { EVENT_CONFIG, ELEVENLABS_SPONSOR, getIndividualRegistrationStatus } from '@/lib/config';
+import { ElevenLabsBrandMark } from '@/components/sponsors/ElevenLabsBrandMark';
 import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
@@ -1061,6 +1065,63 @@ export default function RegisterPage() {
                       <span>Follow {EVENT_CONFIG.socialHandles.instagram}</span>
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
+                  </div>
+
+                  {/* ElevenLabs Participant Perks & Hacker Guide Card */}
+                  <div className="relative z-10 p-5 sm:p-6 rounded-2xl bg-slate-950/85 border border-sky-400/35 max-w-xl mx-auto text-left space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <ElevenLabsBrandMark size="xs" variant="dark" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 text-[11px] font-mono font-bold self-start sm:self-auto">
+                        <Gift className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Participant Perks · $22 Value</span>
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <h3 className="text-base sm:text-lg font-display font-bold text-white">
+                        Claim Your Free ElevenLabs Creator Tier (131k Credits)
+                      </h3>
+                      <p className="text-xs text-slate-300 leading-relaxed">
+                        Every registered KAIROS 2027 participant receives 1 month free of ElevenLabs Creator Tier ($22 value, 131k credits), plus a chance to win 3 months of Pro Tier (Overall Winners) or Scale Tier ($897/member, Best Project Built with ElevenLabs). Redeem via the <strong className="text-white">#coupon-codes</strong> channel in the ElevenLabs Discord using your registration email.
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+                      <a
+                        href={ELEVENLABS_SPONSOR.hackerGuideUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-h-[40px] px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white inline-flex items-center gap-1.5 transition"
+                      >
+                        <BookOpen className="w-3.5 h-3.5 text-sky-300" aria-hidden="true" />
+                        <span>Hacker Guide</span>
+                        <ExternalLink className="w-3 h-3 text-slate-400" aria-hidden="true" />
+                      </a>
+                      <a
+                        href={ELEVENLABS_SPONSOR.discordUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-h-[40px] px-3.5 py-2 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/40 border border-indigo-400/40 text-indigo-100 inline-flex items-center gap-1.5 transition"
+                      >
+                        <span>ElevenLabs Discord</span>
+                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      </a>
+                      <a
+                        href={ELEVENLABS_SPONSOR.redemptionVideoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-h-[40px] px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 text-slate-200 inline-flex items-center gap-1.5 transition"
+                      >
+                        <PlayCircle className="w-3.5 h-3.5 text-rose-300" aria-hidden="true" />
+                        <span>Tutorial</span>
+                      </a>
+                      <Link
+                        href="/sponsors#elevenlabs"
+                        className="min-h-[40px] px-3 py-2 text-purple-300 hover:text-white inline-flex items-center gap-1 underline decoration-purple-400/40"
+                      >
+                        <span>Full Details →</span>
+                      </Link>
+                    </div>
                   </div>
 
                   <div className="relative z-10 flex flex-wrap items-center justify-center gap-4 pt-2 text-xs font-mono">

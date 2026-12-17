@@ -133,6 +133,7 @@ export default function RulesPage() {
                     <ul className="list-disc list-inside space-y-1 text-slate-300">
                       <li>Public open-source libraries, frameworks (React, Next.js, PyTorch)</li>
                       <li>Official AWS SDKs and foundation models via Amazon Bedrock</li>
+                      <li>Official sponsor SDKs and APIs including ElevenLabs (ElevenAPI &amp; ElevenAgents via 1-month free Creator Tier)</li>
                       <li>Pre-trained open weights (Llama 3, Mistral, Whisper)</li>
                       <li>Public boilerplate generators initialized after the starting bell</li>
                     </ul>

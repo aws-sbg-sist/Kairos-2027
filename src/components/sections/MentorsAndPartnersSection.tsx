@@ -3,10 +3,11 @@
 import React from 'react';
 import Link from 'next/link';
 import { EVENT_CONFIG, JURY_AND_MENTORS_SHOWCASE, ECOSYSTEM_LOCKUPS } from '@/lib/config';
-import { ArrowRight, Users, Building2, Award } from 'lucide-react';
+import { ArrowRight, Users, Building2, Award, Sparkles } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
+import { ElevenLabsSponsorShowcase } from '@/components/sponsors/ElevenLabsSponsorShowcase';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
 
@@ -100,6 +101,27 @@ export const MentorsAndPartnersSection: React.FC = () => {
             </div>
           </SpotlightCard>
         </ScrollReveal>
+
+        {/* Confirmed Official Sponsors */}
+        <div className="pt-4 border-t border-white/10 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 font-bold uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Confirmed Official Sponsor</span>
+            </div>
+            <Link
+              href="/sponsors#elevenlabs"
+              className="min-h-[44px] px-1 text-xs font-mono text-purple-300 hover:text-white inline-flex items-center gap-1.5 group link-underline-sweep"
+            >
+              <span>All Sponsor Perks &amp; Redemption</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
+          </div>
+
+          <ScrollReveal direction="up" distance={16} delay={0.08}>
+            <ElevenLabsSponsorShowcase variant="compact" />
+          </ScrollReveal>
+        </div>
 
         {/* Institutional & Community Ecosystem Strip */}
         <div className="pt-4 border-t border-white/10 space-y-4">

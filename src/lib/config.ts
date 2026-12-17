@@ -455,6 +455,114 @@ export const PROPOSED_SPONSOR_TIERS = [
 
 export const SPONSOR_TIERS = PROPOSED_SPONSOR_TIERS;
 
+export interface SponsorRewardTier {
+  id: string;
+  category: string;
+  tier: string;
+  duration: string;
+  value: string;
+  credits: string;
+  highlight?: boolean;
+}
+
+export interface ConfirmedSponsor {
+  id: string;
+  name: string;
+  role: string;
+  badge: string;
+  headline: string;
+  summary: string;
+  websiteUrl: string;
+  brandGuidelinesUrl: string;
+  hackerGuideUrl: string;
+  discordUrl: string;
+  redemptionVideoUrl: string;
+  signUpUrl: string;
+  apiDocsUrl: string;
+  agentsQuickstartUrl: string;
+  assets: {
+    logoWhiteSvg: string;
+    logoWhitePng: string;
+    logoBlackSvg: string;
+    logoBlackPng: string;
+    symbolSvg: string;
+    symbolPng: string;
+  };
+  rewards: SponsorRewardTier[];
+  totalValueNote: string;
+  redemptionSteps: string[];
+  emailVerificationNote: string;
+}
+
+export const ELEVENLABS_SPONSOR: ConfirmedSponsor = {
+  id: 'elevenlabs',
+  name: 'ElevenLabs',
+  role: 'Official Sponsor · AI Voice & Audio Platform',
+  badge: 'Confirmed Sponsor',
+  headline: 'Rewards Worth $22 to $897 per Person',
+  summary:
+    'ElevenLabs is supporting KAIROS 2027 participants with free Creator Tier subscription access for all builders, plus extended Pro Tier and Scale Tier awards for overall winners and the Best Project Built with ElevenLabs.',
+  websiteUrl: 'https://elevenlabs.io',
+  brandGuidelinesUrl: 'https://elevenlabs.io/brand',
+  hackerGuideUrl:
+    'https://docs.google.com/document/d/1mCh5MtOzBw0aJpurQVUmIVFfPMAHW3MjNemE-LNiMto/edit?usp=sharing',
+  discordUrl: 'https://discord.com/invite/VnBvbbcdEC',
+  redemptionVideoUrl: 'https://youtu.be/S143_JtCtV8',
+  signUpUrl: 'https://elevenlabs.io/app/sign-up',
+  apiDocsUrl: 'https://elevenlabs.io/docs/api-reference/introduction',
+  agentsQuickstartUrl: 'https://elevenlabs.io/docs/agents-platform/quickstart',
+  assets: {
+    logoWhiteSvg: '/assets/sponsors/elevenlabs-logo-white.svg',
+    logoWhitePng: '/assets/sponsors/elevenlabs-logo-white.png',
+    logoBlackSvg: '/assets/sponsors/elevenlabs-logo-black.svg',
+    logoBlackPng: '/assets/sponsors/elevenlabs-logo-black.png',
+    symbolSvg: '/assets/sponsors/elevenlabs-symbol.svg',
+    symbolPng: '/assets/sponsors/elevenlabs-symbol.png',
+  },
+  rewards: [
+    {
+      id: 'creator',
+      category: 'All Participants',
+      tier: 'Creator Tier',
+      duration: '1 month free',
+      value: '$22 per participant',
+      credits: '131k credits',
+      highlight: false,
+    },
+    {
+      id: 'pro',
+      category: 'Overall Winning Team',
+      tier: 'Pro Tier',
+      duration: '3 months',
+      value: '$297 per team member',
+      credits: '600k credits / month',
+      highlight: false,
+    },
+    {
+      id: 'scale',
+      category: 'Best Project Built with ElevenLabs',
+      tier: 'Scale Tier',
+      duration: '3 months',
+      value: '$897 per team member',
+      credits: '1.8M credits / month',
+      highlight: true,
+    },
+  ],
+  totalValueNote:
+    'Total sponsorship value scales with participant and winning team count: $22 per participant, plus $297 per overall winner and $897 per best-project winner.',
+  redemptionSteps: [
+    'Join the ElevenLabs Discord server.',
+    'Get access to the #coupon-codes channel.',
+    'Click "Start Redemption".',
+    'Select the event and fill in the form with your KAIROS 27 registration email.',
+    'The bot sends your unique coupon code.',
+  ],
+  emailVerificationNote:
+    'Participant registration emails are shared with ElevenLabs at least 72 hours before the event solely for coupon claim verification during the hackathon and deleted afterwards.',
+};
+
+export const CONFIRMED_SPONSORS: ConfirmedSponsor[] = [ELEVENLABS_SPONSOR];
+
 export const AWS_RESOURCE_LIBRARY = [
   {
     id: 'cloud-quest',
@@ -539,6 +647,10 @@ export const FAQS = [
   {
     q: 'What should finalists bring to Sathyabama Indoor Stadium?',
     a: 'Every finalist must bring their own laptop, charger, extension surge board, valid college ID card, government photo ID, printed On-Duty letter if required, and warm outerwear for air-conditioned halls. Arena Wi-Fi and power strips are provided.'
+  },
+  {
+    q: 'What sponsor perks and rewards does ElevenLabs provide for KAIROS 2027?',
+    a: 'Official sponsor ElevenLabs provides rewards worth $22 to $897 per person: every participant receives 1 month free of Creator Tier ($22 value, 131k credits), the Overall Winning Team receives 3 months of Pro Tier ($297 per team member, 600k credits/month), and the Best Project Built with ElevenLabs wins 3 months of Scale Tier ($897 per team member, 1.8M credits/month). Coupons are redeemed via the ElevenLabs Discord #coupon-codes channel using your registration email.'
   }
 ];
 
