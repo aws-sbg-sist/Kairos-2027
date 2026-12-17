@@ -102,6 +102,7 @@ async function run() {
       SESSION_SECRET: 'kairos-smoke-suite-session-secret-2027',
       KAIROS_WHATSAPP_GROUP_URL: 'https://chat.whatsapp.com/TestSmokeInvite2027',
       SPONSOR_WEBHOOK_URL: mockSponsorWebhookUrl,
+      CDN_ORIGIN_SECRET: 'kairos-smoke-cdn-secret-2027',
     },
     stdio: ['ignore', 'pipe', 'pipe'],
     shell: false,
@@ -258,6 +259,31 @@ async function run() {
     assert.strictEqual(portalRes.statusCode, 404, '/portal must return 404');
     passed++;
     console.log('[PASS] Legacy /admin deflects to / (307) and retired /portal returns HTTP 404');
+
+    // 4b. Direct onrender.com redirects to www.kairos2027.in (301), while verified CloudFront origin header passes cleanly
+    total++;
+    const directOnrender = await httpReq(`${BASE_URL}/`, {
+      headers: { host: 'kairos-2027.onrender.com' },
+    });
+    assert.strictEqual(directOnrender.statusCode, 301, 'Direct .onrender.com without CDN secret must redirect with 301');
+    assert.strictEqual(directOnrender.headers.location, 'https://www.kairos2027.in/');
+
+    const spoofedCdn = await httpReq(`${BASE_URL}/`, {
+      headers: { host: 'kairos-2027.onrender.com', 'x-kairos-cdn-key': 'invalid-secret' },
+    });
+    assert.strictEqual(spoofedCdn.statusCode, 301, 'Spoofed x-kairos-cdn-key on .onrender.com must redirect with 301');
+
+    const verifiedCdn = await httpReq(`${BASE_URL}/`, {
+      headers: { host: 'kairos-2027.onrender.com', 'x-kairos-cdn-key': 'kairos-smoke-cdn-secret-2027' },
+    });
+    assert.strictEqual(verifiedCdn.statusCode, 200, 'Verified CloudFront request on .onrender.com host must return 200 without redirect loop');
+
+    const cdnStaticAsset = await httpReq(`${BASE_URL}/assets/sponsors/elevenlabs-logo-white.svg`, {
+      headers: { host: 'kairos-2027.onrender.com' },
+    });
+    assert.strictEqual(cdnStaticAsset.statusCode, 200, 'Static /assets/* fetch on .onrender.com host must return 200 for CloudFront caching');
+    passed++;
+    console.log('[PASS] CloudFront origin header verification, direct .onrender.com 301 redirect, and /assets/* origin passthrough verified');
 
     // 5. /api/v1/flags returns no-store and synchronized defaults
     total++;

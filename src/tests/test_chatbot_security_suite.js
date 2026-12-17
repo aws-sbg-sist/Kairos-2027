@@ -46,8 +46,15 @@ const {
   resetDailyBudgetCounter,
   resetRateLimitStoresForTesting,
   chatbotTelemetry,
-  createSignedChatSessionCookieValue
+  createSignedChatSessionCookieValue,
+  extractClientIp
 } = require('../lib/ratelimit.ts');
+
+const {
+  CDN_ORIGIN_HEADER,
+  hasValidCloudFrontOriginSecret,
+  parseCloudFrontViewerAddress
+} = require('../lib/cdn.ts');
 
 const {
   estimateTokens,
@@ -848,6 +855,81 @@ runTest('Confidential ElevenLabs Coupon Redemption & Link Protection', () => {
     !/discord\.com|youtu\.be|docs\.google\.com|#coupon-codes|Start Redemption/i.test(scrubbed),
     `Output sanitizer must scrub leaked redemption links/channels. Got: ${scrubbed}`
   );
+});
+
+// -------------------------------------------------------------
+// TEST 39: Amazon CloudFront Origin Secret & Viewer IP Extraction
+// -------------------------------------------------------------
+runTest('Amazon CloudFront Origin Secret & Viewer IP Extraction', () => {
+  const prevSecret = process.env.CDN_ORIGIN_SECRET;
+  try {
+    delete process.env.CDN_ORIGIN_SECRET;
+    assert.strictEqual(
+      hasValidCloudFrontOriginSecret(new Headers({ [CDN_ORIGIN_HEADER]: 'anything' })),
+      false,
+      'Must return false when CDN_ORIGIN_SECRET is unset'
+    );
+
+    process.env.CDN_ORIGIN_SECRET = 'cf-origin-secret-987654321';
+    assert.strictEqual(hasValidCloudFrontOriginSecret(new Headers()), false);
+    assert.strictEqual(hasValidCloudFrontOriginSecret(new Headers({ [CDN_ORIGIN_HEADER]: 'wrong' })), false);
+    assert.strictEqual(
+      hasValidCloudFrontOriginSecret(new Headers({ [CDN_ORIGIN_HEADER]: 'cf-origin-secret-987654321' })),
+      true
+    );
+
+    assert.strictEqual(parseCloudFrontViewerAddress('198.51.100.10:46532'), '198.51.100.10');
+    assert.strictEqual(
+      parseCloudFrontViewerAddress('[2001:db8:85a3::8a2e:370:7334]:46532'),
+      '2001:db8:85a3::8a2e:370:7334'
+    );
+    assert.strictEqual(parseCloudFrontViewerAddress('2001:db8::1'), '2001:db8::1');
+
+    // Spoofed CloudFront header + spoofed left X-Forwarded-For must be ignored without valid CDN secret
+    const unverifiedReq = {
+      headers: new Headers({
+        [CDN_ORIGIN_HEADER]: 'wrong-secret',
+        'cloudfront-viewer-address': '8.8.8.8:1234',
+        'x-forwarded-for': '9.9.9.9, 203.0.113.5'
+      })
+    };
+    assert.strictEqual(extractClientIp(unverifiedReq), '203.0.113.5');
+
+    // Verified CloudFront IPv4 viewer address extraction
+    const cfIpv4Req = {
+      headers: new Headers({
+        [CDN_ORIGIN_HEADER]: 'cf-origin-secret-987654321',
+        'cloudfront-viewer-address': '198.51.100.10:46532',
+        'x-forwarded-for': '9.9.9.9, 198.51.100.10, 13.35.10.20'
+      })
+    };
+    assert.strictEqual(extractClientIp(cfIpv4Req), '198.51.100.10');
+
+    // Verified CloudFront IPv6 viewer address extraction
+    const cfIpv6Req = {
+      headers: new Headers({
+        [CDN_ORIGIN_HEADER]: 'cf-origin-secret-987654321',
+        'cloudfront-viewer-address': '[2001:db8::42]:51234',
+        'x-forwarded-for': '13.35.10.20'
+      })
+    };
+    assert.strictEqual(extractClientIp(cfIpv6Req), '2001:db8::42');
+
+    // Verified CloudFront fallback to second-from-right X-Forwarded-For when CloudFront-Viewer-Address omitted
+    const cfFallbackReq = {
+      headers: new Headers({
+        [CDN_ORIGIN_HEADER]: 'cf-origin-secret-987654321',
+        'x-forwarded-for': '9.9.9.9, 198.51.100.77, 13.35.10.20'
+      })
+    };
+    assert.strictEqual(extractClientIp(cfFallbackReq), '198.51.100.77');
+  } finally {
+    if (prevSecret === undefined) {
+      delete process.env.CDN_ORIGIN_SECRET;
+    } else {
+      process.env.CDN_ORIGIN_SECRET = prevSecret;
+    }
+  }
 });
 
 console.log('\n================================================================');

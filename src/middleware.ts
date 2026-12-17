@@ -1,9 +1,14 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { hasValidCloudFrontOriginSecret } from '@/lib/cdn';
 
 export async function middleware(request: NextRequest) {
-  const host = request.headers.get('host') || '';
-  if (host.includes('onrender.com') || host === 'kairos2027.in') {
+  const host = (request.headers.get('host') || '').split(':')[0].toLowerCase();
+  const isTrustedCdnRequest = hasValidCloudFrontOriginSecret(request.headers);
+
+  // Allow requests proxied through Amazon CloudFront (verified via CDN_ORIGIN_SECRET),
+  // while still redirecting direct .onrender.com and apex domain visits to www.kairos2027.in.
+  if ((host.endsWith('.onrender.com') && !isTrustedCdnRequest) || host === 'kairos2027.in') {
     const url = request.nextUrl.clone();
     url.host = 'www.kairos2027.in';
     url.protocol = 'https:';
@@ -15,7 +20,10 @@ export async function middleware(request: NextRequest) {
 
   // Deflect any legacy admin panel requests to home
   if (pathname.startsWith('/admin') || pathname.startsWith('/api/admin')) {
-    return NextResponse.redirect(new URL('/', request.url));
+    const homeTarget = isTrustedCdnRequest
+      ? 'https://www.kairos2027.in/'
+      : new URL('/', request.url);
+    return NextResponse.redirect(homeTarget);
   }
 
   return NextResponse.next();

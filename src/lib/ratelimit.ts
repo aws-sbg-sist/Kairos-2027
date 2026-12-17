@@ -1,6 +1,7 @@
 import type { NextRequest, NextResponse as NextResponseType } from 'next/server';
 import { createRequire } from 'module';
 import crypto from 'crypto';
+import { hasValidCloudFrontOriginSecret, parseCloudFrontViewerAddress } from './cdn.ts';
 
 const requireHelper = createRequire(import.meta.url);
 const { NextResponse } = requireHelper('next/server');
@@ -186,18 +187,29 @@ function isValidIpLiteral(candidate: string): boolean {
 }
 
 /**
- * Extract client IP without trusting client-spoofed left-most X-Forwarded-For values
- * or unverified CF-Connecting-IP headers.
+ * Extract client IP without trusting client-spoofed left-most X-Forwarded-For values,
+ * unverified CF-Connecting-IP headers, or unverified CloudFront-Viewer-Address headers.
  */
 export function extractClientIp(req: NextRequest | Request): string {
   if ('headers' in req) {
-    // Only trust CF-Connecting-IP when explicitly deployed behind Cloudflare
+    const isVerifiedCloudFront =
+      hasValidCloudFrontOriginSecret(req.headers) || process.env.TRUST_CLOUDFRONT_PROXY === 'true';
+
+    // 1. Amazon CloudFront: prefer CloudFront-Viewer-Address when origin secret/proxy is verified
+    if (isVerifiedCloudFront) {
+      const cfViewerIp = parseCloudFrontViewerAddress(req.headers.get('cloudfront-viewer-address'));
+      if (cfViewerIp && isValidIpLiteral(cfViewerIp)) return cfViewerIp;
+    }
+
+    // 2. Cloudflare: only trust CF-Connecting-IP when explicitly deployed behind Cloudflare
     if (process.env.TRUST_CF_CONNECTING_IP === 'true') {
       const cfIp = req.headers.get('cf-connecting-ip')?.trim();
       if (cfIp && isValidIpLiteral(cfIp)) return cfIp;
     }
 
-    // Reverse proxies append the connecting socket IP on the right side
+    // 3. Reverse proxies append connecting socket IPs on the right side.
+    // Behind verified CloudFront -> Render, Render appends CloudFront's edge IP as the rightmost entry,
+    // leaving the CloudFront-appended real client IP at the second-from-right position.
     const forwarded = req.headers.get('x-forwarded-for');
     if (forwarded) {
       const parts = forwarded
@@ -205,6 +217,9 @@ export function extractClientIp(req: NextRequest | Request): string {
         .map((p) => p.trim())
         .filter((p) => p.length > 0 && isValidIpLiteral(p));
       if (parts.length > 0) {
+        if (isVerifiedCloudFront && parts.length >= 2) {
+          return parts[parts.length - 2];
+        }
         return parts[parts.length - 1];
       }
     }

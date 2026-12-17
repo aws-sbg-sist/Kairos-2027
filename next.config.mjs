@@ -33,17 +33,6 @@ const nextConfig = {
         has: [
           {
             type: 'host',
-            value: 'kairos-2027.onrender.com',
-          },
-        ],
-        destination: 'https://www.kairos2027.in/:path*',
-        permanent: true,
-      },
-      {
-        source: '/:path*',
-        has: [
-          {
-            type: 'host',
             value: 'kairos2027.in',
           },
         ],
