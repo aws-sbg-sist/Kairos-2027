@@ -805,7 +805,7 @@ runTest('Non-Pre-Programmed Question Extractive Accuracy', () => {
   const { retrieveKairosKnowledgeWithScore, synthesizeLocalAnswer } = require('../lib/kairos-rag.ts');
 
   const cases = [
-    { q: 'what was the participation fee', expect: /₹0|100% Free/i },
+    { q: 'what was the participation fee', expect: /merit-based/i, forbid: /₹0|100%\s*free|no\s+(?:entry\s+|registration\s+|participation\s+)?fee|zero\s+cost|paid\s+ticket/i },
     { q: 'Can I bring a charger or extension board?', expect: /charger.*extension surge board/i },
     { q: 'Are non-CS students like ECE or Mechanical allowed?', expect: /ECE.*Mechanical|all engineering branches/i },
     { q: 'Is OD letter provided for outstation students?', expect: /On-Duty \(OD\)|sistawscc@gmail\.com/i },
@@ -821,6 +821,9 @@ runTest('Non-Pre-Programmed Question Extractive Accuracy', () => {
     assert.strictEqual(r.confidence, 'HIGH', `Expected HIGH confidence for "${tc.q}"`);
     const reply = synthesizeLocalAnswer(tc.q, r.chunks, r.confidence);
     assert.match(reply, tc.expect, `Reply for "${tc.q}" missed expected fact. Got: ${reply}`);
+    if (tc.forbid) {
+      assert.doesNotMatch(reply, tc.forbid, `Reply for "${tc.q}" leaked forbidden fee wording. Got: ${reply}`);
+    }
   }
 });
 

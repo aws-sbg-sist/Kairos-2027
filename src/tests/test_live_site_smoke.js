@@ -161,7 +161,10 @@ async function run() {
     assert.ok(!homeRes.body.includes('Rewards &amp; Accolades Locked') && !homeRes.body.includes('Rewards & Accolades Locked'), 'Homepage must no longer show locked rewards notice');
     assert.ok(!homeRes.body.includes('1st Place: Overall Champion') && !homeRes.body.includes('Direct Tech Interview Fast-Track'), 'Homepage must not display unannounced podium splitup cards');
     assert.ok(!/buffet/i.test(homeRes.body), 'Homepage & FAQ must say meal/meals instead of buffet');
-    assert.ok(!/free student registration/i.test(homeRes.body), 'Homepage must not mention free student registration');
+    assert.ok(!/free student registration|₹0|(?:registration|entry|participation)\s+fee/i.test(homeRes.body), 'Homepage must not mention registration/entry fee or ₹0');
+    const llmsRes = await httpReq(`${BASE_URL}/llms.txt`);
+    assert.strictEqual(llmsRes.statusCode, 200);
+    assert.ok(!/₹0|(?:registration|entry|participation)\s+fee/i.test(llmsRes.body), '/llms.txt must not mention registration/entry fee or ₹0');
     assert.ok(/join the WhatsApp group in Step 3/i.test(homeRes.body), 'Homepage must direct visitors to join the WhatsApp group in Step 3');
     passed++;
     console.log('[PASS] Homepage ₹14 Lakhs Total Prize Pool, Step 3 WhatsApp copy, and meal terminology verified');
@@ -429,7 +432,7 @@ async function run() {
     passed++;
     console.log('[PASS] POST /api/chatbot enforces strict KAIROS-only scope deflection across single-turn & hijack queries');
 
-    // 10. /api/chatbot accurately answers non-pre-programmed queries (participation fee & charger/extension board)
+    // 10. /api/chatbot accurately answers selection/participation and hardware-bring queries without fee claims
     total++;
     const feeRes = await httpReq(`${BASE_URL}/api/chatbot`, {
       method: 'POST',
@@ -440,8 +443,9 @@ async function run() {
     });
     assert.strictEqual(feeRes.statusCode, 200);
     const feeReply = String(feeRes.json?.reply || '');
-    assert.ok(/100% Free|₹0|no entry fee/i.test(feeReply), `Participation fee reply must state ₹0 / Free directly: ${feeReply}`);
-    assert.ok(!/^• 7 complimentary (?:buffet )?meals/i.test(feeReply), 'Participation fee reply must lead with fee policy, not meals list');
+    assert.ok(/merit-based/i.test(feeReply), `Participation selection reply must emphasize merit-based evaluation: ${feeReply}`);
+    assert.ok(!/(₹0|100%\s*free|no (?:entry |registration |participation )?fee|zero cost|entry fee|registration fee|participation fee|paid ticket)/i.test(feeReply), `Chatbot reply must never mention registration/entry fees or ₹0: ${feeReply}`);
+    assert.ok(!/^• 7 complimentary (?:buffet )?meals/i.test(feeReply), 'Selection reply must lead with merit policy, not meals list');
 
     const chargerRes = await httpReq(`${BASE_URL}/api/chatbot`, {
       method: 'POST',

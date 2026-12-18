@@ -99,7 +99,7 @@ Confirmed Sponsor Perks (ElevenLabs): Worth $22 to $897 per person — 1 month f
     id: 'rules-and-eligibility',
     category: 'Rules',
     title: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property',
-    keywords: ['rules', 'eligibility', 'team size', 'who can apply', 'college', 'students', 'guidelines', 'members', 'solo', 'individual', 'code', 'ip', 'intellectual property', 'pre-existing', 'pre-built', 'originality', 'code authenticity', 'disqualified', 'authored during', 'teammate', 'teammates', 'find teammates', 'participation fee', 'entry fee', 'registration fee', 'fee', 'fees', 'zero cost', 'cost to participate', 'no fee', 'free to join', 'free to participate', 'where do we pay', 'age limit', 'branch', 'branches', 'department', 'departments', 'ece', 'eee', 'mechanical', 'open source', 'libraries', 'ai tools', 'chatgpt', 'copilot', 'pre-trained'],
+    keywords: ['rules', 'eligibility', 'team size', 'who can apply', 'college', 'students', 'guidelines', 'members', 'solo', 'individual', 'code', 'ip', 'intellectual property', 'pre-existing', 'pre-built', 'originality', 'code authenticity', 'disqualified', 'authored during', 'teammate', 'teammates', 'find teammates', 'participate', 'participation', 'registration', 'selection', 'cost', 'pay', 'admission', 'age limit', 'branch', 'branches', 'department', 'departments', 'ece', 'eee', 'mechanical', 'open source', 'libraries', 'ai tools', 'chatgpt', 'copilot', 'pre-trained'],
     content: `Rules & Eligibility for KAIROS 2027:
 - Eligibility & Branches: Undergraduate and postgraduate engineering and technology students across accredited institutions in India (all engineering branches such as CSE, IT, ECE, EEE, Mechanical, AI/DS, etc. are welcome; no separate numeric age cap is published beyond current UG/PG enrollment).
 - Team Size: Strictly 3 to 5 builders per team. Teams can be formed across different departments or across different colleges/universities (inter-college teams are fully permitted!).
@@ -108,7 +108,7 @@ Confirmed Sponsor Perks (ElevenLabs): Worth $22 to $897 per person — 1 month f
 - AI Tools & Code Authenticity: All project code must be authored during the 48-hour hackathon. Pre-existing codebases or pre-built complete apps are strictly disqualified. Open-source libraries, foundation models, pre-trained weights, and public APIs are fully allowed.
 - Hardware & Devices: Contestants bring their own laptops and hardware peripherals (organizers provide Wi-Fi and power strips, not hardware kits/components).
 - Intellectual Property (IP): Participants retain 100% ownership of their source code, models, and blueprints. Zero equity or IP claims are made by AWS, Sathyabama, or sponsors.
-- Participation Fee & Entry Policy: Participation fee is ₹0 (100% free entry with no paid ticket tiers or payment portal). Advancement is strictly merit-based, evaluated on working code repositories, cloud architecture blueprints, and technical rigor.`
+- Admission & Selection Policy: Participation and advancement are strictly merit-based, evaluated on working code repositories, cloud architecture blueprints, and technical rigor.`
   },
   {
     id: 'hospitality-and-logistics',
@@ -251,7 +251,7 @@ const SYNONYM_MAP: Record<string, string[]> = {
   food: ['meal', 'meals', 'eat', 'dinner', 'lunch', 'breakfast', 'refreshment', 'coffee', 'tea', 'snacks', 'drink'],
   stay: ['accommodation', 'hotel', 'hostel', 'rest', 'sleep', 'night', 'dorm', 'bay', 'safety', 'security', 'female', 'women', 'girls'],
   travel: ['bus', 'buses', 'transit', 'shuttle', 'shuttles', 'reach', 'transport', 'flight', 'train', 'railway', 'station', 'pickup', 'airport', 'central', 'tambaram', 'cmbt', 'koyambedu', 'egmore', 'commute', 'ticket', 'reimbursement', 'directions', 'vehicle', 'car'],
-  rule: ['eligibility', 'eligible', 'team', 'size', 'limit', 'minimum', 'maximum', 'solo', 'alone', 'students', 'college', 'ip', 'intellectual', 'code', 'fee', 'fees', 'participation', 'entry', 'zero cost', 'free', 'paid', 'participate', 'libraries', 'chatgpt', 'copilot', 'open source', 'pretrained', 'pre-trained'],
+  rule: ['eligibility', 'eligible', 'team', 'size', 'limit', 'minimum', 'maximum', 'solo', 'alone', 'students', 'college', 'ip', 'intellectual', 'code', 'participation', 'participate', 'selection', 'merit', 'cost', 'pay', 'admission', 'libraries', 'chatgpt', 'copilot', 'open source', 'pretrained', 'pre-trained'],
   device: ['charger', 'chargers', 'extension', 'surge', 'plug', 'socket', 'sockets', 'power', 'wifi', 'wi-fi', 'adapter', 'laptop'],
   eligible: ['department', 'departments', 'branch', 'branches', 'ece', 'eee', 'mechanical', 'cse', 'age', 'btech', 'mtech', 'mca'],
   track: ['theme', 'themes', 'problem', 'statement', 'statements', 'open', 'innovation', 'challenge', 'software', 'hardware', 'hybrid', 'agentic', 'ai', 'cloud', 'iot', 'robotics', 'embedded', 'fintech', 'stack', 'bedrock', 'tech', 'idea', 'ideas'],
@@ -279,7 +279,7 @@ export function expandQueryWithHistory(currentQuery: string, history?: ChatMessa
   // Only expand genuine linguistic follow-ups / anaphora — NEVER expand standalone unrelated questions solely for being short
   const hasPronounOrFollowUp =
     /\b(it|its|they|them|their|this|that|these|those|more|also|another|what about|how about|what if|can we|can i|is it|are they|one more|second place|third place|on the site)\b/i.test(lowerQuery) ||
-    /^(why|who|where|how much|when|fees\??|dates\??|venue\??|rules\??|solo\??|details\??)$/i.test(lowerQuery);
+    /^(why|who|where|how much|when|dates\??|venue\??|rules\??|solo\??|details\??)$/i.test(lowerQuery);
 
   if (!hasPronounOrFollowUp) {
     return clean;
@@ -700,23 +700,21 @@ Adding a friend or modifying team rosters after initial team submission is not a
 Please email **sistawscc@gmail.com** with your Team Code and details to request organizer approval.`;
   }
 
-  // 0.26 Participation Fee / Entry Fee / Zero Cost Policy (Requires fee/entry/participate context, never bare "free")
+  // 0.26 Selection & Participation Process (handles admission, selection, or cost/payment questions without mentioning pricing)
   if (
-    (/\bfree\b/i.test(q) && /\b(participat|register|entry|fee|cost|ticket|kairos|hackathon|join|event)\b/i.test(q)) ||
     hasWholeTerm(q, 'fee') ||
     hasWholeTerm(q, 'fees') ||
-    q.includes('participation fee') ||
-    q.includes('entry fee') ||
-    q.includes('registration fee') ||
-    q.includes('zero cost') ||
-    q.includes('cost to participate') ||
-    q.includes('where do we pay') ||
-    /\b(charges?|cost|pay|paid)\b.*\b(participate|participating|register|registration|entry|join)\b/i.test(q)
+    (q.includes('zero') && q.includes('cost')) ||
+    (q.includes('cost') && q.includes('participat')) ||
+    (/\b(free|cost|charges?|pay|paid|ticket|pricing|payment)\b/i.test(q) &&
+      /\b(participat|register|admission|entry|join|kairos|hackathon|event)\b/i.test(q)) ||
+    (/\b(participat|register|admission|entry|join|kairos|hackathon|event)\b/i.test(q) &&
+      /\b(free|cost|charges?|pay|paid|ticket|pricing|payment)\b/i.test(q))
   ) {
-    return `### Participation Fee & Selection Process
+    return `### Merit-Based Selection & Participation Process
 
-• **Participation Fee:** **₹0 (100% Free).** There is no entry fee, ticket cost, or payment portal.
-• **Merit-Based Selection:** Teams of **3 to 5 builders** qualify purely through technical evaluation of working GitHub code repositories, cloud architecture blueprints, and technical defense.
+• **Merit-Based Selection:** Participation and advancement at KAIROS 2027 are strictly **merit-based**, evaluated on working GitHub code repositories, cloud architecture blueprints, and technical defense.
+• **Team Format:** Teams of **3 to 5 builders** collaborate across the Online Round and the **48-hour Offline Hackathon**.
 • **How to Join:** Register your interest at [/register](/register) and join the WhatsApp group in **Step 3** to receive further updates and instructions.`;
   }
 
@@ -992,12 +990,12 @@ KAIROS 2027 features **one single problem statement known as Open Innovation**, 
 • **Grand Demos & Valedictory:** Sunday, Jan 24, 2027 (01:15 PM – 05:00 PM IST)`;
   }
 
-  // 5. Registration & Selection Criteria (fallback for remaining fee/free queries)
-  if (q.includes('participation') && (q.includes('cost') || q.includes('free') || q.includes('pay'))) {
-    return `### Participation Fee & Selection Process
+  // 5. Merit-Based Selection Criteria (fallback for remaining participation/selection queries)
+  if (q.includes('participation') && (q.includes('cost') || q.includes('free') || q.includes('pay') || q.includes('merit'))) {
+    return `### Merit-Based Selection & Participation Process
 
-• **Participation Fee:** **₹0 (100% Free).** Participation carries no charges or paid tickets. Register your interest at [/register](/register) and join the WhatsApp group in **Step 3** to receive further updates and instructions.
-• **Merit-Based Selection:** Teams of **3 to 5 builders** are evaluated purely on technical architecture, problem-solving, working code repositories, and live defense.`;
+• **Merit-Based Selection:** Teams of **3 to 5 builders** are evaluated strictly on technical architecture, problem-solving, working code repositories, and live defense.
+• **How to Join:** Register your interest at [/register](/register) and join the WhatsApp group in **Step 3** to receive further updates and instructions.`;
   }
 
   // 5b. How to Join / Updates / WhatsApp Invite Onboarding Guidance

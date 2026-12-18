@@ -9,7 +9,7 @@
 - **Where is the venue?** Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu 600119, India (`12.8711842, 80.2206614`).
 - **How to join?** Register interest at https://www.kairos2027.in/register (Step 1), complete AWS SBG SIST Meetup RSVP & AWS Builder ID creation (Step 2), and join the WhatsApp group in Step 3 to receive further updates and instructions.
 - **Who can participate?** All undergraduate and postgraduate engineering and technology students across Tamil Nadu and India (cross-college and cross-year teams of 3–5 builders).
-- **Participation Fee:** `₹0` (100% merit-based selection).
+- **Selection Policy:** 100% merit-based selection evaluated on working repositories, architecture, and technical rigor.
 - **Prize Pool:** ₹14 Lakhs (₹14,00,000) total prize pool (no separate splitup announced).
 - **Intellectual Property:** 100% student ownership — zero equity or IP claimed by organizers, university, or sponsors.
 - **Arrival Policy:** All participants reach Sathyabama Institute of Science and Technology by their own means of transport (no buses or shuttles provided). Seven complimentary meal services, midnight snacks, and shared adjoining rest zones are provided during the event.
