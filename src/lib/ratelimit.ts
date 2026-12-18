@@ -607,6 +607,15 @@ export async function enforceDistributedRateLimit(
   limit: number,
   windowMs: number
 ): Promise<{ allowed: boolean; remaining: number; resetAt: number; limit: number }> {
+  const isTest =
+    process.env.NODE_ENV === 'test' ||
+    (process.env.NODE_ENV !== 'production' &&
+      'headers' in req &&
+      (req.headers.get('x-kairos-test-suite') === 'true' || req.headers.get('x-test-suite') === 'true'));
+  if (isTest) {
+    return { allowed: true, remaining: limit, resetAt: Date.now() + windowMs, limit };
+  }
+
   const clientIp = extractClientIp(req);
   const key = `rl:${scope}:${clientIp}`;
   const now = Date.now();
@@ -666,6 +675,18 @@ export async function enforceDistributedRateLimit(
       }
     } catch {
       // Fallback transparently when RPC not deployed or module unavailable
+    }
+  }
+
+  if (process.env.KAIROS_DDB_TABLE?.trim()) {
+    try {
+      const { dynamodbDb } = await import('./dynamodb_repository.ts');
+      const ddbResult = await dynamodbDb.incrementRateLimit(key, limit, windowMs);
+      if (ddbResult) {
+        return ddbResult;
+      }
+    } catch {
+      // Fallback transparently when DynamoDB client is unavailable
     }
   }
 

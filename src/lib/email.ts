@@ -527,7 +527,7 @@ export async function dispatchSponsorInquiryEmail(
   ) {
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8_000);
+      const timeoutId = setTimeout(() => controller.abort(), 6_000);
       const fromAddress =
         sanitizeSingleLine(process.env.RESEND_FROM_EMAIL || '') ||
         'KAIROS 2027 Sponsors <onboarding@resend.dev>';
@@ -582,7 +582,7 @@ export async function dispatchSponsorInquiryEmail(
   if (webhookUrl.startsWith('https://') || webhookUrl.startsWith('http://')) {
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8_000);
+      const timeoutId = setTimeout(() => controller.abort(), 6_000);
 
       const res = await fetch(webhookUrl, {
         method: 'POST',

@@ -102,7 +102,8 @@ with zipfile.ZipFile(out_zip, 'w', compression=zipfile.ZIP_DEFLATED, compresslev
 print(f'Wrote {out_zip}: {os.path.getsize(out_zip)} bytes')
 `.trim();
 
-  run('python', ['-c', pyScript, srcDir, outZip]);
+  const pythonCmd = process.env.PYTHON_BIN || (process.platform === 'win32' ? 'python' : 'python3');
+  run(pythonCmd, ['-c', pyScript, srcDir, outZip]);
 }
 
 function stageStandalonePackage() {
@@ -146,6 +147,11 @@ function stageStandalonePackage() {
       path.join(imgModulesDst, 'sharp-libvips-linux-x64'),
       { recursive: true }
     );
+  }
+
+  // Strip build-only TypeScript compiler if traced into standalone node_modules
+  for (const redundantPkg of ['typescript', 'eslint', '@eslint']) {
+    fs.rmSync(path.join(STAGE_DIR, 'node_modules', redundantPkg), { recursive: true, force: true });
   }
 
   // Lambda Web Adapter entry script (strict Unix LF)

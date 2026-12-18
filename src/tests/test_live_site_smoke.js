@@ -289,14 +289,14 @@ async function run() {
     passed++;
     console.log('[PASS] CloudFront origin header verification, direct .on.aws 301 redirect, and /assets/* origin passthrough verified');
 
-    // 5. /api/v1/flags returns no-store and synchronized defaults
+    // 5. /api/v1/flags returns edge-cacheable headers and synchronized defaults
     total++;
     const flagsRes = await httpReq(`${BASE_URL}/api/v1/flags`);
     assert.strictEqual(flagsRes.statusCode, 200);
-    assert.match(String(flagsRes.headers['cache-control'] || ''), /no-store/);
+    assert.match(String(flagsRes.headers['cache-control'] || ''), /s-maxage=30/);
     assert.strictEqual(flagsRes.json?.flags?.leaderboardPublished, false);
     passed++;
-    console.log('[PASS] /api/v1/flags sends Cache-Control: no-store and leaderboardPublished=false');
+    console.log('[PASS] /api/v1/flags sends s-maxage=30 edge-cache header and leaderboardPublished=false');
 
     // 6. /api/sponsor GET rejects unauthenticated requests (401) & POST dispatches email to sistawscc@gmail.com
     total++;

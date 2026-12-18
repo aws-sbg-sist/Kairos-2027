@@ -32,15 +32,20 @@ function ensureSharedSync() {
   if (typeof window === 'undefined') return;
 
   if (!fetchPromise) {
-    fetchPromise = fetch('/api/v1/flags', { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
+    fetchPromise = fetch('/api/v1/flags')
+      .then(async (res) => {
+        if (!res.ok) return;
+        const data = await res.json().catch(() => null);
         if (!data) return;
         const next = { ...sharedState };
         if (data.individualRegistration) {
           const info = data.individualRegistration;
           if (typeof info.serverNowMs === 'number') {
-            next.serverOffsetMs = info.serverNowMs - Date.now();
+            const ageSec = Number(res.headers.get('age') || 0);
+            const adjustedNow =
+              info.serverNowMs + (Number.isFinite(ageSec) && ageSec > 0 ? ageSec * 1000 : 0);
+            const rawOffset = adjustedNow - Date.now();
+            next.serverOffsetMs = Math.abs(rawOffset) > 30_000 ? rawOffset : 0;
           }
           if (info.opensAt) next.opensAt = info.opensAt;
           next.isOpen = Boolean(info.isOpen);

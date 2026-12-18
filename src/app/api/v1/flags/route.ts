@@ -25,7 +25,7 @@ export async function GET() {
         },
         individualRegistration,
       },
-      { headers: { 'Cache-Control': 'no-store' } }
+      { headers: { 'Cache-Control': 'public, max-age=15, s-maxage=30, stale-while-revalidate=60' } }
     );
   } catch {
     return NextResponse.json(
@@ -46,7 +46,7 @@ export async function GET() {
         },
         individualRegistration,
       },
-      { headers: { 'Cache-Control': 'no-store' } }
+      { headers: { 'Cache-Control': 'public, max-age=15, s-maxage=30, stale-while-revalidate=60' } }
     );
   }
 }

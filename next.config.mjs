@@ -5,6 +5,16 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   outputFileTracingRoot: process.cwd(),
+  outputFileTracingExcludes: {
+    '*': [
+      'node_modules/typescript/**',
+      'node_modules/eslint/**',
+      'node_modules/eslint-config-next/**',
+      'node_modules/@eslint/**',
+      'node_modules/@img/sharp-win32-x64/**',
+      'node_modules/@img/sharp-libvips-win32-x64/**',
+    ],
+  },
   // Strict in-memory cache limit for memory-constrained containers
   cacheMaxMemorySize: 20 * 1024 * 1024,
   productionBrowserSourceMaps: false,

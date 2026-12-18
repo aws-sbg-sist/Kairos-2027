@@ -1,0 +1,64 @@
+name: Deploy KAIROS 2027 to AWS
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+      - '.gitignore'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: kairos-2027-aws-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Verify, Build & Deploy (S3 + Lambda + CloudFront)
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: ap-south-1
+      AWS_ACCOUNT_ID: '536258239379'
+      NEXT_PUBLIC_SITE_URL: https://www.kairos2027.in
+      NEXT_PUBLIC_APP_URL: https://www.kairos2027.in
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript & ESLint check
+        run: |
+          npx tsc --noEmit
+          npx next lint --dir src
+
+      - name: Run offline unit test suites
+        run: |
+          npm run test:cto
+          node src/tests/test_google_sheets_sync.js
+          node src/tests/validate_fixes_and_chatbot.js
+          node src/tests/test_chatbot_security_suite.js
+          node src/tests/test_rag_master_suite.js
+          node src/tests/validate_rag_system.js
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::536258239379:role/kairos-2027-github-deploy-role
+          aws-region: ap-south-1
+
+      - name: Build & Deploy to AWS (S3 + Lambda + CloudFront)
+        run: node scripts/deploy-aws.mjs

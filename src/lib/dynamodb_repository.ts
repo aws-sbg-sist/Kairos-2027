@@ -3,6 +3,7 @@ import {
   DynamoDBClient,
   GetItemCommand,
   PutItemCommand,
+  UpdateItemCommand,
   QueryCommand,
   DescribeTableCommand,
 } from '@aws-sdk/client-dynamodb';
@@ -452,6 +453,53 @@ export const dynamodbDb = {
       return parseJsonPayload<NotificationLog>(res.Item?.payload?.S) || undefined;
     } catch {
       return undefined;
+    }
+  },
+
+  async incrementRateLimit(
+    key: string,
+    limit: number,
+    windowMs: number
+  ): Promise<{ allowed: boolean; remaining: number; resetAt: number; limit: number } | null> {
+    const client = getDdbClient();
+    const tableName = getTableName();
+    if (!client || !tableName) return null;
+
+    const now = Date.now();
+    const safeWindowMs = Math.max(1000, windowMs);
+    const windowIndex = Math.floor(now / safeWindowMs);
+    const resetAt = (windowIndex + 1) * safeWindowMs;
+    const ttlSeconds = Math.ceil(resetAt / 1000) + 60;
+
+    try {
+      const res = await client.send(
+        new UpdateItemCommand({
+          TableName: tableName,
+          Key: {
+            PK: { S: 'RATELIMIT' },
+            SK: { S: `${key}#${windowIndex}` },
+          },
+          UpdateExpression: 'ADD #count :inc SET #ttl = if_not_exists(#ttl, :ttl)',
+          ExpressionAttributeNames: {
+            '#count': 'count',
+            '#ttl': 'ttl',
+          },
+          ExpressionAttributeValues: {
+            ':inc': { N: '1' },
+            ':ttl': { N: String(ttlSeconds) },
+          },
+          ReturnValues: 'UPDATED_NEW',
+        })
+      );
+      const count = Number(res.Attributes?.count?.N || '1');
+      return {
+        allowed: count <= limit,
+        remaining: Math.max(0, limit - count),
+        resetAt,
+        limit,
+      };
+    } catch {
+      return null;
     }
   },
 };

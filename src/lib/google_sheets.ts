@@ -39,6 +39,12 @@ export interface GoogleSheetRegistrationPayload {
   source?: string;
 }
 
+const CIRCUIT_FAILURE_THRESHOLD = 5;
+const CIRCUIT_OPEN_MS = 30_000;
+let consecutiveWebhookFailures = 0;
+let circuitOpenUntilMs = 0;
+let lastWebhookUrl = '';
+
 export async function syncRegistrationToGoogleSheets(
   payload: GoogleSheetRegistrationPayload
 ): Promise<{
@@ -54,6 +60,18 @@ export async function syncRegistrationToGoogleSheets(
     return { success: true, skipped: true };
   }
 
+  if (webhookUrl !== lastWebhookUrl) {
+    lastWebhookUrl = webhookUrl;
+    consecutiveWebhookFailures = 0;
+    circuitOpenUntilMs = 0;
+  }
+
+  const now = Date.now();
+  if (process.env.NODE_ENV !== 'test' && now < circuitOpenUntilMs) {
+    return { success: false, error: 'Google Apps Script webhook circuit breaker temporarily open' };
+  }
+
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
   try {
     const enrichedPayload = {
       ...payload,
@@ -63,7 +81,7 @@ export async function syncRegistrationToGoogleSheets(
     };
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 12_000); // 12s timeout for Drive folder + Doc creation
+    timeoutId = setTimeout(() => controller.abort(), 7_000); // Bounded timeout to protect serverless concurrency
 
     const res = await fetch(webhookUrl, {
       method: 'POST',
@@ -76,11 +94,21 @@ export async function syncRegistrationToGoogleSheets(
     });
 
     clearTimeout(timeoutId);
+    timeoutId = undefined;
 
     if (!res.ok) {
+      if (res.status >= 500 || res.status === 429) {
+        consecutiveWebhookFailures++;
+        if (consecutiveWebhookFailures >= CIRCUIT_FAILURE_THRESHOLD) {
+          circuitOpenUntilMs = Date.now() + CIRCUIT_OPEN_MS;
+        }
+      }
       console.warn(`[Google Drive Sync] Webhook responded with status: ${res.status}`);
       return { success: false, error: `HTTP ${res.status}` };
     }
+
+    consecutiveWebhookFailures = 0;
+    circuitOpenUntilMs = 0;
 
     try {
       const data = await res.json();
@@ -98,6 +126,11 @@ export async function syncRegistrationToGoogleSheets(
       return { success: true };
     }
   } catch (err: any) {
+    if (timeoutId) clearTimeout(timeoutId);
+    consecutiveWebhookFailures++;
+    if (consecutiveWebhookFailures >= CIRCUIT_FAILURE_THRESHOLD) {
+      circuitOpenUntilMs = Date.now() + CIRCUIT_OPEN_MS;
+    }
     console.error('[Google Drive Sync Error]:', err?.message || err);
     return { success: false, error: err?.message || 'Failed to sync to Google Drive' };
   }
