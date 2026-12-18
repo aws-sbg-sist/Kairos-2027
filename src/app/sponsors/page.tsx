@@ -27,6 +27,7 @@ import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { EVENT_CONFIG, SPONSOR_TIERS } from '@/lib/config';
 import { CLOUD_ASSETS } from '@/lib/media';
 import { ElevenLabsSponsorShowcase } from '@/components/sponsors/ElevenLabsSponsorShowcase';
+import { KonfHubPartnerShowcase } from '@/components/partners/KonfHubPartnerShowcase';
 
 export default function SponsorsPage() {
   const [selectedTier, setSelectedTier] = useState<string>('powered_by');
@@ -167,7 +168,7 @@ export default function SponsorsPage() {
             </div>
           </div>
 
-          {/* Confirmed Official Sponsors */}
+          {/* Confirmed Official Sponsors & Partners */}
           <section
             id="confirmed-sponsors"
             aria-labelledby="confirmed-sponsors-heading"
@@ -177,22 +178,30 @@ export default function SponsorsPage() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
                 <div>
                   <span className="text-xs font-mono uppercase tracking-widest text-emerald-300 font-bold block mb-1.5">
-                    Official Hackathon Sponsors
+                    Official Sponsors &amp; Partners
                   </span>
                   <h2 id="confirmed-sponsors-heading" className="text-2xl sm:text-3xl font-display font-black text-white">
                     Confirmed Partners Supporting KAIROS 2027
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-400 max-w-md">
-                  Active platform credits, special prize categories, and builder tools unlocked for KAIROS 2027 participants.
+                  Exclusive event registration via KonfHub plus platform credits and special prize categories from ElevenLabs.
                 </p>
               </div>
             </ScrollReveal>
 
-            <div id="elevenlabs" className="scroll-mt-[calc(6rem+env(safe-area-inset-top,0px))]">
-              <ScrollReveal direction="up" distance={18} immediate={true}>
-                <ElevenLabsSponsorShowcase variant="full" />
-              </ScrollReveal>
+            <div className="space-y-8">
+              <div id="elevenlabs" className="scroll-mt-[calc(6rem+env(safe-area-inset-top,0px))]">
+                <ScrollReveal direction="up" distance={18} immediate={true}>
+                  <ElevenLabsSponsorShowcase variant="full" />
+                </ScrollReveal>
+              </div>
+
+              <div id="konfhub" className="scroll-mt-[calc(6rem+env(safe-area-inset-top,0px))]">
+                <ScrollReveal direction="up" distance={18} immediate={true}>
+                  <KonfHubPartnerShowcase variant="full" />
+                </ScrollReveal>
+              </div>
             </div>
           </section>
 

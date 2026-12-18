@@ -22,7 +22,7 @@ I am the official AWS Student Builder Group AI Assistant. Ask me anything about:
 • **₹14 Lakhs Total Prize Pool**
 • **ElevenLabs Official Sponsor:** Rewards worth $22–$897/person (Creator, Pro & Scale Tiers)
 • **Open Innovation (Software & Hardware):** Build any unique, original real-world idea
-• **Register Your Interest** & Step 3 WhatsApp Updates
+• **Official Registration Partner:** [KonfHub](https://konfhub.com/kairos-2027) (register exclusively here)
 • **Complimentary Meals & Shared Rest Zones**
 • **Venue:** Sathyabama Indoor Stadium, Chennai
 
@@ -35,7 +35,7 @@ const SUGGESTED_PROMPTS = [
   'ElevenLabs sponsor perks?',
   'Prize pool details?',
   'Open Innovation (Software & Hardware)?',
-  'How do I join & get updates?',
+  'How do I register on KonfHub?',
   'Full 48-hour schedule?',
   'Where is the venue?',
   'Meals & rest zones?',

@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Calendar, MapPin, Clock } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, ExternalLink } from 'lucide-react';
 import { Logo25DAnimation } from './Logo25DAnimation';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
@@ -12,10 +12,10 @@ import { LayeredParallax } from '@/components/animation/LayeredParallax';
 import { KineticText } from '@/components/animation/KineticText';
 import { MagneticButton } from '@/components/animation/MagneticButton';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
-import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
+import { KonfHubBrandMark } from '@/components/partners/KonfHubBrandMark';
+import { KONFHUB_PARTNER } from '@/lib/config';
 
 export const HeroSection: React.FC = () => {
-  const { isOpen: regOpen } = useRegistrationWindow();
 
   return (
     <section className="relative pt-24 sm:pt-28 pb-12 sm:pb-20 overflow-hidden">
@@ -74,34 +74,27 @@ export const HeroSection: React.FC = () => {
 
             <ScrollReveal direction="up" distance={16} delay={0.18} immediate={true}>
               <p id="hero-description" className="text-base sm:text-lg text-slate-200 max-w-xl mx-auto lg:mx-0 leading-relaxed speakable-answer">
-                A 48-hour hackathon in Chennai, Tamil Nadu on January 22–24, 2027 at Sathyabama Indoor Stadium. Built around Open Innovation (Software &amp; Hardware) for teams of 3–5 — register your interest and join the WhatsApp group in Step 3 to receive further updates and instructions.
+                A 48-hour hackathon in Chennai, Tamil Nadu on January 22–24, 2027 at Sathyabama Indoor Stadium. Built around Open Innovation (Software &amp; Hardware) for teams of 3–5 — register exclusively through KonfHub, our Official Registration Partner.
               </p>
             </ScrollReveal>
 
             <ScrollReveal direction="up" distance={16} delay={0.25} immediate={true}>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 pt-1">
                 <MagneticButton pullStrength={7} className="w-full sm:w-auto">
-                  <Link
-                    href="/register"
-                    data-cursor-label={regOpen ? 'REGISTER' : '12 AM IST'}
+                  <a
+                    href={KONFHUB_PARTNER.registrationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor-label="KONFHUB"
                     onClick={() => {
                       sound?.playClick();
                       haptics?.heavy();
                     }}
                     className="cyber-beam-border w-full sm:w-auto min-w-0 px-7 py-3.5 rounded-xl text-base font-bold text-white btn-primary-themed shadow-2xl shadow-purple-900/55 flex items-center justify-center gap-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-400 shine-hover group"
                   >
-                    {regOpen ? (
-                      <>
-                        <span>Register Your Interest</span>
-                        <ArrowRight className="w-4 h-4 text-purple-100 shrink-0 group-hover:translate-x-1 transition-transform" />
-                      </>
-                    ) : (
-                      <>
-                        <Clock className="w-4 h-4 text-purple-200 shrink-0" />
-                        <span>Opens Tonight 12 AM IST</span>
-                      </>
-                    )}
-                  </Link>
+                    <span>Register on KonfHub</span>
+                    <ExternalLink className="w-4 h-4 text-purple-100 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                  </a>
                 </MagneticButton>
                 <Link
                   href="#tracks"
@@ -112,6 +105,23 @@ export const HeroSection: React.FC = () => {
                   <span>Explore Open Innovation</span>
                   <ArrowRight className="w-3.5 h-3.5 text-purple-400 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal direction="up" distance={14} delay={0.29} immediate={true}>
+              <div className="flex items-center justify-center lg:justify-start pt-0.5">
+                <a
+                  href={KONFHUB_PARTNER.registrationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => sound?.playClick()}
+                  className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-sky-400/40 transition-colors"
+                >
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-sky-300 font-semibold">
+                    Official Registration Partner
+                  </span>
+                  <KonfHubBrandMark size="xs" variant="dark" withSurface={false} className="!px-0 !py-0 [&>img]:!w-[76px] [&>img]:!h-[38px]" />
+                </a>
               </div>
             </ScrollReveal>
 

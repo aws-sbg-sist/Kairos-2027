@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     template: '%s',
   },
   description:
-    'Register your interest for KAIROS 2027, an upcoming 48-hour mega hackathon on Jan 22–24, 2027 in Chennai, Tamil Nadu at Sathyabama IST, and join the WhatsApp group in Step 3 for further updates and instructions.',
+    'Register exclusively on KonfHub for KAIROS 2027, an upcoming 48-hour mega hackathon on Jan 22–24, 2027 in Chennai, Tamil Nadu at Sathyabama IST.',
   keywords: [
     'KAIROS 2027',
     'KAIROS Hackathon',
@@ -92,7 +92,7 @@ export const metadata: Metadata = {
     'college hackathon Chennai',
     'student hackathon Tamil Nadu',
     'engineering hackathon 2027',
-    'KAIROS 2027 register interest',
+    'KAIROS 2027 KonfHub registration',
     'Sathyabama hackathon',
     'Sathyabama IST hackathon',
     'OMR Chennai hackathon',

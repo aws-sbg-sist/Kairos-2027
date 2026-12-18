@@ -3,18 +3,16 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { DUAL_PHASE_PIPELINE } from '@/lib/config';
-import { ArrowRight, Laptop, Video, Users, Calendar, Clock } from 'lucide-react';
+import { DUAL_PHASE_PIPELINE, KONFHUB_REGISTRATION_URL } from '@/lib/config';
+import { ArrowRight, ExternalLink, Laptop, Users, Calendar } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
-import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
 
 export const DualPhasePipelineVisualizer: React.FC = () => {
   const [activeStep, setActiveStep] = useState<number>(0);
-  const { isOpen: regOpen } = useRegistrationWindow();
   const icons = [Laptop, Users];
 
   return (
@@ -39,7 +37,7 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight"
               />
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Register your interest and join the WhatsApp group in Step 3 to receive further updates and instructions for team formation and the Online Round.
+                Register exclusively on KonfHub for Phase 1 Online Round screening, followed by the 48-hour on-campus hackathon in Chennai.
               </p>
             </div>
 
@@ -140,7 +138,7 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                       {isLive && (
                         <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 shrink-0">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-beacon" />
-                          INTEREST OPEN
+                          KONFHUB LIVE
                         </span>
                       )}
                     </div>
@@ -166,27 +164,20 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                           <span>Open Innovation Brief</span>
                           <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
                         </Link>
-                        <Link
-                          href="/register"
-                          data-cursor-label={regOpen ? 'REGISTER' : '12 AM IST'}
+                        <a
+                          href={KONFHUB_REGISTRATION_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-cursor-label="KONFHUB"
                           onClick={(e) => {
                             e.stopPropagation();
                             sound?.playClick();
                           }}
                           className="min-h-[44px] pr-2 sm:px-2 shrink-0 whitespace-nowrap text-purple-300 font-semibold hover:text-white inline-flex items-center gap-1.5 group/btn"
                         >
-                          {regOpen ? (
-                            <>
-                              <span>Register Your Interest</span>
-                              <ArrowRight className="w-3.5 h-3.5 text-purple-300 shrink-0 group-hover/btn:translate-x-1 transition-transform" />
-                            </>
-                          ) : (
-                            <>
-                              <Clock className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-                              <span>Opens 12 AM IST</span>
-                            </>
-                          )}
-                        </Link>
+                          <span>Register on KonfHub</span>
+                          <ExternalLink className="w-3.5 h-3.5 text-purple-300 shrink-0 group-hover/btn:translate-x-0.5 transition-transform" />
+                        </a>
                       </div>
                     )}
                     {idx === 1 && (

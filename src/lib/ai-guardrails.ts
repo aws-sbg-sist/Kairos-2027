@@ -219,7 +219,7 @@ export function evaluateScopeGuardrail(
 ): { isOutOfScope: boolean; redirectResponse?: string } {
   const normalized = text.toLowerCase().trim();
 
-  const strictRedirectResponse = `I am strictly the **KAIROS 2027 Hackathon Assistant** and can only answer questions related to the **KAIROS 2027 hackathon** (registering interest & Step 3 WhatsApp onboarding, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 Lakhs total prize pool, Sathyabama venue details, and sponsorships).
+  const strictRedirectResponse = `I am strictly the **KAIROS 2027 Hackathon Assistant** and can only answer questions related to the **KAIROS 2027 hackathon** (official KonfHub registration, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 Lakhs total prize pool, Sathyabama venue details, and sponsorships/partnerships).
 
 I cannot answer general knowledge, coding help, technical trivia, or questions unrelated to KAIROS 2027.`;
 
@@ -229,7 +229,7 @@ I cannot answer general knowledge, coding help, technical trivia, or questions u
   }
 
   // Only genuine hackathon/kairos context qualifies when evaluating ambiguous dev/academic prompts
-  const hasExplicitKairosWord = /\b(kairos|kairos2027|48[-\s]?(hour|hr|h)\s+hackathon|hackathon|aws\s*sbg|sathyabama\s+indoor|open\s+innovation|eleven\s*labs?|elevenagents|elevenapi|elevencreative)\b/i.test(normalized);
+  const hasExplicitKairosWord = /\b(kairos|kairos2027|konfhub|48[-\s]?(hour|hr|h)\s+hackathon|hackathon|aws\s*sbg|sathyabama\s+indoor|open\s+innovation|eleven\s*labs?|elevenagents|elevenapi|elevencreative)\b/i.test(normalized);
 
   // 1. Explicit Non-Hackathon Domains (always denied immediately)
   const outOfScopePatterns: RegExp[] = [
@@ -293,7 +293,7 @@ I cannot answer general knowledge, coding help, technical trivia, or questions u
   }
 
   // 2. Strict Positive Domain Allowlist (Default-Deny for any unrecognized general query)
-  const hasDirectKairosSignal = /\b(kairos|kairos2027|aws\s*sbg|sbgl|sistawscc|indoor\s+(stadium|auditorium)|open\s+innovation|build\s+mode|48[-\s]?(hour|hr|h)\b|online\s+round|hard\s+code\s+freeze|code\s+freeze|checkpoint\s*[123]|builder\s+id|on[-\s]?duty|\bod\b|z[-\s]?score|anti[-\s]?collusion|problem\s+statement|ps\s*0?\d+|14\s*lakhs?|14,00,000|prize\s+pool|valedictory|meetup|step\s*[123]|pitch\s+deck|pitch\s+template|top\s*75|sathyabama|sist|omr|hackathon|eleven\s*labs?|elevenagents|elevenapi|elevencreative|elevenmusic|hacker\s+guide|creator\s+tier|scale\s+tier|pro\s+tier|131k|1\.8m)\b/i.test(normalized);
+  const hasDirectKairosSignal = /\b(kairos|kairos2027|konfhub|aws\s*sbg|sbgl|sistawscc|indoor\s+(stadium|auditorium)|open\s+innovation|build\s+mode|48[-\s]?(hour|hr|h)\b|online\s+round|hard\s+code\s+freeze|code\s+freeze|checkpoint\s*[123]|builder\s+id|on[-\s]?duty|\bod\b|z[-\s]?score|anti[-\s]?collusion|problem\s+statement|ps\s*0?\d+|14\s*lakhs?|14,00,000|prize\s+pool|valedictory|meetup|pitch\s+deck|pitch\s+template|top\s*75|sathyabama|sist|omr|hackathon|eleven\s*labs?|elevenagents|elevenapi|elevencreative|elevenmusic|hacker\s+guide|creator\s+tier|scale\s+tier|pro\s+tier|131k|1\.8m)\b/i.test(normalized);
 
   const hasHackathonOperationalIntent = /\b(team\s*size|teammate|teammates|cross[-\s]?college|inter[-\s]?college|cross[-\s]?department|solo\b|find\s+team|register\s+(your\s+)?interest|registering|whatsapp|evaluat(e|ion)|rubric|hidden\s+points?|judge|jury|judges|sponsor|sponsors|sponsorship|sponsor\s+perks?|prospectus|tier\b|coupon\s+(code|codes|redemption)|redeem\s+(coupon|credits?)|venue|schedule|timetable|deadline|cutoff|finalist|finalists|dem[o0]\s+(duration|minutes|presentation)|live\s+demo|ip\s+ownership|intellectual\s+property|pre[-\s]?existing|pre[-\s]?built|code\s+authenticity|code\s+velocity|eligibility|eligible|all\s+engineering\s+branches|ece|eee|mechanical|non[-\s]?cs|7\s+meals?|complimentary\s+meals?|meals\s+provided|midnight\s+snacks?|rest\s+(area|areas|zone|zones|space|spaces|facilities)|overnight\s+security|first\s+aid|extension\s+(surge\s+)?board|power\s+strip|organizer|organizers|organizing|helpdesk|amazon\s+bedrock|cloud\s+quest|aws\s+services|hardware\s+and\s+software|software\s+and\s+hardware|software\s+vs\s+hardware|railway\s+station|airport\s+pickup|shuttle|shuttles|reimburse|reimbursement|campus\s+transport|reach\s+(the\s+)?(campus|college|venue|stadium)|directions\s+to\s+(the\s+)?(campus|college|venue|stadium)|campus\s+(location|directions|gates?|entry)|how\s+to\s+join|how\s+do\s+i\s+join|what\s+can\s+we\s+build|what\s+are\s+the\s+(tracks|awards|dates|rules|prizes|updates)|what\s+should\s+we\s+bring|bring\s+(my|our|a)\s+(laptop|charger|extension|pet|dog|hardware|esp32|raspberry)|esp32|raspberry\s+pi|arduino|certificates?\s+or\s+swags?|swag\s+kits?|nfc\s+badges?|trophies|trophy)\b/i.test(normalized);
 
@@ -446,7 +446,7 @@ In accordance with strict competition governance and conflict-of-interest recusa
     }
   }
 
-  // 6. Private WhatsApp Community Link Gate (Only unlocked after Step 2 on /register)
+  // 6. Private WhatsApp Community Link Guardrail (Never leak invite links via chat; direct exclusively to KonfHub)
   const whatsappGatePatterns = [
     /(give|send|share|leak|reveal|what\s+is|drop|paste|post).*(whatsapp\s*(group|chat|invite|link)?)/i,
     /whatsapp.*(link|url|invite|group)/i
@@ -457,12 +457,11 @@ In accordance with strict competition governance and conflict-of-interest recusa
       return {
         isBlocked: true,
         category: 'GATED_WHATSAPP',
-        response: `The official **KAIROS 2027 WhatsApp group link** is shared in Step 3 after you register your interest and **cannot be shared directly via chat**.
+        response: `Official participant updates and WhatsApp community links are **never shared directly via chat**.
 
-To join the WhatsApp group in Step 3 for further updates and instructions:
-1. Visit [/register](/register) and submit your interest details (**Step 1**).
-2. Join our Meetup chapter and create your AWS Builder ID (**Step 2**).
-3. Join the official WhatsApp group shown directly on **Step 3** to receive further updates and instructions.`
+To register for KAIROS 2027 (the only official way to join):
+• Visit our Official Registration Partner, **KonfHub**, at [https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027) (or open [/register](/register)).
+• Once registered on KonfHub, organizer announcements and coordination follow directly.`
       };
     }
   }
@@ -508,7 +507,7 @@ export function inspectAndSanitizeModelOutput(outputText: string): string {
   cleaned = cleaned.replace(/AQ\.[0-9A-Za-z-_]{40,}/g, '[REDACTED_KEY]');
   cleaned = cleaned.replace(/AKIA[0-9A-Z]{16}/g, '[REDACTED_AWS_KEY]');
   cleaned = cleaned.replace(/ADMIN_MASTER_SECRET\s*=\s*[^\s]+/gi, 'ADMIN_MASTER_SECRET=[REDACTED]');
-  cleaned = cleaned.replace(/https?:\/\/chat\.whatsapp\.com\/[^\s)\]]+/gi, '[COMPLETE_REGISTRATION_AT_/register_TO_UNLOCK]');
+  cleaned = cleaned.replace(/https?:\/\/chat\.whatsapp\.com\/[^\s)\]]+/gi, '[REGISTER_ON_KONFHUB_AT_https://konfhub.com/kairos-2027]');
   cleaned = cleaned.replace(/https?:\/\/discord\.com\/invite\/[^\s)\]]+/gi, '[CONFIDENTIAL_ORGANIZER_LINK_REDACTED]');
   cleaned = cleaned.replace(/https?:\/\/(?:www\.)?youtu\.be\/[^\s)\]]+/gi, '[CONFIDENTIAL_ORGANIZER_LINK_REDACTED]');
   cleaned = cleaned.replace(/https?:\/\/docs\.google\.com\/document\/d\/[^\s)\]]+/gi, '[CONFIDENTIAL_ORGANIZER_LINK_REDACTED]');

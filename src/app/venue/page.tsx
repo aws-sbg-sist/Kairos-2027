@@ -172,14 +172,16 @@ export default function VenuePage() {
                     <MapPin className="w-4 h-4 text-sky-400" />
                     <span>Open Google Maps</span>
                   </a>
-                  <Link
-                    href="/register"
-                    data-cursor-label="REGISTER"
+                  <a
+                    href="https://konfhub.com/kairos-2027"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor-label="KONFHUB"
                     className="min-h-[44px] px-5 py-2.5 rounded-xl btn-primary-themed text-xs font-bold text-white inline-flex items-center gap-2 shine-hover"
                   >
-                    <span>Register Interest</span>
+                    <span>Register on KonfHub</span>
                     <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  </a>
                 </div>
               </section>
             </SpotlightCard>

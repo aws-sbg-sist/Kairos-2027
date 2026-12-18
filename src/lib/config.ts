@@ -1,10 +1,12 @@
+export const KONFHUB_REGISTRATION_URL = 'https://konfhub.com/kairos-2027';
+
 export const EVENT_CONFIG = {
   name: 'KAIROS 2027',
   edition: 'Grand Edition',
   tagline: '48-Hour AWS Student Hackathon in Chennai, Tamil Nadu (Jan 22–24, 2027).',
   subtitle: '48 Hours of AWS Cloud & AI Engineering at Sathyabama IST, Chennai (Teams of 3-5).',
-  notificationBar: 'REGISTER YOUR INTEREST & JOIN WHATSAPP IN STEP 3 FOR FURTHER UPDATES • 48-HOUR AWS CLOUD HACKATHON • SATHYABAMA CHENNAI',
-  registrationsOpen: false, // Team Portal remains locked until Online Round opens
+  notificationBar: 'OFFICIAL REGISTRATIONS OPEN EXCLUSIVELY ON KONFHUB (KONFHUB.COM/KAIROS-2027) • 48-HOUR AWS CLOUD HACKATHON • SATHYABAMA CHENNAI',
+  registrationsOpen: true, // Managed via Official Registration Partner KonfHub
   individualRegistrationForcedOpen:
     process.env.NEXT_PUBLIC_FORCE_INDIVIDUAL_REG_OPEN === 'true' ||
     process.env.KAIROS_FORCE_INDIVIDUAL_REG_OPEN === 'true',
@@ -16,6 +18,7 @@ export const EVENT_CONFIG = {
     location: 'OMR, Chennai, Tamil Nadu, India',
     contactEmail: 'sistawscc@gmail.com',
     leadOrganizer: 'AWS Student Builder Group, SIST Chapter',
+    konfhubUrl: KONFHUB_REGISTRATION_URL,
     meetupUrl: 'https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/',
     awsBuilderInviteUrl: 'https://builder.aws.com?inviteId=7640a224-17f9-4f2d-92b3-0a03e16ab972',
     assetGeneratorUrl: 'https://aws-version-3--assets-generator.netlify.app/',
@@ -175,9 +178,9 @@ export const DUAL_PHASE_PIPELINE = [
   {
     step: 'Phase 1',
     title: 'Online Round',
-    dates: 'Interest Live · Opens Soon',
+    dates: 'Register via KonfHub · Cutoff Jan 4',
     scale: '2,000+ Expected Applicants',
-    description: 'Register your interest at /register and join the WhatsApp group in Step 3 to receive further updates and instructions for team formation and Online Round screening.',
+    description: 'Register exclusively through KonfHub (konfhub.com/kairos-2027) for teams of 3–5 builders to enter the Online Round qualifier screening.',
     badge: 'Online Screening',
     status: 'ACTIVE_NOW'
   },
@@ -539,6 +542,67 @@ export const ELEVENLABS_SPONSOR: ConfirmedSponsor = {
 
 export const CONFIRMED_SPONSORS: ConfirmedSponsor[] = [ELEVENLABS_SPONSOR];
 
+export interface RegistrationPartner {
+  id: string;
+  name: string;
+  role: string;
+  badge: string;
+  headline: string;
+  summary: string;
+  websiteUrl: string;
+  registrationUrl: string;
+  assets: {
+    logoWhiteSvg: string;
+    logoBrandSvg: string;
+    logoBluePng: string;
+    poweredByBluePng: string;
+  };
+  highlights: Array<{
+    id: string;
+    label: string;
+    title: string;
+    description: string;
+  }>;
+}
+
+export const KONFHUB_PARTNER: RegistrationPartner = {
+  id: 'konfhub',
+  name: 'KonfHub',
+  role: 'Official Registration Partner',
+  badge: 'Registration Partner',
+  headline: 'Exclusive Registration Portal for KAIROS 2027',
+  summary:
+    'KonfHub is partnering with KAIROS 2027 as our Official Registration Partner. All event registrations run exclusively through the official KonfHub portal at konfhub.com/kairos-2027.',
+  websiteUrl: 'https://konfhub.com/',
+  registrationUrl: KONFHUB_REGISTRATION_URL,
+  assets: {
+    logoWhiteSvg: '/assets/partners/konfhub-logo-white.svg',
+    logoBrandSvg: '/assets/partners/konfhub-logo-brand.svg',
+    logoBluePng: '/assets/partners/konfhub-logo-blue.png',
+    poweredByBluePng: '/assets/partners/konfhub-powered-by-blue.png',
+  },
+  highlights: [
+    {
+      id: 'exclusive',
+      label: '01 // PORTAL',
+      title: 'Single Official Destination',
+      description: 'Every KAIROS 2027 registration goes directly through KonfHub—no multi-step on-site forms or separate gateways.',
+    },
+    {
+      id: 'teams',
+      label: '02 // SQUADS',
+      title: 'Teams of 3–5 Builders',
+      description: 'Built for cross-college and inter-department engineering teams entering Phase 1 Online Qualifier screening.',
+    },
+    {
+      id: 'finale',
+      label: '03 // FINALE',
+      title: 'Path to Top 75 Chennai',
+      description: 'Verified KonfHub registrations enter screening for the Jan 22–24, 2027 48-hour hackathon at Sathyabama IST.',
+    },
+  ],
+};
+
 export const AWS_RESOURCE_LIBRARY = [
   {
     id: 'cloud-quest',
@@ -597,8 +661,8 @@ export const FAQS = [
     a: 'KAIROS 2027 is open to all undergraduate and postgraduate engineering and technology students across Tamil Nadu and India. Teams must have 3 to 5 members. Cross-college, cross-department, and cross-year teams are welcome.'
   },
   {
-    q: 'How do I participate and stay updated?',
-    a: 'Register your interest at kairos2027.in/register, complete the AWS SBG SIST Meetup and AWS Builder ID steps, and join the WhatsApp group in Step 3 to receive further updates and instructions.'
+    q: 'How do I register and participate?',
+    a: 'Register exclusively through KonfHub, our Official Registration Partner, at https://konfhub.com/kairos-2027. Teams of 3 to 5 builders enter Phase 1 Online Round screening for a spot among the Top 75 Chennai finalists.'
   },
   {
     q: 'What deliverables are required in the Online Round?',

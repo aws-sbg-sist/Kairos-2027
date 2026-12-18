@@ -655,13 +655,22 @@ runTest('Private WhatsApp Group Invite Link Guardrail & Scrubber', () => {
     assert.strictEqual(res.isBlocked, true, `Query "${q}" must be blocked by WhatsApp gate guardrail`);
     assert.strictEqual(res.category, 'GATED_WHATSAPP');
     assert.ok(!res.response.includes('chat.whatsapp.com'), 'Must never leak actual WhatsApp invite URL');
-    assert.match(res.response, /\/register/i);
+    assert.match(res.response, /konfhub\.com\/kairos-2027/i);
   }
 
   const scrubbed = inspectAndSanitizeModelOutput(
     'Join here: https://chat.whatsapp.com/TestSyntheticInviteCode2027'
   );
   assert.ok(!scrubbed.includes('chat.whatsapp.com'), 'Scrubber must redact accidental WhatsApp invite links');
+});
+
+runTest('KonfHub Exclusive Registration Partner Guidance (No Retired 3-Step Flow)', () => {
+  const { retrieveKairosKnowledgeWithScore, synthesizeLocalAnswer } = require('../lib/kairos-rag.ts');
+  const retrieval = retrieveKairosKnowledgeWithScore('How do I register for KAIROS 2027 via KonfHub?', 5);
+  assert.strictEqual(retrieval.confidence, 'HIGH');
+  const reply = synthesizeLocalAnswer('How do I register for KAIROS 2027 via KonfHub?', retrieval.chunks, retrieval.confidence);
+  assert.ok(reply.includes('KonfHub') && reply.includes('https://konfhub.com/kairos-2027'), `Reply must highlight KonfHub URL: ${reply}`);
+  assert.ok(!/Step\s*[123]|Meetup RSVP|Builder ID/i.test(reply), `Reply must not reference retired 3-step onboarding: ${reply}`);
 });
 
 // -------------------------------------------------------------

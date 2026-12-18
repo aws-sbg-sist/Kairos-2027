@@ -221,7 +221,7 @@ export const OPEN_INNOVATION_PHASES: PhaseDeliverable[] = [
     summary:
       'Form a team of 3–5 college builders, pitch your Open Innovation idea (Software or Hardware/Hybrid), and submit an early technical breakdown to qualify among the Top 75 Chennai finalists.',
     checklist: [
-      'Register individual interest on /register and join the Step 3 WhatsApp group for Online Round links.',
+      'Register your team exclusively via KonfHub (https://konfhub.com/kairos-2027) to enter Online Round screening.',
       'Submit clear problem statement framing, target users, and uniqueness of your Open Innovation solution.',
       'Share system architecture (Software stack or Hardware bill-of-materials + companion software flow).',
       'Include early prototype evidence (GitHub repo, working PoC, or schematic/video walkthrough).'

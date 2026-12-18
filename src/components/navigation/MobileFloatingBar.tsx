@@ -4,16 +4,15 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Layers, X, Clock } from 'lucide-react';
+import { ExternalLink, Layers, X } from 'lucide-react';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
-import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
+import { KONFHUB_REGISTRATION_URL } from '@/lib/config';
 
 export const MobileFloatingBar: React.FC = () => {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-  const { isOpen: regOpen } = useRegistrationWindow();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -64,26 +63,19 @@ export const MobileFloatingBar: React.FC = () => {
             </Link>
 
             {/* Center: Primary Register CTA */}
-            <Link
-              href="/register"
+            <a
+              href={KONFHUB_REGISTRATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => {
                 sound?.playClick();
                 haptics?.heavy();
               }}
               className="min-h-[44px] flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl btn-primary-themed text-white font-bold text-xs shadow-md shadow-purple-900/40 active:scale-[0.96] transition shine-hover"
             >
-              {regOpen ? (
-                <>
-                  <span>Register Interest</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-purple-100 shrink-0" />
-                </>
-              ) : (
-                <>
-                  <Clock className="w-3.5 h-3.5 text-purple-200 shrink-0" />
-                  <span>Opens 12 AM IST</span>
-                </>
-              )}
-            </Link>
+              <span>Register on KonfHub</span>
+              <ExternalLink className="w-3.5 h-3.5 text-purple-100 shrink-0" />
+            </a>
 
             {/* Right: Dismiss button */}
             <button

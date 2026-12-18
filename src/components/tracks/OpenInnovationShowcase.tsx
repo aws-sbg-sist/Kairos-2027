@@ -448,17 +448,19 @@ export function OpenInnovationShowcase({ variant = 'home' }: OpenInnovationShowc
                 <span>Open Innovation Guide</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
-              <Link
-                href="/register"
+              <a
+                href="https://konfhub.com/kairos-2027"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => {
                   sound?.playClick();
                   haptics?.medium();
                 }}
                 className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#ee05f2] to-[#7630d9] hover:from-[#ff2ef7] hover:to-[#8a45e8] px-4 py-2.5 text-xs font-mono font-bold text-white shadow-lg shadow-purple-950/40 transition"
               >
-                <span>Register Interest Now</span>
+                <span>Register on KonfHub</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
+              </a>
             </div>
           </div>
         </ScrollReveal>

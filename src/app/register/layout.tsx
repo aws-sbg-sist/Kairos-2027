@@ -1,17 +1,18 @@
 import type { Metadata } from 'next';
 import { getSiteUrl } from '@/lib/site';
 import { buildShareMetadata } from '@/lib/og';
+import { KONFHUB_REGISTRATION_URL } from '@/lib/config';
 
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Register Interest | KAIROS 2027 48hr Hackathon Tamil Nadu',
+  title: 'Register via KonfHub | KAIROS 2027 48hr Hackathon Chennai',
   description:
-    'Register your interest for KAIROS 2027 (Jan 22–24, 2027) in Chennai, Tamil Nadu at Sathyabama IST and join the WhatsApp group in Step 3 to receive further updates and instructions.',
+    'Register for KAIROS 2027 (Jan 22–24, 2027) at Sathyabama IST, Chennai exclusively through KonfHub, our Official Registration Partner.',
   keywords: [
-    'register interest KAIROS 2027',
+    'register KAIROS 2027 KonfHub',
+    'KonfHub KAIROS 2027',
     'Chennai hackathon 2027',
-    'upcoming Chennai hackathon',
     'January 2027 hackathon Chennai',
     'Tamil Nadu college hackathon',
     '48 hours hackathon Chennai',
@@ -20,9 +21,9 @@ export const metadata: Metadata = {
   alternates: { canonical: `${siteUrl}/register` },
   ...buildShareMetadata({
     path: '/register',
-    title: 'Register Your Interest — KAIROS 2027 48hr Hackathon Chennai',
-    description: 'Register your interest for KAIROS 2027 (Jan 22–24, 2027) at Sathyabama IST, Chennai and join the WhatsApp group in Step 3 for further updates and instructions.',
-    alt: 'Register Interest - KAIROS 2027 Chennai 48-Hour Hackathon',
+    title: 'Register via KonfHub — KAIROS 2027 48hr Hackathon Chennai',
+    description: 'Official registration for KAIROS 2027 (Jan 22–24, 2027) at Sathyabama IST, Chennai runs exclusively on KonfHub.',
+    alt: 'Register via KonfHub - KAIROS 2027 Chennai 48-Hour Hackathon',
   }),
 };
 
@@ -30,31 +31,17 @@ export default function RegisterLayout({ children }: { children: React.ReactNode
   const howToSchema = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: 'How to Register Your Interest for KAIROS 2027 in Chennai',
+    name: 'How to Register for KAIROS 2027 on KonfHub',
     description:
-      'Step-by-step interest submission, AWS SBG SIST Meetup RSVP, AWS Builder ID setup, and Step 3 WhatsApp onboarding for KAIROS 2027.',
-    totalTime: 'PT5M',
+      'Complete official team and participant registration for KAIROS 2027 exclusively via KonfHub.',
+    totalTime: 'PT2M',
     step: [
       {
         '@type': 'HowToStep',
         position: 1,
-        name: 'Register Your Interest',
-        text: 'Enter your name, year of study, college, department and course, prior hackathon experience, email, and phone number.',
-        url: `${siteUrl}/register`,
-      },
-      {
-        '@type': 'HowToStep',
-        position: 2,
-        name: 'Join Meetup.com & Create AWS Builder ID',
-        text: 'Join the official AWS Student Builder Group SIST chapter on Meetup and create your AWS Builder ID via the official invite link.',
-        url: `${siteUrl}/register`,
-      },
-      {
-        '@type': 'HowToStep',
-        position: 3,
-        name: 'Join WhatsApp Group in Step 3',
-        text: 'Join the official KAIROS 2027 WhatsApp group in Step 3 to receive further updates and instructions.',
-        url: `${siteUrl}/register`,
+        name: 'Register on KonfHub',
+        text: 'Visit the official KonfHub portal at https://konfhub.com/kairos-2027 to register for KAIROS 2027.',
+        url: KONFHUB_REGISTRATION_URL,
       },
     ],
   };
@@ -72,7 +59,7 @@ export default function RegisterLayout({ children }: { children: React.ReactNode
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Register Interest',
+        name: 'Register via KonfHub',
         item: `${siteUrl}/register`,
       },
     ],

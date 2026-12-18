@@ -167,9 +167,9 @@ const testCases = [
     query: 'How do I find teammates on the site?',
     history: [
       { role: 'user', content: 'Can I participate alone?' },
-      { role: 'assistant', content: 'You can register your interest and match with other builders in Step 3.' }
+      { role: 'assistant', content: 'Teams require 3 to 5 builders registering via KonfHub.' }
     ],
-    expectedTerms: ['WhatsApp', 'Step 3', 'builders'],
+    expectedTerms: ['KonfHub', 'konfhub.com/kairos-2027', 'builders'],
     expectedTopic: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property'
   },
 

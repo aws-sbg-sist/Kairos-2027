@@ -147,7 +147,7 @@ async function run() {
     }
     console.log(`[PASS] All ${publicRoutes.length} public SSR routes return 200 with strict CSP and zero X-XSS-Protection`);
 
-    // 1a. Homepage displays ₹14 Lakhs Total Prize Pool (zero cash/credit breakdown or splitup) + Step 3 WhatsApp copy + meal terminology
+    // 1a. Homepage displays ₹14 Lakhs Total Prize Pool, KonfHub exclusive registration partner, ElevenLabs sponsor & meal terminology
     total++;
     const homeRes = await httpReq(`${BASE_URL}/`);
     assert.ok(homeRes.body.includes('₹14 Lakhs Total Prize Pool') && homeRes.body.includes('14,00,000'), 'Homepage must display ₹14 Lakhs Total Prize Pool');
@@ -162,12 +162,14 @@ async function run() {
     assert.ok(!homeRes.body.includes('1st Place: Overall Champion') && !homeRes.body.includes('Direct Tech Interview Fast-Track'), 'Homepage must not display unannounced podium splitup cards');
     assert.ok(!/buffet/i.test(homeRes.body), 'Homepage & FAQ must say meal/meals instead of buffet');
     assert.ok(!/free student registration|₹0|(?:registration|entry|participation)\s+fee/i.test(homeRes.body), 'Homepage must not mention registration/entry fee or ₹0');
+    assert.ok(homeRes.body.includes('https://konfhub.com/kairos-2027') && homeRes.body.includes('konfhub-logo-white.svg'), 'Homepage must display KonfHub registration link and official logo');
+    assert.ok(!/join the WhatsApp group in Step 3|Opens Tonight 12 AM IST|Register Your Interest/i.test(homeRes.body), 'Homepage must not retain retired 3-step onboarding copy');
     const llmsRes = await httpReq(`${BASE_URL}/llms.txt`);
     assert.strictEqual(llmsRes.statusCode, 200);
     assert.ok(!/₹0|(?:registration|entry|participation)\s+fee/i.test(llmsRes.body), '/llms.txt must not mention registration/entry fee or ₹0');
-    assert.ok(/join the WhatsApp group in Step 3/i.test(homeRes.body), 'Homepage must direct visitors to join the WhatsApp group in Step 3');
+    assert.ok(llmsRes.body.includes('https://konfhub.com/kairos-2027') && !/Step 3 WhatsApp/i.test(llmsRes.body), '/llms.txt must reflect exclusive KonfHub registration');
     passed++;
-    console.log('[PASS] Homepage ₹14 Lakhs Total Prize Pool, Step 3 WhatsApp copy, and meal terminology verified');
+    console.log('[PASS] Homepage ₹14 Lakhs Total Prize Pool, KonfHub partner showcase/CTA, zero 3-step copy, and meal terminology verified');
 
     // 1b. /venue Open Google Maps button links directly to Indoor Stadium pin and states own-transport arrival policy
     total++;
@@ -215,6 +217,7 @@ async function run() {
     assert.ok(sponsors.body.includes('href="/api/prospectus"'), '/sponsors prospectus button must use same-origin /api/prospectus');
     assert.ok(!sponsors.body.includes('nwdpzcaxmfvcobnfwdwa.supabase.co'), '/sponsors must never link to dead Supabase storage domain');
     assert.ok(sponsors.body.includes('ElevenLabs') && sponsors.body.includes('elevenlabs-logo-white.svg'), '/sponsors must display ElevenLabs official brand asset');
+    assert.ok(sponsors.body.includes('KonfHub') && sponsors.body.includes('konfhub-logo-white.svg') && sponsors.body.includes('https://konfhub.com/kairos-2027'), '/sponsors must display KonfHub Registration Partner brand asset and link');
     assert.ok(sponsors.body.includes('Creator Tier') && sponsors.body.includes('Pro Tier') && sponsors.body.includes('Scale Tier'), '/sponsors must list Creator, Pro, and Scale reward tiers');
     assert.ok(
       !sponsors.body.includes('discord.com/invite') &&
@@ -228,8 +231,28 @@ async function run() {
     const elLogoRes = await httpReq(`${BASE_URL}/assets/sponsors/elevenlabs-logo-white.svg`);
     assert.strictEqual(elLogoRes.statusCode, 200, 'Official ElevenLabs white SVG must return 200');
     assert.ok(elLogoRes.body.includes('<svg'), 'ElevenLabs white logo asset must be valid SVG');
+    const khLogoRes = await httpReq(`${BASE_URL}/assets/partners/konfhub-logo-white.svg`);
+    assert.strictEqual(khLogoRes.statusCode, 200, 'Official KonfHub white SVG must return 200');
+    assert.ok(khLogoRes.body.includes('<svg'), 'KonfHub white logo asset must be valid SVG');
     passed++;
-    console.log('[PASS] /sponsors exposes confirmed ElevenLabs brand showcase without confidential redemption leaks, 6/6 label associations, and same-origin prospectus link');
+    console.log('[PASS] /sponsors exposes ElevenLabs + KonfHub brand showcases without leaks, 6/6 label associations, and same-origin prospectus link');
+
+    // 3a. /register serves KonfHub-only single-option page and retired 3-step APIs return 410 MOVED_TO_KONFHUB
+    total++;
+    const regPageRes = await httpReq(`${BASE_URL}/register`);
+    assert.strictEqual(regPageRes.statusCode, 200);
+    assert.ok(regPageRes.body.includes('https://konfhub.com/kairos-2027') && regPageRes.body.includes('konfhub-logo-white.svg'), '/register must feature KonfHub URL and official logo');
+    assert.ok(!/Step 2|Step 3|AWS Builder ID|Join WhatsApp Group Now/i.test(regPageRes.body), '/register must have zero 3-step onboarding fields or copy');
+    const regApiGet = await httpReq(`${BASE_URL}/api/v1/register`);
+    assert.strictEqual(regApiGet.statusCode, 200);
+    assert.strictEqual(regApiGet.json?.registrationUrl, 'https://konfhub.com/kairos-2027');
+    const regApiPost = await httpReq(`${BASE_URL}/api/v1/register`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    assert.strictEqual(regApiPost.statusCode, 410);
+    assert.strictEqual(regApiPost.json?.code, 'MOVED_TO_KONFHUB');
+    const regCompletePost = await httpReq(`${BASE_URL}/api/v1/register/complete`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    assert.strictEqual(regCompletePost.statusCode, 410);
+    passed++;
+    console.log('[PASS] /register presents KonfHub as sole option and retired 3-step POST routes return 410 MOVED_TO_KONFHUB');
 
     // 3b. Sponsorship Prospectus downloads cleanly via /api/prospectus, static path, and /docs/ rewrite
     total++;

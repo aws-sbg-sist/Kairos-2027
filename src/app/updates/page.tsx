@@ -14,7 +14,7 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   title: 'Updates & Milestones | KAIROS Jan 2027 Chennai Hackathon',
   description:
-    'Official milestones, interest portal updates, Jan 4 Online Round cutoff & Jan 22–24, 2027 schedule updates for KAIROS 2027 Open Innovation (Software & Hardware) in Chennai, Tamil Nadu.',
+    'Official milestones, KonfHub registration updates, Jan 4 Online Round cutoff & Jan 22–24, 2027 schedule updates for KAIROS 2027 Open Innovation (Software & Hardware) in Chennai, Tamil Nadu.',
   keywords: [
     'KAIROS 2027 updates',
     'upcoming hackathon announcements 2027',
@@ -25,13 +25,23 @@ export const metadata: Metadata = {
   ...buildShareMetadata({
     path: '/updates',
     title: 'Updates & Deadlines — KAIROS 2027 Chennai',
-    description: 'Live Step 3 WhatsApp onboarding, Open Innovation (Software & Hardware) guide, Jan 4 Online Round cutoff & Top 75 Chennai finale.',
+    description: 'Official KonfHub registration live, Open Innovation (Software & Hardware) guide, Jan 4 Online Round cutoff & Top 75 Chennai finale.',
     alt: 'KAIROS 2027 Updates & Milestones',
     type: 'article',
   }),
 };
 
 const MILESTONE_UPDATES = [
+  {
+    dateIso: '2026-12-18',
+    dateLabel: 'December 18, 2026',
+    status: 'PARTNER CONFIRMED',
+    title: 'KonfHub Joins KAIROS 2027 as Official Registration Partner',
+    summary:
+      'All team and participant registrations for KAIROS 2027 now run exclusively through KonfHub at konfhub.com/kairos-2027. Register directly on KonfHub to enter Phase 1 Online Round screening.',
+    ctaHref: 'https://konfhub.com/kairos-2027',
+    ctaLabel: 'Register on KonfHub',
+  },
   {
     dateIso: '2026-12-17',
     dateLabel: 'December 17, 2026',
@@ -46,11 +56,11 @@ const MILESTONE_UPDATES = [
     dateIso: '2026-12-05',
     dateLabel: 'December 5, 2026',
     status: 'LIVE NOW',
-    title: 'Register Your Interest & Join WhatsApp Community',
+    title: 'Official Registration Live on KonfHub',
     summary:
-      'Register your interest at kairos2027.in/register, complete your AWS SBG SIST Meetup RSVP and AWS Builder ID setup, and join the WhatsApp group in Step 3 to receive further updates and instructions.',
-    ctaHref: '/register',
-    ctaLabel: 'Register Your Interest',
+      'Builders across India can now register directly on KonfHub (konfhub.com/kairos-2027) for teams of 3–5 engineers entering Phase 1 Online Qualifier.',
+    ctaHref: 'https://konfhub.com/kairos-2027',
+    ctaLabel: 'Register on KonfHub',
   },
   {
     dateIso: '2027-01-04',
@@ -206,13 +216,25 @@ export default function UpdatesPage() {
                         <p className="text-sm sm:text-base text-slate-300 leading-relaxed">{item.summary}</p>
 
                         <div className="pt-2">
-                          <Link
-                            href={item.ctaHref}
-                            className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-semibold text-purple-300 hover:text-white transition-colors group link-underline-sweep"
-                          >
-                            <span>{item.ctaLabel}</span>
-                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                          </Link>
+                          {item.ctaHref.startsWith('http') ? (
+                            <a
+                              href={item.ctaHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-semibold text-purple-300 hover:text-white transition-colors group link-underline-sweep"
+                            >
+                              <span>{item.ctaLabel}</span>
+                              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                            </a>
+                          ) : (
+                            <Link
+                              href={item.ctaHref}
+                              className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-semibold text-purple-300 hover:text-white transition-colors group link-underline-sweep"
+                            >
+                              <span>{item.ctaLabel}</span>
+                              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                            </Link>
+                          )}
                         </div>
                       </article>
                     </SpotlightCard>
@@ -227,17 +249,19 @@ export default function UpdatesPage() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                 <p className="text-xs sm:text-sm text-slate-200">
-                  Register your interest and join the WhatsApp group in Step 3 to receive further updates and instructions.
+                  Register for KAIROS 2027 exclusively on KonfHub, our Official Registration Partner.
                 </p>
               </div>
-              <Link
-                href="/register"
-                data-cursor-label="REGISTER"
+              <a
+                href="https://konfhub.com/kairos-2027"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor-label="KONFHUB"
                 className="min-h-[44px] px-5 py-2.5 rounded-xl btn-primary-themed text-xs font-bold text-white shrink-0 inline-flex items-center justify-center gap-1.5 shine-hover"
               >
-                <span>Register Your Interest</span>
+                <span>Register on KonfHub</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              </a>
             </section>
           </ScrollReveal>
         </div>

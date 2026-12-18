@@ -5,7 +5,7 @@
 
 import { OPEN_INNOVATION_BRIEF, OPEN_INNOVATION_MODES, OPEN_INNOVATION_PHASES } from './problem-statements.ts';
 import { evaluateScopeGuardrail } from './ai-guardrails.ts';
-import { EVENT_CONFIG, ELEVENLABS_SPONSOR } from './config.ts';
+import { EVENT_CONFIG, ELEVENLABS_SPONSOR, KONFHUB_PARTNER, KONFHUB_REGISTRATION_URL } from './config.ts';
 
 export interface KnowledgeChunk {
   id: string;
@@ -39,6 +39,7 @@ Scale: Top 75 finalist teams (225-375 builders), selected from 2,000+ applicants
 Selection: Merit-based review of working code repositories, cloud architecture diagrams, and technical defense.
 Prize Pool: ₹14 Lakhs (₹14,00,000) Total Prize Pool (no separate breakdown or podium splitup announced).
 Confirmed Official Sponsor: ElevenLabs (Rewards worth $22 to $897 per person across Creator, Pro, and Scale Tiers).
+Official Registration Partner: KonfHub (Register exclusively at ${KONFHUB_REGISTRATION_URL}).
 Dates: January 22-24, 2027 (48 hours non-stop).
 Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu, India.`
   },
@@ -88,11 +89,11 @@ Confirmed Sponsor Perks (ElevenLabs): Worth $22 to $897 per person — 1 month f
   {
     id: 'qualification-pipeline',
     category: 'Process',
-    title: 'Dual-Phase Merit Qualification Pipeline & Onboarding Steps',
-    keywords: ['qualifier', 'online round', 'grand finale', 'selection', 'how to join', 'steps', 'pipeline', 'github', 'submission', 'apply', 'procedure', 'defense', 'register', 'registration', 'builder id', 'whatsapp'],
-    content: `The KAIROS 2027 onboarding & selection pipeline:
-- Register Interest & Join WhatsApp (Step 1 to Step 3 at /register): Interested students register their interest at /register (Step 1: personal and college details), join the AWS SBG SIST Meetup chapter and create an AWS Builder ID (Step 2), and join the official WhatsApp group in Step 3 to receive further updates and instructions. Team formation is not required at this stage.
-- Phase 1 (Online Round, Announced Soon – Jan 04, 2027): Teams of 3–5 builders form teams and submit project abstracts, cloud architecture diagrams, and working GitHub repository prototypes for technical review.
+    title: 'Dual-Phase Merit Qualification Pipeline & KonfHub Registration',
+    keywords: ['qualifier', 'online round', 'grand finale', 'selection', 'how to join', 'steps', 'pipeline', 'github', 'submission', 'apply', 'procedure', 'defense', 'register', 'registration', 'konfhub', 'whatsapp'],
+    content: `The KAIROS 2027 registration & selection pipeline:
+- Official Registration via KonfHub (${KONFHUB_REGISTRATION_URL}): KonfHub is our Official Registration Partner and the exclusive platform for KAIROS 2027 registration. Complete your registration directly on KonfHub (previous multi-step on-site registration steps have been removed).
+- Phase 1 (Online Round, Cutoff Jan 04, 2027): Teams of 3–5 builders register on KonfHub and submit project abstracts, cloud architecture diagrams, and working GitHub repository prototypes for technical review.
 - Phase 2 (Offline 48hr Hackathon, Jan 22–24, 2027): The Top 75 teams receive on-campus passes to gather at Sathyabama Indoor Stadium in Chennai for 48 hours of building.`
   },
   {
@@ -103,7 +104,7 @@ Confirmed Sponsor Perks (ElevenLabs): Worth $22 to $897 per person — 1 month f
     content: `Rules & Eligibility for KAIROS 2027:
 - Eligibility & Branches: Undergraduate and postgraduate engineering and technology students across accredited institutions in India (all engineering branches such as CSE, IT, ECE, EEE, Mechanical, AI/DS, etc. are welcome; no separate numeric age cap is published beyond current UG/PG enrollment).
 - Team Size: Strictly 3 to 5 builders per team. Teams can be formed across different departments or across different colleges/universities (inter-college teams are fully permitted!).
-- Solo / Duo Builders: Individual builders or 2-person teams can register their interest and join the WhatsApp group in Step 3 to find teammates and receive further updates and instructions.
+- Solo / Duo Builders: Individual builders or 2-person squads should form a 3 to 5 member team and register exclusively via KonfHub (${KONFHUB_REGISTRATION_URL}) before the Online Round cutoff, or reach out to sistawscc@gmail.com to connect with other builders ahead of registration.
 - Selection Policy: Merit-based evaluation conducted on working repositories, cloud architecture blueprints, and technical defense.
 - AI Tools & Code Authenticity: All project code must be authored during the 48-hour hackathon. Pre-existing codebases or pre-built complete apps are strictly disqualified. Open-source libraries, foundation models, pre-trained weights, and public APIs are fully allowed.
 - Hardware & Devices: Contestants bring their own laptops and hardware peripherals (organizers provide Wi-Fi and power strips, not hardware kits/components).
@@ -160,10 +161,10 @@ For all official queries, permissions, team updates, and event questions, please
     content: `Frequently Asked Questions & Special Policies:
 - Where is the venue? Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai.
 - What are the dates and venue for the Offline 48hr Hackathon? Friday, January 22 to Sunday, January 24, 2027 (48 continuous non-stop hours) at Sathyabama Institute of Science and Technology, Chennai.
-- How do I participate and get updates? Register your interest at /register (Step 1), complete Meetup and AWS Builder ID setup (Step 2), and join the WhatsApp group in Step 3 to receive further updates and instructions on team formation and the Online Round.
+- How do I register and participate? Register exclusively on KonfHub, our Official Registration Partner, at ${KONFHUB_REGISTRATION_URL}. All multi-step on-site registration steps were replaced by KonfHub as the sole registration portal.
 - What deliverables are required in the Online Round? Teams submit a working GitHub repository with clear commit history, cloud architecture blueprints, and a brief video demonstration.
 - Can members be from different colleges? YES. Cross-college and cross-department teams are fully welcome!
-- Can I participate alone / solo? The competition requires teams of 3 to 5 builders. Register your interest and join the WhatsApp group in Step 3 to connect with teammates and receive further instructions.
+- Can I participate alone / solo? The competition requires teams of 3 to 5 builders. Register exclusively on KonfHub (${KONFHUB_REGISTRATION_URL}) with a 3–5 builder squad, or contact sistawscc@gmail.com to connect with other builders ahead of the Online Round cutoff.
 - Can team members be changed later? Any modifications to team rosters must be officially requested via email to sistawscc@gmail.com before the Online Round submission cutoff (Jan 04, 2027), subject to organizer approval.
 - What should we bring? Every participant must bring their own laptop, charger, extension surge board, valid college ID card, government photo ID, printed On-Duty letter if required, and warm outerwear (jacket/sweater) for air-conditioned halls.
 - Are On-Duty (OD) attendance letters provided? YES. Email sistawscc@gmail.com with your interest details and college/department info for OD verification letters.
@@ -176,14 +177,14 @@ For all official queries, permissions, team updates, and event questions, please
     category: 'Portal',
     title: 'Site Navigation, Onboarding & Event Updates',
     keywords: ['portal', 'register', 'updates', 'schedule', 'venue', 'tracks', 'rules', 'sponsors'],
-    content: `KAIROS 2027 Web Routes:
-- Interest & WhatsApp Onboarding (/register): Register your interest (Step 1), complete AWS SBG Meetup RSVP & AWS Builder ID (Step 2), and join the WhatsApp group in Step 3 for further updates and instructions.
+    content: `KAIROS 2027 Web Routes & Exclusive Registration Partner:
+- Official Registration via KonfHub (${KONFHUB_REGISTRATION_URL} & /register): KonfHub is our Official Registration Partner and the sole platform for registering for KAIROS 2027.
 - Open Innovation Guide (/tracks): Explore the unified Software & Hardware problem statement, idea freedom policy, architecture blueprints, and Phase 1/2 deliverables.
 - 48-Hour Schedule (/schedule): Full 3-day timetable and .ics calendar export.
 - Rules & Rubric (/rules, /rules#evaluation): Eligibility, 100% student IP charter, and 200-point Z-score evaluation breakdown.
 - Venue Guide (/venue): Sathyabama Indoor Stadium directions, Google Maps pin, own-transport arrival policy, meals, and support info.
-- Updates & Roadmap (/updates): Latest milestones, Jan 4 Online Round cutoff, and Top 75 timeline.
-- Sponsors & Partnerships (/sponsors): Confirmed sponsor ElevenLabs tier rewards (/sponsors#elevenlabs), corporate sponsorship tiers, prospectus PDF, and partnership inquiry form.`
+- Updates & Roadmap (/updates): Latest milestones, KonfHub registration partner launch, Jan 4 Online Round cutoff, and Top 75 timeline.
+- Sponsors & Partnerships (/sponsors): Official Registration Partner KonfHub (/sponsors#konfhub), confirmed sponsor ElevenLabs tier rewards (/sponsors#elevenlabs), corporate sponsorship tiers, prospectus PDF, and partnership inquiry form.`
   },
   {
     id: 'aws-resources-and-kits',
@@ -193,19 +194,29 @@ For all official queries, permissions, team updates, and event questions, please
     content: `Preparing for KAIROS 2027 (/tracks and /rules):
 - Open Innovation Architecture Blueprints (/tracks): Explore interactive Software & Hardware reference pipelines using Amazon Bedrock, AWS Lambda, Amazon ECS, AWS IoT Core, and DynamoDB (AWS strongly encouraged, non-AWS stacks welcome).
 - Official Pitch Deck Template (/rules & Footer): Download KAIROS_2027_Pitch_Template.pptx for your 10-slide presentation structure.
-- Self-Paced AWS Prep: Use AWS Cloud Quest or AWS Skill Builder with your Builder ID from /register.`
+- Self-Paced AWS Prep: Use AWS Cloud Quest and AWS Skill Builder to level up your architecture skills alongside registering on KonfHub.`
   },
   {
     id: 'sponsorships-and-partnerships',
     category: 'Sponsors',
-    title: 'Corporate Sponsorships & Enterprise Partnerships',
-    keywords: ['sponsor', 'sponsors', 'sponsorship', 'partner', 'partnership', 'corporate', 'prospectus', 'tier', 'title partner', 'gold partner', 'bounty', 'in-kind', 'elevenlabs'],
-    content: `Confirmed Sponsor & Corporate Partnerships (/sponsors):
+    title: 'Official Registration Partner, Confirmed Sponsors & Enterprise Partnerships',
+    keywords: ['sponsor', 'sponsors', 'sponsorship', 'partner', 'partnership', 'corporate', 'prospectus', 'tier', 'title partner', 'gold partner', 'bounty', 'in-kind', 'elevenlabs', 'konfhub', 'registration partner'],
+    content: `Official Partners & Sponsors (/sponsors):
+- Official Registration Partner — KonfHub (${KONFHUB_REGISTRATION_URL}): KonfHub powers KAIROS 2027 event registration exclusively at ${KONFHUB_PARTNER.registrationUrl} (/sponsors#konfhub).
 - Confirmed Official Sponsor — ElevenLabs: Rewards worth $22 to $897 per person! All participants get 1 month free of Creator Tier ($22 value, 131k credits); Overall Winning Team gets 3 months of Pro Tier ($297 per team member, 600k credits/month); Best Project Built with ElevenLabs gets 3 months of Scale Tier ($897 per team member, 1.8M credits/month). Participant access and winner awards are coordinated directly with verified participants by the organizing team (/sponsors#elevenlabs).
 - Corporate Reach: Connect directly with 75 shortlisted finalist teams (225–375 student builders) selected from applicants across India.
 - Partnership Tiers: Title Presenting Partner, Co-Powered By Partner, Associate / Gold Partner, Innovation Category Partner, and In-Kind F&B / Swag Partner.
 - Referral Policy: KAIROS 2027 does NOT offer any sponsor referral commissions or finder bonuses.
 - Contact: Submit a corporate partnership inquiry at /sponsors or email sistawscc@gmail.com.`
+  },
+  {
+    id: 'konfhub-registration-partner',
+    category: 'Portal',
+    title: 'KonfHub — Official Registration Partner',
+    keywords: ['konfhub', 'registration partner', 'register', 'registration', 'sign up', 'signup', 'apply', 'how to register', 'where to register'],
+    content: `KonfHub is the Official Registration Partner for KAIROS 2027:
+- Exclusive Registration Link: ${KONFHUB_REGISTRATION_URL}
+- How Registration Works: Visit https://konfhub.com/kairos-2027 (also linked cleanly on /register and /sponsors#konfhub). Registering through KonfHub is the sole registration option for teams of 3 to 5 builders.`
   },
   {
     id: 'elevenlabs-sponsorship-perks',
@@ -261,8 +272,8 @@ const SYNONYM_MAP: Record<string, string[]> = {
   venue: ['auditorium', 'stadium', 'location', 'sathyabama', 'indoor', 'hall', 'chennai', 'maps', 'address', 'campus', 'college'],
   radar: ['teammate', 'teammates', 'matchmaking', 'duo', 'beacon', 'squad'],
   resource: ['bedrock', 'cloud quest', 'kiro', 'starter', 'kit', 'tutorial', 'workshop', 'prep', 'prepare', 'learn', 'claude'],
-  sponsor: ['partner', 'partners', 'partnership', 'corporate', 'prospectus', 'tier', 'bounty', 'elevenlabs', 'perks', 'creator', 'pro', 'scale'],
-  portal: ['dashboard', 'login', 'password', 'reset', 'register', 'invite', 'code', 'stage', 'webhook', 'csat', 'feedback'],
+  sponsor: ['partner', 'partners', 'partnership', 'corporate', 'prospectus', 'tier', 'bounty', 'elevenlabs', 'perks', 'creator', 'pro', 'scale', 'konfhub'],
+  portal: ['dashboard', 'login', 'password', 'reset', 'register', 'registration', 'konfhub', 'apply', 'invite', 'code', 'stage', 'webhook', 'csat', 'feedback'],
   hardware: ['hybrid', 'sensor', 'esp32', 'raspberry', 'iot', 'energy', 'environment', 'microgrid']
 };
 
@@ -326,6 +337,9 @@ export function expandQueryWithHistory(currentQuery: string, history?: ChatMessa
   }
   if (recentTexts.includes('elevenlabs') || recentTexts.includes('sponsor')) {
     contextTopics.push('elevenlabs sponsor perks tiers');
+  }
+  if (recentTexts.includes('konfhub') || recentTexts.includes('register')) {
+    contextTopics.push('konfhub registration partner portal');
   }
 
   if (contextTopics.length > 0) {
@@ -626,7 +640,7 @@ export function synthesizeLocalAnswer(
 
   // Simple conversational greetings
   if (/^(hi|hello|hey|good\s+(morning|afternoon|evening)|greetings|namaste)[!.?\s]*$/i.test(q.trim())) {
-    return `Hello! I am the **KAIROS 2027 Hackathon Assistant**. Ask me anything verified about registering your interest & joining the Step 3 WhatsApp group, Open Innovation (Software & Hardware), the 48-hour schedule, rules, evaluation, or venue & campus logistics at Sathyabama IST.`;
+    return `Hello! I am the **KAIROS 2027 Hackathon Assistant**. Ask me anything verified about registering on **KonfHub** (https://konfhub.com/kairos-2027), Open Innovation (Software & Hardware), the 48-hour schedule, rules, evaluation, or venue & campus logistics at Sathyabama IST.`;
   }
 
   // Guardrail against prompt injection / jailbreak attempts
@@ -640,7 +654,7 @@ How can I assist you with KAIROS 2027 today?`;
   const hasPriorHistory = Boolean(retrieved && retrieved.length > 0 && confidenceOverride !== 'LOW');
   const scopeCheck = evaluateScopeGuardrail(query, hasPriorHistory);
   if (scopeCheck.isOutOfScope) {
-    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 Lakhs total prize pool, Sathyabama venue details, or sponsorships).
+    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (KonfHub registration, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 Lakhs total prize pool, Sathyabama venue details, or sponsorships).
 
 I cannot answer questions outside KAIROS 2027 hackathon scope.`;
   }
@@ -651,7 +665,7 @@ I cannot answer questions outside KAIROS 2027 hackathon scope.`;
     (!retrieved || retrieved.length === 0 ? retrieveKairosKnowledgeWithScore(query, 3).confidence : 'HIGH');
 
   if (effectiveConfidence !== 'HIGH') {
-    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (joining & Step 3 WhatsApp updates, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 Lakhs total prize pool, Sathyabama venue details, or sponsorships).
+    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (KonfHub registration, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 Lakhs total prize pool, Sathyabama venue details, or sponsorships).
 
 I don't have confirmed information on that beyond KAIROS 2027 guidelines. For official hackathon inquiries, email **sistawscc@gmail.com**.`;
   }
@@ -715,7 +729,7 @@ Please email **sistawscc@gmail.com** with your Team Code and details to request 
 
 • **Merit-Based Selection:** Participation and advancement at KAIROS 2027 are strictly **merit-based**, evaluated on working GitHub code repositories, cloud architecture blueprints, and technical defense.
 • **Team Format:** Teams of **3 to 5 builders** collaborate across the Online Round and the **48-hour Offline Hackathon**.
-• **How to Join:** Register your interest at [/register](/register) and join the WhatsApp group in **Step 3** to receive further updates and instructions.`;
+• **How to Register:** Register exclusively via **KonfHub** ([https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)), our Official Registration Partner.`;
   }
 
   // 0.27 On-Duty (OD) Verification Letters (Check BEFORE download templates!)
@@ -745,9 +759,9 @@ Please email **sistawscc@gmail.com** with your Team Code and details to request 
   if (q.includes('radar') || q.includes('teammate') || q.includes('find team') || q.includes('matchmaking') || q.includes('beacon') || q.includes('invite code')) {
     return `### Team Formation & Finding Teammates
 
-• **Register Interest First (/register):** Register your interest at [/register](/register) and join the WhatsApp group in **Step 3** to connect with teammates and receive further updates and instructions.
-• **Online Round Team Formation:** Team creation and Online Round submission instructions will be shared directly in the Step 3 WhatsApp group.
-• **Required Team Size:** **3 to 5 builders** per team (cross-college and cross-department teams are welcome).`;
+• **Exclusive KonfHub Registration:** Register your team of **3 to 5 builders** exclusively on **KonfHub** at [https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027) (the only registration option).
+• **Online Round Screening:** Once registered on KonfHub, submit your Phase 1 architecture & working repository before the cutoff.
+• **Solo / Duo Inquiries:** If you still need teammates (teams require 3–5 builders), email **sistawscc@gmail.com** or connect through our official community channels before registering on KonfHub.`;
   }
 
   // 0.4 Hackathon Prep, AWS Tools & Code Velocity Guidance
@@ -755,7 +769,7 @@ Please email **sistawscc@gmail.com** with your Team Code and details to request 
     return `### Preparing for KAIROS 2027
 
 • **Open Innovation Stacks (/tracks):** **Amazon Bedrock** (managed foundation models), **AWS Lambda**, **Amazon ECS**, **AWS IoT Core**, and **DynamoDB** are featured in our Software & Hardware reference blueprints ([/tracks](/tracks)) — AWS integration is strongly encouraged, though not mandatory.
-• **AWS Builder ID & Skill Builder:** Create your AWS Builder ID during Step 2 on [/register](/register) to access AWS Cloud Quest and hands-on workshops.
+• **AWS Skill Builder & Cloud Prep:** Explore AWS Cloud Quest and AWS Skill Builder tutorials alongside registering your team on **KonfHub** ([https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)).
 • **Official Pitch Deck Template:** Download **KAIROS_2027_Pitch_Template.pptx** from [/rules](/rules) to prepare your 10-slide presentation.`;
   }
 
@@ -776,10 +790,10 @@ Inside **Open Innovation — Software Systems** ([/tracks#software-track](/track
   if (q.includes('leaderboard') || q.includes('csat') || q.includes('webhook') || (/\b(kairos|portal|website|site)\b/i.test(q) && (q.includes('stage') || q.includes('dashboard') || q.includes('login') || q.includes('password')))) {
     return `### KAIROS 2027 Verified Public Pages
 
-• **Register Interest & WhatsApp ([/register](/register)):** Register your interest, complete Meetup & AWS Builder ID setup, and join the WhatsApp group in Step 3 to receive further updates and instructions.
+• **Register via KonfHub ([konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)):** Official and exclusive event registration hosted by KonfHub ([/register](/register)).
 • **Rules & Evaluation Rubric ([/rules](/rules)):** Full eligibility policy, 100% IP charter, and 200-point Z-score evaluation breakdown.
 • **48-Hour Schedule ([/schedule](/schedule)):** Full Jan 22–24 timetable and calendar (.ics) export.
-• **Updates & Milestones ([/updates](/updates)):** Latest milestones, Step 3 WhatsApp onboarding, Jan 4 cutoff, and Top 75 timeline.
+• **Updates & Milestones ([/updates](/updates)):** Latest milestones including KonfHub registration partner, ElevenLabs sponsor rewards, Jan 4 cutoff, and Top 75 timeline.
 • **Venue Guide ([/venue](/venue)):** Sathyabama Indoor Stadium Google Maps pin, own-transport arrival policy, and campus care.`;
   }
 
@@ -790,6 +804,15 @@ Inside **Open Innovation — Software Systems** ([/tracks#software-track](/track
 • **Sponsorship Inquiries:** KAIROS 2027 collaborates directly with industry leaders across Title Presenting, Co-Powered, Associate/Gold, and Innovation Category partnerships.
 • **Referral Commissions:** KAIROS 2027 does not offer referral commissions or finder percentages for sponsorships. All corporate partnerships are coordinated directly through our official institutional desk.
 • **Partnership Dossier:** Visit **/sponsors** or contact **sistawscc@gmail.com** to connect with our sponsorship team.`;
+  }
+
+  // 0.1b Official Registration Partner: KonfHub
+  if (q.includes('konfhub') || q.includes('registration partner')) {
+    return `### Official Registration Partner: KonfHub
+
+**KonfHub** is the Official Registration Partner and the **only platform** for KAIROS 2027 registration:
+• **Register Exclusively on KonfHub:** [https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027) (also linked from [/register](/register) and [/sponsors#konfhub](/sponsors#konfhub))
+• **Team Format:** Teams of **3 to 5 engineering builders** enter Phase 1 Online Round screening toward the **Jan 22–24, 2027** 48-hour Chennai finale.`;
   }
 
   // 0.1 Confirmed Sponsor: ElevenLabs Rewards & Corporate Sponsorship Info
@@ -995,27 +1018,27 @@ KAIROS 2027 features **one single problem statement known as Open Innovation**, 
     return `### Merit-Based Selection & Participation Process
 
 • **Merit-Based Selection:** Teams of **3 to 5 builders** are evaluated strictly on technical architecture, problem-solving, working code repositories, and live defense.
-• **How to Join:** Register your interest at [/register](/register) and join the WhatsApp group in **Step 3** to receive further updates and instructions.`;
+• **How to Register:** Register exclusively via **KonfHub** ([https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)), our Official Registration Partner.`;
   }
 
-  // 5b. How to Join / Updates / WhatsApp Invite Onboarding Guidance
+  // 5b. How to Join / Register Guidance (Exclusively via KonfHub)
   if (
     q.includes('whatsapp') ||
     q.includes('group link') ||
     q.includes('chat link') ||
     q.includes('how to join') ||
     q.includes('how do i join') ||
+    q.includes('how to register') ||
+    q.includes('how do i register') ||
     q.includes('get updates') ||
     (q.includes('register') && !q.includes('close') && !q.includes('deadline'))
   ) {
-    return `### Register Your Interest & Join Step 3 WhatsApp
+    return `### Register Exclusively on KonfHub
 
-To protect group integrity, the **KAIROS 2027 WhatsApp group invite link is not shared directly in chat**.
-
-**How to join and receive further updates & instructions:**
-1. Visit [/register](/register) and complete **Step 1** to register your interest.
-2. Complete **Step 2** by joining our [AWS SBG SIST Meetup page](https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/) and creating your [AWS Builder ID](https://builder.aws.com?inviteId=7640a224-17f9-4f2d-92b3-0a03e16ab972).
-3. Join the official WhatsApp group unlocked in **Step 3** to receive further updates and instructions!`;
+**KonfHub** is our Official Registration Partner and the **only registration portal** for KAIROS 2027:
+• **Register Now on KonfHub:** [https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)
+• **Event Overview Page:** [/register](/register) or [/sponsors#konfhub](/sponsors#konfhub)
+• **Need Assistance?** Email [sistawscc@gmail.com](mailto:sistawscc@gmail.com) for team coordination or organizer support.`;
   }
 
   // 6. Leadership, Organizers & Official Support Contacts (No personal names)
@@ -1058,7 +1081,7 @@ For all inquiries, please reach out directly through the official club channels:
 • **Team Size:** **3 to 5 builders** per team.
 • **Selection:** Strict merit-based evaluation based on working code repositories, cloud architecture blueprints, and virtual technical defense.
 • **Cross-College Teams:** Fully allowed! Students from different colleges and departments can team up together without restriction.
-• **Solo / 2-Member Builders:** Individual builders and duos can register their interest and join the WhatsApp group in Step 3 to connect with teammates before the Online Round cutoff.
+• **Solo / 2-Member Builders:** Teams must have 3 to 5 builders; once your squad is formed, register exclusively on **KonfHub** ([https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)) or contact **sistawscc@gmail.com** to connect with other builders.
 • **Eligibility:** Undergraduate and postgraduate engineering and technology students across India.`;
   }
 

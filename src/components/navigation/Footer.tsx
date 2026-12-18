@@ -4,9 +4,10 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Mail, MapPin, Download, ExternalLink, Award, Users } from 'lucide-react';
-import { EVENT_CONFIG, ELEVENLABS_SPONSOR } from '@/lib/config';
+import { EVENT_CONFIG, ELEVENLABS_SPONSOR, KONFHUB_PARTNER } from '@/lib/config';
 import { TermsModal } from '@/components/modals/TermsModal';
 import { ElevenLabsBrandMark } from '@/components/sponsors/ElevenLabsBrandMark';
+import { KonfHubBrandMark } from '@/components/partners/KonfHubBrandMark';
 
 interface FooterProps {
   onOpenTerms?: () => void;
@@ -134,7 +135,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               <li><Link href="/schedule" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">48-Hour Agenda</Link></li>
               <li><Link href="/venue" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Venue Guide</Link></li>
               <li><Link href="/updates" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Updates &amp; Milestones</Link></li>
-              <li><Link href="/register" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Register Interest</Link></li>
+              <li>
+                <a
+                  href={KONFHUB_PARTNER.registrationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[36px] hover:text-white transition-colors inline-flex items-center gap-1.5"
+                >
+                  <span>Register on KonfHub</span>
+                  <ExternalLink className="w-3 h-3 text-sky-400" />
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -144,6 +155,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               Resources &amp; Partnerships
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
+              <li><Link href="/sponsors#konfhub" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Registration Partner: KonfHub</Link></li>
               <li><Link href="/sponsors#elevenlabs" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Confirmed Sponsor: ElevenLabs</Link></li>
               <li><Link href="/sponsors" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Sponsorship Prospectus</Link></li>
               <li><Link href="/rules" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">100% Student IP &amp; Rules</Link></li>
@@ -214,33 +226,57 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
           </div>
         </div>
 
-        {/* Confirmed Official Sponsor Strip */}
-        <div className="py-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-          <div className="space-y-1">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-300 font-bold block">
-              Official Sponsor · Participant &amp; Winner Perks
-            </span>
-            <p className="text-xs text-slate-300 max-w-xl">
-              Supported by <strong className="text-white">ElevenLabs</strong> — Creator Tier credits for all participants, plus Pro &amp; Scale Tier rewards for winners.
-            </p>
+        {/* Confirmed Official Sponsor & Registration Partner Strip */}
+        <div className="py-6 border-b border-white/10 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/10">
+            <div className="space-y-1">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-sky-300 font-bold block">
+                Official Registration Partner
+              </span>
+              <p className="text-xs text-slate-300">
+                All team registrations handled exclusively on <strong className="text-white">KonfHub</strong>.
+              </p>
+            </div>
+            <div className="flex items-center gap-3 shrink-0">
+              <a
+                href={KONFHUB_PARTNER.registrationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Register for KAIROS 2027 on KonfHub"
+                className="transition-transform hover:scale-[1.02] rounded-2xl"
+              >
+                <KonfHubBrandMark size="xs" variant="dark" />
+              </a>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href={ELEVENLABS_SPONSOR.websiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="ElevenLabs official website"
-              className="transition-transform hover:scale-[1.02] rounded-2xl"
-            >
-              <ElevenLabsBrandMark size="xs" variant="dark" />
-            </a>
-            <Link
-              href="/sponsors#elevenlabs"
-              className="min-h-[40px] px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-purple-400/50 text-xs font-mono text-slate-200 hover:text-white inline-flex items-center gap-1.5 transition"
-            >
-              <span>View Perks</span>
-              <ExternalLink className="w-3 h-3 text-purple-400" />
-            </Link>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/10">
+            <div className="space-y-1">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-300 font-bold block">
+                Official Sponsor · Participant &amp; Winner Perks
+              </span>
+              <p className="text-xs text-slate-300">
+                <strong className="text-white">ElevenLabs</strong> Creator Tier credits + Pro &amp; Scale Tier awards.
+              </p>
+            </div>
+            <div className="flex items-center gap-3 shrink-0">
+              <a
+                href={ELEVENLABS_SPONSOR.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="ElevenLabs official website"
+                className="transition-transform hover:scale-[1.02] rounded-2xl"
+              >
+                <ElevenLabsBrandMark size="xs" variant="dark" />
+              </a>
+              <Link
+                href="/sponsors#elevenlabs"
+                className="min-h-[40px] px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-purple-400/50 text-xs font-mono text-slate-200 hover:text-white inline-flex items-center gap-1 transition"
+              >
+                <span>Perks</span>
+                <ExternalLink className="w-3 h-3 text-purple-400" />
+              </Link>
+            </div>
           </div>
         </div>
 

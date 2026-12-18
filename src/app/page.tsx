@@ -9,7 +9,7 @@ import { FAQSection } from '@/components/sections/FAQSection';
 import { FinalCTASection } from '@/components/sections/FinalCTASection';
 import { HomeAwardsSection, HomeFooterWithTerms } from '@/components/home/HomeClientInteractive';
 import { Marquee } from '@/components/animation/Marquee';
-import { FAQS, ELEVENLABS_SPONSOR } from '@/lib/config';
+import { FAQS, ELEVENLABS_SPONSOR, KONFHUB_PARTNER, KONFHUB_REGISTRATION_URL } from '@/lib/config';
 import { getSiteUrl } from '@/lib/site';
 
 export default function HomePage() {
@@ -36,7 +36,6 @@ export default function HomePage() {
     endDate: '2027-01-24T17:00:00+05:30',
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
-    isAccessibleForFree: true,
     image: [`${siteUrl}/opengraph-image.png?v=2027`],
     location: [
       {
@@ -58,8 +57,8 @@ export default function HomePage() {
       },
       {
         '@type': 'VirtualLocation',
-        name: 'KAIROS 2027 Interest Portal',
-        url: `${siteUrl}/register`,
+        name: 'KAIROS 2027 Official Registration on KonfHub',
+        url: KONFHUB_REGISTRATION_URL,
       },
     ],
     subEvent: [
@@ -71,7 +70,7 @@ export default function HomePage() {
         eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
         location: {
           '@type': 'VirtualLocation',
-          url: `${siteUrl}/register`,
+          url: KONFHUB_REGISTRATION_URL,
         },
       },
       {
@@ -100,15 +99,13 @@ export default function HomePage() {
     },
     offers: {
       '@type': 'Offer',
-      name: 'KAIROS 2027 Interest Portal & Online Round Entry',
-      price: '0',
-      priceCurrency: 'INR',
+      name: 'KAIROS 2027 Official Registration via KonfHub',
       availability: 'https://schema.org/InStock',
       validFrom: '2026-12-05T00:00:00+05:30',
       validThrough: '2027-01-04T18:00:00+05:30',
-      url: `${siteUrl}/register`,
+      url: KONFHUB_REGISTRATION_URL,
       description:
-        'Register your interest and join the WhatsApp group in Step 3 to receive further updates and instructions toward the January 22–24, 2027 Chennai 48-hour finale.',
+        'Register exclusively through KonfHub (konfhub.com/kairos-2027) for the January 22–24, 2027 Chennai 48-hour hackathon.',
     },
     organizer: {
       '@type': 'Organization',
@@ -137,6 +134,12 @@ export default function HomePage() {
         name: ELEVENLABS_SPONSOR.name,
         url: ELEVENLABS_SPONSOR.websiteUrl,
         logo: `${siteUrl}${ELEVENLABS_SPONSOR.assets.logoWhitePng}`,
+      },
+      {
+        '@type': 'Organization',
+        name: KONFHUB_PARTNER.name,
+        url: KONFHUB_PARTNER.websiteUrl,
+        logo: `${siteUrl}${KONFHUB_PARTNER.assets.logoBluePng}`,
       },
     ],
     speakable: {
@@ -181,9 +184,10 @@ export default function HomePage() {
           />
           <Marquee speed={30} pauseOnHover={true}>
             {[
-              { tag: 'ONLINE ROUND', val: 'Submit Architecture Blueprint', dot: 'bg-emerald-400' },
+              { tag: 'REGISTRATION', val: 'Official Portal Live on KonfHub', dot: 'bg-sky-400' },
               { tag: 'PRIZE POOL', val: '₹14 Lakhs Total Prize Pool', dot: 'bg-amber-400' },
-              { tag: 'OFFICIAL SPONSOR', val: 'ElevenLabs · $22–$897/Person Participant & Winner Perks', dot: 'bg-sky-400' },
+              { tag: 'OFFICIAL SPONSOR', val: 'ElevenLabs · $22–$897/Person Participant & Winner Perks', dot: 'bg-emerald-400' },
+              { tag: 'ONLINE ROUND', val: 'Submit Architecture Blueprint', dot: 'bg-emerald-400' },
               { tag: 'BUILD CLOCK', val: '48 Hours Non-Stop On-Campus', dot: 'bg-cyber-magenta' },
               { tag: 'CHALLENGE', val: 'Open Innovation · Software & Hardware', dot: 'bg-sky-400' },
               { tag: 'TEAM SIZE', val: '3–5 Builders per Team (Top 75 Finalists)', dot: 'bg-purple-400' },

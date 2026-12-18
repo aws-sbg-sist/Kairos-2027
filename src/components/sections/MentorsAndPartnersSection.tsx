@@ -8,6 +8,7 @@ import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { ElevenLabsSponsorShowcase } from '@/components/sponsors/ElevenLabsSponsorShowcase';
+import { KonfHubPartnerShowcase } from '@/components/partners/KonfHubPartnerShowcase';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
 
@@ -102,23 +103,27 @@ export const MentorsAndPartnersSection: React.FC = () => {
           </SpotlightCard>
         </ScrollReveal>
 
-        {/* Confirmed Official Sponsors */}
-        <div className="pt-4 border-t border-white/10 space-y-5">
+        {/* Confirmed Official Sponsors & Registration Partner */}
+        <div className="pt-4 border-t border-white/10 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 font-bold uppercase tracking-wider">
               <Award className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Confirmed Official Sponsor</span>
+              <span>Confirmed Sponsors &amp; Official Registration Partner</span>
             </div>
             <Link
-              href="/sponsors#elevenlabs"
+              href="/sponsors#confirmed-sponsors"
               className="min-h-[44px] px-1 text-xs font-mono text-purple-300 hover:text-white inline-flex items-center gap-1.5 group link-underline-sweep"
             >
-              <span>All Sponsor Perks &amp; Tiers</span>
+              <span>All Partners &amp; Perks</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </div>
 
           <ScrollReveal direction="up" distance={16} delay={0.08}>
+            <KonfHubPartnerShowcase variant="compact" />
+          </ScrollReveal>
+
+          <ScrollReveal direction="up" distance={16} delay={0.12}>
             <ElevenLabsSponsorShowcase variant="compact" />
           </ScrollReveal>
         </div>

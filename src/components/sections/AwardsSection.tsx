@@ -3,23 +3,21 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Trophy, ArrowRight, Clock, Gift } from 'lucide-react';
+import { Trophy, ArrowRight, ExternalLink, Gift } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { AnimatedCounter } from '@/components/animation/AnimatedCounter';
 import { ElevenLabsBrandMark } from '@/components/sponsors/ElevenLabsBrandMark';
-import { ELEVENLABS_SPONSOR } from '@/lib/config';
+import { ELEVENLABS_SPONSOR, KONFHUB_REGISTRATION_URL } from '@/lib/config';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
-import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
 
 interface AwardsSectionProps {
   prizePoolConfirmed?: boolean;
 }
 
 export const AwardsSection: React.FC<AwardsSectionProps> = () => {
-  const { isOpen: regOpen } = useRegistrationWindow();
 
   return (
     <section id="awards" className="relative py-16 lg:py-24 overflow-hidden bg-[#09090d]/72 neon-section-divider">
@@ -42,27 +40,20 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               </p>
             </div>
 
-            <Link
-              href="/register"
-              data-cursor-label={regOpen ? 'REGISTER' : '12 AM IST'}
+            <a
+              href={KONFHUB_REGISTRATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor-label="KONFHUB"
               onClick={() => {
                 sound?.playClick();
                 haptics?.medium();
               }}
               className="min-h-[44px] text-xs font-mono font-semibold text-white hover:text-amber-200 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-amber-500/10 border border-white/15 hover:border-amber-400/50 transition-colors self-start md:self-auto shrink-0 active:scale-[0.96] shine-hover group"
             >
-              {regOpen ? (
-                <>
-                  <span>Register Your Interest</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-amber-300" />
-                </>
-              ) : (
-                <>
-                  <Clock className="w-3.5 h-3.5 text-amber-300" />
-                  <span>Opens 12 AM IST</span>
-                </>
-              )}
-            </Link>
+              <span>Register on KonfHub</span>
+              <ExternalLink className="w-3.5 h-3.5 text-amber-300" />
+            </a>
           </div>
         </ScrollReveal>
 
@@ -143,17 +134,19 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="/register"
+                <a
+                  href={KONFHUB_REGISTRATION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => {
                     sound?.playClick();
                     haptics?.medium();
                   }}
                   className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs font-mono transition shadow-lg shadow-amber-950/50"
                 >
-                  <span>{regOpen ? 'Register Your Interest' : 'Opens 12 AM IST'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
+                  <span>Register on KonfHub</span>
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
                 <Link
                   href="/tracks"
                   onClick={() => {

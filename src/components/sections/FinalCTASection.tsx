@@ -2,17 +2,16 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Calendar, MapPin, ShieldCheck, Trophy, Clock } from 'lucide-react';
+import { Calendar, ExternalLink, MapPin, ShieldCheck, Trophy } from 'lucide-react';
 import { MagneticButton } from '@/components/animation/MagneticButton';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { Hourglass3DModel } from '@/components/animation/Hourglass3DModel';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
-import { useRegistrationWindow } from '@/hooks/useRegistrationWindow';
+import { KONFHUB_REGISTRATION_URL } from '@/lib/config';
 
 export const FinalCTASection: React.FC = () => {
-  const { isOpen: regOpen } = useRegistrationWindow();
   return (
     <section className="relative py-20 lg:py-28 overflow-hidden bg-[#07070b]/70 select-none neon-section-divider">
       {/* Radial Championship Stage Aura */}
@@ -45,7 +44,7 @@ export const FinalCTASection: React.FC = () => {
 
           <ScrollReveal direction="up" distance={14} delay={0.12}>
             <p className="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
-              Register your interest for KAIROS 2027 (Jan 22–24, 2027), complete the Meetup and AWS Builder ID steps, and join the WhatsApp group in Step 3 to receive further updates and instructions.
+              Register your team for KAIROS 2027 (Jan 22–24, 2027) exclusively through our Official Registration Partner, KonfHub.
             </p>
           </ScrollReveal>
         </div>
@@ -71,27 +70,20 @@ export const FinalCTASection: React.FC = () => {
 
         <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
           <MagneticButton pullStrength={8}>
-            <Link
-              href="/register"
-              data-cursor-label={regOpen ? 'REGISTER' : '12 AM IST'}
+            <a
+              href={KONFHUB_REGISTRATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor-label="KONFHUB"
               onClick={() => {
                 sound?.playClick();
                 haptics?.heavy();
               }}
               className="cyber-beam-border min-h-[48px] px-8 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-white btn-primary-themed shadow-2xl shadow-purple-900/50 flex items-center gap-2 group active:scale-[0.96] shine-hover"
             >
-              {regOpen ? (
-                <>
-                  <span>Register Your Interest</span>
-                  <ArrowRight className="w-4 h-4 text-purple-100 shrink-0 group-hover:translate-x-1 transition-transform" />
-                </>
-              ) : (
-                <>
-                  <Clock className="w-4 h-4 text-purple-200 shrink-0" />
-                  <span>Opens Tonight 12 AM IST</span>
-                </>
-              )}
-            </Link>
+              <span>Register on KonfHub</span>
+              <ExternalLink className="w-4 h-4 text-purple-100 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+            </a>
           </MagneticButton>
 
           <Link

@@ -184,9 +184,9 @@ export default function RulesPage() {
                     <div className="text-[11px] text-slate-400 mt-1">Online Round → Offline 48hr Hackathon</div>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-                    <div className="text-xs text-slate-400 font-mono">AWS Verification</div>
-                    <div className="text-lg font-bold text-purple-400">Meetup RSVP</div>
-                    <div className="text-[11px] text-slate-400 mt-1">SIST chapter verification mandatory</div>
+                    <div className="text-xs text-slate-400 font-mono">Official Registration</div>
+                    <div className="text-lg font-bold text-purple-400">KonfHub Only</div>
+                    <div className="text-[11px] text-slate-400 mt-1">Exclusively at konfhub.com/kairos-2027</div>
                   </div>
                 </div>
 
@@ -211,7 +211,7 @@ export default function RulesPage() {
                   <strong>College Identification:</strong> Every team member must present a valid physical college ID card issued by their accredited institution during red-carpet check-in on Friday, January 22, 2027.
                 </p>
                 <p>
-                  <strong>Community Verification Protocol:</strong> Every team leader and member must RSVP on the official <Link href="https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/" target="_blank" className="text-purple-400 underline font-semibold">AWS Student Builder Group SIST Meetup</Link> page. This ensures compliance with global AWS Student Builder Group community tracking standards.
+                  <strong>Official Registration Protocol:</strong> Registration for KAIROS 2027 is handled exclusively through our Official Registration Partner, <a href="https://konfhub.com/kairos-2027" target="_blank" rel="noopener noreferrer" className="text-purple-400 underline font-semibold">KonfHub (konfhub.com/kairos-2027)</a>. Complete your registration directly on KonfHub to participate in the Online Round qualifier.
                 </p>
               </div>
             </div>
