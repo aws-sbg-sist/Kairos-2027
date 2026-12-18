@@ -29,6 +29,7 @@ next-env.d.ts
 
 # Playwright artifacts
 /.playwright-mcp/
+/.deploy-aws/
 
 # Heavy media offloaded to Supabase Cloud Storage
 *.mp4

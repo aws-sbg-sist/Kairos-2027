@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getDbDriver, postgresDb } from '@/lib/db';
+import { getDbDriver, postgresDb, dynamodbDb } from '@/lib/db';
 import { getSupabaseAdminClient } from '@/lib/supabase';
 
 export const dynamic = 'force-dynamic';
@@ -15,6 +15,38 @@ export async function GET(req: NextRequest) {
 
   try {
     const driver = getDbDriver();
+
+    if (driver === 'dynamodb') {
+      const ok = await dynamodbDb.healthCheck();
+      if (!ok) {
+        return NextResponse.json(
+          {
+            status: 'unhealthy',
+            service: 'kairos-2027',
+            database: 'unreachable',
+            driver,
+            uptimeSeconds: Math.round(process.uptime()),
+            memory: memoryInfo,
+            timestamp,
+          },
+          { status: 503 }
+        );
+      }
+
+      return NextResponse.json(
+        {
+          status: 'healthy',
+          service: 'kairos-2027',
+          database: 'dynamodb',
+          driver,
+          googleSheetsSync: Boolean(process.env.GOOGLE_SHEET_WEBHOOK_URL),
+          uptimeSeconds: Math.round(process.uptime()),
+          memory: memoryInfo,
+          timestamp,
+        },
+        { status: 200 }
+      );
+    }
 
     if (driver === 'supabase') {
       if (!postgresDb.isAvailable()) {

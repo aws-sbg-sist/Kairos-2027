@@ -1,10 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(process.env.NEXT_OUTPUT_STANDALONE === 'true' ? { output: 'standalone' } : {}),
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
   outputFileTracingRoot: process.cwd(),
-  // Strict in-memory cache limit for 512MB RAM PaaS containers (Render Free/Starter)
+  // Strict in-memory cache limit for memory-constrained containers
   cacheMaxMemorySize: 20 * 1024 * 1024,
   productionBrowserSourceMaps: false,
   experimental: {
@@ -112,6 +113,15 @@ const nextConfig = {
               "base-uri 'self'",
               ...(process.env.NODE_ENV === 'production' ? ['upgrade-insecure-requests'] : []),
             ].join('; '),
+          },
+        ],
+      },
+      {
+        source: '/((?!api|_next|assets|docs|favicon\\.ico|og-whatsapp\\.jpg|opengraph-image\\.png).*)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400',
           },
         ],
       },

@@ -263,30 +263,31 @@ async function run() {
     passed++;
     console.log('[PASS] Legacy /admin deflects to / (307) and retired /portal returns HTTP 404');
 
-    // 4b. Direct onrender.com redirects to www.kairos2027.in (301), while verified CloudFront origin header passes cleanly
+    // 4b. Direct Lambda Function URL (.on.aws) redirects to www.kairos2027.in (301), while verified CloudFront origin header passes cleanly
     total++;
-    const directOnrender = await httpReq(`${BASE_URL}/`, {
-      headers: { host: 'kairos-2027.onrender.com' },
+    const directLambdaUrl = await httpReq(`${BASE_URL}/`, {
+      headers: { host: 'abc123.lambda-url.ap-south-1.on.aws' },
     });
-    assert.strictEqual(directOnrender.statusCode, 301, 'Direct .onrender.com without CDN secret must redirect with 301');
-    assert.strictEqual(directOnrender.headers.location, 'https://www.kairos2027.in/');
+    assert.strictEqual(directLambdaUrl.statusCode, 301, 'Direct .on.aws without CDN secret must redirect with 301');
+    assert.strictEqual(directLambdaUrl.headers.location, 'https://www.kairos2027.in/');
 
     const spoofedCdn = await httpReq(`${BASE_URL}/`, {
-      headers: { host: 'kairos-2027.onrender.com', 'x-kairos-cdn-key': 'invalid-secret' },
+      headers: { host: 'abc123.lambda-url.ap-south-1.on.aws', 'x-kairos-cdn-key': 'invalid-secret' },
     });
-    assert.strictEqual(spoofedCdn.statusCode, 301, 'Spoofed x-kairos-cdn-key on .onrender.com must redirect with 301');
+    assert.strictEqual(spoofedCdn.statusCode, 301, 'Spoofed x-kairos-cdn-key on .on.aws must redirect with 301');
 
-    const verifiedCdn = await httpReq(`${BASE_URL}/`, {
-      headers: { host: 'kairos-2027.onrender.com', 'x-kairos-cdn-key': 'kairos-smoke-cdn-secret-2027' },
+    const verifiedLambdaCdn = await httpReq(`${BASE_URL}/`, {
+      headers: { host: 'abc123.lambda-url.ap-south-1.on.aws', 'x-kairos-cdn-key': 'kairos-smoke-cdn-secret-2027' },
     });
-    assert.strictEqual(verifiedCdn.statusCode, 200, 'Verified CloudFront request on .onrender.com host must return 200 without redirect loop');
+    assert.strictEqual(verifiedLambdaCdn.statusCode, 200, 'Verified CloudFront request on .on.aws host must return 200 without redirect loop');
+    assert.match(String(verifiedLambdaCdn.headers['cache-control'] || ''), /s-maxage=300/, 'Public SSR page should advertise s-maxage edge cache header');
 
     const cdnStaticAsset = await httpReq(`${BASE_URL}/assets/sponsors/elevenlabs-logo-white.svg`, {
-      headers: { host: 'kairos-2027.onrender.com' },
+      headers: { host: 'abc123.lambda-url.ap-south-1.on.aws' },
     });
-    assert.strictEqual(cdnStaticAsset.statusCode, 200, 'Static /assets/* fetch on .onrender.com host must return 200 for CloudFront caching');
+    assert.strictEqual(cdnStaticAsset.statusCode, 200, 'Static /assets/* fetch on .on.aws host must return 200 for CloudFront caching');
     passed++;
-    console.log('[PASS] CloudFront origin header verification, direct .onrender.com 301 redirect, and /assets/* origin passthrough verified');
+    console.log('[PASS] CloudFront origin header verification, direct .on.aws 301 redirect, and /assets/* origin passthrough verified');
 
     // 5. /api/v1/flags returns no-store and synchronized defaults
     total++;

@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { EVENT_CONFIG, isIndividualRegistrationOpen } from './config';
 import { postgresDb } from './postgres_repository';
+import { dynamodbDb } from './dynamodb_repository';
 import type {
   WaitlistEntry,
   SponsorInquiry,
@@ -12,6 +13,8 @@ import type {
 
 const DATA_DIR = process.env.KAIROS_DATA_DIR?.trim()
   ? path.resolve(process.env.KAIROS_DATA_DIR.trim())
+  : process.env.AWS_LAMBDA_FUNCTION_NAME
+  ? '/tmp/kairos-data'
   : path.join(process.cwd(), 'data');
 const JSON_FILE = path.join(DATA_DIR, 'kairos_store.json');
 
@@ -304,7 +307,7 @@ const jsonDb = {
   },
 };
 
-export function getDbDriver(): 'json' | 'supabase' {
+export function getDbDriver(): 'json' | 'supabase' | 'dynamodb' {
   const explicitDriver = (process.env.KAIROS_DB_DRIVER || process.env.DB_DRIVER)?.toLowerCase();
   const isProd = process.env.NODE_ENV === 'production';
 
@@ -312,37 +315,49 @@ export function getDbDriver(): 'json' | 'supabase' {
     if (explicitDriver === 'json') {
       return 'json';
     }
-    if (!postgresDb.isAvailable()) {
-      console.warn(
-        '[DB RESILIENCE] Supabase PostgreSQL is unconfigured in production; using fail-safe storage with Google Sheets sync.'
-      );
-      return 'json';
+    if (explicitDriver === 'dynamodb') {
+      return dynamodbDb.isAvailable() ? 'dynamodb' : 'json';
     }
-    return 'supabase';
+    if (postgresDb.isAvailable()) {
+      return 'supabase';
+    }
+    if (dynamodbDb.isAvailable()) {
+      return 'dynamodb';
+    }
+    console.warn(
+      '[DB RESILIENCE] Supabase & DynamoDB are unconfigured in production; using fail-safe storage with Google Sheets sync.'
+    );
+    return 'json';
   }
 
   if (explicitDriver === 'supabase' && postgresDb.isAvailable()) {
     return 'supabase';
+  }
+  if (explicitDriver === 'dynamodb' && dynamodbDb.isAvailable()) {
+    return 'dynamodb';
   }
 
   return 'json';
 }
 
 export function assertJsonAllowed(): void {
-  if (process.env.NODE_ENV === 'production' && postgresDb.isAvailable()) {
-    throw new Error('[DB FATAL] JSON store operations are forbidden in production when Supabase is active.');
+  if (process.env.NODE_ENV === 'production' && (postgresDb.isAvailable() || dynamodbDb.isAvailable())) {
+    throw new Error('[DB FATAL] JSON store operations are forbidden in production when Supabase or DynamoDB is active.');
   }
 }
 
 export const db = {
   async getStudentWaitlist(email: string): Promise<WaitlistEntry | null> {
-    if (getDbDriver() === 'supabase') return await postgresDb.getStudentWaitlist(email);
+    const driver = getDbDriver();
+    if (driver === 'supabase') return await postgresDb.getStudentWaitlist(email);
+    if (driver === 'dynamodb') return await dynamodbDb.getStudentWaitlist(email);
     assertJsonAllowed();
     return jsonDb.getStudentWaitlist(email);
   },
 
   async getWaitlist(): Promise<WaitlistEntry[]> {
-    if (getDbDriver() === 'supabase') {
+    const driver = getDbDriver();
+    if (driver === 'supabase') {
       const supabase = (await import('./supabase')).getSupabaseAdminClient();
       if (!supabase) return [];
       const { data } = await supabase
@@ -362,6 +377,7 @@ export const db = {
         createdAt: row.created_at,
       }));
     }
+    if (driver === 'dynamodb') return await dynamodbDb.getWaitlist();
     assertJsonAllowed();
     return jsonDb.getWaitlist();
   },
@@ -369,7 +385,9 @@ export const db = {
   async addWaitlistEntry(
     entry: Omit<WaitlistEntry, 'id' | 'createdAt'>
   ): Promise<{ success: boolean; entry?: WaitlistEntry; error?: string }> {
-    if (getDbDriver() === 'supabase') return await postgresDb.addWaitlistEntry(entry);
+    const driver = getDbDriver();
+    if (driver === 'supabase') return await postgresDb.addWaitlistEntry(entry);
+    if (driver === 'dynamodb') return await dynamodbDb.addWaitlistEntry(entry);
     assertJsonAllowed();
     return jsonDb.addWaitlistEntry(entry);
   },
@@ -386,7 +404,9 @@ export const db = {
       previousHackathonExperience: 'Yes' | 'No';
     }
   ): Promise<{ success: boolean; entry?: WaitlistEntry; error?: string }> {
-    if (getDbDriver() === 'supabase') return await postgresDb.updateWaitlistStep1(email, updates);
+    const driver = getDbDriver();
+    if (driver === 'supabase') return await postgresDb.updateWaitlistStep1(email, updates);
+    if (driver === 'dynamodb') return await dynamodbDb.updateWaitlistStep1(email, updates);
     assertJsonAllowed();
     return jsonDb.updateWaitlistStep1(email, updates);
   },
@@ -395,7 +415,9 @@ export const db = {
     email: string,
     meta: { driveFolderId?: string; driveFolderUrl?: string }
   ): Promise<boolean> {
-    if (getDbDriver() === 'supabase') return await postgresDb.updateWaitlistDriveMetadata(email, meta);
+    const driver = getDbDriver();
+    if (driver === 'supabase') return await postgresDb.updateWaitlistDriveMetadata(email, meta);
+    if (driver === 'dynamodb') return await dynamodbDb.updateWaitlistDriveMetadata(email, meta);
     assertJsonAllowed();
     return jsonDb.updateWaitlistDriveMetadata(email, meta);
   },
@@ -409,13 +431,17 @@ export const db = {
       driveFolderUrl?: string;
     }
   ): Promise<{ success: boolean; entry?: WaitlistEntry; error?: string }> {
-    if (getDbDriver() === 'supabase') return await postgresDb.completeWaitlistStep2(email, step2);
+    const driver = getDbDriver();
+    if (driver === 'supabase') return await postgresDb.completeWaitlistStep2(email, step2);
+    if (driver === 'dynamodb') return await dynamodbDb.completeWaitlistStep2(email, step2);
     assertJsonAllowed();
     return jsonDb.completeWaitlistStep2(email, step2);
   },
 
   async getSponsors(): Promise<SponsorInquiry[]> {
-    if (getDbDriver() === 'supabase') return await postgresDb.getSponsors();
+    const driver = getDbDriver();
+    if (driver === 'supabase') return await postgresDb.getSponsors();
+    if (driver === 'dynamodb') return await dynamodbDb.getSponsors();
     assertJsonAllowed();
     return jsonDb.getSponsors();
   },
@@ -423,14 +449,18 @@ export const db = {
   async addSponsorInquiry(
     inquiry: Omit<SponsorInquiry, 'id' | 'status' | 'createdAt'>
   ): Promise<SponsorInquiry> {
-    if (getDbDriver() === 'supabase') return await postgresDb.addSponsorInquiry(inquiry);
+    const driver = getDbDriver();
+    if (driver === 'supabase') return await postgresDb.addSponsorInquiry(inquiry);
+    if (driver === 'dynamodb') return await dynamodbDb.addSponsorInquiry(inquiry);
     assertJsonAllowed();
     return jsonDb.addSponsorInquiry(inquiry);
   },
 
   async getFeatureFlags(): Promise<FeatureFlags> {
     try {
-      if (getDbDriver() === 'supabase') return await postgresDb.getFeatureFlags();
+      const driver = getDbDriver();
+      if (driver === 'supabase') return await postgresDb.getFeatureFlags();
+      if (driver === 'dynamodb') return await dynamodbDb.getFeatureFlags();
       assertJsonAllowed();
       return jsonDb.getFeatureFlags();
     } catch {
@@ -439,27 +469,34 @@ export const db = {
   },
 
   async addAuditLog(organizerName: string, action: string, details: string): Promise<AuditLog> {
-    if (getDbDriver() === 'supabase') return await postgresDb.addAuditLog(organizerName, action, details);
+    const driver = getDbDriver();
+    if (driver === 'supabase') return await postgresDb.addAuditLog(organizerName, action, details);
+    if (driver === 'dynamodb') return await dynamodbDb.addAuditLog(organizerName, action, details);
     assertJsonAllowed();
     return jsonDb.addAuditLog(organizerName, action, details);
   },
 
   async addNotificationLog(log: Omit<NotificationLog, 'id' | 'timestamp'>): Promise<NotificationLog> {
-    if (getDbDriver() === 'supabase') return await postgresDb.addNotificationLog(log);
+    const driver = getDbDriver();
+    if (driver === 'supabase') return await postgresDb.addNotificationLog(log);
+    if (driver === 'dynamodb') return await dynamodbDb.addNotificationLog(log);
     assertJsonAllowed();
     return jsonDb.addNotificationLog(log);
   },
 
   async getNotificationByIdempotencyKey(key: string): Promise<NotificationLog | undefined> {
-    if (getDbDriver() === 'supabase') return await postgresDb.getNotificationByIdempotencyKey(key);
+    const driver = getDbDriver();
+    if (driver === 'supabase') return await postgresDb.getNotificationByIdempotencyKey(key);
+    if (driver === 'dynamodb') return await dynamodbDb.getNotificationByIdempotencyKey(key);
     assertJsonAllowed();
     return jsonDb.getNotificationByIdempotencyKey(key);
   },
 
   pg: postgresDb,
-  getDriver(): 'json' | 'supabase' {
+  ddb: dynamodbDb,
+  getDriver(): 'json' | 'supabase' | 'dynamodb' {
     return getDbDriver();
   },
 };
 
-export { postgresDb, jsonDb };
+export { postgresDb, dynamodbDb, jsonDb };

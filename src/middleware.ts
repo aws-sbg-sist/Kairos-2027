@@ -7,8 +7,8 @@ export async function middleware(request: NextRequest) {
   const isTrustedCdnRequest = hasValidCloudFrontOriginSecret(request.headers);
 
   // Allow requests proxied through Amazon CloudFront (verified via CDN_ORIGIN_SECRET),
-  // while still redirecting direct .onrender.com and apex domain visits to www.kairos2027.in.
-  if ((host.endsWith('.onrender.com') && !isTrustedCdnRequest) || host === 'kairos2027.in') {
+  // while redirecting direct AWS Lambda Function URL (.on.aws) and apex domain visits to www.kairos2027.in.
+  if ((host.endsWith('.on.aws') && !isTrustedCdnRequest) || host === 'kairos2027.in') {
     const url = request.nextUrl.clone();
     url.host = 'www.kairos2027.in';
     url.protocol = 'https:';

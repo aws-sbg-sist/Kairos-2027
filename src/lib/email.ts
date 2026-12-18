@@ -39,23 +39,43 @@ function escapeHtml(str: string): string {
 }
 
 function getSESClient(): SESClient | null {
-  const accessKeyId = process.env.AWS_SES_ACCESS_KEY_ID || process.env.AWS_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.AWS_SES_SECRET_ACCESS_KEY || process.env.AWS_SECRET_ACCESS_KEY;
+  const sesKey = process.env.AWS_SES_ACCESS_KEY_ID?.trim();
+  const sesSecret = process.env.AWS_SES_SECRET_ACCESS_KEY?.trim();
 
-  if (accessKeyId && secretAccessKey && !isPlaceholder(accessKeyId) && !isPlaceholder(secretAccessKey)) {
+  if (sesKey && sesSecret && !isPlaceholder(sesKey) && !isPlaceholder(sesSecret)) {
     if (!sesClientInstance) {
       sesClientInstance = new SESClient({
         region: SES_REGION,
         credentials: {
-          accessKeyId: accessKeyId.trim(),
-          secretAccessKey: secretAccessKey.trim(),
+          accessKeyId: sesKey,
+          secretAccessKey: sesSecret,
         },
       });
     }
     return sesClientInstance;
   }
 
-  if (process.env.AWS_EXECUTION_ENV || process.env.AWS_CONTAINER_CREDENTIALS_RELATIVE_URI) {
+  // Only treat AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY as explicit SES keys when not an ephemeral STS Lambda role token
+  const key = process.env.AWS_ACCESS_KEY_ID?.trim();
+  const sec = process.env.AWS_SECRET_ACCESS_KEY?.trim();
+  const hasStsSessionToken = Boolean(process.env.AWS_SESSION_TOKEN);
+  if (!hasStsSessionToken && key && sec && !isPlaceholder(key) && !isPlaceholder(sec)) {
+    if (!sesClientInstance) {
+      sesClientInstance = new SESClient({
+        region: SES_REGION,
+        credentials: {
+          accessKeyId: key,
+          secretAccessKey: sec,
+        },
+      });
+    }
+    return sesClientInstance;
+  }
+
+  if (
+    process.env.AWS_SES_ENABLED === 'true' &&
+    (process.env.AWS_EXECUTION_ENV || process.env.AWS_CONTAINER_CREDENTIALS_RELATIVE_URI)
+  ) {
     if (!sesClientInstance) {
       sesClientInstance = new SESClient({ region: SES_REGION });
     }
@@ -68,8 +88,20 @@ function getSESClient(): SESClient | null {
 export function isSESConfigured(): boolean {
   const isTestMode = process.env.NODE_ENV === 'test' || process.env.KAIROS_EMAIL_TEST_MODE === 'true';
   if (isTestMode) return false;
-  const key = process.env.AWS_SES_ACCESS_KEY_ID || process.env.AWS_ACCESS_KEY_ID;
-  const sec = process.env.AWS_SES_SECRET_ACCESS_KEY || process.env.AWS_SECRET_ACCESS_KEY;
+  const sesKey = process.env.AWS_SES_ACCESS_KEY_ID?.trim();
+  const sesSec = process.env.AWS_SES_SECRET_ACCESS_KEY?.trim();
+  if (sesKey && sesSec && !isPlaceholder(sesKey) && !isPlaceholder(sesSec)) {
+    return true;
+  }
+  if (process.env.AWS_SES_ENABLED === 'true' && Boolean(process.env.AWS_EXECUTION_ENV)) {
+    return true;
+  }
+  if (process.env.AWS_SESSION_TOKEN) {
+    // Ephemeral IAM role credentials inside AWS Lambda should not bypass SPONSOR_WEBHOOK_URL unless AWS_SES_ENABLED=true
+    return false;
+  }
+  const key = process.env.AWS_ACCESS_KEY_ID?.trim();
+  const sec = process.env.AWS_SECRET_ACCESS_KEY?.trim();
   return Boolean(key && sec && !isPlaceholder(key) && !isPlaceholder(sec));
 }
 

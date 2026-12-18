@@ -208,7 +208,7 @@ export function extractClientIp(req: NextRequest | Request): string {
     }
 
     // 3. Reverse proxies append connecting socket IPs on the right side.
-    // Behind verified CloudFront -> Render, Render appends CloudFront's edge IP as the rightmost entry,
+    // Behind verified CloudFront -> origin proxy, the proxy appends CloudFront's edge IP on the right,
     // leaving the CloudFront-appended real client IP at the second-from-right position.
     const forwarded = req.headers.get('x-forwarded-for');
     if (forwarded) {
