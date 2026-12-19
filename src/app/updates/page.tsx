@@ -46,11 +46,11 @@ const MILESTONE_UPDATES = [
     dateIso: '2026-12-17',
     dateLabel: 'December 17, 2026',
     status: 'SPONSOR CONFIRMED',
-    title: 'ElevenLabs Joins KAIROS 2027 ($22 to $897/Person in AI Voice Rewards)',
+    title: 'ElevenLabs Joins KAIROS 2027 as Official Sponsor',
     summary:
-      'ElevenLabs is officially sponsoring KAIROS 2027! Every participant gets 1 month free of Creator Tier ($22 value, 131k credits), the Overall Winning Team receives 3 months of Pro Tier ($297/member, 600k credits/month), and Best Project Built with ElevenLabs wins 3 months of Scale Tier ($897/member, 1.8M credits/month).',
+      'ElevenLabs is officially sponsoring KAIROS 2027 as our AI Voice & Audio Platform sponsor. No separate prize or benefit breakdowns are published beyond the ₹14 Lakhs total prize pool.',
     ctaHref: '/sponsors#elevenlabs',
-    ctaLabel: 'View Sponsor Perks & Tiers',
+    ctaLabel: 'View Official Sponsor',
   },
   {
     dateIso: '2026-12-05',

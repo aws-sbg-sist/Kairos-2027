@@ -3,13 +3,12 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Trophy, ArrowRight, ExternalLink, Gift } from 'lucide-react';
+import { Trophy, ArrowRight, ExternalLink } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { AnimatedCounter } from '@/components/animation/AnimatedCounter';
-import { ElevenLabsBrandMark } from '@/components/sponsors/ElevenLabsBrandMark';
-import { ELEVENLABS_SPONSOR, KONFHUB_REGISTRATION_URL } from '@/lib/config';
+import { KONFHUB_REGISTRATION_URL } from '@/lib/config';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
 
@@ -162,71 +161,6 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
             </SpotlightCard>
           </ScrollReveal>
         </div>
-
-        {/* Official Sponsor Perks & Special Category Rewards (ElevenLabs) */}
-        <ScrollReveal direction="up" distance={18} delay={0.12}>
-          <div className="mt-8 rounded-2xl border border-white/15 bg-[#0d0d14]/92 p-6 sm:p-8 shadow-xl">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-white/10 pb-6">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-                <a
-                  href={ELEVENLABS_SPONSOR.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visit ElevenLabs"
-                  onClick={() => sound?.playClick()}
-                  className="self-start"
-                >
-                  <ElevenLabsBrandMark size="sm" variant="dark" />
-                </a>
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-sky-300">
-                    <Gift className="w-3.5 h-3.5 text-sky-300" />
-                    <span>Official Sponsor Rewards · {ELEVENLABS_SPONSOR.headline}</span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-display font-bold text-white">
-                    ElevenLabs Participant &amp; Winner Perks
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-300">
-                    Every builder unlocks 1 month free Creator Tier access, plus extra paid-tier awards for the Overall Winning Team and Best Project Built with ElevenLabs.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                <Link
-                  href="/sponsors#elevenlabs"
-                  onClick={() => sound?.playClick()}
-                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/35 border border-purple-400/40 text-xs font-mono font-bold text-purple-200 hover:text-white transition"
-                >
-                  <span>View Sponsor Perks</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6">
-              {ELEVENLABS_SPONSOR.rewards.map((reward) => (
-                <div
-                  key={reward.id}
-                  className={`rounded-xl p-4 border ${
-                    reward.highlight
-                      ? 'bg-purple-950/35 border-purple-400/40'
-                      : 'bg-slate-950/75 border-white/10'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono mb-1.5">
-                    <span className="text-slate-300 font-semibold">{reward.category}</span>
-                    <span className="text-purple-300 font-bold">{reward.tier}</span>
-                  </div>
-                  <div className="text-xl font-mono font-black text-white">{reward.value}</div>
-                  <div className="text-xs font-mono text-slate-400 mt-1">
-                    {reward.duration} · <span className="text-sky-300 font-semibold">{reward.credits}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </ScrollReveal>
       </div>
     </section>
   );

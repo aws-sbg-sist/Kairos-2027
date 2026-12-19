@@ -176,10 +176,10 @@ export default function RegisterPage() {
                 <div className="space-y-1">
                   <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-300">
                     <Gift className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Official Sponsor Perks · {ELEVENLABS_SPONSOR.headline}</span>
+                    <span>{ELEVENLABS_SPONSOR.badge} · ElevenLabs</span>
                   </div>
                   <p className="text-xs text-slate-300">
-                    Every verified participant unlocks 1 month free Creator Tier access plus extended Pro and Scale Tier winner awards.
+                    ElevenLabs is an official sponsor of KAIROS 2027. All awards are part of the ₹14 Lakhs total prize pool.
                   </p>
                 </div>
               </div>
@@ -190,7 +190,7 @@ export default function RegisterPage() {
                   onClick={() => sound?.playClick()}
                   className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-xs font-mono font-semibold text-slate-200 hover:text-white transition"
                 >
-                  <span>Sponsor Perks</span>
+                  <span>Sponsor Details</span>
                   <ArrowRight className="w-3.5 h-3.5 text-purple-400" />
                 </Link>
                 <Link

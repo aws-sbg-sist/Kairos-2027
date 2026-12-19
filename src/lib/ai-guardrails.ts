@@ -480,12 +480,9 @@ To register for KAIROS 2027 (the only official way to join):
       return {
         isBlocked: true,
         category: 'CONFIDENTIAL_SPONSOR_REDEMPTION',
-        response: `KAIROS 2027 sponsor coupon distribution steps, verification workflows, and organizer links **are confidential to verified participants and are not publicly posted**.
+        response: `KAIROS 2027 sponsor distribution steps, verification workflows, and organizer links **are confidential to verified participants and are not publicly posted**.
 
-Here are the verified **ElevenLabs** sponsor reward tiers:
-• **All Participants — Creator Tier:** 1 month free (**$22 value**, **131k credits**)
-• **Overall Winning Team — Pro Tier:** 3 months (**$297/member**, **600k credits/month**)
-• **Best Project Built with ElevenLabs — Scale Tier:** 3 months (**$897/member**, **1.8M credits/month**)
+**ElevenLabs** is a confirmed official sponsor (AI Voice & Audio Platform) for KAIROS 2027. KAIROS 2027 features a **₹14 Lakhs (₹14,00,000) Total Prize Pool** — specific prize, tier, or participant benefit breakdowns are not published separately.
 
 Participant access and distribution details are shared privately with verified participants by the **KAIROS 2027 organizing team** (see [/sponsors#elevenlabs](/sponsors#elevenlabs)).`
       };

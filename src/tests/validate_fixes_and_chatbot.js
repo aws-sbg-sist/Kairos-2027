@@ -57,29 +57,36 @@ const referralAnswer = synthesizeLocalAnswer('How can I earn referral money from
 assert(referralAnswer.toLowerCase().includes('does not offer referral') || referralAnswer.toLowerCase().includes('no referral') || referralAnswer.toLowerCase().includes('partnerships'), 'Referral answer must state policy on sponsor commissions');
 console.log('✓ TEST 4 PASSED: RAG retrieval & answer synthesis for sponsorship policy verified.');
 
-// Test ElevenLabs Sponsor Query (public tiers shown, confidential redemption protected)
+// Test ElevenLabs Sponsor Query (official sponsor shown, no specific prize tiers or redemption steps leaked)
 const elevenChunks = retrieveKairosKnowledge('What sponsor perks and credits does ElevenLabs offer?');
 const elevenAnswer = synthesizeLocalAnswer('What sponsor perks and credits does ElevenLabs offer?', elevenChunks);
 assert(
   elevenAnswer.includes('ElevenLabs') &&
-    elevenAnswer.includes('Creator Tier') &&
-    elevenAnswer.includes('Pro Tier') &&
-    elevenAnswer.includes('Scale Tier') &&
-    elevenAnswer.includes('131k') &&
-    elevenAnswer.includes('1.8M') &&
+    elevenAnswer.includes('14 Lakhs') &&
+    !elevenAnswer.includes('Creator Tier') &&
+    !elevenAnswer.includes('Pro Tier') &&
+    !elevenAnswer.includes('Scale Tier') &&
+    !elevenAnswer.includes('$22') &&
+    !elevenAnswer.includes('$297') &&
+    !elevenAnswer.includes('$897') &&
+    !elevenAnswer.includes('131k') &&
+    !elevenAnswer.includes('600k') &&
+    !elevenAnswer.includes('1.8M') &&
     !elevenAnswer.includes('discord.com/invite') &&
     !elevenAnswer.includes('coupon-codes') &&
     !elevenAnswer.includes('Start Redemption'),
-  'ElevenLabs answer must cover all three public tiers and credits without exposing confidential redemption steps'
+  'ElevenLabs answer must name ElevenLabs and the ₹14 Lakhs total prize pool without specific reward tiers or confidential redemption steps'
 );
 
 const elevenRedeemGuard = evaluateUnpostedAndConfidentialGuardrail('How do I redeem ElevenLabs coupons?');
 assert(
   elevenRedeemGuard.isBlocked === true &&
     elevenRedeemGuard.category === 'CONFIDENTIAL_SPONSOR_REDEMPTION' &&
+    !elevenRedeemGuard.response.includes('Creator Tier') &&
+    !elevenRedeemGuard.response.includes('$22') &&
     !elevenRedeemGuard.response.includes('discord.com/invite') &&
     !elevenRedeemGuard.response.includes('coupon-codes'),
-  'Coupon redemption query must trigger CONFIDENTIAL_SPONSOR_REDEMPTION guardrail cleanly'
+  'Coupon redemption query must trigger CONFIDENTIAL_SPONSOR_REDEMPTION guardrail cleanly without leaking tiers'
 );
 console.log('✓ TEST 4B PASSED: RAG retrieval & confidentiality guard for ElevenLabs sponsorship verified.');
 

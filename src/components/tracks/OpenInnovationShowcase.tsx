@@ -402,13 +402,13 @@ export function OpenInnovationShowcase({ variant = 'home' }: OpenInnovationShowc
                 <div className="space-y-1.5 max-w-2xl">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-sky-300">
                     <Award className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Special Category &amp; Builder Credits · ElevenLabs</span>
+                    <span>Official Sponsor · ElevenLabs</span>
                   </span>
                   <h3 className="text-lg sm:text-xl font-display font-bold text-white">
-                    Build with ElevenLabs AI Voice &amp; Compete for Scale Tier ($897/Member)
+                    Build with ElevenLabs AI Voice &amp; Audio
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Every participant gets 1 month free of Creator Tier ($22 value, 131k credits) to build AI voice, audio, or conversational experiences. The Best Project Built with ElevenLabs wins 3 months of Scale Tier ($897 per member, 1.8M credits/month).
+                    Explore ElevenLabs APIs and tools for AI voice, audio, or conversational experiences within Open Innovation. Competition awards are covered within the ₹14 Lakhs total prize pool.
                   </p>
                 </div>
               </div>

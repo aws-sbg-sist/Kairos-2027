@@ -185,7 +185,7 @@ export default function SponsorsPage() {
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-400 max-w-md">
-                  Exclusive event registration via KonfHub plus platform credits and special prize categories from ElevenLabs.
+                  Exclusive event registration via KonfHub and confirmed official sponsorship from ElevenLabs.
                 </p>
               </div>
             </ScrollReveal>

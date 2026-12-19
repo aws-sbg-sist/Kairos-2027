@@ -20,7 +20,7 @@ const INITIAL_MESSAGES: Message[] = [
 
 I am the official AWS Student Builder Group AI Assistant. Ask me anything about:
 • **₹14 Lakhs Total Prize Pool**
-• **ElevenLabs Official Sponsor:** Rewards worth $22–$897/person (Creator, Pro & Scale Tiers)
+• **ElevenLabs Official Sponsor:** AI Voice & Audio Platform
 • **Open Innovation (Software & Hardware):** Build any unique, original real-world idea
 • **Official Registration Partner:** [KonfHub](https://konfhub.com/kairos-2027) (register exclusively here)
 • **Complimentary Meals & Shared Rest Zones**
@@ -32,7 +32,7 @@ What would you like to know?`,
 ];
 
 const SUGGESTED_PROMPTS = [
-  'ElevenLabs sponsor perks?',
+  'ElevenLabs sponsorship?',
   'Prize pool details?',
   'Open Innovation (Software & Hardware)?',
   'How do I register on KonfHub?',

@@ -25,12 +25,8 @@
 ## Confirmed Official Sponsor: ElevenLabs
 
 - **Sponsor:** [ElevenLabs](https://elevenlabs.io) (Official Sponsor — AI Voice & Audio Platform)
-- **Headline Offer:** Rewards worth **$22 to $897 per person** (Participant & Winner Perks)
-- **Reward Breakdown:**
-  1. **All Participants — Creator Tier:** 1 month free · **$22 per participant** · **131k credits**
-  2. **Overall Winning Team — Pro Tier:** 3 months · **$297 per team member** · **600k credits / month**
-  3. **Best Project Built with ElevenLabs — Scale Tier:** 3 months · **$897 per team member** · **1.8M credits / month**
-- **Distribution:** Participant credits and winner awards are coordinated directly with verified participants by the KAIROS 2027 organizing team.
+- **Prize Pool Policy:** KAIROS 2027 features a **₹14 Lakhs (₹14,00,000) total prize pool**. Specific prize, credit, or participant tier breakdowns are not published separately.
+- **Distribution:** Any sponsor access details for verified participants are coordinated directly by the KAIROS 2027 organizing team.
 - **Brand Guidelines:** https://elevenlabs.io/brand
 - **Details Page:** https://www.kairos2027.in/sponsors#elevenlabs
 
@@ -56,10 +52,10 @@
 - [Register Redirect](https://www.kairos2027.in/register): Direct KonfHub registration landing page.
 - [Venue & Arrival Guide](https://www.kairos2027.in/venue): Sathyabama Indoor Stadium directions, own-transport policy, 7 meals, shared rest spaces, and first-aid support.
 - [Updates & Milestones](https://www.kairos2027.in/updates): Official milestone announcements including KonfHub registration partner, ElevenLabs sponsorship, Jan 4 cutoff, and Top 75 dates.
-- [Open Innovation (Software & Hardware)](https://www.kairos2027.in/tracks): Full Software & Hardware specification, architecture blueprints, and ElevenLabs sponsor category overview.
+- [Open Innovation (Software & Hardware)](https://www.kairos2027.in/tracks): Full Software & Hardware specification, architecture blueprints, and ElevenLabs official sponsor highlight.
 - [48-Hour Schedule](https://www.kairos2027.in/schedule): IST timetable for January 22–24, 2027 and `.ics` calendar export.
 - [Rules & Student IP Charter](https://www.kairos2027.in/rules): Eligibility, teams of 3–5 policy, 100% student IP ownership, 200-point Z-score evaluation rubric, and FAQs.
-- [Sponsors & Partnerships](https://www.kairos2027.in/sponsors): Confirmed sponsor ElevenLabs tier overview, Official Registration Partner KonfHub, corporate sponsorship tiers, and prospectus PDF.
+- [Sponsors & Partnerships](https://www.kairos2027.in/sponsors): Confirmed official sponsor ElevenLabs, Official Registration Partner KonfHub, corporate sponsorship tiers, and prospectus PDF.
 
 ## Organizer & Verification Contact
 

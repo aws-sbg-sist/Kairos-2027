@@ -58,7 +58,7 @@ export const EVENT_CONFIG = {
     maxTeams: 75,
     teamSize: '3 to 5 Builders',
     estimatedBuilders: '225–375 Finalists',
-    onlineApplications: '2,000+ Expected Applicants',
+    onlineApplications: 'Nationwide Online Screening',
     onlineSemiFinalists: '250 Semi-Finalist Teams',
     onCampusFinalists: 'Top 75 On-Campus Finalist Teams',
     organizingCadre: 'Student Organizers & Volunteers',
@@ -179,7 +179,7 @@ export const DUAL_PHASE_PIPELINE = [
     step: 'Phase 1',
     title: 'Online Round',
     dates: 'Register via KonfHub · Cutoff Jan 4',
-    scale: '2,000+ Expected Applicants',
+    scale: 'Teams of 3–5 Builders',
     description: 'Register exclusively through KonfHub (konfhub.com/kairos-2027) for teams of 3–5 builders to enter the Online Round qualifier screening.',
     badge: 'Online Screening',
     status: 'ACTIVE_NOW'
@@ -485,7 +485,6 @@ export interface ConfirmedSponsor {
     symbolSvg: string;
     symbolPng: string;
   };
-  rewards: SponsorRewardTier[];
   totalValueNote: string;
 }
 
@@ -494,9 +493,9 @@ export const ELEVENLABS_SPONSOR: ConfirmedSponsor = {
   name: 'ElevenLabs',
   role: 'Official Sponsor · AI Voice & Audio Platform',
   badge: 'Confirmed Sponsor',
-  headline: 'Rewards Worth $22 to $897 per Person',
+  headline: 'Official Sponsor of KAIROS 2027',
   summary:
-    'ElevenLabs is supporting KAIROS 2027 participants with free Creator Tier subscription access for all builders, plus extended Pro Tier and Scale Tier awards for overall winners and the Best Project Built with ElevenLabs.',
+    'ElevenLabs is officially sponsoring KAIROS 2027 as our AI Voice & Audio Platform partner. Competition awards are included within the ₹14 Lakhs (₹14,00,000) total prize pool — specific prize and benefit breakdowns are not published individually.',
   websiteUrl: 'https://elevenlabs.io',
   brandGuidelinesUrl: 'https://elevenlabs.io/brand',
   assets: {
@@ -507,37 +506,8 @@ export const ELEVENLABS_SPONSOR: ConfirmedSponsor = {
     symbolSvg: '/assets/sponsors/elevenlabs-symbol.svg',
     symbolPng: '/assets/sponsors/elevenlabs-symbol.png',
   },
-  rewards: [
-    {
-      id: 'creator',
-      category: 'All Participants',
-      tier: 'Creator Tier',
-      duration: '1 month free',
-      value: '$22 per participant',
-      credits: '131k credits',
-      highlight: false,
-    },
-    {
-      id: 'pro',
-      category: 'Overall Winning Team',
-      tier: 'Pro Tier',
-      duration: '3 months',
-      value: '$297 per team member',
-      credits: '600k credits / month',
-      highlight: false,
-    },
-    {
-      id: 'scale',
-      category: 'Best Project Built with ElevenLabs',
-      tier: 'Scale Tier',
-      duration: '3 months',
-      value: '$897 per team member',
-      credits: '1.8M credits / month',
-      highlight: true,
-    },
-  ],
   totalValueNote:
-    'Total sponsorship value scales with participant and winning team count: $22 per participant, plus $297 per overall winner and $897 per best-project winner.',
+    'KAIROS 2027 features a ₹14 Lakhs (₹14,00,000) total prize pool. Specific prize, credit, or tier breakdowns are not announced separately.',
 };
 
 export const CONFIRMED_SPONSORS: ConfirmedSponsor[] = [ELEVENLABS_SPONSOR];
@@ -689,8 +659,8 @@ export const FAQS = [
     a: 'Every finalist must bring their own laptop, charger, extension surge board, valid college ID card, government photo ID, printed On-Duty letter if required, and warm outerwear for air-conditioned halls. Arena Wi-Fi and power strips are provided.'
   },
   {
-    q: 'What sponsor perks and rewards does ElevenLabs provide for KAIROS 2027?',
-    a: 'Official sponsor ElevenLabs provides rewards worth $22 to $897 per person: every participant receives 1 month free of Creator Tier ($22 value, 131k credits), the Overall Winning Team receives 3 months of Pro Tier ($297 per team member, 600k credits/month), and the Best Project Built with ElevenLabs wins 3 months of Scale Tier ($897 per team member, 1.8M credits/month). Participant credits and winner awards are coordinated directly with verified participants by the KAIROS 2027 organizing team.'
+    q: 'Who is the confirmed official sponsor for KAIROS 2027?',
+    a: 'ElevenLabs is a confirmed official sponsor (AI Voice & Audio Platform) for KAIROS 2027, and KonfHub is our Official Registration Partner. KAIROS 2027 features a ₹14 Lakhs (₹14,00,000) total prize pool — specific prize allocations and participant benefit details are not listed separately and are coordinated directly with verified participants by the organizing team.'
   }
 ];
 

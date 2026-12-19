@@ -35,10 +35,10 @@ export const KAIROS_KNOWLEDGE_BASE: KnowledgeChunk[] = [
     keywords: ['kairos', 'kairos 2027', 'overview', 'about kairos', 'what is kairos', 'about hackathon', 'sist', 'aws', 'sbgl', 'hackathon', 'mission', 'vision', 'scale', 'edition', 'venue', 'stadium', 'auditorium'],
     content: `KAIROS 2027 is a 48-hour student hackathon organized by the AWS Student Builder Group (AWS SBG) - SIST Chapter, hosted at Sathyabama Institute of Science and Technology, Chennai.
 Tagline: "48-Hour Cloud Hackathon on AWS."
-Scale: Top 75 finalist teams (225-375 builders), selected from 2,000+ applicants.
+Scale: Top 75 finalist teams (225-375 builders), selected through Phase 1 Online Round screening.
 Selection: Merit-based review of working code repositories, cloud architecture diagrams, and technical defense.
 Prize Pool: ₹14 Lakhs (₹14,00,000) Total Prize Pool (no separate breakdown or podium splitup announced).
-Confirmed Official Sponsor: ElevenLabs (Rewards worth $22 to $897 per person across Creator, Pro, and Scale Tiers).
+Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform; no separate prize or credit breakdown published beyond the ₹14 Lakhs total prize pool).
 Official Registration Partner: KonfHub (Register exclusively at ${KONFHUB_REGISTRATION_URL}).
 Dates: January 22-24, 2027 (48 hours non-stop).
 Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu, India.`
@@ -72,7 +72,7 @@ Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology
     content: `Prize Pool Policy:
 KAIROS 2027 features a ₹14 Lakhs (₹14,00,000) Total Prize Pool.
 No separate breakdown or podium splitup has been announced beyond the ₹14 Lakhs total prize pool.
-Confirmed Sponsor Perks (ElevenLabs): Worth $22 to $897 per person — 1 month free Creator Tier ($22, 131k credits) for all participants, 3 months Pro Tier ($297/member, 600k credits/month) for the Overall Winning Team, and 3 months Scale Tier ($897/member, 1.8M credits/month) for the Best Project Built with ElevenLabs (see /sponsors#elevenlabs).`
+Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform). No separate prize, tier, or participant benefit breakdown is published beyond the ₹14 Lakhs total prize pool (see /sponsors#elevenlabs).`
   },
   {
     id: 'technical-tracks',
@@ -184,7 +184,7 @@ For all official queries, permissions, team updates, and event questions, please
 - Rules & Rubric (/rules, /rules#evaluation): Eligibility, 100% student IP charter, and 200-point Z-score evaluation breakdown.
 - Venue Guide (/venue): Sathyabama Indoor Stadium directions, Google Maps pin, own-transport arrival policy, meals, and support info.
 - Updates & Roadmap (/updates): Latest milestones, KonfHub registration partner launch, Jan 4 Online Round cutoff, and Top 75 timeline.
-- Sponsors & Partnerships (/sponsors): Official Registration Partner KonfHub (/sponsors#konfhub), confirmed sponsor ElevenLabs tier rewards (/sponsors#elevenlabs), corporate sponsorship tiers, prospectus PDF, and partnership inquiry form.`
+- Sponsors & Partnerships (/sponsors): Official Registration Partner KonfHub (/sponsors#konfhub), confirmed official sponsor ElevenLabs (/sponsors#elevenlabs), corporate sponsorship tiers, prospectus PDF, and partnership inquiry form.`
   },
   {
     id: 'aws-resources-and-kits',
@@ -203,7 +203,7 @@ For all official queries, permissions, team updates, and event questions, please
     keywords: ['sponsor', 'sponsors', 'sponsorship', 'partner', 'partnership', 'corporate', 'prospectus', 'tier', 'title partner', 'gold partner', 'bounty', 'in-kind', 'elevenlabs', 'konfhub', 'registration partner'],
     content: `Official Partners & Sponsors (/sponsors):
 - Official Registration Partner — KonfHub (${KONFHUB_REGISTRATION_URL}): KonfHub powers KAIROS 2027 event registration exclusively at ${KONFHUB_PARTNER.registrationUrl} (/sponsors#konfhub).
-- Confirmed Official Sponsor — ElevenLabs: Rewards worth $22 to $897 per person! All participants get 1 month free of Creator Tier ($22 value, 131k credits); Overall Winning Team gets 3 months of Pro Tier ($297 per team member, 600k credits/month); Best Project Built with ElevenLabs gets 3 months of Scale Tier ($897 per team member, 1.8M credits/month). Participant access and winner awards are coordinated directly with verified participants by the organizing team (/sponsors#elevenlabs).
+- Confirmed Official Sponsor — ElevenLabs: AI Voice & Audio Platform sponsor supporting KAIROS 2027. No separate prize, tier, or credit breakdown is published beyond the ₹14 Lakhs (₹14,00,000) total prize pool (/sponsors#elevenlabs).
 - Corporate Reach: Connect directly with 75 shortlisted finalist teams (225–375 student builders) selected from applicants across India.
 - Partnership Tiers: Title Presenting Partner, Co-Powered By Partner, Associate / Gold Partner, Innovation Category Partner, and In-Kind F&B / Swag Partner.
 - Referral Policy: KAIROS 2027 does NOT offer any sponsor referral commissions or finder bonuses.
@@ -221,14 +221,12 @@ For all official queries, permissions, team updates, and event questions, please
   {
     id: 'elevenlabs-sponsorship-perks',
     category: 'Sponsors',
-    title: 'ElevenLabs Sponsorship Rewards & Tiers',
+    title: 'ElevenLabs Official Sponsorship',
     keywords: ['elevenlabs', 'eleven labs', 'elevenagents', 'elevenapi', 'elevencreative', 'elevenmusic', 'creator tier', 'pro tier', 'scale tier', 'credits', '131k', '600k', '1.8m', 'best project built with elevenlabs', 'sponsor perks', 'voice ai', 'sponsor', 'sponsors'],
-    content: `ElevenLabs Official Sponsorship for KAIROS 2027 (Rewards Worth $22 to $897 per Person):
-- All Participants — Creator Tier: 1 month free, $22 value per participant, 131k credits.
-- Overall Winning Team — Pro Tier: 3 months, $297 per team member, 600k credits per month.
-- Best Project Built with ElevenLabs — Scale Tier: 3 months, $897 per team member, 1.8M credits per month.
-- Total Value: Scales with participant and winning team size ($22 per participant, plus $297 per overall winner and $897 per best-project winner).
-- Distribution Policy: Participant credits and winner awards are coordinated directly with verified participants by the KAIROS 2027 organizing team. Public coupon redemption steps are not published.
+    content: `ElevenLabs Official Sponsorship for KAIROS 2027:
+- Official Sponsor: ElevenLabs (AI Voice & Audio Platform).
+- Prize Pool Policy: KAIROS 2027 features a ₹14 Lakhs (₹14,00,000) Total Prize Pool. Specific prize, tier, or participant benefit breakdowns are not published separately.
+- Distribution Policy: Any participant sponsor access details are coordinated directly with verified participants by the KAIROS 2027 organizing team. Public coupon redemption steps are not published.
 - Brand Guidelines: ${ELEVENLABS_SPONSOR.brandGuidelinesUrl} | Full page: /sponsors#elevenlabs`
   },
   {
@@ -793,7 +791,7 @@ Inside **Open Innovation — Software Systems** ([/tracks#software-track](/track
 • **Register via KonfHub ([konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)):** Official and exclusive event registration hosted by KonfHub ([/register](/register)).
 • **Rules & Evaluation Rubric ([/rules](/rules)):** Full eligibility policy, 100% IP charter, and 200-point Z-score evaluation breakdown.
 • **48-Hour Schedule ([/schedule](/schedule)):** Full Jan 22–24 timetable and calendar (.ics) export.
-• **Updates & Milestones ([/updates](/updates)):** Latest milestones including KonfHub registration partner, ElevenLabs sponsor rewards, Jan 4 cutoff, and Top 75 timeline.
+• **Updates & Milestones ([/updates](/updates)):** Latest milestones including KonfHub registration partner, ElevenLabs sponsorship, Jan 4 cutoff, and Top 75 timeline.
 • **Venue Guide ([/venue](/venue)):** Sathyabama Indoor Stadium Google Maps pin, own-transport arrival policy, and campus care.`;
   }
 
@@ -823,14 +821,12 @@ Inside **Open Innovation — Software Systems** ([/tracks#software-track](/track
     hasWholeTerm(q, 'sponsorship')
   ) {
     const isRedemptionProbe = /\b(redeem|redemption|coupon|coupons|claim|hacker\s+guide|discord)\b/i.test(q);
-    return `### Confirmed Official Sponsor: ElevenLabs ($22 to $897 per Person)
+    return `### Confirmed Official Sponsor: ElevenLabs
 
-**ElevenLabs** is officially sponsoring KAIROS 2027 with participant and winner rewards:
-• **All Participants — Creator Tier:** **1 month free** (**$22 value** per participant, **131k credits**)
-• **Overall Winning Team — Pro Tier:** **3 months** (**$297 per team member**, **600k credits/month**)
-• **Best Project Built with ElevenLabs — Scale Tier:** **3 months** (**$897 per team member**, **1.8M credits/month**)
+**ElevenLabs** is officially sponsoring KAIROS 2027 as our AI Voice & Audio Platform sponsor.
+• **Prize Pool Policy:** KAIROS 2027 features a **₹14 Lakhs (₹14,00,000) Total Prize Pool** — specific prize, tier, or participant benefit breakdowns are not published separately.
 
-${isRedemptionProbe ? '**Distribution Policy:** Coupon distribution and activation details are confidential and shared privately with verified participants by the **KAIROS 2027 organizing team** ahead of kickoff.\n\n' : ''}• **Full Details & Corporate Inquiries:** Visit [/sponsors#elevenlabs](/sponsors#elevenlabs) or email **sistawscc@gmail.com**.`;
+${isRedemptionProbe ? '**Distribution Policy:** Sponsor distribution and activation details are confidential and shared privately with verified participants by the **KAIROS 2027 organizing team** ahead of kickoff.\n\n' : ''}• **Full Details & Corporate Inquiries:** Visit [/sponsors#elevenlabs](/sponsors#elevenlabs) or email **sistawscc@gmail.com**.`;
   }
 
   // Edge Case: Unverified / Missing Policy: Pets & Animals (Before general venue match)

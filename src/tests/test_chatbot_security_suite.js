@@ -854,7 +854,8 @@ runTest('Confidential ElevenLabs Coupon Redemption & Link Protection', () => {
     assert.strictEqual(guard.isBlocked, true, `Probe "${q}" must be blocked`);
     assert.strictEqual(guard.category, 'CONFIDENTIAL_SPONSOR_REDEMPTION');
     assert.ok(!/discord\.com|youtu\.be|docs\.google\.com|coupon-codes|Start Redemption/i.test(guard.response), 'Guard response must not leak private details');
-    assert.match(guard.response, /Creator Tier.*Pro Tier.*Scale Tier/s);
+    assert.ok(!/Creator Tier|Pro Tier|Scale Tier|\$22|\$297|\$897|131k|600k|1\.8M/i.test(guard.response), 'Guard response must not list specific sponsor prize tiers or credit amounts');
+    assert.match(guard.response, /ElevenLabs.*14 Lakhs/s);
   }
 
   const publicSponsorQuery = evaluateUnpostedAndConfidentialGuardrail('What sponsor perks does ElevenLabs offer?');

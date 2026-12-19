@@ -253,10 +253,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/10">
             <div className="space-y-1">
               <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-300 font-bold block">
-                Official Sponsor · Participant &amp; Winner Perks
+                Official Sponsor · AI Voice &amp; Audio Platform
               </span>
               <p className="text-xs text-slate-300">
-                <strong className="text-white">ElevenLabs</strong> Creator Tier credits + Pro &amp; Scale Tier awards.
+                <strong className="text-white">ElevenLabs</strong> is a confirmed official sponsor of KAIROS 2027.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
@@ -273,7 +273,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
                 href="/sponsors#elevenlabs"
                 className="min-h-[40px] px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-purple-400/50 text-xs font-mono text-slate-200 hover:text-white inline-flex items-center gap-1 transition"
               >
-                <span>Perks</span>
+                <span>Details</span>
                 <ExternalLink className="w-3 h-3 text-purple-400" />
               </Link>
             </div>

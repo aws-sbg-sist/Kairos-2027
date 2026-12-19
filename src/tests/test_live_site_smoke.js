@@ -163,10 +163,12 @@ async function run() {
     assert.ok(!/buffet/i.test(homeRes.body), 'Homepage & FAQ must say meal/meals instead of buffet');
     assert.ok(!/free student registration|₹0|(?:registration|entry|participation)\s+fee/i.test(homeRes.body), 'Homepage must not mention registration/entry fee or ₹0');
     assert.ok(homeRes.body.includes('https://konfhub.com/kairos-2027') && homeRes.body.includes('konfhub-logo-white.svg'), 'Homepage must display KonfHub registration link and official logo');
+    assert.ok(!/2,?000\+\s*Expected|Creator Tier|Pro Tier|Scale Tier|\$22|\$297|\$897|131k credits|600k credits|1\.8M credits/i.test(homeRes.body), 'Homepage must not display 2,000+ expected applicants or specific sponsor prize tier breakdowns');
     assert.ok(!/join the WhatsApp group in Step 3|Opens Tonight 12 AM IST|Register Your Interest/i.test(homeRes.body), 'Homepage must not retain retired 3-step onboarding copy');
     const llmsRes = await httpReq(`${BASE_URL}/llms.txt`);
     assert.strictEqual(llmsRes.statusCode, 200);
     assert.ok(!/₹0|(?:registration|entry|participation)\s+fee/i.test(llmsRes.body), '/llms.txt must not mention registration/entry fee or ₹0');
+    assert.ok(!/2,?000\+\s*Expected|Creator Tier|Pro Tier|Scale Tier|\$22|\$297|\$897|131k|600k|1\.8M/i.test(llmsRes.body), '/llms.txt must not display 2,000+ expected applicants or specific sponsor prize tier breakdowns');
     assert.ok(llmsRes.body.includes('https://konfhub.com/kairos-2027') && !/Step 3 WhatsApp/i.test(llmsRes.body), '/llms.txt must reflect exclusive KonfHub registration');
     passed++;
     console.log('[PASS] Homepage ₹14 Lakhs Total Prize Pool, KonfHub partner showcase/CTA, zero 3-step copy, and meal terminology verified');
@@ -218,7 +220,7 @@ async function run() {
     assert.ok(!sponsors.body.includes('nwdpzcaxmfvcobnfwdwa.supabase.co'), '/sponsors must never link to dead Supabase storage domain');
     assert.ok(sponsors.body.includes('ElevenLabs') && sponsors.body.includes('elevenlabs-logo-white.svg'), '/sponsors must display ElevenLabs official brand asset');
     assert.ok(sponsors.body.includes('KonfHub') && sponsors.body.includes('konfhub-logo-white.svg') && sponsors.body.includes('https://konfhub.com/kairos-2027'), '/sponsors must display KonfHub Registration Partner brand asset and link');
-    assert.ok(sponsors.body.includes('Creator Tier') && sponsors.body.includes('Pro Tier') && sponsors.body.includes('Scale Tier'), '/sponsors must list Creator, Pro, and Scale reward tiers');
+    assert.ok(!/Creator Tier|Pro Tier|Scale Tier|\$22|\$297|\$897|131k credits|600k credits|1\.8M credits/i.test(sponsors.body), '/sponsors must not display specific participant prize tier breakdowns');
     assert.ok(
       !sponsors.body.includes('discord.com/invite') &&
         !sponsors.body.includes('#coupon-codes') &&

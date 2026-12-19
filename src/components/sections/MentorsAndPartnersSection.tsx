@@ -114,7 +114,7 @@ export const MentorsAndPartnersSection: React.FC = () => {
               href="/sponsors#confirmed-sponsors"
               className="min-h-[44px] px-1 text-xs font-mono text-purple-300 hover:text-white inline-flex items-center gap-1.5 group link-underline-sweep"
             >
-              <span>All Partners &amp; Perks</span>
+              <span>All Partners &amp; Sponsors</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </div>
