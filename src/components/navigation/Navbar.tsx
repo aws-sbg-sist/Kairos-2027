@@ -78,7 +78,7 @@ export const Navbar: React.FC = () => {
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-2 sm:gap-4">
+        <div className="flex items-center justify-between gap-2 xl:gap-4">
           {/* Logo & Chapter Lockup */}
           <Link
             href="/"
@@ -87,28 +87,39 @@ export const Navbar: React.FC = () => {
               sound?.playClick();
               haptics?.light();
             }}
-            className="min-h-[44px] flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 rounded-lg py-1 pr-1 sm:p-1"
+            className="min-h-[44px] flex items-center gap-1.5 sm:gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 rounded-lg py-1 pr-1 sm:p-1 shrink-0"
           >
-            <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex-shrink-0">
+            <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-white ring-1 ring-white/15 shadow-sm p-0.5 flex-shrink-0 overflow-hidden">
+              <Image
+                src="/assets/sist-logo.png"
+                alt="Sathyabama Institute of Science and Technology"
+                fill
+                sizes="(min-width: 640px) 40px, 32px"
+                priority
+                className="object-contain"
+              />
+            </div>
+            <span aria-hidden="true" className="h-6 sm:h-7 w-px bg-white/15 flex-shrink-0" />
+            <div className="relative w-7 h-7 sm:w-9 sm:h-9 flex-shrink-0">
               <Image
                 src="/assets/kairos-hourglass.png"
                 alt="KAIROS 2027 Logo"
                 fill
-                sizes="36px"
+                sizes="(min-width: 640px) 36px, 28px"
                 className="object-contain group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300"
               />
             </div>
             <div className="flex flex-col justify-center">
-              <div className="flex items-center gap-1.5">
-                <span className="font-display font-black text-base sm:text-lg leading-none tracking-wider text-white group-hover:text-purple-300 transition-colors">
+              <div className="flex items-center gap-1 sm:gap-1.5">
+                <span className="font-display font-black text-sm sm:text-lg leading-none tracking-wider text-white group-hover:text-purple-300 transition-colors">
                   KAIROS
                 </span>
-                <span className="text-[11px] leading-none font-mono font-bold px-2 py-1 rounded bg-purple-950/60 text-purple-300 border border-purple-500/40 group-hover:border-purple-400/70 transition-colors">
+                <span className="text-[10px] sm:text-[11px] leading-none font-mono font-bold px-1.5 py-0.5 sm:px-2 sm:py-1 rounded bg-purple-950/60 text-purple-300 border border-purple-500/40 group-hover:border-purple-400/70 transition-colors">
                   2027
                 </span>
               </div>
               <span className="text-[11px] text-slate-300 font-medium hidden sm:inline-block whitespace-nowrap mt-0.5">
-                AWS Student Builder Group · SIST
+                AWS SBG · Sathyabama IST
               </span>
             </div>
           </Link>
@@ -116,7 +127,7 @@ export const Navbar: React.FC = () => {
           {/* Desktop Navigation Links with Fluid Sliding Highlight Pill */}
           <nav
             onMouseLeave={() => setHoveredHref(null)}
-            className="hidden lg:flex items-center gap-1 xl:gap-1.5 text-sm font-medium text-slate-200 p-1 rounded-xl bg-white/[0.02] border border-white/[0.06]"
+            className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 text-xs xl:text-sm font-medium text-slate-200 p-1 rounded-xl bg-white/[0.02] border border-white/[0.06]"
           >
             {navLinks.map((link) => {
               const isActive = pathname === link.href || pathname?.startsWith(`${link.href}/`);
@@ -133,7 +144,7 @@ export const Navbar: React.FC = () => {
                     sound?.playClick();
                     haptics?.light();
                   }}
-                  className={`px-3 py-1.5 rounded-lg transition-colors relative whitespace-nowrap flex-shrink-0 ${isActive ? 'text-white font-semibold' : 'text-slate-300 hover:text-white'
+                  className={`px-2 xl:px-3 py-1.5 rounded-lg transition-colors relative whitespace-nowrap flex-shrink-0 ${isActive ? 'text-white font-semibold' : 'text-slate-300 hover:text-white'
                     }`}
                 >
                   {isActive && (
@@ -167,7 +178,7 @@ export const Navbar: React.FC = () => {
                 sound?.playClick();
                 haptics?.medium();
               }}
-              className="relative group px-4 py-2 rounded-lg text-xs font-bold text-white btn-primary-themed shadow-md shadow-purple-900/40 transition-transform active:scale-[0.96] flex items-center gap-1.5 whitespace-nowrap shine-hover"
+              className="relative group px-3 xl:px-4 py-2 rounded-lg text-xs font-bold text-white btn-primary-themed shadow-md shadow-purple-900/40 transition-transform active:scale-[0.96] flex items-center gap-1.5 whitespace-nowrap shine-hover"
             >
               <span>Register on KonfHub</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-purple-100" />

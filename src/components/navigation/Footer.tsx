@@ -31,16 +31,36 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
 
           {/* Column 1: Brand & Institutional Identity */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="relative w-10 h-10 rounded-xl bg-white p-1 shrink-0 overflow-hidden shadow-sm">
+            <a
+              href={EVENT_CONFIG.organizer.institutionUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4 w-fit focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 rounded-xl"
+            >
+              <div className="relative w-20 h-20 rounded-xl bg-white ring-1 ring-white/15 shadow-sm p-1 shrink-0 overflow-hidden">
                 <Image
                   src="/assets/sist-logo.png"
                   alt="Sathyabama Institute of Science and Technology"
                   fill
-                  sizes="40px"
-                  className="object-contain p-0.5"
+                  sizes="80px"
+                  className="object-contain"
                 />
               </div>
+              <div className="flex flex-col gap-0.5 max-w-[240px]">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
+                  Host Institution
+                </span>
+                <span className="text-sm sm:text-base font-display font-bold text-white leading-snug group-hover:text-purple-200 transition-colors">
+                  Sathyabama Institute of Science and Technology
+                  <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-purple-300 inline-block ml-1.5 -mt-0.5 align-middle" aria-hidden="true" />
+                </span>
+                <span className="text-xs text-slate-400 font-medium">
+                  NAAC A++ · Category-1 University
+                </span>
+              </div>
+            </a>
+
+            <div className="flex items-center gap-3 pt-3.5 border-t border-white/10">
               <div className="relative w-10 h-10 shrink-0">
                 <Image
                   src="/assets/kairos-hourglass.png"
@@ -54,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
                 <span className="font-display font-extrabold text-xl tracking-wider text-white">
                   KAIROS <span className="text-sm font-mono text-purple-400 font-normal">2027</span>
                 </span>
-                <span className="text-xs text-slate-400 font-medium">Sathyabama IST · NAAC A++ (Category-1 University)</span>
+                <span className="text-xs text-slate-400 font-medium">AWS Student Builder Group · SIST Chapter</span>
               </div>
             </div>
 

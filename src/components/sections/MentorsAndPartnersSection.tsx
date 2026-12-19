@@ -1,9 +1,10 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { EVENT_CONFIG, JURY_AND_MENTORS_SHOWCASE, ECOSYSTEM_LOCKUPS } from '@/lib/config';
-import { ArrowRight, Users, Building2, Award } from 'lucide-react';
+import { ArrowRight, Users, Building2, Award, GraduationCap } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
@@ -149,13 +150,40 @@ export const MentorsAndPartnersSection: React.FC = () => {
             {ECOSYSTEM_LOCKUPS.map((item) => (
               <div
                 key={item.name}
-                className="p-4 rounded-xl bg-[#0d0d13] border border-white/10 cyber-edge-card flex flex-col justify-between group"
+                className="p-4 rounded-xl bg-[#0d0d13] border border-white/10 cyber-edge-card flex items-center gap-3.5 group"
               >
-                <span className="text-[10px] font-mono uppercase tracking-wider text-purple-300/90 block mb-1">
-                  {item.type}
-                </span>
-                <div className="text-sm font-bold text-white group-hover:text-purple-200 transition-colors">{item.name}</div>
-                <div className="text-xs text-slate-400 mt-0.5">{item.sub}</div>
+                {item.type === 'Host Institution' ? (
+                  <div className="relative w-12 h-12 rounded-xl bg-white ring-1 ring-white/15 shadow-sm p-0.5 shrink-0 overflow-hidden">
+                    <Image
+                      src="/assets/sist-logo.png"
+                      alt="Sathyabama Institute of Science and Technology"
+                      fill
+                      sizes="48px"
+                      className="object-contain"
+                    />
+                  </div>
+                ) : item.type === 'Organizing Chapter' ? (
+                  <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-white/15 shrink-0">
+                    <Image
+                      src="/assets/aws-sbg-logo.png"
+                      alt="AWS Student Builder Group"
+                      fill
+                      sizes="48px"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-12 h-12 rounded-xl bg-purple-950/50 border border-purple-500/25 flex items-center justify-center shrink-0">
+                    <GraduationCap className="w-5 h-5 text-purple-300" aria-hidden="true" />
+                  </div>
+                )}
+                <div className="min-w-0">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-purple-300/90 block mb-0.5">
+                    {item.type}
+                  </span>
+                  <div className="text-sm font-bold text-white group-hover:text-purple-200 transition-colors">{item.name}</div>
+                  <div className="text-xs text-slate-400 mt-0.5">{item.sub}</div>
+                </div>
               </div>
             ))}
           </div>
