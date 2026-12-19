@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Calendar, MapPin, ExternalLink } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, ExternalLink, X } from 'lucide-react';
 import { Logo25DAnimation } from './Logo25DAnimation';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
@@ -43,15 +43,65 @@ export const HeroSection: React.FC = () => {
             </ScrollReveal>
 
             <ScrollReveal direction="up" distance={16} delay={0.05} immediate={true}>
-              <div className="relative w-[220px] sm:w-[280px] md:w-[320px] aspect-[1.618/1] mx-auto lg:mx-0 my-1">
-                <Image
-                  src="/assets/kairos-logo.png"
-                  alt="KAIROS 2027, 48-Hour Hackathon at Sathyabama IST, Chennai"
-                  fill
-                  sizes="(min-width: 768px) 320px, (min-width: 640px) 280px, 220px"
-                  priority
-                  className="object-contain object-center lg:object-left"
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 sm:gap-4 lg:gap-3.5 xl:gap-5 my-1">
+                <div className="relative w-[220px] sm:w-[228px] lg:w-[216px] xl:w-[268px] aspect-[1.618/1] shrink-0">
+                  <Image
+                    src="/assets/kairos-logo.png"
+                    alt="KAIROS 2027, 48-Hour Hackathon at Sathyabama IST, Chennai"
+                    fill
+                    sizes="(min-width: 1280px) 268px, (min-width: 1024px) 216px, (min-width: 640px) 228px, 220px"
+                    priority
+                    className="object-contain object-center lg:object-left"
+                  />
+                </div>
+
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:block h-24 xl:h-28 w-px bg-white/20 shrink-0"
                 />
+
+                <div className="flex items-center justify-center gap-3 sm:gap-3 lg:gap-2.5 xl:gap-3 shrink-0">
+                  <a
+                    href={EVENT_CONFIG.organizer.institutionUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Sathyabama Institute of Science and Technology"
+                    onClick={() => sound?.playClick()}
+                    className="relative w-[104px] h-[104px] sm:w-[116px] sm:h-[116px] lg:w-[112px] lg:h-[112px] xl:w-[144px] xl:h-[144px] rounded-2xl bg-white ring-1 ring-white/20 shadow-xl shadow-black/40 p-1.5 shrink-0 overflow-hidden transition-transform duration-200 hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-400"
+                  >
+                    <Image
+                      src="/assets/sist-logo.png"
+                      alt="Sathyabama Institute of Science and Technology"
+                      fill
+                      sizes="(min-width: 1280px) 144px, (min-width: 1024px) 112px, (min-width: 640px) 116px, 104px"
+                      priority
+                      className="object-contain p-1"
+                    />
+                  </a>
+
+                  <X
+                    className="w-5 h-5 sm:w-6 sm:h-6 text-purple-300/90 shrink-0 stroke-[2.25]"
+                    aria-hidden="true"
+                  />
+
+                  <a
+                    href={EVENT_CONFIG.organizer.meetupUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="AWS Student Builder Group, Sathyabama IST"
+                    onClick={() => sound?.playClick()}
+                    className="relative w-[104px] h-[104px] sm:w-[116px] sm:h-[116px] lg:w-[112px] lg:h-[112px] xl:w-[144px] xl:h-[144px] rounded-2xl bg-[#161D26] ring-1 ring-purple-400/35 shadow-xl shadow-black/40 shrink-0 overflow-hidden transition-transform duration-200 hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-400"
+                  >
+                    <Image
+                      src="/assets/aws-sbg-logo.png"
+                      alt="AWS Student Builder Group, SIST Chapter"
+                      fill
+                      sizes="(min-width: 1280px) 144px, (min-width: 1024px) 112px, (min-width: 640px) 116px, 104px"
+                      priority
+                      className="object-cover"
+                    />
+                  </a>
+                </div>
               </div>
             </ScrollReveal>
 
