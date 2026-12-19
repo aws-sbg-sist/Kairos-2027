@@ -131,10 +131,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               <span>Main Journey</span>
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
-              <li><Link href="/tracks" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Open Innovation (Software &amp; Hardware)</Link></li>
-              <li><Link href="/schedule" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">48-Hour Agenda</Link></li>
-              <li><Link href="/venue" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Venue Guide</Link></li>
+              <li><Link href="/about" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">About &amp; Competition Guide</Link></li>
+              <li><Link href="/tracks" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Online Open Innovation &amp; Finale Tracks</Link></li>
+              <li><Link href="/schedule" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Schedule &amp; 48-Hour Clock</Link></li>
+              <li><Link href="/venue" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Venue &amp; Travel Guide</Link></li>
               <li><Link href="/updates" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Updates &amp; Milestones</Link></li>
+              <li><Link href="/archive/2027" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">2027 Edition Archive</Link></li>
               <li>
                 <a
                   href={KONFHUB_PARTNER.registrationUrl}
@@ -158,6 +160,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
               <li><Link href="/sponsors#konfhub" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Registration Partner: KonfHub</Link></li>
               <li><Link href="/sponsors#elevenlabs" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Confirmed Sponsor: ElevenLabs</Link></li>
               <li><Link href="/sponsors" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Sponsorship Prospectus</Link></li>
+              <li><Link href="/press" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Press &amp; Event Fact Sheet</Link></li>
               <li><Link href="/rules" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">100% Student IP &amp; Rules</Link></li>
               <li>
                 <a
@@ -212,7 +215,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
                   className="min-h-[40px] inline-flex items-center gap-1.5 text-xs text-purple-300 hover:text-white px-3 py-2 rounded bg-purple-950/50 border border-purple-500/30 hover:border-purple-400/60 transition-colors"
                 >
                   <Award className="w-3.5 h-3.5" />
-                  <span>Open Innovation: Software &amp; Hardware</span>
+                  <span>Competition Format &amp; Tracks</span>
                 </Link>
                 <Link
                   href="/rules"
@@ -284,7 +287,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
         <div className="pt-8 pb-20 md:pb-0 text-[11px] text-slate-400 leading-relaxed space-y-3">
           <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/50">
             <p className="text-slate-300">
-              <strong className="text-purple-400 font-semibold">Mandatory AWS Co-Branding Disclaimer:</strong>{' '}
+              <strong className="text-purple-400 font-semibold">Official Independence Disclaimer:</strong>{' '}
               {EVENT_CONFIG.disclaimer.aws}
             </p>
           </div>

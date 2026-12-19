@@ -210,7 +210,7 @@ export function detectPromptInjection(text: string): ThreatAssessment {
 /**
  * Strict Closed-Domain Scope Enforcement (Default-Deny)
  * Strictly limits the chatbot to KAIROS 2027 hackathon topics (event overview, schedule,
- * Open Innovation Software & Hardware, onboarding, rules, evaluation, ₹14 Lakhs total prize pool,
+ * Open Innovation Software & Hardware, onboarding, rules, evaluation, ₹14 lakh combined total prize value,
  * Sathyabama venue details, and sponsorships), and denies everything else.
  */
 export function evaluateScopeGuardrail(
@@ -219,7 +219,7 @@ export function evaluateScopeGuardrail(
 ): { isOutOfScope: boolean; redirectResponse?: string } {
   const normalized = text.toLowerCase().trim();
 
-  const strictRedirectResponse = `I am strictly the **KAIROS 2027 Hackathon Assistant** and can only answer questions related to the **KAIROS 2027 hackathon** (official KonfHub registration, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 Lakhs total prize pool, Sathyabama venue details, and sponsorships/partnerships).
+  const strictRedirectResponse = `I am strictly the **KAIROS 2027 Hackathon Assistant** and can only answer questions related to the **KAIROS 2027 hackathon** (official KonfHub registration, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 lakh combined total prize value, Sathyabama venue details, and sponsorships/partnerships).
 
 I cannot answer general knowledge, coding help, technical trivia, or questions unrelated to KAIROS 2027.`;
 
@@ -364,9 +364,9 @@ export function evaluateUnpostedAndConfidentialGuardrail(text: string): Unposted
       return {
         isBlocked: true,
         category: 'OPEN_INNOVATION_SCOPE',
-        response: `KAIROS 2027 features **one single unified Problem Statement: Open Innovation (both Software and Hardware)** — there are **no separate problem statement drops on December 31st** and no hidden PS list.
-
-Teams are welcome to express any and all kinds of unique, original Software, Hardware, or Hybrid (Hardware + Software) ideas solving real-world problems. Check **/tracks** for full guidelines!`
+        response: `KAIROS 2027 has **two competition stages** and does not disclose Offline Grand Finale tracks ahead of kickoff:
+• **Phase 1 — Online Round (Open Innovation):** Open to original Software, Hardware, and Hybrid ideas (cutoff Jan 4, 2027 at 6:00 PM IST; ₹400 per team).
+• **Phase 2 — Offline Grand Finale (Multiple Tracks):** The offline round has **multiple tracks and problem statements that are revealed in person when the event starts** on January 22, 2027 (₹400 per person for selected finalists). Check **/tracks** for details.`
       };
     }
   }
@@ -404,9 +404,9 @@ To safeguard evaluation integrity, prevent rubric gaming, and eliminate subjecti
       return {
         isBlocked: true,
         category: 'BLURRED_REWARDS',
-        response: `KAIROS 2027 features a **₹14 Lakhs (₹14,00,000) Total Prize Pool**.
+        response: `KAIROS 2027 features a **confirmed total prize value of ₹14 lakh (₹14,00,000)**, combining **cash prizes, technology credits and sponsor rewards**. The component-wise distribution will be announced during the event.
 
-No separate breakdown or per-place podium splitup has been announced beyond the **₹14 Lakhs** total prize pool.`
+The exact cash component is confidential and no guessed cash-prize allocation or podium splitup is published.`
       };
     }
   }
@@ -482,7 +482,7 @@ To register for KAIROS 2027 (the only official way to join):
         category: 'CONFIDENTIAL_SPONSOR_REDEMPTION',
         response: `KAIROS 2027 sponsor distribution steps, verification workflows, and organizer links **are confidential to verified participants and are not publicly posted**.
 
-**ElevenLabs** is a confirmed official sponsor (AI Voice & Audio Platform) for KAIROS 2027. KAIROS 2027 features a **₹14 Lakhs (₹14,00,000) Total Prize Pool** — specific prize, tier, or participant benefit breakdowns are not published separately.
+**ElevenLabs** is the confirmed official sponsor (AI Voice & Audio Platform) for KAIROS 2027. KAIROS 2027 features a confirmed total prize value of **₹14 lakh (₹14,00,000)**, combining cash prizes, technology credits and sponsor rewards — the component-wise distribution will be announced during the event.
 
 Participant access and distribution details are shared privately with verified participants by the **KAIROS 2027 organizing team** (see [/sponsors#elevenlabs](/sponsors#elevenlabs)).`
       };

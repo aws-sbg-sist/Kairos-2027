@@ -11,12 +11,12 @@ import { sound } from '@/lib/audio';
 
 export const MissionSection: React.FC = () => {
   const specs = [
-    { key: '01 · Format', val: '48 Hours On-Campus Hackathon' },
-    { key: '02 · Venue', val: 'Sathyabama Indoor Stadium, Chennai' },
-    { key: '03 · Team Size', val: 'Top 75 Teams · 3 to 5 Builders Each' },
-    { key: '04 · Screening', val: 'Online Abstract & GitHub Prototype Review' },
-    { key: '05 · Campus Care', val: '7 Meals, Midnight Snacks & Rest Zones' },
-    { key: '06 · IP Ownership', val: '100% Student Owned · Zero Equity Claimed' },
+    { key: '01 · Stage 1', val: 'Online Round · Open Innovation (₹400 / team)' },
+    { key: '02 · Stage 2', val: 'Offline Finale · Tracks Revealed In Person (₹400 / person)' },
+    { key: '03 · Venue', val: 'Sathyabama Indoor Stadium, OMR, Chennai' },
+    { key: '04 · Schedule', val: 'Check-in Jan 22 (9:30 AM) · 48h Clock 12:15 PM–12:15 PM IST' },
+    { key: '05 · Capacity', val: '75 Finalist Teams · 225–375 Expected Builders (3–5 / team)' },
+    { key: '06 · IP & Cloud', val: '100% Student IP · AWS Encouraged, Not Mandatory' },
   ];
 
   return (

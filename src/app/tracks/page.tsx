@@ -15,15 +15,15 @@ export default function TracksPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-      { '@type': 'ListItem', position: 2, name: 'Open Innovation (Software & Hardware)', item: `${siteUrl}/tracks` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Tracks & Two-Stage Format', item: `${siteUrl}/tracks` },
     ],
   };
 
   const problemSchema = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
-    name: 'KAIROS 2027 Official Problem Statement: Open Innovation (Software & Hardware)',
+    name: 'KAIROS 2027 Two-Stage Competition Format: Online Open Innovation & Offline Tracks',
     description: OPEN_INNOVATION_BRIEF.coreMandate,
     url: `${siteUrl}/tracks`,
   };
@@ -43,26 +43,26 @@ export default function TracksPage() {
         <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-12">
           <ScrollReveal direction="up" distance={14} immediate={true}>
             <p className="text-xs font-mono tracking-widest uppercase text-purple-300 mb-4">
-              48-hour hackathon · Single Unified Problem Statement
+              Two-Stage Competition Format · Online Open Innovation → Offline Multiple Tracks
             </p>
             <h1 className="text-4xl sm:text-6xl font-display font-black text-white tracking-tight max-w-4xl">
               <KineticText
                 as="span"
                 immediate={true}
-                text="Open Innovation — Software & Hardware."
-                highlightWords={['Open', 'Innovation', 'Software', 'Hardware.']}
+                text="Competition Tracks & Two-Stage Format."
+                highlightWords={['Tracks', 'Two-Stage', 'Format.']}
               />
             </h1>
             <p className="mt-5 text-slate-300 text-lg max-w-3xl leading-relaxed">
-              KAIROS 2027 runs on a single Open Innovation track welcoming any and all kinds of technical ideas across Software, Hardware, and Hybrid systems — the more unique, original, and impactful your solution, the better.
+              Phase 1 (Online Round, ₹400/team, cutoff Jan 4, 2027 at 6:00 PM IST) is an Open Innovation challenge open to software, hardware, and hybrid ideas. Phase 2 (Offline Grand Finale, ₹400/person) brings 75 finalist teams to Chennai for multiple tracks and problem statements revealed in person at event start.
             </p>
             <div className="mt-7 flex flex-wrap gap-2 text-xs font-mono text-slate-200">
               {[
-                '1 Problem Statement: Open Innovation',
-                'Software & Hardware Eligible',
-                'Any Original Technical Idea',
-                'AWS Strongly Encouraged',
-                '48 Hours · Top 75 Finalists',
+                'Phase 1: Online Open Innovation',
+                'Software, Hardware & Hybrid',
+                'Phase 2: Multiple Tracks (Revealed In Person)',
+                'AWS Encouraged, Not Mandatory',
+                '75 Finalist Teams · 48h Clock',
               ].map((label) => (
                 <span
                   key={label}

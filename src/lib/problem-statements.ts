@@ -34,15 +34,17 @@ export interface PhaseDeliverable {
 
 export const OPEN_INNOVATION_BRIEF = {
   id: 'OPEN_INNOVATION',
-  badge: 'Single Unified Problem Statement',
+  badge: 'Phase 1 · Online Round Qualification Challenge',
   title: 'Open Innovation',
-  subHeadline: 'Software & Hardware — Build Any Original Technical Solution',
+  subHeadline: 'Software, Hardware & Hybrid — Phase 1 Online Qualification',
   coreMandate:
-    'Welcome any and all kinds of technical ideas and solutions to real-world problems. Build pure Software, Physical Hardware, or Hybrid (Hardware + Software) systems — the more unique, original, and impactful your idea is, the better.',
+    'During Phase 1 (Online Round), teams propose original Software, Hardware, or Hybrid (Hardware + Software) solutions to real-world problems for qualification. The Phase 2 Offline Grand Finale introduces multiple tracks and problem statements that are revealed in person when the event starts.',
   heroSummary:
-    'KAIROS 2027 features one unified challenge track: Open Innovation. Pick any pressing real-world bottleneck and engineer a working prototype in 48 hours without rigid domain restrictions.',
+    'KAIROS 2027 uses a two-stage competition format: Phase 1 (Online Round) is an Open Innovation challenge open to software, hardware, and hybrid ideas, while Phase 2 (Offline Grand Finale) features multiple tracks and problem statements revealed in person in Chennai.',
   awsPolicy:
-    'AWS Cloud integration (such as Amazon Bedrock, AWS Lambda, ECS, DynamoDB, S3, or AWS IoT Core) is strongly encouraged for architecture depth and evaluation impact, though not strictly mandatory.',
+    'AWS Cloud integration (such as Amazon Bedrock, AWS Lambda, ECS, DynamoDB, S3, or AWS IoT Core) is strongly encouraged for architecture depth, though NOT mandatory.',
+  offlineTracksNote:
+    'The Offline Grand Finale (75 selected finalist teams at Sathyabama Indoor Stadium, Chennai) features multiple tracks and problem statements. Specific offline track names and problem statements are undisclosed and will be revealed in person when the event starts on January 22, 2027.',
   freedomHighlights: [
     {
       title: 'Zero Artificial Domain Locks',
@@ -215,30 +217,30 @@ export const OPEN_INNOVATION_MODES: OpenInnovationMode[] = [
 export const OPEN_INNOVATION_PHASES: PhaseDeliverable[] = [
   {
     phase: 'Phase 01',
-    badge: 'Online Qualifier · Cutoff Jan 4, 2027',
-    title: 'Idea Abstract & Early Prototype Screening',
-    window: 'Until January 4, 2027',
+    badge: 'Online Round · ₹400/team · Cutoff Jan 4, 2027 (6:00 PM IST)',
+    title: 'Open Innovation Qualification (Software, Hardware & Hybrid)',
+    window: 'Dec 5, 2026 – Jan 4, 2027 (6:00 PM IST)',
     summary:
-      'Form a team of 3–5 college builders, pitch your Open Innovation idea (Software or Hardware/Hybrid), and submit an early technical breakdown to qualify among the Top 75 Chennai finalists.',
+      'Form a team of 3–5 eligible engineering and technology students across India, register exclusively on KonfHub (₹400 per team), and submit an original Open Innovation proposal (software, hardware, or hybrid) to qualify among the 75 finalist teams.',
     checklist: [
-      'Register your team exclusively via KonfHub (https://konfhub.com/kairos-2027) to enter Online Round screening.',
-      'Submit clear problem statement framing, target users, and uniqueness of your Open Innovation solution.',
+      'Register your team exclusively via KonfHub (https://konfhub.com/kairos-2027) — Online Round fee: ₹400 per team.',
+      'Submit clear problem statement framing, target users, and originality of your Software, Hardware, or Hybrid solution.',
       'Share system architecture (Software stack or Hardware bill-of-materials + companion software flow).',
       'Include early prototype evidence (GitHub repo, working PoC, or schematic/video walkthrough).'
     ]
   },
   {
     phase: 'Phase 02',
-    badge: 'Chennai 48-Hour Finale · Jan 22–24, 2027',
-    title: 'On-Campus Build, Checkpoints & Stage Defense',
-    window: 'Jan 22 (12:15 PM) – Jan 24 (12:15 PM) IST',
+    badge: 'Offline Grand Finale · ₹400/person · Jan 22–24, 2027',
+    title: 'Multiple Tracks (Revealed In Person), 48-Hour Clock & Stage Defense',
+    window: 'Check-in Jan 22 (9:30 AM) · 48h Clock Jan 22 (12:15 PM) – Jan 24 (12:15 PM) IST',
     summary:
-      'Build live inside Sathyabama Indoor Stadium across 48 nonstop hours, pass three technical checkpoints, and demo your finished project before the Grand Jury.',
+      'The 75 selected finalist teams (225–375 expected builders; Offline Round fee: ₹400 per person) meet at Sathyabama Indoor Stadium, Chennai. Multiple tracks and problem statements are revealed in person when the event starts, followed by 48 continuous hours of building and valedictory activities after the clock ends.',
     checklist: [
-      'Write fresh project code inside the 48-hour sprint with active GitHub commit tracking.',
-      'Clear Checkpoint 1 (Architecture Feasibility), Checkpoint 2 (Build Velocity & Integration), and Checkpoint 3 (Live Demo).',
-      'Hardware teams: set up low-voltage bench hardware cleanly using venue AC power & Wi-Fi.',
-      'Deliver a crisp 4-minute live product demo followed by 3 minutes of jury Q&A.'
+      'Complete on-campus check-in starting Jan 22, 2027 at 9:30 AM IST (Offline fee: ₹400 per person for selected finalists).',
+      'Receive the undisclosed Offline Grand Finale tracks and problem statements in person at event kickoff.',
+      'Write fresh project code inside the 48-hour competition clock (Jan 22, 12:15 PM – Jan 24, 12:15 PM IST) with GitHub commit tracking.',
+      'Clear Checkpoints 1–3 and present a live demo + Q&A; valedictory & awards follow after the 48-hour clock finishes.'
     ]
   }
 ];

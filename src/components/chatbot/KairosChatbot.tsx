@@ -19,11 +19,11 @@ const INITIAL_MESSAGES: Message[] = [
     content: `**Welcome to KAIROS 2027!**
 
 I am the official AWS Student Builder Group AI Assistant. Ask me anything about:
-• **₹14 Lakhs Total Prize Pool**
-• **ElevenLabs Official Sponsor:** AI Voice & Audio Platform
-• **Open Innovation (Software & Hardware):** Build any unique, original real-world idea
-• **Official Registration Partner:** [KonfHub](https://konfhub.com/kairos-2027) (register exclusively here)
-• **Complimentary Meals & Shared Rest Zones**
+• **₹14 Lakh Combined Prize Value** (cash prizes, technology credits & sponsor rewards)
+• **ElevenLabs:** Confirmed Official Sponsor
+• **Two-Stage Format:** Online Open Innovation (₹400/team) → Offline Multiple Tracks Revealed In Person (₹400/person)
+• **Official Registration Partner:** [KonfHub](https://konfhub.com/kairos-2027)
+• **75 Finalist Teams** · 225–375 expected builders
 • **Venue:** Sathyabama Indoor Stadium, Chennai
 
 What would you like to know?`,

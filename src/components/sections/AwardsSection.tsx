@@ -8,7 +8,7 @@ import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { AnimatedCounter } from '@/components/animation/AnimatedCounter';
-import { KONFHUB_REGISTRATION_URL } from '@/lib/config';
+import { AUTHORITATIVE_PRIZE_DESCRIPTION, KONFHUB_REGISTRATION_URL } from '@/lib/config';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
 
@@ -26,16 +26,16 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="space-y-2.5 max-w-2xl">
               <span className="text-xs font-mono uppercase tracking-widest text-amber-300/90 block">
-                Official Competition Prize Pool
+                Confirmed Combined Prize Value
               </span>
               <KineticText
-                text="₹14 Lakhs Total Prize Pool"
-                highlightWords={['₹14', 'Lakhs']}
+                text="₹14 Lakh Total Prize Value"
+                highlightWords={['₹14', 'Lakh']}
                 highlightClassName="text-amber-300"
                 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight"
               />
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                ₹14,00,000 (₹14 Lakhs) total prize pool for KAIROS 2027 Open Innovation (Software &amp; Hardware) across Top 75 on-campus finalist teams.
+                {AUTHORITATIVE_PRIZE_DESCRIPTION}
               </p>
             </div>
 
@@ -82,21 +82,21 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
               <div className="p-5 bg-[#0d0d13] border-t border-white/10 grid grid-cols-3 gap-3 text-center">
                 <div>
                   <span className="font-display font-bold text-base sm:text-lg text-amber-300 block tabular-nums">
-                    <AnimatedCounter value={14} prefix="₹" suffix=" Lakhs" duration={1.4} />
+                    <AnimatedCounter value={14} prefix="₹" suffix=" Lakh" duration={1.4} />
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">Total Prize Pool</span>
+                  <span className="text-[11px] font-mono text-slate-400">Combined Value</span>
                 </div>
                 <div className="border-x border-white/10">
                   <span className="font-display font-bold text-base sm:text-lg text-white block tabular-nums">
                     <AnimatedCounter value={75} suffix=" Teams" duration={1.6} />
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">National Finalists</span>
+                  <span className="text-[11px] font-mono text-slate-400">Finalist Teams</span>
                 </div>
                 <div>
                   <span className="font-display font-bold text-base sm:text-lg text-emerald-400 block tabular-nums">
                     <AnimatedCounter value={48} suffix=" Hours" duration={1.8} />
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">Build Sprint</span>
+                  <span className="text-[11px] font-mono text-slate-400">Build Clock</span>
                 </div>
               </div>
             </SpotlightCard>
@@ -126,10 +126,10 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                 ₹14,00,000
               </div>
               <h3 className="text-lg sm:text-xl font-bold font-display text-white tracking-wide mt-1 mb-3">
-                ₹14 Lakhs Total Prize Pool
+                ₹14 Lakh Combined Total Prize Value
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 max-w-md font-sans mb-6 leading-relaxed">
-                Compete in the 48-hour Chennai finale under Open Innovation (both Software and Hardware) across Top 75 national finalist teams for the ₹14 Lakhs total prize pool.
+                {AUTHORITATIVE_PRIZE_DESCRIPTION} The exact cash component is confidential and will be revealed during the event across the 75 finalist teams (225–375 expected builders).
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3">
@@ -154,7 +154,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = () => {
                   }}
                   className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-slate-200 hover:text-white font-mono text-xs font-semibold transition"
                 >
-                  <span>Explore Open Innovation</span>
+                  <span>Explore Competition Format</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </div>

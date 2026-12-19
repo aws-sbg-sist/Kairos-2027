@@ -5,22 +5,14 @@ import { buildShareMetadata } from '@/lib/og';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Sponsors & Partnerships — KAIROS 2027 | 48-Hour Hackathon Chennai',
+  title: 'Sponsors & Partnerships | KAIROS 2027 National Student Hackathon',
   description:
-    'Explore confirmed KAIROS 2027 official sponsor ElevenLabs, Official Registration Partner KonfHub, and corporate partnership tiers.',
-  keywords: [
-    'KAIROS 2027 sponsors',
-    'ElevenLabs KAIROS 2027',
-    'sponsor hackathon Chennai 2027',
-    'Tamil Nadu mega hackathon sponsorship',
-    'KAIROS 2027 sponsorship prospectus',
-    'college tech event sponsor India',
-  ],
+    'Confirmed official sponsor ElevenLabs, Official Registration Partner KonfHub, and corporate partnership tiers for KAIROS 2027 at Sathyabama IST, Chennai (75 finalist teams, 225–375 expected builders).',
   alternates: { canonical: `${siteUrl}/sponsors` },
   ...buildShareMetadata({
     path: '/sponsors',
     title: 'Sponsors & Partnerships — KAIROS 2027 Chennai',
-    description: 'Confirmed official sponsor ElevenLabs, Official Registration Partner KonfHub, and enterprise sponsorship opportunities at KAIROS 2027.',
+    description: 'Confirmed official sponsor ElevenLabs, registration partner KonfHub & corporate sponsorship tiers.',
     alt: 'Confirmed Sponsors & Partnership Opportunities - KAIROS 2027 Chennai Hackathon',
   }),
 };
@@ -34,7 +26,7 @@ export default function SponsorsLayout({ children }: { children: React.ReactNode
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: siteUrl,
+        item: `${siteUrl}/`,
       },
       {
         '@type': 'ListItem',

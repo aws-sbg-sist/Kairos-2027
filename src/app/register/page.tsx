@@ -21,7 +21,8 @@ import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { MagneticButton } from '@/components/animation/MagneticButton';
 import { KonfHubBrandMark } from '@/components/partners/KonfHubBrandMark';
 import { ElevenLabsBrandMark } from '@/components/sponsors/ElevenLabsBrandMark';
-import { ELEVENLABS_SPONSOR, KONFHUB_PARTNER } from '@/lib/config';
+import { AUTHORITATIVE_PRIZE_DESCRIPTION, ELEVENLABS_SPONSOR, EVENT_CONFIG, KONFHUB_PARTNER } from '@/lib/config';
+import { trackKairosEvent } from '@/lib/analytics';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
 
@@ -61,7 +62,7 @@ export default function RegisterPage() {
               </h1>
 
               <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                KonfHub is the Official Registration Partner for KAIROS 2027. Complete your registration directly on our official KonfHub event page to compete in the 48-hour AWS Cloud hackathon at Sathyabama IST, Chennai.
+                KonfHub is the Official Registration Partner for KAIROS 2027 (not an event sponsor). Registration opened {EVENT_CONFIG.dates.registrationOpenedDisplay} and Online Round closes {EVENT_CONFIG.dates.onlineRoundDeadlineDisplay}. Online Round fee: <strong className="text-white">{EVENT_CONFIG.fees.onlineRound.display}</strong> · Offline Grand Finale fee (selected finalists): <strong className="text-white">{EVENT_CONFIG.fees.offlineRound.display}</strong>.
               </p>
             </div>
           </ScrollReveal>
@@ -106,6 +107,7 @@ export default function RegisterPage() {
                     onClick={() => {
                       sound?.playClick();
                       haptics?.heavy();
+                      trackKairosEvent('konfhub_registration_click', { source: 'register_page' });
                     }}
                     className="cyber-beam-border min-h-[54px] px-8 sm:px-10 py-4 rounded-2xl text-sm sm:text-base font-bold text-white btn-primary-themed shadow-2xl shadow-purple-900/50 inline-flex items-center justify-center gap-2.5 shine-hover group"
                   >
@@ -131,37 +133,37 @@ export default function RegisterPage() {
                   <div className="p-3.5 rounded-2xl bg-slate-950/85 border border-white/10 space-y-1">
                     <div className="flex items-center gap-1.5 text-[11px] font-mono text-purple-300">
                       <Calendar className="w-3.5 h-3.5" />
-                      <span>FINALE DATES</span>
+                      <span>ONLINE &amp; FINALE</span>
                     </div>
-                    <div className="text-sm font-bold text-white">Jan 22–24, 2027</div>
-                    <div className="text-[11px] text-slate-400">48 Hours Non-Stop</div>
+                    <div className="text-sm font-bold text-white">Cutoff Jan 4 · Finale Jan 22–24</div>
+                    <div className="text-[11px] text-slate-400">6:00 PM IST · 48h clock Jan 22–24</div>
                   </div>
 
                   <div className="p-3.5 rounded-2xl bg-slate-950/85 border border-white/10 space-y-1">
                     <div className="flex items-center gap-1.5 text-[11px] font-mono text-sky-300">
                       <Users className="w-3.5 h-3.5" />
-                      <span>TEAM SIZE</span>
+                      <span>STAGE FEES (3–5 / TEAM)</span>
                     </div>
-                    <div className="text-sm font-bold text-white">3 to 5 Builders</div>
-                    <div className="text-[11px] text-slate-400">Cross-college permitted</div>
+                    <div className="text-sm font-bold text-white">₹400/team · ₹400/person</div>
+                    <div className="text-[11px] text-slate-400">Online team fee · Offline per person</div>
                   </div>
 
                   <div className="p-3.5 rounded-2xl bg-slate-950/85 border border-white/10 space-y-1">
                     <div className="flex items-center gap-1.5 text-[11px] font-mono text-amber-300">
                       <Trophy className="w-3.5 h-3.5" />
-                      <span>PRIZE POOL</span>
+                      <span>COMBINED PRIZE VALUE</span>
                     </div>
-                    <div className="text-sm font-bold text-white">₹14 Lakhs Total</div>
-                    <div className="text-[11px] text-slate-400">Open Innovation Awards</div>
+                    <div className="text-sm font-bold text-white">₹14 Lakh Total Value</div>
+                    <div className="text-[11px] text-slate-400">Cash, tech credits &amp; rewards</div>
                   </div>
 
                   <div className="p-3.5 rounded-2xl bg-slate-950/85 border border-white/10 space-y-1">
                     <div className="flex items-center gap-1.5 text-[11px] font-mono text-emerald-300">
                       <MapPin className="w-3.5 h-3.5" />
-                      <span>VENUE</span>
+                      <span>VENUE &amp; FINALISTS</span>
                     </div>
-                    <div className="text-sm font-bold text-white">Sathyabama IST</div>
-                    <div className="text-[11px] text-slate-400">Indoor Stadium, Chennai</div>
+                    <div className="text-sm font-bold text-white">75 Finalist Teams</div>
+                    <div className="text-[11px] text-slate-400">Sathyabama Indoor Stadium, Chennai</div>
                   </div>
                 </div>
               </div>
@@ -179,7 +181,7 @@ export default function RegisterPage() {
                     <span>{ELEVENLABS_SPONSOR.badge} · ElevenLabs</span>
                   </div>
                   <p className="text-xs text-slate-300">
-                    ElevenLabs is an official sponsor of KAIROS 2027. All awards are part of the ₹14 Lakhs total prize pool.
+                    {ELEVENLABS_SPONSOR.name} is the confirmed official sponsor of KAIROS 2027. {AUTHORITATIVE_PRIZE_DESCRIPTION}
                   </p>
                 </div>
               </div>

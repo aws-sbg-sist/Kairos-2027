@@ -171,6 +171,7 @@ export const Hourglass3DModel: React.FC<Hourglass3DModelProps> = ({ className = 
             src="/assets/kairos-hourglass.png"
             alt="KAIROS 3D Hourglass"
             fill
+            sizes="(max-width: 640px) 128px, 160px"
             className="object-contain filter drop-shadow-2xl"
           />
         </div>

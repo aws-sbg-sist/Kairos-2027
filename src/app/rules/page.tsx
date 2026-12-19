@@ -38,7 +38,7 @@ export default function RulesPage() {
             <span>/</span>
             <span className="text-purple-400 font-mono">Rules & Governance</span>
             <span aria-hidden="true">·</span>
-            <time dateTime="2026-12-05" className="text-slate-400 font-mono">Updated Dec 5, 2026</time>
+            <time dateTime="2026-12-19" className="text-slate-400 font-mono">Updated Dec 19, 2026</time>
           </div>
 
           {/* Header */}
@@ -47,8 +47,9 @@ export default function RulesPage() {
               <div className="relative w-4 h-4 rounded overflow-hidden">
                 <Image
                   src="/assets/rules.png"
-                  alt="Governance Rules"
+                  alt=""
                   fill
+                  sizes="16px"
                   className="object-contain"
                 />
               </div>
@@ -82,6 +83,7 @@ export default function RulesPage() {
                     src="/assets/rules.png"
                     alt="Student IP Protection Charter"
                     fill
+                    sizes="64px"
                     className="object-contain p-2"
                   />
                 </div>
@@ -167,26 +169,31 @@ export default function RulesPage() {
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-white">2. Team Formation &amp; Community Verification</h2>
-                  <p className="text-xs text-slate-400">Merit-based admission with mandatory AWS SBGL community compliance</p>
+                  <p className="text-xs text-slate-400">Merit-based selection · AWS integration encouraged, not mandatory</p>
                 </div>
               </div>
 
               <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
                   <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
                     <div className="text-xs text-slate-400 font-mono">Roster Size</div>
-                    <div className="text-lg font-bold text-white">3 to 5 Builders</div>
-                    <div className="text-[11px] text-slate-400 mt-1">Cross-institutional teams permitted</div>
+                    <div className="text-lg font-bold text-white">3–5 Members</div>
+                    <div className="text-[11px] text-slate-400 mt-1">UG &amp; PG students across India</div>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-                    <div className="text-xs text-slate-400 font-mono">Tournament Format</div>
-                    <div className="text-lg font-bold text-sky-400">2-Phase Sprint</div>
-                    <div className="text-[11px] text-slate-400 mt-1">Online Round → Offline 48hr Hackathon</div>
+                    <div className="text-xs text-slate-400 font-mono">Online Round Fee</div>
+                    <div className="text-lg font-bold text-sky-400">{EVENT_CONFIG.fees.onlineRound.display}</div>
+                    <div className="text-[11px] text-slate-400 mt-1">Open Innovation · Cutoff Jan 4, 6:00 PM IST</div>
+                  </div>
+                  <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                    <div className="text-xs text-slate-400 font-mono">Offline Finale Fee</div>
+                    <div className="text-lg font-bold text-amber-300">{EVENT_CONFIG.fees.offlineRound.display}</div>
+                    <div className="text-[11px] text-slate-400 mt-1">75 finalist teams · Tracks revealed in person</div>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
                     <div className="text-xs text-slate-400 font-mono">Official Registration</div>
                     <div className="text-lg font-bold text-purple-400">KonfHub Only</div>
-                    <div className="text-[11px] text-slate-400 mt-1">Exclusively at konfhub.com/kairos-2027</div>
+                    <div className="text-[11px] text-slate-400 mt-1">Official Registration Partner</div>
                   </div>
                 </div>
 
@@ -407,14 +414,14 @@ export default function RulesPage() {
 
             {/* Complete Frequently Asked Questions Reference */}
             <ScrollReveal direction="up" distance={20}>
-            <div id="faq" className="p-8 rounded-3xl bg-slate-900/92 border border-slate-800 shadow-xl cyber-edge-card">
+            <div id="faq" className="p-8 rounded-3xl bg-slate-900/92 border border-slate-800 shadow-xl cyber-edge-card scroll-mt-24">
               <div className="mb-6">
-                <h2 className="text-xl font-bold text-white">6. Complete Participant FAQ</h2>
-                <p className="text-xs text-slate-400 mt-1">Full answers on team composition, qualifier deliverables, venue welfare, and onboarding steps</p>
+                <h2 className="text-xl font-bold text-white">6. Complete Official FAQ ({FAQS.length} Answers)</h2>
+                <p className="text-xs text-slate-400 mt-1">Authoritative answers covering format, dates, fees, eligibility, prizes, sponsor, venue, facilities, AWS independence, and partnerships</p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {FAQS.map((item, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                  <div key={idx} className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2 speakable-answer">
                     <h3 className="text-sm font-bold text-white">{item.q}</h3>
                     <p className="text-xs text-slate-300 leading-relaxed">{item.a}</p>
                   </div>

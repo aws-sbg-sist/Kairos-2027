@@ -30,7 +30,7 @@ export default function SchedulePage() {
                 className="hidden sm:inline-flex items-center gap-1.5 text-purple-300 hover:text-white font-mono transition-colors"
               >
                 <Calendar className="w-3.5 h-3.5" />
-                <span>Open Innovation Brief</span>
+                <span>Tracks &amp; Format</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

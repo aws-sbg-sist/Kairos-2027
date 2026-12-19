@@ -4,11 +4,10 @@ import { getSiteUrl } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
-  const now = new Date();
 
   return getPublicSeoRoutes().map((route) => ({
-    url: `${baseUrl}${route.path}`,
-    lastModified: now,
+    url: route.path === '/' ? `${baseUrl}/` : `${baseUrl}${route.path}`,
+    lastModified: new Date(`${route.lastModified}T00:00:00+05:30`),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
     images: route.images,

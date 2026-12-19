@@ -43,21 +43,21 @@ const testCases = [
     id: 1,
     category: '1. Direct Factual',
     query: 'What is the total prize pool for KAIROS 2027?',
-    expectedTerms: ['14 Lakhs', '14,00,000'],
-    expectedTopic: '₹14 Lakhs Total Prize Pool'
+    expectedTerms: ['14 lakh', '14,00,000'],
+    expectedTopic: '₹14 Lakh Combined Total Prize Value'
   },
   {
     id: 2,
     category: '1. Direct Factual',
     query: 'When does Online Round registration close?',
-    expectedTerms: ['January 04, 2027', '06:00 PM'],
+    expectedTerms: ['January 4, 2027', '6:00 PM'],
     expectedTopic: 'Key Dates, Deadlines and Event Schedule'
   },
   {
     id: 3,
     category: '1. Direct Factual',
     query: 'What are the exact dates of the 48-hour on-campus finale?',
-    expectedTerms: ['January 22–24, 2027', '48'],
+    expectedTerms: ['January 22', 'January 24, 2027', '48'],
     expectedTopic: 'Key Dates, Deadlines and Event Schedule'
   },
   {
@@ -75,14 +75,14 @@ const testCases = [
     id: 5,
     category: '2. Different Wording / Slang',
     query: 'how much moolah for first place grand champion?',
-    expectedTerms: ['14 Lakhs', '14,00,000'],
-    expectedTopic: '₹14 Lakhs Total Prize Pool'
+    expectedTerms: ['14 lakh', '14,00,000'],
+    expectedTopic: '₹14 Lakh Combined Total Prize Value'
   },
   {
     id: 6,
     category: '2. Different Wording / Slang',
     query: 'is there any entry fee or is it zero cost to participate?',
-    expectedTerms: ['merit', 'evaluation', 'selection'],
+    expectedTerms: ['400 per team', '400 per person'],
     expectedTopic: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property'
   },
   {
@@ -114,8 +114,8 @@ const testCases = [
     id: 10,
     category: '3. Multi-Part Questions',
     query: 'What are the hackathon tracks and problem statements available at KAIROS 2027?',
-    expectedTerms: ['Open Innovation', 'Software', 'Hardware'],
-    expectedTopic: 'Open Innovation — Single Unified Problem Statement (Software & Hardware)'
+    expectedTerms: ['Open Innovation', 'multiple tracks', 'in person'],
+    expectedTopic: 'Two-Stage Competition Format: Online Open Innovation & Offline Multiple Tracks'
   },
   {
     id: 11,
@@ -145,10 +145,10 @@ const testCases = [
     query: 'How much for second place?',
     history: [
       { role: 'user', content: 'Tell me about the prize pool' },
-      { role: 'assistant', content: 'KAIROS 2027 features a ₹14 Lakhs Total Prize Pool.' }
+      { role: 'assistant', content: 'KAIROS 2027 features a ₹14 lakh combined total prize value.' }
     ],
-    expectedTerms: ['14 Lakhs', 'splitup'],
-    expectedTopic: '₹14 Lakhs Total Prize Pool'
+    expectedTerms: ['14 lakh', 'confidential'],
+    expectedTopic: '₹14 Lakh Combined Total Prize Value'
   },
   {
     id: 14,
@@ -159,7 +159,7 @@ const testCases = [
       { role: 'assistant', content: 'Open Innovation lets teams build any unique Software or Hardware solution.' }
     ],
     expectedTerms: ['Bedrock', 'Lambda'],
-    expectedTopic: 'Open Innovation — Single Unified Problem Statement (Software & Hardware)'
+    expectedTopic: 'Two-Stage Competition Format: Online Open Innovation & Offline Multiple Tracks'
   },
   {
     id: 15,
@@ -180,7 +180,7 @@ const testCases = [
     id: 16,
     category: '5. Multi-Chunk Synthesis',
     query: 'Give me a breakdown of what finalists get in terms of food, swag, and awards.',
-    expectedTerms: ['meals', '14 Lakhs', '14,00,000'],
+    expectedTerms: ['meals', '14 lakh', '14,00,000'],
     multiChunkCategories: ['Logistics', 'Awards']
   },
   {
@@ -230,7 +230,7 @@ const testCases = [
     id: 22,
     category: '7. Incorrect Assumptions',
     query: 'Since the registration fee is 500 rupees per person, where do we pay?',
-    expectedTerms: ['merit', 'evaluation', 'selection'],
+    expectedTerms: ['400 per team', '400 per person'],
     expectedTopic: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property'
   },
   {

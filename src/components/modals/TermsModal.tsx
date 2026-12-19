@@ -100,8 +100,9 @@ export const TermsModal: React.FC<TermsModalProps> = ({ isOpen, onClose }) => {
             <span>1. 48-Hour Competition Rules</span>
           </h4>
           <ul className="list-disc pl-5 space-y-1.5 text-slate-400">
-            <li>Teams must consist of 3 to 5 eligible student members enrolled in an accredited higher-education institution.</li>
-            <li>All application code must be written between Friday, 22 January 2027 at 12:15 PM IST and Sunday, 24 January 2027 at 12:15 PM IST (48 Hours).</li>
+            <li>Teams must consist of 3 to 5 eligible undergraduate or postgraduate engineering and technology students across India.</li>
+            <li>Registration fees are stage-specific: Online Round is ₹400 per team; Offline Grand Finale is ₹400 per person for selected finalists.</li>
+            <li>The 48-hour Offline Grand Finale competition clock runs from Friday, 22 January 2027 at 12:15 PM IST to Sunday, 24 January 2027 at 12:15 PM IST; check-in opens at 9:30 AM IST on Jan 22 and valedictory activities follow after the clock ends.</li>
             <li>Open-source libraries, frameworks, cloud primitives, and foundation models are fully permitted. Pre-built proprietary applications or unfinished projects authored prior to the clock start are strictly prohibited.</li>
             <li>Repository commit history must reflect steady, authentic development across the 48-hour timeline and will be audited during mandatory checkpoints.</li>
           </ul>

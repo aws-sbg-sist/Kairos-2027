@@ -13,22 +13,15 @@ import { buildShareMetadata } from '@/lib/og';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Venue Guide | KAIROS 2027 Chennai Tamil Nadu',
+  title: 'Venue & Travel Guide | KAIROS 2027 Sathyabama Indoor Stadium, Chennai',
   description:
-    'Sathyabama Indoor Stadium (OMR, Chennai) official venue guide, self-arranged arrival policy, 7 meals & 48hr facilities for KAIROS 2027 hackathon.',
-  keywords: [
-    'Chennai hackathon venue',
-    'Sathyabama University hackathon directions',
-    'Tamil Nadu 48 hour hackathon venue',
-    'OMR Chennai hackathon January 2027',
-    'college hackathon hospitality Chennai',
-  ],
+    'Sathyabama Indoor Stadium (OMR, Chennai 600119) official venue guide for KAIROS 2027: check-in Jan 22 (9:30 AM IST), 48-hour clock, self-arranged arrival, 7 meals, and facilities.',
   alternates: { canonical: `${siteUrl}/venue` },
   ...buildShareMetadata({
     path: '/venue',
-    title: 'Venue Guide — KAIROS 2027',
-    description: 'Sathyabama Indoor Stadium (OMR, Chennai) venue address, check-in details, 7 meals & 48hr facilities.',
-    alt: 'KAIROS 2027 Venue — Sathyabama IST Indoor Stadium, Chennai, Tamil Nadu',
+    title: 'Venue & Travel Guide — KAIROS 2027 Chennai',
+    description: 'Sathyabama Indoor Stadium (OMR, Chennai) address, coordinates, check-in window, 7 meals & facilities.',
+    alt: 'KAIROS 2027 Venue — Sathyabama Indoor Stadium, Chennai, Tamil Nadu',
   }),
 };
 
@@ -36,7 +29,7 @@ export default function VenuePage() {
   const venueFaqs = [
     {
       q: 'Where is KAIROS 2027 hosted in Chennai, Tamil Nadu?',
-      a: 'The Offline 48hr Hackathon Grand Finale takes place from January 22–24, 2027 inside Sathyabama Indoor Stadium at Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu 600119.',
+      a: 'The Phase 2 Offline Grand Finale takes place January 22–24, 2027 at Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu 600119, India. Check-in opens at 9:30 AM IST on Jan 22; the 48-hour competition clock runs 12:15 PM IST Jan 22 to 12:15 PM IST Jan 24, followed by valedictory activities.',
     },
     {
       q: 'How do participants reach Sathyabama Institute of Science and Technology?',
@@ -65,8 +58,8 @@ export default function VenuePage() {
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 12.8711842,
-      longitude: 80.2206614,
+      latitude: EVENT_CONFIG.venue.latitude,
+      longitude: EVENT_CONFIG.venue.longitude,
     },
   };
 
@@ -74,7 +67,7 @@ export default function VenuePage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
       { '@type': 'ListItem', position: 2, name: 'Venue Guide', item: `${siteUrl}/venue` },
     ],
   };
@@ -111,7 +104,7 @@ export default function VenuePage() {
                   <MapPin className="w-3.5 h-3.5 text-sky-400" />
                   OMR · CHENNAI · TAMIL NADU 600119
                 </span>
-                <time dateTime="2026-12-08" className="text-slate-400">Updated December 8, 2026</time>
+                <time dateTime="2026-12-19" className="text-slate-400">Updated December 19, 2026</time>
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight leading-tight">
@@ -124,8 +117,8 @@ export default function VenuePage() {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-200 leading-relaxed speakable-answer">
-                The Phase 2 48-hour Offline Hackathon takes place January 22–24, 2027 at{' '}
-                <strong className="text-white">Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology</strong> on Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu, welcoming the Top 75 shortlisted student teams across India.
+                The Phase 2 Offline Grand Finale takes place January 22–24, 2027 at{' '}
+                <strong className="text-white">Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology</strong> on Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu, welcoming the 75 selected finalist teams (225–375 expected builders) from across India. Check-in opens Jan 22 at 9:30 AM IST; the 48-hour competition clock runs 12:15 PM–12:15 PM IST, followed by the valedictory ceremony.
               </p>
             </header>
           </ScrollReveal>
@@ -154,7 +147,7 @@ export default function VenuePage() {
                   </p>
                   <div className="flex flex-wrap gap-4 pt-1 text-xs font-mono text-slate-400">
                     <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-purple-400" /> Jan 22–24, 2027 (48 Hours)
+                      <Calendar className="w-3.5 h-3.5 text-purple-400" /> Jan 22–24, 2027 (48h Clock + Valedictory)
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-emerald-400" /> Check-In Opens 09:30 AM IST
@@ -243,8 +236,8 @@ export default function VenuePage() {
                       <Utensils className="w-5 h-5" />
                     </div>
                     <div>
-                      <h2 className="text-lg font-bold text-white">48-Hour Hospitality &amp; Arena Safety</h2>
-                      <p className="text-xs text-slate-400">Campus support during the January 22–24 sprint</p>
+                      <h2 className="text-lg font-bold text-white">On-Campus Hospitality &amp; Arena Safety</h2>
+                      <p className="text-xs text-slate-400">Campus support during the January 22–24 Offline Grand Finale</p>
                     </div>
                   </div>
                   <ul className="space-y-2.5 text-sm text-slate-300">

@@ -1,29 +1,20 @@
 import type { Metadata } from 'next';
 import { getSiteUrl } from '@/lib/site';
 import { buildShareMetadata } from '@/lib/og';
-import { KONFHUB_REGISTRATION_URL } from '@/lib/config';
+import { EVENT_CONFIG, KONFHUB_REGISTRATION_URL } from '@/lib/config';
 
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Register via KonfHub | KAIROS 2027 48hr Hackathon Chennai',
+  title: 'Register on KonfHub | KAIROS 2027 National Student Hackathon',
   description:
-    'Register for KAIROS 2027 (Jan 22–24, 2027) at Sathyabama IST, Chennai exclusively through KonfHub, our Official Registration Partner.',
-  keywords: [
-    'register KAIROS 2027 KonfHub',
-    'KonfHub KAIROS 2027',
-    'Chennai hackathon 2027',
-    'January 2027 hackathon Chennai',
-    'Tamil Nadu college hackathon',
-    '48 hours hackathon Chennai',
-    'Sathyabama AWS hackathon',
-  ],
+    'Register for KAIROS 2027 on KonfHub. Online Round (Open Innovation): ₹400 per team, cutoff Jan 4, 2027 at 6:00 PM IST. Offline Grand Finale: ₹400 per person at Sathyabama IST, Chennai.',
   alternates: { canonical: `${siteUrl}/register` },
   ...buildShareMetadata({
     path: '/register',
-    title: 'Register via KonfHub — KAIROS 2027 48hr Hackathon Chennai',
-    description: 'Official registration for KAIROS 2027 (Jan 22–24, 2027) at Sathyabama IST, Chennai runs exclusively on KonfHub.',
-    alt: 'Register via KonfHub - KAIROS 2027 Chennai 48-Hour Hackathon',
+    title: 'Register on KonfHub — KAIROS 2027 National Hackathon',
+    description: 'Online Round: ₹400/team (cutoff Jan 4, 2027 6:00 PM IST) · Offline Finale: ₹400/person · Chennai.',
+    alt: 'Register via KonfHub - KAIROS 2027 National Student Hackathon in Chennai',
   }),
 };
 
@@ -31,17 +22,34 @@ export default function RegisterLayout({ children }: { children: React.ReactNode
   const howToSchema = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: 'How to Register for KAIROS 2027 on KonfHub',
+    name: 'How to Register for KAIROS 2027',
     description:
-      'Complete official team and participant registration for KAIROS 2027 exclusively via KonfHub.',
-    totalTime: 'PT2M',
+      'Step-by-step registration guide for the two-stage KAIROS 2027 national student hackathon via KonfHub.',
     step: [
       {
         '@type': 'HowToStep',
         position: 1,
-        name: 'Register on KonfHub',
-        text: 'Visit the official KonfHub portal at https://konfhub.com/kairos-2027 to register for KAIROS 2027.',
+        name: 'Form an eligible team of 3–5 members',
+        text: EVENT_CONFIG.eligibility,
+      },
+      {
+        '@type': 'HowToStep',
+        position: 2,
+        name: 'Register for the Online Round on KonfHub (₹400 per team)',
+        text: 'Complete Online Round team registration exclusively at https://konfhub.com/kairos-2027 before January 4, 2027 at 6:00 PM IST.',
         url: KONFHUB_REGISTRATION_URL,
+      },
+      {
+        '@type': 'HowToStep',
+        position: 3,
+        name: 'Submit an Open Innovation proposal',
+        text: 'Submit an original software, hardware, or hybrid solution proposal for Phase 1 qualification.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 4,
+        name: 'Offline Grand Finale confirmation (₹400 per person)',
+        text: 'If selected among the 75 finalist teams, complete Offline Grand Finale registration (₹400 per person) and check in at Sathyabama Indoor Stadium, Chennai on January 22, 2027 at 9:30 AM IST.',
       },
     ],
   };
@@ -54,7 +62,7 @@ export default function RegisterLayout({ children }: { children: React.ReactNode
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: siteUrl,
+        item: `${siteUrl}/`,
       },
       {
         '@type': 'ListItem',

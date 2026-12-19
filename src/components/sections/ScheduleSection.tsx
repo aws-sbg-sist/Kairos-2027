@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { EVENT_SCHEDULE } from '@/lib/config';
+import { EVENT_CONFIG, EVENT_SCHEDULE } from '@/lib/config';
 import { Calendar, Clock, Download, AlertCircle, Shield } from 'lucide-react';
 import { sound } from '@/lib/audio';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
@@ -43,23 +43,24 @@ export const ScheduleSection: React.FC = () => {
               <div className="relative w-5 h-5 rounded overflow-hidden">
                 <Image
                   src="/assets/schedule.png"
-                  alt="Schedule"
+                  alt=""
                   fill
+                  sizes="20px"
                   className="object-contain"
                 />
               </div>
-              <span>Online Round → Offline 48hr Hackathon Agenda</span>
+              <span>Online Round → Offline Grand Finale Agenda</span>
             </div>
           </ScrollReveal>
 
           <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
-            <KineticText as="span" immediate={true} text="Offline 48hr" className="justify-center mr-2" />
-            <span className="gradient-text-kairos text-glow-kairos">Hackathon Timetable</span>
+            <KineticText as="span" immediate={true} text="Event Schedule &" className="justify-center mr-2" />
+            <span className="gradient-text-kairos text-glow-kairos">48-Hour Clock</span>
           </h1>
 
           <ScrollReveal direction="up" distance={20} delay={0.14} immediate={true}>
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
-              All times are in Indian Standard Time (IST): 48 hours of continuous building, 3 table-side evaluation checkpoints, visiting engineer floor walkabouts, and all meals provided.
+              All times are in Asia/Kolkata (IST). Registration opened {EVENT_CONFIG.dates.registrationOpenedDisplay}; Online Round cutoff is {EVENT_CONFIG.dates.onlineRoundDeadlineDisplay}. At the venue, check-in opens Jan 22 at 9:30 AM IST, the 48-hour competition clock runs Jan 22 (12:15 PM IST) – Jan 24 (12:15 PM IST), and valedictory/concluding activities follow after the clock ends.
             </p>
           </ScrollReveal>
 
@@ -235,15 +236,15 @@ export const ScheduleSection: React.FC = () => {
           </motion.div>
         </AnimatePresence>
 
-        {/* Full 48-Hour Semantic Timetable */}
-        <div className="mt-12 overflow-x-auto" tabIndex={0} role="region" aria-label="Complete 48-hour event timetable">
+        {/* Full Venue Timetable (IST) */}
+        <div className="mt-12 overflow-x-auto" tabIndex={0} role="region" aria-label="Complete venue event timetable">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <h2 className="text-xl font-bold font-display text-white">
-              Complete 48-Hour Event Timetable (IST)
+              Complete Offline Finale Timetable (Check-In, 48-Hour Clock &amp; Valedictory · IST)
             </h2>
           </div>
           <table className="w-full text-left border-collapse border border-slate-800 rounded-2xl overflow-hidden text-sm">
-            <caption className="sr-only">KAIROS 2027 48-Hour Continuous Agenda and Checkpoint Schedule</caption>
+            <caption className="sr-only">KAIROS 2027 Offline Grand Finale Timetable covering check-in, the 48-hour competition clock, and post-clock valedictory ceremony</caption>
             <thead>
               <tr className="bg-slate-950 border-b border-slate-800 text-xs font-mono text-purple-300 uppercase tracking-wider">
                 <th scope="col" className="px-4 py-3">Day</th>

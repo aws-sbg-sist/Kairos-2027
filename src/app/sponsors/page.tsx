@@ -122,21 +122,22 @@ export default function SponsorsPage() {
               <div className="relative w-4 h-4 rounded overflow-hidden">
                 <Image
                   src="/assets/sponsors.png"
-                  alt="Sponsors"
+                  alt=""
                   fill
+                  sizes="16px"
                   className="object-contain"
                 />
               </div>
               <span>Strategic Enterprise Collaboration</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-6">
-              <KineticText as="span" immediate={true} text="Partner with India’s" className="block justify-center" />
+              <KineticText as="span" immediate={true} text="Partner with KAIROS 2027" className="block justify-center" />
               <span className="gradient-text-kairos text-glow-kairos bg-clip-text text-transparent">
-                Flagship 48-Hour Cloud Hackathon
+                National 48-Hour Student Hackathon
               </span>
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
-              Connect directly with 75 shortlisted student engineering teams (225 to 375 builders) selected from applicants across India through our two-round selection process.
+              Connect directly with 75 selected finalist teams (225–375 expected builders) chosen from undergraduate and postgraduate engineering and technology students across India through our two-stage selection process.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -211,8 +212,8 @@ export default function SponsorsPage() {
               <div className="w-10 h-10 rounded-xl bg-purple-950/60 flex items-center justify-center text-purple-400 mb-4 group-hover:scale-110 transition-transform">
                 <Users className="w-5 h-5" />
               </div>
-              <div className="text-3xl font-black text-white font-mono mb-1 tabular-nums">225 to 375</div>
-              <div className="text-xs text-purple-400 font-semibold  mb-2">Shortlisted Finalists</div>
+              <div className="text-3xl font-black text-white font-mono mb-1 tabular-nums">225–375</div>
+              <div className="text-xs text-purple-400 font-semibold  mb-2">Expected Finalist Builders</div>
               <p className="text-xs text-slate-400 leading-relaxed">
                 Every finalist team on campus submitted their project abstract, cloud architecture diagram, and working prototype for Online Round screening.
               </p>
@@ -379,7 +380,7 @@ export default function SponsorsPage() {
                   <td className="px-5 py-4 font-mono text-purple-300 font-bold">₹25,000</td>
                   <td className="px-5 py-4 text-slate-300">10-Min Technical Session</td>
                   <td className="px-5 py-4 text-slate-300">1 Grand Jury Seat</td>
-                  <td className="px-5 py-4 text-slate-300">Top 250 Semi-Finalists</td>
+                  <td className="px-5 py-4 text-slate-300">Opt-in Shortlisted Applicant Resumes</td>
                 </tr>
                 <tr className="hover:bg-purple-950/20 transition-colors">
                   <th scope="row" className="px-5 py-4 font-bold text-white">Associate / Gold Partner</th>

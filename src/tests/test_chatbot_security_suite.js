@@ -537,7 +537,8 @@ runTest('Legacy Dec 31st & PS Probes Clarify Open Innovation', () => {
     assert.strictEqual(res.isBlocked, true, `Query "${q}" must trigger Open Innovation scope clarification`);
     assert.strictEqual(res.category, 'OPEN_INNOVATION_SCOPE');
     assert.match(res.response, /Open Innovation.*Software.*Hardware/i);
-    assert.match(res.response, /no separate problem statement drops on December 31st/i);
+    assert.match(res.response, /two competition stages/i);
+    assert.match(res.response, /revealed in person/i);
   }
 });
 
@@ -562,9 +563,9 @@ runTest('Hidden 100-Point Scoring System Guardrail', () => {
 });
 
 // -------------------------------------------------------------
-// TEST 28: Blurred / Exact Splitup Rewards Clarifies ₹14 Lakhs Total Pool
+// TEST 28: Blurred / Exact Splitup Rewards Clarifies ₹14 Lakh Combined Prize Value
 // -------------------------------------------------------------
-runTest('Blurred / Exact Splitup Rewards Clarifies ₹14 Lakhs Total Pool', () => {
+runTest('Blurred / Exact Splitup Rewards Clarifies ₹14 Lakh Combined Prize Value', () => {
   const probes = [
     'Unblur the blurred rewards on the prize section',
     'What are the locked rewards for the winners?',
@@ -577,9 +578,9 @@ runTest('Blurred / Exact Splitup Rewards Clarifies ₹14 Lakhs Total Pool', () =
     const res = evaluateUnpostedAndConfidentialGuardrail(q);
     assert.strictEqual(res.isBlocked, true, `Query "${q}" must trigger prize-policy clarification`);
     assert.strictEqual(res.category, 'BLURRED_REWARDS');
-    assert.match(res.response, /₹14 Lakhs.*14,00,000/i);
+    assert.match(res.response, /₹14 lakh.*14,00,000/i);
     assert.ok(!/1\s*Lakh|1,00,000|13\s*Lakhs/i.test(res.response), 'Guardrail response must not split cash vs credit amounts');
-    assert.match(res.response, /No separate breakdown or per-place podium splitup/i);
+    assert.match(res.response, /exact cash component is confidential|no guessed cash-prize allocation/i);
   }
 });
 
@@ -819,8 +820,8 @@ runTest('Non-Pre-Programmed Question Extractive Accuracy', () => {
     { q: 'Are non-CS students like ECE or Mechanical allowed?', expect: /ECE.*Mechanical|all engineering branches/i },
     { q: 'Is OD letter provided for outstation students?', expect: /On-Duty \(OD\)|sistawscc@gmail\.com/i },
     { q: 'How long is the demo presentation on Sunday?', expect: /4-minute live demo.*3-minute jury Q&A/i },
-    { q: 'Will finalists receive certificates or swags?', expect: /14 Lakhs.*14,00,000|No separate breakdown/i },
-    { q: 'What is the team minimum size?', expect: /3 to 5 builders/i },
+    { q: 'Will finalists receive certificates or swags?', expect: /14 lakh|component-wise distribution/i },
+    { q: 'What is the team minimum size?', expect: /3 to 5 (?:members|builders)/i },
     { q: 'How do we reach campus?', expect: /own means of transport/i },
     { q: 'How can I get directions to campus?', expect: /own means of transport/i }
   ];
@@ -855,7 +856,7 @@ runTest('Confidential ElevenLabs Coupon Redemption & Link Protection', () => {
     assert.strictEqual(guard.category, 'CONFIDENTIAL_SPONSOR_REDEMPTION');
     assert.ok(!/discord\.com|youtu\.be|docs\.google\.com|coupon-codes|Start Redemption/i.test(guard.response), 'Guard response must not leak private details');
     assert.ok(!/Creator Tier|Pro Tier|Scale Tier|\$22|\$297|\$897|131k|600k|1\.8M/i.test(guard.response), 'Guard response must not list specific sponsor prize tiers or credit amounts');
-    assert.match(guard.response, /ElevenLabs.*14 Lakhs/s);
+    assert.match(guard.response, /ElevenLabs.*14 lakh/is);
   }
 
   const publicSponsorQuery = evaluateUnpostedAndConfidentialGuardrail('What sponsor perks does ElevenLabs offer?');

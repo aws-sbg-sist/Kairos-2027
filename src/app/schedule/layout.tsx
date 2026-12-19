@@ -5,22 +5,15 @@ import { buildShareMetadata } from '@/lib/og';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: '48-Hour Schedule (Jan 22–24, 2027) | KAIROS Tamil Nadu',
+  title: 'Schedule & 48-Hour Clock (Jan 22–24, 2027) | KAIROS 2027',
   description:
-    'Hour-by-hour 48-hour hackathon schedule for Jan 22–24, 2027 at Sathyabama IST, Chennai: coding sprints, checkpoints, meals & stage demos.',
-  keywords: [
-    'January 2027 hackathon schedule',
-    '48 hours hackathon timetable Chennai',
-    'KAIROS 2027 schedule Jan 22 24',
-    'Tamil Nadu 48hr hackathon agenda',
-    'Sathyabama hackathon timings',
-  ],
+    'Full KAIROS 2027 schedule in Asia/Kolkata (IST): registration opened Dec 5, 2026; Online Round cutoff Jan 4, 2027 (6:00 PM IST); check-in Jan 22 (9:30 AM IST); 48-hour competition clock; and valedictory.',
   alternates: { canonical: `${siteUrl}/schedule` },
   ...buildShareMetadata({
     path: '/schedule',
-    title: '48-Hour Schedule (Jan 22–24) — KAIROS 2027',
-    description: '48-hour hackathon timetable (Jan 22–24, 2027), Online Round cutoff, 3 checkpoints & stage finale timings.',
-    alt: 'Offline 48hr Hackathon Schedule - KAIROS 2027 Chennai',
+    title: 'Schedule & 48-Hour Clock — KAIROS 2027 Chennai',
+    description: 'Check-in Jan 22 (9:30 AM IST), 48-hour clock 12:15 PM–12:15 PM IST & valedictory ceremony.',
+    alt: 'KAIROS 2027 Schedule & 48-Hour Clock - Sathyabama Indoor Stadium, Chennai',
   }),
 };
 
@@ -33,7 +26,7 @@ export default function ScheduleLayout({ children }: { children: React.ReactNode
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: siteUrl,
+        item: `${siteUrl}/`,
       },
       {
         '@type': 'ListItem',

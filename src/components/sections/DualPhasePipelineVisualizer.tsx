@@ -32,12 +32,12 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                 Two-Stage Format
               </span>
               <KineticText
-                text="Online Round → Offline 48hr Hackathon"
-                highlightWords={['Offline', '48hr', 'Hackathon']}
+                text="Online Round → Offline Grand Finale"
+                highlightWords={['Offline', 'Grand', 'Finale']}
                 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight"
               />
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Register exclusively on KonfHub for Phase 1 Online Round screening, followed by the 48-hour on-campus hackathon in Chennai.
+                Two-stage national competition: Phase 1 Online Round (Open Innovation, ₹400 per team, cutoff Jan 4, 2027 at 6:00 PM IST) followed by Phase 2 Offline Grand Finale (75 finalist teams, multiple tracks revealed in person, ₹400 per person).
               </p>
             </div>
 

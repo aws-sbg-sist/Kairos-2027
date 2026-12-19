@@ -34,17 +34,17 @@ export const FinalCTASection: React.FC = () => {
           <h2 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight leading-[1.1]">
             <KineticText
               as="span"
-              text="Ready to Build on AWS?"
+              text="Ready to Build for KAIROS?"
               className="block justify-center"
             />
             <span className="gradient-text-kairos text-glow-kairos block mt-1">
-              48 Hours in Chennai.
+              48-Hour Clock in Chennai.
             </span>
           </h2>
 
           <ScrollReveal direction="up" distance={14} delay={0.12}>
             <p className="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
-              Register your team for KAIROS 2027 (Jan 22–24, 2027) exclusively through our Official Registration Partner, KonfHub.
+              Online Round: ₹400 per team (cutoff Jan 4, 2027 at 6:00 PM IST) · Offline Grand Finale: ₹400 per person for selected finalists. Register exclusively through KonfHub.
             </p>
           </ScrollReveal>
         </div>
@@ -56,7 +56,7 @@ export const FinalCTASection: React.FC = () => {
           </span>
           <span className="px-3 py-1.5 rounded-full bg-slate-900/90 border border-white/10 hover:border-sky-400/50 transition-all hover:-translate-y-0.5 flex items-center gap-1.5 shadow-sm">
             <MapPin className="w-3.5 h-3.5 text-sky-400" />
-            <span>Sathyabama Campus, Chennai, Tamil Nadu</span>
+            <span>Sathyabama Indoor Stadium, Chennai</span>
           </span>
           <span className="px-3 py-1.5 rounded-full bg-purple-950/70 border border-purple-500/40 hover:border-purple-400/70 text-purple-300 font-bold flex items-center gap-1.5 shadow-sm transition-all hover:-translate-y-0.5">
             <ShieldCheck className="w-3.5 h-3.5" />
@@ -64,7 +64,7 @@ export const FinalCTASection: React.FC = () => {
           </span>
           <span className="px-3 py-1.5 rounded-full bg-amber-950/35 border border-amber-500/40 hover:border-amber-400/70 text-amber-300 font-bold flex items-center gap-1.5 shadow-sm transition-all hover:-translate-y-0.5">
             <Trophy className="w-3.5 h-3.5" />
-            <span>₹14 Lakhs Total Prize Pool</span>
+            <span>₹14 Lakh Combined Prize Value</span>
           </span>
         </div>
 

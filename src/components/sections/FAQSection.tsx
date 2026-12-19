@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { FAQS, EVENT_CONFIG } from '@/lib/config';
 import { ChevronDown, Bot, ArrowRight } from 'lucide-react';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
@@ -91,25 +91,21 @@ export const FAQSection: React.FC = () => {
                   />
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      key={`faq-panel-${idx}`}
-                      id={`faq-answer-${idx}`}
-                      role="region"
-                      aria-label={faq.q}
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div className="pl-10 pr-4 pb-5 text-sm text-slate-300 leading-relaxed speakable-answer">
-                        {faq.a}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Keep answer text in SSR HTML for answer engines while animating height smoothly */}
+                <div
+                  id={`faq-answer-${idx}`}
+                  role="region"
+                  aria-label={faq.q}
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="pl-10 pr-4 pb-5 text-sm text-slate-300 leading-relaxed speakable-answer">
+                      {faq.a}
+                    </div>
+                  </div>
+                </div>
               </div>
             );
           })}

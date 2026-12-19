@@ -6,49 +6,68 @@ import { Footer } from '@/components/navigation/Footer';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
+import { AUTHORITATIVE_PRIZE_DESCRIPTION, EVENT_CONFIG, KONFHUB_REGISTRATION_URL } from '@/lib/config';
 import { getSiteUrl } from '@/lib/site';
 import { buildShareMetadata } from '@/lib/og';
 
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Updates & Milestones | KAIROS Jan 2027 Chennai Hackathon',
+  title: 'Updates & Official Milestones | KAIROS 2027 National Hackathon',
   description:
-    'Official milestones, KonfHub registration updates, Jan 4 Online Round cutoff & Jan 22–24, 2027 schedule updates for KAIROS 2027 Open Innovation (Software & Hardware) in Chennai, Tamil Nadu.',
-  keywords: [
-    'KAIROS 2027 updates',
-    'upcoming hackathon announcements 2027',
-    'January 2027 hackathon deadlines Chennai',
-    'Tamil Nadu hackathon dates 2027',
-  ],
+    'Official published announcements and upcoming schedule milestones for KAIROS 2027, including KonfHub registration (₹400/team online, ₹400/person offline), ElevenLabs sponsorship, Jan 4 cutoff, and Jan 22–24 Chennai finale.',
   alternates: { canonical: `${siteUrl}/updates` },
   ...buildShareMetadata({
     path: '/updates',
-    title: 'Updates & Deadlines — KAIROS 2027 Chennai',
-    description: 'Official KonfHub registration live, Open Innovation (Software & Hardware) guide, Jan 4 Online Round cutoff & Top 75 Chennai finale.',
+    title: 'Updates & Milestones — KAIROS 2027 Chennai',
+    description: 'Published announcements and upcoming deadlines for KAIROS 2027 at Sathyabama IST, Chennai.',
     alt: 'KAIROS 2027 Updates & Milestones',
-    type: 'article',
+    type: 'website',
   }),
 };
 
-const MILESTONE_UPDATES = [
+interface MilestoneUpdate {
+  dateIso: string;
+  dateLabel: string;
+  status: string;
+  published: boolean; // True only for announcements already published (<= current date)
+  title: string;
+  summary: string;
+  ctaHref: string;
+  ctaLabel: string;
+}
+
+const MILESTONE_UPDATES: MilestoneUpdate[] = [
+  {
+    dateIso: '2026-12-19',
+    dateLabel: 'December 19, 2026',
+    status: 'FACT UPDATE',
+    published: true,
+    title: 'Verified Event Facts & Stage-Specific Fee Summary Published',
+    summary:
+      `Official documentation now reflects the full two-stage format (Phase 1 Online Open Innovation at ₹400 per team; Phase 2 Offline Grand Finale with multiple tracks revealed in person at ₹400 per person), 75 finalist teams (225–375 expected builders), and exact IST timings. ${AUTHORITATIVE_PRIZE_DESCRIPTION}`,
+    ctaHref: '/about',
+    ctaLabel: 'Read National Event Guide',
+  },
   {
     dateIso: '2026-12-18',
     dateLabel: 'December 18, 2026',
     status: 'PARTNER CONFIRMED',
+    published: true,
     title: 'KonfHub Joins KAIROS 2027 as Official Registration Partner',
     summary:
-      'All team and participant registrations for KAIROS 2027 now run exclusively through KonfHub at konfhub.com/kairos-2027. Register directly on KonfHub to enter Phase 1 Online Round screening.',
-    ctaHref: 'https://konfhub.com/kairos-2027',
+      'All team and participant registrations for KAIROS 2027 run exclusively through KonfHub at konfhub.com/kairos-2027 (not an event sponsor). Online Round fee is ₹400 per team.',
+    ctaHref: KONFHUB_REGISTRATION_URL,
     ctaLabel: 'Register on KonfHub',
   },
   {
     dateIso: '2026-12-17',
     dateLabel: 'December 17, 2026',
     status: 'SPONSOR CONFIRMED',
+    published: true,
     title: 'ElevenLabs Joins KAIROS 2027 as Official Sponsor',
     summary:
-      'ElevenLabs is officially sponsoring KAIROS 2027 as our AI Voice & Audio Platform sponsor. No separate prize or benefit breakdowns are published beyond the ₹14 Lakhs total prize pool.',
+      `ElevenLabs is the confirmed official sponsor of KAIROS 2027 (AI Voice & Audio Platform). ${AUTHORITATIVE_PRIZE_DESCRIPTION}`,
     ctaHref: '/sponsors#elevenlabs',
     ctaLabel: 'View Official Sponsor',
   },
@@ -56,72 +75,85 @@ const MILESTONE_UPDATES = [
     dateIso: '2026-12-05',
     dateLabel: 'December 5, 2026',
     status: 'LIVE NOW',
-    title: 'Official Registration Live on KonfHub',
+    published: true,
+    title: 'Online Round Registration Opened on KonfHub',
     summary:
-      'Builders across India can now register directly on KonfHub (konfhub.com/kairos-2027) for teams of 3–5 engineers entering Phase 1 Online Qualifier.',
-    ctaHref: 'https://konfhub.com/kairos-2027',
+      'Registration opened on December 5, 2026 for undergraduate and postgraduate engineering and technology students across India (teams of 3–5 members; Online Round: ₹400 per team).',
+    ctaHref: KONFHUB_REGISTRATION_URL,
     ctaLabel: 'Register on KonfHub',
   },
   {
     dateIso: '2027-01-04',
-    dateLabel: 'January 4, 2027 · 06:00 PM IST',
-    status: 'DEADLINE',
+    dateLabel: 'January 4, 2027 · 6:00 PM IST',
+    status: 'UPCOMING DEADLINE',
+    published: false,
     title: 'Online Round Qualification Cutoff (3–5 Member Teams)',
     summary:
-      'Online Round architectural blueprints, abstracts, and working GitHub POC prototypes close for review to shortlist the Top 75 national finalist squads.',
+      'Phase 1 Open Innovation proposals (software, hardware, or hybrid ideas) close at 6:00 PM IST on January 4, 2027 to select the 75 finalist teams.',
     ctaHref: '/tracks',
-    ctaLabel: 'Explore Open Innovation Brief',
+    ctaLabel: 'Review Competition Format',
   },
   {
     dateIso: '2027-01-10',
-    dateLabel: 'January 8–10, 2027',
-    status: 'SELECTION',
-    title: 'Top 75 Finalist Teams Announced for Chennai Finale',
+    dateLabel: 'January 8–10, 2027 (Tentative)',
+    status: 'UPCOMING SELECTION',
+    published: false,
+    title: '75 Finalist Teams Announced for Chennai Grand Finale',
     summary:
-      'Shortlisted 75 engineering teams (225–375 student builders) receive official invitation passes and campus check-in details for Sathyabama Indoor Stadium (participants arrive by their own means of transport).',
+      'Selected 75 finalist teams (225–375 expected builders) receive Offline Grand Finale instructions (₹400 per person) and check-in details for Sathyabama Indoor Stadium. Participants arrange their own transport.',
     ctaHref: '/venue',
     ctaLabel: 'View Venue Guide',
   },
   {
     dateIso: '2027-01-22',
     dateLabel: 'January 22–24, 2027',
-    status: 'GRAND FINALE',
-    title: 'Offline 48-Hour Hackathon at Sathyabama Indoor Stadium, Chennai',
+    status: 'UPCOMING FINALE',
+    published: false,
+    title: 'Offline Grand Finale at Sathyabama Indoor Stadium, Chennai',
     summary:
-      'Top 75 finalist teams build non-stop for 48 hours on AWS Cloud with 3 evaluation checkpoints, catered meals, and a ₹14 Lakhs total prize pool.',
+      'Check-in opens January 22, 2027 at 9:30 AM IST. Multiple offline tracks and problem statements are revealed in person at event start. The 48-hour competition clock runs Jan 22 (12:15 PM IST) to Jan 24 (12:15 PM IST), followed by stage demos and the valedictory ceremony.',
     ctaHref: '/schedule',
-    ctaLabel: 'View Full 48-Hour Timetable',
+    ctaLabel: 'View Full Timetable',
   },
 ];
+
+function toAbsoluteUrl(href: string): string {
+  return href.startsWith('http://') || href.startsWith('https://') ? href : `${siteUrl}${href}`;
+}
 
 export default function UpdatesPage() {
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
       { '@type': 'ListItem', position: 2, name: 'Updates & Milestones', item: `${siteUrl}/updates` },
     ],
   };
 
+  // Only emit Article schema for already-published announcements — never for future milestones.
+  const publishedAnnouncements = MILESTONE_UPDATES.filter((item) => item.published);
   const itemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'KAIROS 2027 Hackathon Official Milestones & Releases',
-    numberOfItems: MILESTONE_UPDATES.length,
-    itemListElement: MILESTONE_UPDATES.map((item, idx) => ({
+    name: 'KAIROS 2027 Published Official Announcements',
+    numberOfItems: publishedAnnouncements.length,
+    itemListElement: publishedAnnouncements.map((item, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
       item: {
         '@type': 'Article',
         headline: item.title,
         datePublished: item.dateIso,
-        dateModified: '2026-12-05',
+        dateModified: item.dateIso,
         description: item.summary,
-        url: `${siteUrl}${item.ctaHref}`,
+        url: toAbsoluteUrl(item.ctaHref),
         author: {
           '@type': 'Organization',
-          name: 'AWS Student Builder Group — SIST Chapter',
+          name: EVENT_CONFIG.organizer.chapter,
+        },
+        publisher: {
+          '@id': `${siteUrl}/#organization`,
         },
       },
     })),
@@ -148,7 +180,7 @@ export default function UpdatesPage() {
                   <Bell className="w-3.5 h-3.5 animate-pulse" />
                   OFFICIAL UPDATES
                 </span>
-                <time dateTime="2026-12-17" className="text-slate-400">Updated December 17, 2026</time>
+                <time dateTime="2026-12-19" className="text-slate-400">Updated December 19, 2026</time>
               </div>
               <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
                 <KineticText
@@ -159,7 +191,7 @@ export default function UpdatesPage() {
                 />
               </h1>
               <p className="text-base sm:text-lg text-slate-200 leading-relaxed speakable-answer">
-                Track every official milestone for KAIROS 2027, an upcoming 48-hour hackathon in Chennai, Tamil Nadu running January 22–24, 2027 for the Top 75 student teams.
+                Published announcements and upcoming schedule milestones for KAIROS 2027, a national student technical hackathon hosted January 22–24, 2027 at Sathyabama Indoor Stadium, Chennai (75 finalist teams, 225–375 expected builders).
               </p>
             </header>
           </ScrollReveal>

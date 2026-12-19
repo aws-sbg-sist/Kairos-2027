@@ -38,17 +38,17 @@ const prizeChunks = retrieveKairosKnowledge('What is the total prize pool?');
 assert(prizeChunks.length > 0, 'Should retrieve knowledge chunks for prize query');
 const prizeAnswer = synthesizeLocalAnswer('What is the total prize pool?', prizeChunks);
 assert(
-  (prizeAnswer.includes('14 Lakhs') || prizeAnswer.includes('14,00,000')) &&
+  (prizeAnswer.includes('14 lakh') || prizeAnswer.includes('14,00,000')) &&
     !prizeAnswer.includes('1 Lakh Cash') &&
     !prizeAnswer.includes('13 Lakhs'),
-  'Prize answer must state ₹14 Lakhs Total Prize Pool without cash/credit breakdown'
+  'Prize answer must state ₹14 lakh combined total prize value without guessed cash/credit breakdown'
 );
-console.log('✓ TEST 2 PASSED: RAG retrieval & answer synthesis for ₹14 Lakhs Total Prize Pool verified.');
+console.log('✓ TEST 2 PASSED: RAG retrieval & answer synthesis for ₹14 lakh combined prize value verified.');
 
 // Test Tracks / Open Innovation Query
 const trackChunks = retrieveKairosKnowledge('tell me about open innovation software and hardware ideas');
 const trackAnswer = synthesizeLocalAnswer('tell me about open innovation software and hardware ideas', trackChunks);
-assert(trackAnswer.includes('Open Innovation') && trackAnswer.includes('Software') && trackAnswer.includes('Hardware') && trackAnswer.includes('Amazon Bedrock'), 'Open Innovation answer must cover Software, Hardware & Bedrock guidance');
+assert(trackAnswer.includes('Open Innovation') && trackAnswer.includes('Software') && trackAnswer.includes('Hardware') && trackAnswer.includes('revealed in person'), 'Track answer must explain Phase 1 Open Innovation & Phase 2 offline tracks revealed in person');
 console.log('✓ TEST 3 PASSED: RAG retrieval & answer synthesis for Tracks verified.');
 
 // Test Referral Query
@@ -62,7 +62,7 @@ const elevenChunks = retrieveKairosKnowledge('What sponsor perks and credits doe
 const elevenAnswer = synthesizeLocalAnswer('What sponsor perks and credits does ElevenLabs offer?', elevenChunks);
 assert(
   elevenAnswer.includes('ElevenLabs') &&
-    elevenAnswer.includes('14 Lakhs') &&
+    (elevenAnswer.includes('14 lakh') || elevenAnswer.includes('14 Lakhs')) &&
     !elevenAnswer.includes('Creator Tier') &&
     !elevenAnswer.includes('Pro Tier') &&
     !elevenAnswer.includes('Scale Tier') &&

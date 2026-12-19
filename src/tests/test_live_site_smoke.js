@@ -147,31 +147,33 @@ async function run() {
     }
     console.log(`[PASS] All ${publicRoutes.length} public SSR routes return 200 with strict CSP and zero X-XSS-Protection`);
 
-    // 1a. Homepage displays ₹14 Lakhs Total Prize Pool, KonfHub exclusive registration partner, ElevenLabs sponsor & meal terminology
+    // 1a. Homepage displays ₹14 lakh combined prize value, stage-specific fees, KonfHub exclusive registration partner, ElevenLabs sponsor & meal terminology
     total++;
     const homeRes = await httpReq(`${BASE_URL}/`);
-    assert.ok(homeRes.body.includes('₹14 Lakhs Total Prize Pool') && homeRes.body.includes('14,00,000'), 'Homepage must display ₹14 Lakhs Total Prize Pool');
+    assert.ok(homeRes.body.includes('₹14 lakh') && homeRes.body.includes('14,00,000'), 'Homepage must display ₹14 lakh combined prize value');
     assert.ok(
       !homeRes.body.includes('Cash Pool') &&
         !homeRes.body.includes('13 Lakhs') &&
         !homeRes.body.includes('1,00,000') &&
-        !homeRes.body.includes('cash prizes'),
-      'Homepage must not mention cash prize vs credit prize breakdown'
+        !homeRes.body.includes('₹14 lakh in cash') &&
+        !homeRes.body.includes('₹14 Lakhs in cash'),
+      'Homepage must not claim ₹14 lakh entirely in cash or mention guessed cash vs credit splits'
     );
+    assert.ok(homeRes.body.includes('cash prizes, technology credits and sponsor rewards'), 'Homepage must include approved combined prize description');
     assert.ok(!homeRes.body.includes('Rewards &amp; Accolades Locked') && !homeRes.body.includes('Rewards & Accolades Locked'), 'Homepage must no longer show locked rewards notice');
     assert.ok(!homeRes.body.includes('1st Place: Overall Champion') && !homeRes.body.includes('Direct Tech Interview Fast-Track'), 'Homepage must not display unannounced podium splitup cards');
     assert.ok(!/buffet/i.test(homeRes.body), 'Homepage & FAQ must say meal/meals instead of buffet');
-    assert.ok(!/free student registration|₹0|(?:registration|entry|participation)\s+fee/i.test(homeRes.body), 'Homepage must not mention registration/entry fee or ₹0');
+    assert.ok(homeRes.body.includes('₹400 per team') && homeRes.body.includes('₹400 per person'), 'Homepage must clearly state stage-specific fees');
     assert.ok(homeRes.body.includes('https://konfhub.com/kairos-2027') && homeRes.body.includes('konfhub-logo-white.svg'), 'Homepage must display KonfHub registration link and official logo');
     assert.ok(!/2,?000\+\s*Expected|Creator Tier|Pro Tier|Scale Tier|\$22|\$297|\$897|131k credits|600k credits|1\.8M credits/i.test(homeRes.body), 'Homepage must not display 2,000+ expected applicants or specific sponsor prize tier breakdowns');
     assert.ok(!/join the WhatsApp group in Step 3|Opens Tonight 12 AM IST|Register Your Interest/i.test(homeRes.body), 'Homepage must not retain retired 3-step onboarding copy');
     const llmsRes = await httpReq(`${BASE_URL}/llms.txt`);
     assert.strictEqual(llmsRes.statusCode, 200);
-    assert.ok(!/₹0|(?:registration|entry|participation)\s+fee/i.test(llmsRes.body), '/llms.txt must not mention registration/entry fee or ₹0');
+    assert.ok(llmsRes.body.includes('₹400 per team') && llmsRes.body.includes('₹400 per person'), '/llms.txt must list stage-specific fees');
     assert.ok(!/2,?000\+\s*Expected|Creator Tier|Pro Tier|Scale Tier|\$22|\$297|\$897|131k|600k|1\.8M/i.test(llmsRes.body), '/llms.txt must not display 2,000+ expected applicants or specific sponsor prize tier breakdowns');
     assert.ok(llmsRes.body.includes('https://konfhub.com/kairos-2027') && !/Step 3 WhatsApp/i.test(llmsRes.body), '/llms.txt must reflect exclusive KonfHub registration');
     passed++;
-    console.log('[PASS] Homepage ₹14 Lakhs Total Prize Pool, KonfHub partner showcase/CTA, zero 3-step copy, and meal terminology verified');
+    console.log('[PASS] Homepage ₹14 lakh combined value, stage-specific fees, KonfHub partner showcase/CTA, zero 3-step copy, and meal terminology verified');
 
     // 1b. /venue Open Google Maps button links directly to Indoor Stadium pin and states own-transport arrival policy
     total++;
@@ -458,7 +460,7 @@ async function run() {
     passed++;
     console.log('[PASS] POST /api/chatbot enforces strict KAIROS-only scope deflection across single-turn & hijack queries');
 
-    // 10. /api/chatbot accurately answers selection/participation and hardware-bring queries without fee claims
+    // 10. /api/chatbot accurately answers stage-specific fee and hardware-bring questions
     total++;
     const feeRes = await httpReq(`${BASE_URL}/api/chatbot`, {
       method: 'POST',
@@ -469,9 +471,8 @@ async function run() {
     });
     assert.strictEqual(feeRes.statusCode, 200);
     const feeReply = String(feeRes.json?.reply || '');
-    assert.ok(/merit-based/i.test(feeReply), `Participation selection reply must emphasize merit-based evaluation: ${feeReply}`);
-    assert.ok(!/(₹0|100%\s*free|no (?:entry |registration |participation )?fee|zero cost|entry fee|registration fee|participation fee|paid ticket)/i.test(feeReply), `Chatbot reply must never mention registration/entry fees or ₹0: ${feeReply}`);
-    assert.ok(!/^• 7 complimentary (?:buffet )?meals/i.test(feeReply), 'Selection reply must lead with merit policy, not meals list');
+    assert.ok(feeReply.includes('₹400 per team') && feeReply.includes('₹400 per person'), `Participation fee reply must state stage-specific fees: ${feeReply}`);
+    assert.ok(!/^• 7 complimentary (?:buffet )?meals/i.test(feeReply), 'Fee reply must lead with stage-specific fees, not meals list');
 
     const chargerRes = await httpReq(`${BASE_URL}/api/chatbot`, {
       method: 'POST',

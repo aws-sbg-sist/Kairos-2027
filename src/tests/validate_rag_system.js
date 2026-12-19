@@ -61,15 +61,18 @@ console.log(`✓ TEST 2 PASSED: Semantic token retrieval precision verified acro
 const prizeChunks = retrieveKairosKnowledge('What is the total prize pool?');
 const prizeSynthesis = synthesizeLocalAnswer('What is the total prize pool?', prizeChunks);
 assert(
-  (prizeSynthesis.includes('14 Lakhs') || prizeSynthesis.includes('14,00,000')) &&
+  (prizeSynthesis.includes('14 lakh') || prizeSynthesis.includes('14,00,000')) &&
     !prizeSynthesis.includes('1 Lakh Cash') &&
     !prizeSynthesis.includes('13 Lakhs'),
-  'Prize synthesis must state the ₹14 Lakhs total prize pool without cash/credit breakdown'
+  'Prize synthesis must state the ₹14 lakh combined value without guessed cash/credit breakdown'
 );
 
 const dateChunks = retrieveKairosKnowledge('What are the dates of the hackathon?');
 const dateSynthesis = synthesizeLocalAnswer('What are the dates of the hackathon?', dateChunks);
-assert(dateSynthesis.includes('January 22–24, 2027'), 'Date synthesis must include hackathon dates');
+assert(
+  dateSynthesis.includes('January 22') && dateSynthesis.includes('January 24, 2027'),
+  'Date synthesis must include hackathon dates'
+);
 
 const venueChunks = retrieveKairosKnowledge('Where is the hackathon venue located?');
 const venueSynthesis = synthesizeLocalAnswer('Where is the hackathon venue located?', venueChunks);

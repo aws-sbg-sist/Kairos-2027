@@ -13,7 +13,8 @@ import { KineticText } from '@/components/animation/KineticText';
 import { MagneticButton } from '@/components/animation/MagneticButton';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { KonfHubBrandMark } from '@/components/partners/KonfHubBrandMark';
-import { KONFHUB_PARTNER } from '@/lib/config';
+import { EVENT_CONFIG, KONFHUB_PARTNER, ELEVENLABS_SPONSOR } from '@/lib/config';
+import { trackKairosEvent } from '@/lib/analytics';
 
 export const HeroSection: React.FC = () => {
 
@@ -54,27 +55,28 @@ export const HeroSection: React.FC = () => {
               </div>
             </ScrollReveal>
 
-            <h1 id="hero-headline" className="text-3xl sm:text-5xl lg:text-[3.35rem] font-display font-black tracking-tight text-white leading-[1.08]">
+            <h1 id="hero-headline" className="text-3xl sm:text-4xl lg:text-[2.85rem] font-display font-black tracking-tight text-white leading-[1.1]">
               <KineticText
                 as="span"
                 immediate={true}
                 delay={0.08}
-                text="Build your next big idea."
-                className="block justify-center lg:justify-start"
+                text="KAIROS 2027 — National 48-Hour Student Hackathon in India"
+                className="justify-center lg:justify-start"
               />
-              <motion.span
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                className="gradient-text-kairos text-glow-kairos block mt-1"
-              >
-                Live on AWS.
-              </motion.span>
             </h1>
 
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="gradient-text-kairos text-glow-kairos text-lg sm:text-xl font-display font-bold tracking-tight"
+            >
+              Build your next big idea. AWS Cloud encouraged, not mandatory.
+            </motion.p>
+
             <ScrollReveal direction="up" distance={16} delay={0.18} immediate={true}>
-              <p id="hero-description" className="text-base sm:text-lg text-slate-200 max-w-xl mx-auto lg:mx-0 leading-relaxed speakable-answer">
-                A 48-hour hackathon in Chennai, Tamil Nadu on January 22–24, 2027 at Sathyabama Indoor Stadium. Built around Open Innovation (Software &amp; Hardware) for teams of 3–5 — register exclusively through KonfHub, our Official Registration Partner.
+              <p id="hero-description" className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto lg:mx-0 leading-relaxed speakable-answer">
+                Hosted at Sathyabama Indoor Stadium, Chennai (Jan 22–24, 2027; check-in Jan 22 at 9:30 AM IST, 48-hour competition clock 12:15 PM–12:15 PM IST, valedictory follows) for undergraduate &amp; postgraduate engineering and technology students across India. Two-stage format: Online Round Open Innovation ({EVENT_CONFIG.fees.onlineRound.display}, cutoff Jan 4, 2027 at 6:00 PM IST) → Offline Grand Finale with multiple tracks revealed in person ({EVENT_CONFIG.fees.offlineRound.display}). 75 finalist teams (225–375 expected builders) · ₹14 lakh combined prize value (cash prizes, technology credits &amp; sponsor rewards) · Official Sponsor: {ELEVENLABS_SPONSOR.name}.
               </p>
             </ScrollReveal>
 
@@ -89,6 +91,7 @@ export const HeroSection: React.FC = () => {
                     onClick={() => {
                       sound?.playClick();
                       haptics?.heavy();
+                      trackKairosEvent('konfhub_registration_click', { source: 'hero_cta' });
                     }}
                     className="cyber-beam-border w-full sm:w-auto min-w-0 px-7 py-3.5 rounded-xl text-base font-bold text-white btn-primary-themed shadow-2xl shadow-purple-900/55 flex items-center justify-center gap-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-400 shine-hover group"
                   >
@@ -102,7 +105,7 @@ export const HeroSection: React.FC = () => {
                   onClick={() => sound?.playClick()}
                   className="min-h-[48px] px-5 py-3 rounded-xl text-sm font-semibold text-purple-200 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 hover:border-purple-400/50 inline-flex items-center justify-center gap-2 transition-all shine-hover group"
                 >
-                  <span>Explore Open Innovation</span>
+                  <span>Explore Competition Format</span>
                   <ArrowRight className="w-3.5 h-3.5 text-purple-400 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
               </div>
@@ -129,11 +132,11 @@ export const HeroSection: React.FC = () => {
               <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-4 text-xs sm:text-sm text-slate-300 pt-1">
                 <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10">
                   <Calendar className="w-4 h-4 text-purple-400 shrink-0" />
-                  January 22–24, 2027 · 48 Hours Non-Stop
+                  Jan 22–24, 2027 · 48-Hr Build Clock
                 </span>
                 <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10">
                   <MapPin className="w-4 h-4 text-sky-400 shrink-0" />
-                  Sathyabama IST, Chennai, Tamil Nadu
+                  Sathyabama Indoor Stadium, Chennai
                 </span>
               </div>
             </ScrollReveal>

@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test:cto": "node src/tests/validate_cto_systems.js",
+    "test:seo": "node src/tests/validate_seo_and_facts.js",
     "indexnow": "node scripts/ping_indexnow.js"
   },
   "dependencies": {

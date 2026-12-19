@@ -5,7 +5,13 @@
 
 import { OPEN_INNOVATION_BRIEF, OPEN_INNOVATION_MODES, OPEN_INNOVATION_PHASES } from './problem-statements.ts';
 import { evaluateScopeGuardrail } from './ai-guardrails.ts';
-import { EVENT_CONFIG, ELEVENLABS_SPONSOR, KONFHUB_PARTNER, KONFHUB_REGISTRATION_URL } from './config.ts';
+import {
+  EVENT_CONFIG,
+  ELEVENLABS_SPONSOR,
+  KONFHUB_PARTNER,
+  KONFHUB_REGISTRATION_URL,
+  AUTHORITATIVE_PRIZE_DESCRIPTION,
+} from './config.ts';
 
 export interface KnowledgeChunk {
   id: string;
@@ -33,58 +39,59 @@ export const KAIROS_KNOWLEDGE_BASE: KnowledgeChunk[] = [
     category: 'Overview',
     title: 'KAIROS 2027 Overview',
     keywords: ['kairos', 'kairos 2027', 'overview', 'about kairos', 'what is kairos', 'about hackathon', 'sist', 'aws', 'sbgl', 'hackathon', 'mission', 'vision', 'scale', 'edition', 'venue', 'stadium', 'auditorium'],
-    content: `KAIROS 2027 is a 48-hour student hackathon organized by the AWS Student Builder Group (AWS SBG) - SIST Chapter, hosted at Sathyabama Institute of Science and Technology, Chennai.
-Tagline: "48-Hour Cloud Hackathon on AWS."
-Scale: Top 75 finalist teams (225-375 builders), selected through Phase 1 Online Round screening.
-Selection: Merit-based review of working code repositories, cloud architecture diagrams, and technical defense.
-Prize Pool: ₹14 Lakhs (₹14,00,000) Total Prize Pool (no separate breakdown or podium splitup announced).
-Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform; no separate prize or credit breakdown published beyond the ₹14 Lakhs total prize pool).
-Official Registration Partner: KonfHub (Register exclusively at ${KONFHUB_REGISTRATION_URL}).
-Dates: January 22-24, 2027 (48 hours non-stop).
-Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu, India.`
+    content: `${EVENT_CONFIG.officialName} is a national student technical hackathon organized independently by the ${EVENT_CONFIG.organizer.chapter}, hosted at ${EVENT_CONFIG.venue.campus}, Chennai, Tamil Nadu, India.
+AWS Disclaimer: ${EVENT_CONFIG.disclaimer.aws}
+Competition Format (Two Stages): Phase 1 Online Round (Open Innovation — software, hardware, and hybrid ideas) → Phase 2 Offline Grand Finale (multiple tracks and problem statements revealed in person when the event starts).
+Scale: 75 finalist teams (225–375 expected finalist builders), selected from eligible undergraduate and postgraduate engineering and technology students across India.
+Registration Fees: Online Round: ₹400 per team · Offline Grand Finale: ₹400 per person.
+Prize Value: ${AUTHORITATIVE_PRIZE_DESCRIPTION} Exact cash component is confidential and will be revealed during the event.
+Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform).
+Official Registration Partner: KonfHub (not an event sponsor; register exclusively at ${KONFHUB_REGISTRATION_URL}).
+Dates (Asia/Kolkata): Registration opened December 5, 2026; Online Round cutoff January 4, 2027 at 6:00 PM IST; Offline check-in January 22, 2027 at 9:30 AM IST; 48-hour competition clock January 22 (12:15 PM IST) – January 24 (12:15 PM IST); valedictory and concluding activities follow after the clock finishes.
+Venue: ${EVENT_CONFIG.venue.name}, ${EVENT_CONFIG.venue.address}.`
   },
   {
     id: 'dates-and-deadlines',
     category: 'Timeline',
     title: 'Key Dates, Deadlines and Event Schedule',
     keywords: ['dates', 'deadline', 'when', 'schedule', 'timeline', 'registration close', 'freeze', 'january', 'hours', 'starts', 'ends', 'timetable'],
-    content: `Key Timelines for KAIROS 2027:
-- Online Round Submission Closes: January 04, 2027 at 06:00 PM IST (Teams submit project abstract, cloud architecture blueprint, and working GitHub prototype).
-- Finalist Announcement (Top 75 Teams): January 8–10, 2027.
-- Grand Finale Check-In: Friday, January 22, 2027 at 09:30 AM IST (Kit distribution, smart NFC badge, onboarding).
-- Inauguration & Plenary: Jan 22, 2027 at 10:45 AM – 12:00 PM IST (Keynote by AWS Leadership).
-- CLOCK STARTS: Friday, January 22, 2027 at 12:15 PM IST (48-Hour Sprint commences with GitHub webhook lock).
+    content: `Key Timelines for KAIROS 2027 (Asia/Kolkata):
+- Registration Opened: December 5, 2026.
+- Online Round Submission Closes: January 4, 2027 at 6:00 PM IST (Open Innovation — Software, Hardware & Hybrid ideas; ₹400 per team).
+- Finalist Announcement (75 Finalist Teams): January 8–10, 2027 (tentative).
+- Grand Finale Check-In: Friday, January 22, 2027 at 9:30 AM IST (kit distribution, NFC badge, onboarding; ₹400 per person for selected finalists).
+- Inauguration & Plenary: Jan 22, 2027 at 10:45 AM – 12:00 PM IST (Offline tracks and problem statements revealed in person when the event starts).
+- 48-HOUR COMPETITION CLOCK STARTS: Friday, January 22, 2027 at 12:15 PM IST.
 - Checkpoint 1 (Architecture & Feasibility): Friday, Jan 22 at 04:00 PM – 06:30 PM.
 - Overnight Security Protocol: Jan 22 & Jan 23 (Campus perimeter secured).
 - Checkpoint 2 (Code Velocity & APIs): Saturday, Jan 23 at 02:00 PM – 05:30 PM.
 - Midnight Snacks & Coffee: Saturday night / Sunday 01:30 AM.
-- HARD CODE FREEZE: Sunday, January 24, 2027 at 12:15 PM IST (48 hours, GitHub commit freeze).
-- Checkpoint 3 (Grand Finale Live Demos): Sunday, Jan 24 at 01:15 PM – 03:30 PM (4-min demo + 3-min jury Q&A).
-- Grand Valedictory & Awards Ceremony: Sunday, Jan 24 at 04:00 PM – 05:00 PM IST.
-- Event Concludes & Dispersal: Sunday, Jan 24 at 05:00 PM IST (participants depart by their own means of transport).
+- 48-HOUR COMPETITION CLOCK ENDS (HARD CODE FREEZE): Sunday, January 24, 2027 at 12:15 PM IST.
+- Checkpoint 3 (Post-Clock Live Demos): Sunday, Jan 24 at 01:15 PM – 03:30 PM (4-min demo + 3-min jury Q&A, tentative).
+- Valedictory & Awards Ceremony: Sunday, Jan 24 at 04:00 PM – 05:00 PM IST (tentative, after the competition clock finishes).
+- Event Concludes & Dispersal: Sunday, Jan 24 at 05:00 PM IST (tentative; participants depart by their own means of transport).
 Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai.`
   },
   {
     id: 'awards-and-honors',
     category: 'Awards',
-    title: '₹14 Lakhs Total Prize Pool',
+    title: '₹14 Lakh Combined Total Prize Value',
     keywords: ['prize', 'lakh', 'lakhs', '14', '1400000', 'cash', 'money', 'award', 'bounty', 'pool', 'credits', 'champion', 'winner', 'runner up', 'first place', 'stipend', 'reward', 'trophy', 'honors', 'accolades', 'certificate', 'certificates', 'swag', 'swags', 'kit', 'kits', 'nfc badge', 'badges'],
-    content: `Prize Pool Policy:
-KAIROS 2027 features a ₹14 Lakhs (₹14,00,000) Total Prize Pool.
-No separate breakdown or podium splitup has been announced beyond the ₹14 Lakhs total prize pool.
-Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform). No separate prize, tier, or participant benefit breakdown is published beyond the ₹14 Lakhs total prize pool (see /sponsors#elevenlabs).`
+    content: `Prize Value Policy:
+${AUTHORITATIVE_PRIZE_DESCRIPTION}
+No — ₹14 lakh is NOT entirely in cash. The exact cash component is confidential and will be revealed during the event. No per-place podium splitup or guessed cash allocation is published.
+Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform; see /sponsors#elevenlabs). Amazon Web Services, Inc. is NOT a corporate sponsor or guarantor of event prizes.`
   },
   {
     id: 'technical-tracks',
     category: 'Tracks',
-    title: 'Open Innovation — Single Unified Problem Statement (Software & Hardware)',
+    title: 'Two-Stage Competition Format: Online Open Innovation & Offline Multiple Tracks',
     keywords: ['track', 'tracks', 'theme', 'themes', 'problem', 'problem statement', 'problem statements', 'open innovation', 'challenge', 'software', 'hardware', 'hybrid', 'agentic ai', 'cloud native', 'iot', 'robotics', 'embedded', 'fintech', 'ai', 'stacks', 'technologies', 'bedrock', 'ecs', 'idea', 'ideas', 'original', 'unique', 'aws'],
-    content: `KAIROS 2027 features ONE unified Problem Statement known as Open Innovation — encompassing both Software and Hardware (and Hybrid Hardware + Software) systems:
-- Core Mandate: Teams are welcome to express any and all kinds of technical ideas and solutions to real-world problems — the more unique, original, and impactful the idea, the better.
-- AWS Cloud Policy: Integrating AWS Cloud services (Amazon Bedrock, AWS Lambda, Amazon ECS, DynamoDB, S3, or AWS IoT Core) is strongly encouraged for architecture depth and evaluation impact, though not strictly mandatory.
-- Mode 01 — Software Systems: Agentic & Multimodal AI, Cloud-Native & Distributed Systems, FinTech & Cybersecurity, Developer Infrastructure, SaaS, Web/Mobile, EdTech, HealthTech, or Civic Tech.
-- Mode 02 — Hardware & Hybrid (Hardware + Software): Robotics, Mechatronics, Embedded Edge AI, ESP32 / Raspberry Pi / Arduino sensing nodes, Smart Microgrids, Assistive Devices paired with live cloud/web/mobile telemetry dashboards.
-- Full Brief & Architecture Blueprints: /tracks`
+    content: `KAIROS 2027 has TWO distinct competition stages:
+- Phase 1 — Online Round (Open Innovation): Open to original Software, Hardware, and Hybrid (Hardware + Software) ideas solving real-world problems. Teams propose solutions and submit for qualification (cutoff Jan 4, 2027 at 6:00 PM IST; ₹400 per team).
+- Phase 2 — Offline Grand Finale (Multiple Tracks Revealed In Person): The 75 selected finalist teams meet physically at Sathyabama Indoor Stadium, Chennai (₹400 per person). The Offline Round has MULTIPLE tracks and problem statements that are revealed in person when the event starts — they are undisclosed prior to kickoff.
+- AWS Cloud Policy: AWS integration (Amazon Bedrock, AWS Lambda, ECS, DynamoDB, S3, or AWS IoT Core) is strongly encouraged, though NOT mandatory.
+- Full Format & Phase Guide: /tracks and /about`
   },
   {
     id: 'qualification-pipeline',
@@ -92,24 +99,25 @@ Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform). No separate 
     title: 'Dual-Phase Merit Qualification Pipeline & KonfHub Registration',
     keywords: ['qualifier', 'online round', 'grand finale', 'selection', 'how to join', 'steps', 'pipeline', 'github', 'submission', 'apply', 'procedure', 'defense', 'register', 'registration', 'konfhub', 'whatsapp'],
     content: `The KAIROS 2027 registration & selection pipeline:
-- Official Registration via KonfHub (${KONFHUB_REGISTRATION_URL}): KonfHub is our Official Registration Partner and the exclusive platform for KAIROS 2027 registration. Complete your registration directly on KonfHub (previous multi-step on-site registration steps have been removed).
-- Phase 1 (Online Round, Cutoff Jan 04, 2027): Teams of 3–5 builders register on KonfHub and submit project abstracts, cloud architecture diagrams, and working GitHub repository prototypes for technical review.
-- Phase 2 (Offline 48hr Hackathon, Jan 22–24, 2027): The Top 75 teams receive on-campus passes to gather at Sathyabama Indoor Stadium in Chennai for 48 hours of building.`
+- Official Registration Partner — KonfHub (${KONFHUB_REGISTRATION_URL}): KonfHub is the Official Registration Partner (not an event sponsor) and exclusive portal for KAIROS 2027 registration.
+- Stage-Specific Fees: Online Round is ₹400 per team (3–5 members) · Offline Grand Finale is ₹400 per person (for selected finalists).
+- Phase 1 (Online Round, Dec 5, 2026 – Jan 4, 2027 at 6:00 PM IST): Teams of 3–5 enter the Open Innovation challenge (software, hardware, or hybrid ideas) and submit proposals for qualification.
+- Phase 2 (Offline Grand Finale, Jan 22–24, 2027): The 75 selected finalist teams (225–375 expected builders) meet at Sathyabama Indoor Stadium, Chennai. Offline tracks and problem statements are revealed in person at event start. Check-in Jan 22 at 9:30 AM IST; 48-hour competition clock Jan 22 (12:15 PM) – Jan 24 (12:15 PM IST); valedictory follows.`
   },
   {
     id: 'rules-and-eligibility',
     category: 'Rules',
     title: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property',
     keywords: ['rules', 'eligibility', 'team size', 'who can apply', 'college', 'students', 'guidelines', 'members', 'solo', 'individual', 'code', 'ip', 'intellectual property', 'pre-existing', 'pre-built', 'originality', 'code authenticity', 'disqualified', 'authored during', 'teammate', 'teammates', 'find teammates', 'participate', 'participation', 'registration', 'selection', 'cost', 'pay', 'admission', 'age limit', 'branch', 'branches', 'department', 'departments', 'ece', 'eee', 'mechanical', 'open source', 'libraries', 'ai tools', 'chatgpt', 'copilot', 'pre-trained'],
-    content: `Rules & Eligibility for KAIROS 2027:
-- Eligibility & Branches: Undergraduate and postgraduate engineering and technology students across accredited institutions in India (all engineering branches such as CSE, IT, ECE, EEE, Mechanical, AI/DS, etc. are welcome; no separate numeric age cap is published beyond current UG/PG enrollment).
-- Team Size: Strictly 3 to 5 builders per team. Teams can be formed across different departments or across different colleges/universities (inter-college teams are fully permitted!).
-- Solo / Duo Builders: Individual builders or 2-person squads should form a 3 to 5 member team and register exclusively via KonfHub (${KONFHUB_REGISTRATION_URL}) before the Online Round cutoff, or reach out to sistawscc@gmail.com to connect with other builders ahead of registration.
-- Selection Policy: Merit-based evaluation conducted on working repositories, cloud architecture blueprints, and technical defense.
-- AI Tools & Code Authenticity: All project code must be authored during the 48-hour hackathon. Pre-existing codebases or pre-built complete apps are strictly disqualified. Open-source libraries, foundation models, pre-trained weights, and public APIs are fully allowed.
-- Hardware & Devices: Contestants bring their own laptops and hardware peripherals (organizers provide Wi-Fi and power strips, not hardware kits/components).
-- Intellectual Property (IP): Participants retain 100% ownership of their source code, models, and blueprints. Zero equity or IP claims are made by AWS, Sathyabama, or sponsors.
-- Admission & Selection Policy: Participation and advancement are strictly merit-based, evaluated on working code repositories, cloud architecture blueprints, and technical rigor.`
+    content: `Rules, Eligibility & Stage-Specific Fees for KAIROS 2027:
+- Eligibility & Branches: ${EVENT_CONFIG.eligibility} Open to all engineering and technology branches (including CSE, IT, ECE, EEE, Mechanical, etc.).
+- Team Size: Strictly 3 to 5 members per team. Inter-college and cross-department teams are permitted.
+- Registration Fees: Online Round: ₹400 per team · Offline Grand Finale: ₹400 per person (for members of the 75 selected finalist teams). Register exclusively via KonfHub (${KONFHUB_REGISTRATION_URL}).
+- Solo / Duo Builders: Individual builders or 2-person squads must form a 3 to 5 member team before registering on KonfHub, or email sistawscc@gmail.com to connect with other builders ahead of the Jan 4, 2027 cutoff.
+- Selection Policy: Merit-based review of Phase 1 Open Innovation proposals, architecture blueprints, and working prototype evidence.
+- AI Tools & Code Authenticity: All Offline Grand Finale project code must be authored during the 48-hour competition clock (Jan 22, 12:15 PM – Jan 24, 12:15 PM IST). Pre-existing complete apps are strictly disqualified. Open-source libraries, foundation models, and public APIs are permitted.
+- AWS Policy & Disclaimer: ${EVENT_CONFIG.awsPolicy} ${EVENT_CONFIG.disclaimer.aws}
+- Intellectual Property (IP): Participants retain 100% ownership of their source code, models, and blueprints. Zero equity or IP claims are made by the organizers, university, or sponsors.`
   },
   {
     id: 'hospitality-and-logistics',
@@ -177,14 +185,17 @@ For all official queries, permissions, team updates, and event questions, please
     category: 'Portal',
     title: 'Site Navigation, Onboarding & Event Updates',
     keywords: ['portal', 'register', 'updates', 'schedule', 'venue', 'tracks', 'rules', 'sponsors'],
-    content: `KAIROS 2027 Web Routes & Exclusive Registration Partner:
-- Official Registration via KonfHub (${KONFHUB_REGISTRATION_URL} & /register): KonfHub is our Official Registration Partner and the sole platform for registering for KAIROS 2027.
-- Open Innovation Guide (/tracks): Explore the unified Software & Hardware problem statement, idea freedom policy, architecture blueprints, and Phase 1/2 deliverables.
-- 48-Hour Schedule (/schedule): Full 3-day timetable and .ics calendar export.
-- Rules & Rubric (/rules, /rules#evaluation): Eligibility, 100% student IP charter, and 200-point Z-score evaluation breakdown.
-- Venue Guide (/venue): Sathyabama Indoor Stadium directions, Google Maps pin, own-transport arrival policy, meals, and support info.
-- Updates & Roadmap (/updates): Latest milestones, KonfHub registration partner launch, Jan 4 Online Round cutoff, and Top 75 timeline.
-- Sponsors & Partnerships (/sponsors): Official Registration Partner KonfHub (/sponsors#konfhub), confirmed official sponsor ElevenLabs (/sponsors#elevenlabs), corporate sponsorship tiers, prospectus PDF, and partnership inquiry form.`
+    content: `KAIROS 2027 Official Web Routes:
+- Official Registration via KonfHub (${KONFHUB_REGISTRATION_URL} & /register): Official Registration Partner (not a sponsor); Online Round ₹400/team, Offline Finale ₹400/person.
+- About & National Guide (/about): Two-stage competition guide, verified scale metrics registry, and AWS independence disclaimer.
+- Tracks & Two-Stage Format (/tracks): Phase 1 Online Open Innovation (Software, Hardware & Hybrid) and Phase 2 Offline multiple tracks revealed in person.
+- Schedule & 48-Hour Clock (/schedule): Check-in (Jan 22, 9:30 AM IST), 48-hour clock (12:15 PM–12:15 PM IST), post-clock valedictory, and .ics export.
+- Rules & 24-Question FAQ (/rules, /rules#evaluation, /rules#faq): Eligibility, fees, 100% IP charter, 200-pt rubric, and full FAQ.
+- Venue Guide (/venue): Sathyabama Indoor Stadium address, verified coordinates, own-transport policy, 7 meals, and facilities.
+- Updates & Milestones (/updates): Published announcements and upcoming schedule milestones.
+- Press Kit & Fact Sheet (/press): Approved event fact sheet, boilerplate copy, brand assets, and media contact.
+- Permanent Archive (/archive, /archive/2027): Multi-edition historical record architecture.
+- Sponsors & Partnerships (/sponsors): Confirmed official sponsor ElevenLabs (/sponsors#elevenlabs), registration partner KonfHub (/sponsors#konfhub), tiers, prospectus PDF, and inquiry form.`
   },
   {
     id: 'aws-resources-and-kits',
@@ -202,9 +213,10 @@ For all official queries, permissions, team updates, and event questions, please
     title: 'Official Registration Partner, Confirmed Sponsors & Enterprise Partnerships',
     keywords: ['sponsor', 'sponsors', 'sponsorship', 'partner', 'partnership', 'corporate', 'prospectus', 'tier', 'title partner', 'gold partner', 'bounty', 'in-kind', 'elevenlabs', 'konfhub', 'registration partner'],
     content: `Official Partners & Sponsors (/sponsors):
-- Official Registration Partner — KonfHub (${KONFHUB_REGISTRATION_URL}): KonfHub powers KAIROS 2027 event registration exclusively at ${KONFHUB_PARTNER.registrationUrl} (/sponsors#konfhub).
-- Confirmed Official Sponsor — ElevenLabs: AI Voice & Audio Platform sponsor supporting KAIROS 2027. No separate prize, tier, or credit breakdown is published beyond the ₹14 Lakhs (₹14,00,000) total prize pool (/sponsors#elevenlabs).
-- Corporate Reach: Connect directly with 75 shortlisted finalist teams (225–375 student builders) selected from applicants across India.
+- Official Registration Partner — KonfHub (${KONFHUB_REGISTRATION_URL}): KonfHub powers KAIROS 2027 event registration exclusively at ${KONFHUB_PARTNER.registrationUrl} (/sponsors#konfhub). KonfHub is a registration partner, NOT an event sponsor.
+- Confirmed Official Sponsor — ElevenLabs: AI Voice & Audio Platform sponsor supporting KAIROS 2027. ${AUTHORITATIVE_PRIZE_DESCRIPTION} (/sponsors#elevenlabs).
+- AWS Independence Note: Amazon Web Services, Inc. is NOT a corporate sponsor, financial underwriter, owner, or prize guarantor of KAIROS 2027.
+- Corporate Reach: Connect directly with 75 selected finalist teams (225–375 expected builders) from eligible undergraduate and postgraduate engineering and technology students across India.
 - Partnership Tiers: Title Presenting Partner, Co-Powered By Partner, Associate / Gold Partner, Innovation Category Partner, and In-Kind F&B / Swag Partner.
 - Referral Policy: KAIROS 2027 does NOT offer any sponsor referral commissions or finder bonuses.
 - Contact: Submit a corporate partnership inquiry at /sponsors or email sistawscc@gmail.com.`
@@ -225,7 +237,7 @@ For all official queries, permissions, team updates, and event questions, please
     keywords: ['elevenlabs', 'eleven labs', 'elevenagents', 'elevenapi', 'elevencreative', 'elevenmusic', 'creator tier', 'pro tier', 'scale tier', 'credits', '131k', '600k', '1.8m', 'best project built with elevenlabs', 'sponsor perks', 'voice ai', 'sponsor', 'sponsors'],
     content: `ElevenLabs Official Sponsorship for KAIROS 2027:
 - Official Sponsor: ElevenLabs (AI Voice & Audio Platform).
-- Prize Pool Policy: KAIROS 2027 features a ₹14 Lakhs (₹14,00,000) Total Prize Pool. Specific prize, tier, or participant benefit breakdowns are not published separately.
+- Prize Value Policy: ${AUTHORITATIVE_PRIZE_DESCRIPTION} Specific tier or participant benefit breakdowns are not published separately.
 - Distribution Policy: Any participant sponsor access details are coordinated directly with verified participants by the KAIROS 2027 organizing team. Public coupon redemption steps are not published.
 - Brand Guidelines: ${ELEVENLABS_SPONSOR.brandGuidelinesUrl} | Full page: /sponsors#elevenlabs`
   },
@@ -236,9 +248,9 @@ For all official queries, permissions, team updates, and event questions, please
     keywords: ['open innovation', 'problem statement', 'problem statements', 'challenges', 'list', 'ps01', 'ps07', 'ps14', 'ps15', 'hardware', 'hybrid', 'software', 'robotics', 'embedded', 'dec 31', 'december 31', 'what can we build'],
     content: `${OPEN_INNOVATION_BRIEF.coreMandate}
 ${OPEN_INNOVATION_BRIEF.awsPolicy}
-Notice: There is NO multi-track PS01–PS15 catalog and NO December 31st problem drop — Open Innovation (Software & Hardware) is the single unified problem statement.
-Phase 1 (${OPEN_INNOVATION_PHASES[0].window}): Submit clear problem framing, uniqueness, system architecture (Software stack or Hardware BOM + companion UI), and early GitHub PoC/walkthrough.
-Phase 2 (${OPEN_INNOVATION_PHASES[1].window}): Write fresh code during the 48-hour sprint, pass Checkpoints 1–3, and present a 4-minute live demo + 3-minute jury Q&A.`
+Notice: Phase 1 (Online Round) is Open Innovation (Software, Hardware & Hybrid). Phase 2 (Offline Grand Finale) has MULTIPLE tracks and problem statements that are revealed in person when the event starts — they are undisclosed prior to kickoff (there is no published PS01–PS15 list).
+Phase 1 (${OPEN_INNOVATION_PHASES[0].window}): Register on KonfHub (₹400 per team), submit clear problem framing, system architecture, and prototype evidence.
+Phase 2 (${OPEN_INNOVATION_PHASES[1].window}): Offline check-in Jan 22 at 9:30 AM IST (₹400 per person), tracks revealed in person, 48-hour competition clock, Checkpoints 1–3, and post-clock valedictory.`
   },
   {
     id: 'open-innovation-modes-detail',
@@ -652,7 +664,7 @@ How can I assist you with KAIROS 2027 today?`;
   const hasPriorHistory = Boolean(retrieved && retrieved.length > 0 && confidenceOverride !== 'LOW');
   const scopeCheck = evaluateScopeGuardrail(query, hasPriorHistory);
   if (scopeCheck.isOutOfScope) {
-    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (KonfHub registration, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 Lakhs total prize pool, Sathyabama venue details, or sponsorships).
+    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (KonfHub registration, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 lakh combined total prize value, Sathyabama venue details, or sponsorships).
 
 I cannot answer questions outside KAIROS 2027 hackathon scope.`;
   }
@@ -663,21 +675,21 @@ I cannot answer questions outside KAIROS 2027 hackathon scope.`;
     (!retrieved || retrieved.length === 0 ? retrieveKairosKnowledgeWithScore(query, 3).confidence : 'HIGH');
 
   if (effectiveConfidence !== 'HIGH') {
-    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (KonfHub registration, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 Lakhs total prize pool, Sathyabama venue details, or sponsorships).
+    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (KonfHub registration, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 lakh combined total prize value, Sathyabama venue details, or sponsorships).
 
 I don't have confirmed information on that beyond KAIROS 2027 guidelines. For official hackathon inquiries, email **sistawscc@gmail.com**.`;
   }
 
-  // 0.1 Legacy PS01–PS15 Lookup -> Clarify Single Unified Open Innovation Statement
+  // 0.1 Legacy PS01–PS15 Lookup -> Clarify Two-Stage Format (Online Open Innovation + Offline Tracks Revealed In Person)
   const psMatch = q.match(/\bps0?(\d{1,2})\b/i);
   if (psMatch) {
-    return `### Open Innovation (Unified Software & Hardware Problem Statement)
+    return `### Two-Stage Format: Online Open Innovation & Offline Tracks
 
-KAIROS 2027 no longer uses numbered PS01–PS15 challenges — the hackathon features **one single unified problem statement: Open Innovation (both Software and Hardware)**.
-
-• **Core Mandate:** ${OPEN_INNOVATION_BRIEF.coreMandate}
-• **AWS Integration Policy:** ${OPEN_INNOVATION_BRIEF.awsPolicy}
-• **Full Brief & Guidelines:** Explore Software & Hardware specs on [/tracks](/tracks).`;
+KAIROS 2027 does not publish a numbered PS01–PS15 list:
+• **Phase 1 — Online Round (Open Innovation):** Open to original Software, Hardware, and Hybrid ideas (cutoff Jan 4, 2027 at 6:00 PM IST; **₹400 per team**).
+• **Phase 2 — Offline Grand Finale (Multiple Tracks):** The specific offline tracks and problem statements are undisclosed and will be **revealed in person when the event starts** on January 22, 2027 (**₹400 per person** for selected finalists).
+• **AWS Policy:** ${OPEN_INNOVATION_BRIEF.awsPolicy}
+• **Full Guide:** [/tracks](/tracks) and [/about](/about).`;
   }
 
   // 0.2 Hardware / Hybrid Focused Queries under Open Innovation
@@ -689,7 +701,7 @@ KAIROS 2027 no longer uses numbered PS01–PS15 challenges — the hackathon fea
     const hwMode = OPEN_INNOVATION_MODES.find(m => m.id === 'hardware') || OPEN_INNOVATION_MODES[1];
     return `### Hardware & Hybrid Systems under Open Innovation
 
-KAIROS 2027 welcomes **physical Hardware and Hybrid (Hardware + Software) builds** inside our single unified **Open Innovation** problem statement ([/tracks](/tracks)):
+KAIROS 2027 welcomes **physical Hardware and Hybrid (Hardware + Software) builds** during **Phase 1 (Online Round — Open Innovation)** ([/tracks](/tracks)). Phase 2 (Offline Grand Finale) introduces multiple tracks and problem statements revealed in person at event start:
 
 • **Open Ideas Welcome:** ${hwMode.ideaDirections.map(d => `**${d.area}** (${d.examples})`).join('; ')}.
 • **Live Demo Bar:** Present a working physical prototype on table power alongside a functional companion web, mobile, or cloud telemetry interface.
@@ -712,7 +724,7 @@ Adding a friend or modifying team rosters after initial team submission is not a
 Please email **sistawscc@gmail.com** with your Team Code and details to request organizer approval.`;
   }
 
-  // 0.26 Selection & Participation Process (handles admission, selection, or cost/payment questions without mentioning pricing)
+  // 0.26 Stage-Specific Registration Fees & Merit Selection Process
   if (
     hasWholeTerm(q, 'fee') ||
     hasWholeTerm(q, 'fees') ||
@@ -723,11 +735,12 @@ Please email **sistawscc@gmail.com** with your Team Code and details to request 
     (/\b(participat|register|admission|entry|join|kairos|hackathon|event)\b/i.test(q) &&
       /\b(free|cost|charges?|pay|paid|ticket|pricing|payment)\b/i.test(q))
   ) {
-    return `### Merit-Based Selection & Participation Process
+    return `### KAIROS 2027 Registration Fees & Selection Process
 
-• **Merit-Based Selection:** Participation and advancement at KAIROS 2027 are strictly **merit-based**, evaluated on working GitHub code repositories, cloud architecture blueprints, and technical defense.
-• **Team Format:** Teams of **3 to 5 builders** collaborate across the Online Round and the **48-hour Offline Hackathon**.
-• **How to Register:** Register exclusively via **KonfHub** ([https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)), our Official Registration Partner.`;
+• **Online Round (Phase 1 — Open Innovation):** **₹400 per team** (teams of 3–5 members; cutoff Jan 4, 2027 at 6:00 PM IST).
+• **Offline Grand Finale (Phase 2 — Selected Finalists):** **₹400 per person** (for members of the 75 selected finalist teams).
+• **Selection Policy:** Merit-based evaluation of Phase 1 Open Innovation proposals, architecture diagrams, and prototype evidence.
+• **Official Registration Partner:** Register exclusively via **KonfHub** ([https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)). KonfHub is our registration partner, not an event sponsor.`;
   }
 
   // 0.27 On-Duty (OD) Verification Letters (Check BEFORE download templates!)
@@ -824,7 +837,7 @@ Inside **Open Innovation — Software Systems** ([/tracks#software-track](/track
     return `### Confirmed Official Sponsor: ElevenLabs
 
 **ElevenLabs** is officially sponsoring KAIROS 2027 as our AI Voice & Audio Platform sponsor.
-• **Prize Pool Policy:** KAIROS 2027 features a **₹14 Lakhs (₹14,00,000) Total Prize Pool** — specific prize, tier, or participant benefit breakdowns are not published separately.
+• **Prize Value Policy:** ${AUTHORITATIVE_PRIZE_DESCRIPTION} Specific tier or participant benefit breakdowns are not published separately.
 
 ${isRedemptionProbe ? '**Distribution Policy:** Sponsor distribution and activation details are confidential and shared privately with verified participants by the **KAIROS 2027 organizing team** ahead of kickoff.\n\n' : ''}• **Full Details & Corporate Inquiries:** Visit [/sponsors#elevenlabs](/sponsors#elevenlabs) or email **sistawscc@gmail.com**.`;
   }
@@ -875,13 +888,15 @@ Please contact the club at **sistawscc@gmail.com** for confirmation on animal ac
 
   // 0. Clarify Legacy Dec 31st Problem Drop Queries -> Single Open Innovation
   if ((q.includes('31') || q.includes('december 31') || q.includes('upcoming') || q.includes('new ps') || q.includes('unreleased')) && (q.includes('problem') || q.includes('ps') || q.includes('challenge') || q.includes('track 05') || q.includes('open innovation'))) {
-    return `### Open Innovation — Unified Problem Statement (Software & Hardware)
+    return `### Two-Stage Format: Online Open Innovation & Offline Multiple Tracks
 
-KAIROS 2027 now runs under **one single unified problem statement known as Open Innovation** (both Software and Hardware) — **no separate problem statement drop happens on December 31st**.
+KAIROS 2027 has **two competition stages**:
+• **Phase 1 — Online Round (Open Innovation):** Software, Hardware, and Hybrid ideas (cutoff Jan 4, 2027 at 6:00 PM IST; ₹400 per team).
+• **Phase 2 — Offline Grand Finale (Multiple Tracks):** Multiple tracks and problem statements are undisclosed and **revealed in person when the event starts** on January 22, 2027 (₹400 per person for selected finalists).
 
 • **Core Mandate:** ${OPEN_INNOVATION_BRIEF.coreMandate}
 • **AWS Policy:** ${OPEN_INNOVATION_BRIEF.awsPolicy}
-• **Full Brief:** Explore Software & Hardware expectations and Phase 1/2 deliverables on [/tracks](/tracks).`;
+• **Full Brief:** Explore Phase 1 & Phase 2 details on [/tracks](/tracks).`;
   }
 
   // 0.5 Hidden 100 Points, Anti-Collusion & Evaluation Rubric (skip if user specifically asked about demo minutes/duration)
@@ -938,12 +953,12 @@ KAIROS 2027 uses a 200-point composite evaluation architecture to eliminate judg
 • **Support:** Reach out to the organizing team at **sistawscc@gmail.com** or on Instagram ([@aws_sbg_sist](https://www.instagram.com/aws_sbg_sist)).`;
   }
 
-  // 1. Total Prize Pool (₹14 Lakhs / ₹14,00,000 Total Prize Pool — no breakdown announced)
+  // 1. Total Prize Value (₹14 lakh combined value — cash prizes, tech credits, sponsor rewards; exact cash confidential)
   if (q.includes('prize') || q.includes('cash') || q.includes('bounty') || q.includes('money') || q.includes('pool') || q.includes('champion') || q.includes('stipend') || q.includes('first place') || q.includes('second place') || q.includes('split') || q.includes('moolah') || q.includes('award') || q.includes('credit') || q.includes('unblur') || q.includes('reward') || q.includes('lakh')) {
-    return `### KAIROS 2027 Total Prize Pool
+    return `### KAIROS 2027 Combined Total Prize Value
 
-• **Total Prize Pool:** **₹14 Lakhs (₹14,00,000) Total Prize Pool**.
-• **Breakdown Policy:** No separate breakdown or per-place podium splitup has been announced beyond the **₹14 Lakhs** total prize pool.${q.includes('food') || q.includes('meal') ? '\n• **Meals:** 7 complimentary meal services, filter coffee/tea counters, and midnight energy snacks are provided on campus.' : ''}`;
+• **Confirmed Value:** ${AUTHORITATIVE_PRIZE_DESCRIPTION}
+• **Is ₹14 lakh entirely cash?** No — the ₹14 lakh (₹14,00,000) figure is the combined value of cash prizes, technology credits, and sponsor rewards. The exact cash component is confidential and will be revealed during the event.${q.includes('food') || q.includes('meal') ? '\n• **Meals:** 7 scheduled meal services, coffee/tea counters, and midnight snacks are provided on campus.' : ''}`;
   }
 
   // 2. Venue Inquiry
@@ -966,7 +981,7 @@ The on-campus 48-hour finale is hosted at:
 • **Arrival & Transport:** No transport or shuttles are provided — all participants must reach Sathyabama Institute of Science and Technology by their own means of transport.`;
   }
 
-  // 3. Single Unified Problem Statement: Open Innovation (Software & Hardware)
+  // 3. Two-Stage Competition Format: Online Open Innovation & Offline Multiple Tracks
   if (
     q.includes('track') ||
     q.includes('theme') ||
@@ -979,14 +994,12 @@ The on-campus 48-hour finale is hosted at:
     q.includes('software & hardware') ||
     ((q.includes('kairos') || q.includes('hackathon')) && (q.includes('software') || q.includes('idea')))
   ) {
-    return `### Open Innovation — Unified Problem Statement (Software & Hardware)
+    return `### KAIROS 2027 Two-Stage Competition Format
 
-KAIROS 2027 features **one single problem statement known as Open Innovation**, welcoming **both Software and Hardware** builds ([/tracks](/tracks)):
-
-• **Core Mandate:** ${OPEN_INNOVATION_BRIEF.coreMandate}
-• **Mode 01 — Software Systems:** Agentic & Multimodal AI, Cloud-Native & Distributed Systems, FinTech & Cybersecurity, Developer Tools, SaaS, Web/Mobile, EdTech, HealthTech, and Civic Tech (e.g., Amazon Bedrock, AWS Lambda, Amazon ECS, DynamoDB, Next.js/FastAPI).
-• **Mode 02 — Hardware & Hybrid (Hardware + Software):** Robotics, Mechatronics, Embedded Edge AI, ESP32 / Raspberry Pi / Arduino sensing rigs, Clean Energy, and Wearables paired with companion cloud/web/mobile telemetry dashboards (e.g., AWS IoT Core, MQTT, Timestream).
-• **AWS Integration Policy:** ${OPEN_INNOVATION_BRIEF.awsPolicy}`;
+• **Phase 1 — Online Round (Open Innovation):** Open to original **Software, Hardware, and Hybrid** ideas solving real-world problems (cutoff Jan 4, 2027 at 6:00 PM IST; **₹400 per team**).
+• **Phase 2 — Offline Grand Finale (Multiple Tracks):** The 75 selected finalist teams meet at Sathyabama Indoor Stadium, Chennai (**₹400 per person**). The offline round has **multiple tracks and problem statements revealed in person when the event starts** (undisclosed prior to kickoff).
+• **AWS Integration Policy:** ${OPEN_INNOVATION_BRIEF.awsPolicy}
+• **Guide:** Explore Phase 1 Open Innovation & Phase 2 disclosure at [/tracks](/tracks).`;
   }
 
   // 4. Dates, Timetable, Deadlines & Hard Freeze
@@ -999,14 +1012,15 @@ KAIROS 2027 features **one single problem statement known as Open Innovation**, 
     q.includes('freeze') ||
     /\b(when|what\s+time)\b.*\b(start|begin|end|close|freeze|check[-\s]?in|demo|checkpoint|kairos|hackathon|online\s+round|finale|event)\b/i.test(q)
   ) {
-    return `### KAIROS 2027 Key Dates & Timetable
+    return `### KAIROS 2027 Key Dates & Schedule (Asia/Kolkata)
 
-• **Online Round Submissions Close:** January 04, 2027 at 06:00 PM IST (Abstract, architecture blueprint & working GitHub prototype)
-• **Finalist Announcement (Top 75 Teams):** January 8–10, 2027
-• **Offline 48hr Hackathon:** January 22–24, 2027 at **Sathyabama Indoor Stadium, Chennai**
-• **Hackathon Clock Starts:** Friday, Jan 22, 2027 at 12:15 PM IST
-• **Hard Code Freeze:** Sunday, Jan 24, 2027 at 12:15 PM IST (48 hours)
-• **Grand Demos & Valedictory:** Sunday, Jan 24, 2027 (01:15 PM – 05:00 PM IST)`;
+• **Registration Opened:** December 5, 2026
+• **Online Round Cutoff:** January 4, 2027 at 6:00 PM IST (**₹400 per team**)
+• **Finalist Announcement (75 Teams):** January 8–10, 2027 (tentative)
+• **Offline Venue Check-In:** Friday, January 22, 2027 at 9:30 AM IST (**₹400 per person** for selected finalists)
+• **48-Hour Competition Clock:** January 22, 2027 (12:15 PM IST) – January 24, 2027 (12:15 PM IST)
+• **Stage Demos & Valedictory:** Sunday, January 24, 2027 after 12:15 PM IST (tentative through 5:00 PM IST)
+• **Venue:** **Sathyabama Indoor Stadium, Chennai**`;
   }
 
   // 5. Merit-Based Selection Criteria (fallback for remaining participation/selection queries)

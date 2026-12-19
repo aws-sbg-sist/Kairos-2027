@@ -1,69 +1,99 @@
-# KAIROS 2027 — Upcoming 48-Hour Mega Hackathon in Chennai, Tamil Nadu
+# KAIROS 2027 — Grand Edition (National Student Technical Hackathon)
 
-> Official event reference for KAIROS 2027, an upcoming 48-hour national engineering hackathon hosted January 22–24, 2027 in Chennai, Tamil Nadu, India by the AWS Student Builder Group — SIST Chapter at Sathyabama Institute of Science and Technology.
+> Official reference for **KAIROS 2027 — Grand Edition**, a national student technical hackathon organized independently by the AWS Student Builder Group (AWS SBG) — Sathyabama Institute of Science and Technology Chapter, Department of Computer Science and Engineering, School of Computing, in Chennai, Tamil Nadu, India.
+>
+> **Last updated:** 2026-12-19 (Asia/Kolkata)
 
-## Quick Answer Summary (Key Event Facts)
+## Authoritative Event Facts
 
-- **What is KAIROS 2027?** KAIROS 2027 is an upcoming 48-hour national mega hackathon in Chennai, Tamil Nadu running under a single unified problem statement: **Open Innovation (Software & Hardware)**.
-- **When is it held?** Grand Finale: January 22–24, 2027 (48 hours continuous non-stop). Online Round qualification closes January 4, 2027 at 06:00 PM IST.
-- **Where is the venue?** Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu 600119, India (`12.8711842, 80.2206614`).
-- **How to register?** Register exclusively through KonfHub, our Official Registration Partner, at **https://konfhub.com/kairos-2027**.
-- **Who can participate?** All undergraduate and postgraduate engineering and technology students across Tamil Nadu and India (cross-college and cross-year teams of 3–5 builders).
-- **Selection Policy:** 100% merit-based selection evaluated on working repositories, architecture, and technical rigor.
-- **Prize Pool:** ₹14 Lakhs (₹14,00,000) total prize pool (no separate splitup announced).
-- **Intellectual Property:** 100% student ownership — zero equity or IP claimed by organizers, university, or sponsors.
-- **Arrival Policy:** All participants reach Sathyabama Institute of Science and Technology by their own means of transport (no buses or shuttles provided). Seven complimentary meal services, midnight snacks, and shared adjoining rest zones are provided during the event.
-- **Canonical Website:** https://www.kairos2027.in
-- **Official Registration Portal:** https://konfhub.com/kairos-2027
+- **Official Event Name:** KAIROS 2027 — Grand Edition
+- **Category:** National student technical hackathon
+- **Organizing Body:** AWS Student Builder Group (AWS SBG), Sathyabama Institute of Science and Technology Chapter
+- **Academic Unit:** Department of Computer Science and Engineering, School of Computing
+- **Host Institution:** Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu, India
+- **Official Website:** https://www.kairos2027.in/
+- **Official Registration Partner (not a sponsor):** KonfHub — https://konfhub.com/kairos-2027
+- **Confirmed Official Sponsor:** ElevenLabs (AI Voice & Audio Platform) — https://elevenlabs.io
+- **Venue:** Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu 600119, India
+- **Verified Coordinates:** `12.8711842, 80.2206614`
+- **Google Maps Pin:** https://www.google.com/maps/place/Sathyabama+University+Indoor+Stadium/@12.8711842,80.2206614,17z/data=!3m1!4b1!4m6!3m5!1s0x3a525bb5170ab319:0xb1bcf4856f487b01!8m2!3d12.8711842!4d80.2206614!16s%2Fg%2F11t7zhg2zt
 
-## Official Registration Partner: KonfHub
+## Dates & Schedule (Timezone: Asia/Kolkata / IST)
 
-- **Partner:** [KonfHub](https://konfhub.com/) (Official Registration Partner)
-- **Exclusive Registration Link:** https://konfhub.com/kairos-2027
-- **Flow:** All participant and team registrations run exclusively on KonfHub—no multi-step on-site registration form is required.
+- **Registration Opened:** December 5, 2026
+- **Phase 1 — Online Round Cutoff:** January 4, 2027 at 6:00 PM IST
+- **Phase 2 — Offline Venue Check-In:** January 22, 2027 at 9:30 AM IST
+- **48-Hour Competition Clock Start:** January 22, 2027 at 12:15 PM IST
+- **48-Hour Competition Clock End (Hard Code Freeze):** January 24, 2027 at 12:15 PM IST
+- **Valedictory & Concluding Activities:** January 24, 2027 after the 48-hour competition clock finishes (tentative stage demos 1:15 PM–3:30 PM IST, valedictory 4:00 PM–5:00 PM IST)
 
-## Confirmed Official Sponsor: ElevenLabs
+Note: The coding competition clock is exactly 48 hours; check-in and valedictory activities occur outside the 48-hour build clock.
 
-- **Sponsor:** [ElevenLabs](https://elevenlabs.io) (Official Sponsor — AI Voice & Audio Platform)
-- **Prize Pool Policy:** KAIROS 2027 features a **₹14 Lakhs (₹14,00,000) total prize pool**. Specific prize, credit, or participant tier breakdowns are not published separately.
-- **Distribution:** Any sponsor access details for verified participants are coordinated directly by the KAIROS 2027 organizing team.
-- **Brand Guidelines:** https://elevenlabs.io/brand
-- **Details Page:** https://www.kairos2027.in/sponsors#elevenlabs
+## Two-Stage Competition Format
 
-## Dual-Phase Competition Pipeline
+1. **Phase 1 — Online Round (Open Innovation):**
+   - Open Innovation challenge welcoming original software, hardware, and hybrid solutions.
+   - Teams propose original solutions and submit their work for qualification.
+   - **Registration Fee (Online Round):** ₹400 per team
+   - **Cutoff:** January 4, 2027 at 6:00 PM IST
+2. **Phase 2 — Offline Grand Finale (Multiple Tracks Revealed In Person):**
+   - 75 selected finalist teams meet physically at Sathyabama Indoor Stadium, Chennai.
+   - The offline round has **multiple tracks and problem statements**, revealed in person when the event starts (undisclosed beforehand).
+   - **Registration Fee (Offline Grand Finale):** ₹400 per person (for selected finalists)
 
-1. **Official Registration via KonfHub (Live Now):**
-   - Builders register exclusively at https://konfhub.com/kairos-2027 for teams of 3–5 builders.
-2. **Phase 1: Online Round Qualifier (Cutoff January 4, 2027, 06:00 PM IST):**
-   - Teams of 3–5 submit a clear problem framing, system architecture (Software or Hardware/Hybrid), and working GitHub prototype under Open Innovation.
-3. **Phase 2: Offline 48hr Hackathon Grand Finale (January 22–24, 2027):**
-   - Top 75 shortlisted finalist teams (225–375 builders) assemble on campus at Sathyabama Indoor Stadium, Chennai for 48 hours of continuous building, three checkpoints, catered meals, and 200-point Z-score normalized jury evaluation.
+## Participation, Capacity & Eligibility
 
-## Unified Challenge: Open Innovation (Software & Hardware)
+- **Team Size:** 3–5 members
+- **Eligibility:** Undergraduate and postgraduate engineering and technology students across India, subject to official event eligibility rules
+- **Finalist Teams:** 75
+- **Expected Finalist Builders:** 225–375 (75 teams × 3–5 members)
+- **Semi-Finalist Category:** None (there is no 250-team semi-finalist category)
+- **Expected Total Application Volume:** Undecided (not published)
+- **Verified Registration Volume:** Unavailable (not published)
+- **Intellectual Property:** Participants retain 100% ownership of their code, blueprints, and IP
 
-- **Build Mode 01 — Software Systems:** Agentic & Multimodal AI, Cloud-Native & Distributed Systems, FinTech & Security, Developer Tools, SaaS, Web/Mobile, EdTech, HealthTech, or Civic Tech. AWS Cloud integration (Amazon Bedrock, AWS Lambda, ECS, DynamoDB, S3) is strongly encouraged though not mandatory.
-- **Build Mode 02 — Hardware & Hybrid (Hardware + Software):** Robotics, Mechatronics, Embedded Edge AI, ESP32 / Raspberry Pi / Arduino sensing nodes, Clean Energy, and Wearables paired with companion telemetry dashboards (e.g., AWS IoT Core, MQTT).
-- **Guide:** https://www.kairos2027.in/tracks
+## Prize Value
 
-## Official Public Pages
+- **Combined Total Prize Value:** ₹14,00,000 (₹14 lakh)
+- **Composition:** KAIROS 2027 features a confirmed total prize value of ₹14 lakh, combining cash prizes, technology credits and sponsor rewards. The component-wise distribution will be announced during the event.
+- **Cash Component:** Confidential; ₹14 lakh is NOT entirely in cash. No guessed cash allocation is published.
 
-- [Register via KonfHub](https://konfhub.com/kairos-2027): Official and exclusive registration portal hosted by KonfHub.
-- [Homepage](https://www.kairos2027.in/): Overview, competition pipeline, Open Innovation (Software & Hardware), ₹14 Lakhs total prize pool, KonfHub & ElevenLabs showcases, and FAQs.
-- [Register Redirect](https://www.kairos2027.in/register): Direct KonfHub registration landing page.
-- [Venue & Arrival Guide](https://www.kairos2027.in/venue): Sathyabama Indoor Stadium directions, own-transport policy, 7 meals, shared rest spaces, and first-aid support.
-- [Updates & Milestones](https://www.kairos2027.in/updates): Official milestone announcements including KonfHub registration partner, ElevenLabs sponsorship, Jan 4 cutoff, and Top 75 dates.
-- [Open Innovation (Software & Hardware)](https://www.kairos2027.in/tracks): Full Software & Hardware specification, architecture blueprints, and ElevenLabs official sponsor highlight.
-- [48-Hour Schedule](https://www.kairos2027.in/schedule): IST timetable for January 22–24, 2027 and `.ics` calendar export.
-- [Rules & Student IP Charter](https://www.kairos2027.in/rules): Eligibility, teams of 3–5 policy, 100% student IP ownership, 200-point Z-score evaluation rubric, and FAQs.
-- [Sponsors & Partnerships](https://www.kairos2027.in/sponsors): Confirmed official sponsor ElevenLabs, Official Registration Partner KonfHub, corporate sponsorship tiers, and prospectus PDF.
+## Registration Fees
 
-## Organizer & Verification Contact
+- **Online Round:** ₹400 per team
+- **Offline Grand Finale:** ₹400 per person
 
-- **Organizing Chapter:** AWS Student Builder Group — SIST Chapter
-- **Institution:** Department of Computer Science & Engineering, Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu, India
-- **Official Inquiries & OD Verification:** sistawscc@gmail.com
-- **Phone:** +91 6381801640
-- **Registration Partner:** https://konfhub.com/kairos-2027
-- **Meetup Chapter:** https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/
-- **Instagram:** https://www.instagram.com/aws_sbg_sist
-- **LinkedIn:** https://www.linkedin.com/company/107990279
+## AWS Independence Disclaimer & Cloud Policy
+
+- KAIROS 2027 is an independent student-organized event run by the AWS Student Builder Group at Sathyabama Institute of Science and Technology, associated with the AWS Student Builder Groups program.
+- Amazon Web Services, Inc. is **not** a corporate event sponsor, financial underwriter, event owner, or guarantor of event prizes.
+- AWS integration is strongly encouraged for participants, but it is **NOT** mandatory.
+
+## Venue Arrival & Campus Facilities
+
+- **Arrival:** Participants reach Sathyabama Indoor Stadium by their own means of transport. No organizer buses, shuttles, or travel reimbursements are provided.
+- **Facilities:** 7 scheduled meal services, midnight coffee and snacks, Wi-Fi connectivity, power strips, shared rest areas adjacent to the arena (not separate private rooms), overnight campus security protocol, and on-site first-aid supplies (standing on-campus hospital facilities are not guaranteed).
+
+## Official Public URLs
+
+- Homepage: https://www.kairos2027.in/
+- About & National Two-Stage Guide: https://www.kairos2027.in/about
+- Registration Landing Page (KonfHub): https://www.kairos2027.in/register
+- Direct Registration Portal (KonfHub): https://konfhub.com/kairos-2027
+- Tracks & Two-Stage Format: https://www.kairos2027.in/tracks
+- Schedule & 48-Hour Clock (IST + .ics): https://www.kairos2027.in/schedule
+- Venue & Travel Guide: https://www.kairos2027.in/venue
+- Rules, Eligibility, Fees, IP & 24-Question FAQ: https://www.kairos2027.in/rules
+- Sponsors & Registration Partner: https://www.kairos2027.in/sponsors
+- Official Updates & Announcements: https://www.kairos2027.in/updates
+- Press Kit & Official Fact Sheet: https://www.kairos2027.in/press
+- Permanent Edition Archive: https://www.kairos2027.in/archive
+- KAIROS 2027 Edition Record: https://www.kairos2027.in/archive/2027
+
+## Official Social Profiles & Contact
+
+- Email: sistawscc@gmail.com
+- Phone: +91 6381801640
+- Instagram: https://www.instagram.com/aws_sbg_sist
+- LinkedIn: https://www.linkedin.com/company/107990279
+- Meetup: https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/

@@ -5,24 +5,16 @@ import { buildShareMetadata } from '@/lib/og';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Open Innovation (Software & Hardware) | KAIROS 2027 Chennai Hackathon',
+  title: 'Tracks & Two-Stage Format | KAIROS 2027 National Student Hackathon',
   description:
-    'KAIROS 2027 features one unified problem statement: Open Innovation (Software & Hardware). Express any unique, original idea solving real-world problems in Chennai, Jan 22–24, 2027.',
-  keywords: [
-    'Open Innovation hackathon 2027',
-    'software and hardware hackathon Chennai',
-    'KAIROS 2027 problem statement',
-    'AWS hackathon India',
-    '48 hour hackathon Chennai',
-    'AI IoT Robotics Open Innovation hackathon',
-  ],
+    'KAIROS 2027 features two competition stages: Phase 1 Online Round (Open Innovation — Software, Hardware & Hybrid) and Phase 2 Offline Grand Finale with multiple tracks revealed in person in Chennai.',
   alternates: { canonical: `${siteUrl}/tracks` },
   ...buildShareMetadata({
     path: '/tracks',
-    title: 'Open Innovation (Software & Hardware) — KAIROS 2027 Chennai',
+    title: 'Tracks & Two-Stage Format — KAIROS 2027 Chennai',
     description:
-      'One unified problem statement welcoming any unique, original Software or Hardware solution to real-world problems.',
-    alt: 'Open Innovation Software & Hardware - KAIROS 2027 Chennai Hackathon',
+      'Phase 1 Online Open Innovation (Software, Hardware & Hybrid) → Phase 2 Offline multiple tracks revealed in person.',
+    alt: 'KAIROS 2027 Two-Stage Competition Format & Tracks',
   }),
 };
 

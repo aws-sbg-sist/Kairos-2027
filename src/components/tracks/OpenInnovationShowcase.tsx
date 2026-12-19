@@ -59,7 +59,7 @@ export function OpenInnovationShowcase({ variant = 'home' }: OpenInnovationShowc
               <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-white">
                 <KineticText
                   as="span"
-                  text="Open Innovation — Software & Hardware"
+                  text="Phase 1: Open Innovation — Software & Hardware"
                   highlightWords={['Software', 'Hardware']}
                 />
               </h2>
@@ -75,7 +75,7 @@ export function OpenInnovationShowcase({ variant = 'home' }: OpenInnovationShowc
               }}
               className="group min-h-[44px] inline-flex items-center gap-2 rounded-full border border-purple-500/35 bg-purple-950/50 hover:bg-purple-900/60 hover:border-purple-400 px-5 py-2.5 text-xs font-mono font-semibold text-purple-200 hover:text-white transition shrink-0 shadow-lg shadow-purple-950/30 self-start lg:self-auto"
             >
-              <span>Full Open Innovation Brief</span>
+              <span>Full Competition Tracks Guide</span>
               <ArrowRight className="w-3.5 h-3.5 text-purple-300 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
@@ -92,10 +92,10 @@ export function OpenInnovationShowcase({ variant = 'home' }: OpenInnovationShowc
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/35 text-fuchsia-200 text-xs font-mono font-semibold mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-400" aria-hidden="true" />
-                <span>Problem Statement: {OPEN_INNOVATION_BRIEF.title} (Software &amp; Hardware)</span>
+                <span>Phase 1 (Online Round): {OPEN_INNOVATION_BRIEF.title} — Software, Hardware &amp; Hybrid</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-display font-extrabold text-white leading-snug">
-                Bring any unique, original idea — build what truly solves a real-world problem.
+                Stage 1 qualifies original ideas; Stage 2 reveals multiple offline tracks in person.
               </h3>
               <p className="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed">
                 {OPEN_INNOVATION_BRIEF.coreMandate}
@@ -316,6 +316,26 @@ export function OpenInnovationShowcase({ variant = 'home' }: OpenInnovationShowc
         </div>
       </ScrollReveal>
 
+      {/* Phase 2 Offline Grand Finale Tracks Disclosure */}
+      <ScrollReveal direction="up" distance={16}>
+        <div className="rounded-3xl border border-amber-400/30 bg-[#0d0d14]/94 p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="space-y-1.5 max-w-3xl">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-300 block">
+              Phase 2 · Offline Grand Finale · Multiple Tracks (Undisclosed Until Kickoff)
+            </span>
+            <h3 className="text-lg sm:text-xl font-display font-bold text-white">
+              Offline Tracks &amp; Problem Statements Revealed In Person
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              {OPEN_INNOVATION_BRIEF.offlineTracksNote}
+            </p>
+          </div>
+          <span className="inline-flex items-center px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-200 text-xs font-mono font-semibold shrink-0 self-start lg:self-center">
+            Revealed Jan 22, 2027 · In Person
+          </span>
+        </div>
+      </ScrollReveal>
+
       {/* Full Page Extras: Open Inspiration Domains + Phase 1/2 Deliverables */}
       {variant === 'full' ? (
         <>
@@ -408,7 +428,7 @@ export function OpenInnovationShowcase({ variant = 'home' }: OpenInnovationShowc
                     Build with ElevenLabs AI Voice &amp; Audio
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Explore ElevenLabs APIs and tools for AI voice, audio, or conversational experiences within Open Innovation. Competition awards are covered within the ₹14 Lakhs total prize pool.
+                    Explore ElevenLabs APIs and tools for AI voice, audio, or conversational experiences. KAIROS 2027 features a confirmed total prize value of ₹14 lakh, combining cash prizes, technology credits and sponsor rewards.
                   </p>
                 </div>
               </div>
@@ -430,10 +450,10 @@ export function OpenInnovationShowcase({ variant = 'home' }: OpenInnovationShowc
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-purple-300">
                 <Rocket className="w-4 h-4 text-fuchsia-400" aria-hidden="true" />
-                <span>Phase 1 Online Cutoff: January 4, 2027 → Chennai Top 75 Finale: Jan 22–24, 2027</span>
+                <span>Phase 1 Cutoff: Jan 4, 2027 (6:00 PM IST · ₹400/team) → Phase 2 Offline Finale: Jan 22–24, 2027 (₹400/person)</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-300">
-                Inspect full Software &amp; Hardware deliverables, hardware bench guidelines, inspiration areas, and the 200-point rubric.
+                Phase 2 has multiple tracks and problem statements revealed in person at event start. Review full deliverables and the 200-point rubric.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">

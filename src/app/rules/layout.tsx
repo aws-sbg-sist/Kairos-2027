@@ -6,22 +6,15 @@ import { buildShareMetadata } from '@/lib/og';
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: 'Rules & 100% IP Charter | KAIROS 2027 Hackathon Chennai',
+  title: 'Rules, Fees, Eligibility & FAQ | KAIROS 2027 National Hackathon',
   description:
-    'Official rules, 3–5 builder team size, 100% student IP ownership, campus welfare & FAQs for KAIROS 2027 48hr hackathon in Chennai, Tamil Nadu.',
-  keywords: [
-    'Chennai hackathon rules 2027',
-    'Tamil Nadu hackathon eligibility',
-    '48 hour hackathon team size 3 to 5',
-    'Sathyabama hackathon FAQs',
-    'student hackathon IP ownership India',
-  ],
+    'Official KAIROS 2027 rules, eligibility, 3–5 member teams, stage-specific fees (₹400/team online, ₹400/person offline), 100% student IP charter, 200-point rubric, and 24-question FAQ.',
   alternates: { canonical: `${siteUrl}/rules` },
   ...buildShareMetadata({
     path: '/rules',
-    title: 'Rules, 100% IP & FAQs — KAIROS 2027 Chennai',
-    description: '3–5 builder team rules, eligibility, 100% student IP ownership, code authenticity & participant FAQs.',
-    alt: 'Rules & Guidelines - KAIROS 2027 Chennai Hackathon',
+    title: 'Rules, Fees, 100% IP & FAQs — KAIROS 2027',
+    description: '3–5 member teams, ₹400/team online & ₹400/person offline fees, 100% student IP & complete FAQ.',
+    alt: 'Rules, Eligibility & Complete FAQ - KAIROS 2027 National Student Hackathon',
   }),
 };
 
@@ -47,7 +40,7 @@ export default function RulesLayout({ children }: { children: React.ReactNode })
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: siteUrl,
+        item: `${siteUrl}/`,
       },
       {
         '@type': 'ListItem',

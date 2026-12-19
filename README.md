@@ -1,127 +1,116 @@
-# KAIROS 2027 | Grand Edition — National Technical Hackathon
+# KAIROS 2027 — Grand Edition
 
-> **Where Innovation Meets Its Moment.**  
-> 48 Hours. 75 Elite Teams. The National Arena for Emerging Builders.  
-> **Dates:** 22–24 January 2027 · **Venue:** Indoor Auditorium, Sathyabama Institute of Science and Technology, Chennai - 600119  
-> **Organized by:** AWS Student Builder Group (AWS SBG) — SIST Chapter  
-> **Academic Unit:** Department of Computer Science & Engineering, School of Computing  
-> **Institution:** Sathyabama Institute of Science and Technology, Chennai  
+> **National Student Technical Hackathon** · Organized by **AWS Student Builder Group (AWS SBG), Sathyabama Institute of Science and Technology Chapter**  
+> **Official Website:** [https://www.kairos2027.in/](https://www.kairos2027.in/) · **Registration (KonfHub):** [https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)  
+> **Venue:** Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu 600119, India
 
 ---
 
-## 1. Executive Summary & Core Facts
+## 1. Authoritative Event Facts
 
-| Metric / Dimension | Value / Specification |
+| Field | Official Specification |
 | :--- | :--- |
-| **Event Name** | KAIROS 2027 (Grand Edition) |
-| **Duration & Clock** | **Exactly 48.0 Hours** (11:30 AM IST Fri 22 Jan – 11:30 AM IST Sun 24 Jan 2027) |
-| **Venue** | Indoor Auditorium, Sathyabama Institute of Science and Technology, Chennai - 600119 |
-| **Scale** | 100 teams (3–5 builders per team, 300–500 on-campus finalists) |
-| **Admission** | **Merit Admission** (Strict technical screening across working POC, architecture & defense) |
-| **Meals Provided** | 7 Scheduled Principal Meals & Continuous Refreshment Stations |
-| **Organizing Cadre** | Up to 100 Volunteers & 8 Core Committee Leads |
-| **Five Technical Tracks** | 1. Agentic AI & Autonomous Systems<br/>2. Cloud-Native Distributed Systems<br/>3. Web3, Cryptography & Decentralized Security<br/>4. FinTech & Digital Trust<br/>5. Open Enterprise Applications & Sustainable Smart Cities |
-| **Judging Rubric** | 200-Point Mathematical Evaluation Scale (Z-Score Normalized across checkpoints and confidential technical rubric) |
-| **Public Status** | **Early-Interest Waitlist is Active**. Full registration is gated and will unlock for Phase 2. |
+| **Official Name** | KAIROS 2027 — Grand Edition |
+| **Category** | National student technical hackathon |
+| **Organizing Body** | AWS Student Builder Group (AWS SBG), Sathyabama Institute of Science and Technology Chapter |
+| **Academic Unit** | Department of Computer Science and Engineering, School of Computing |
+| **Host Institution** | Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu, India |
+| **Venue** | Sathyabama Indoor Stadium, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu 600119, India (`12.8711842, 80.2206614`) |
+| **Registration Opened** | December 5, 2026 (`Asia/Kolkata`) |
+| **Online Round Cutoff** | January 4, 2027 at 6:00 PM IST |
+| **Offline Venue Check-In** | January 22, 2027 at 9:30 AM IST |
+| **48-Hour Competition Clock** | January 22, 2027 (12:15 PM IST) – January 24, 2027 (12:15 PM IST) |
+| **Concluding Ceremony** | Valedictory & concluding activities occur after the 48-hour competition clock finishes (tentative through 5:00 PM IST) |
+| **Competition Stages** | **Phase 1 (Online Round):** Open Innovation (software, hardware & hybrid ideas)<br/>**Phase 2 (Offline Grand Finale):** Multiple tracks and problem statements revealed in person when the event starts |
+| **Team Size** | 3–5 members |
+| **Eligibility** | Undergraduate and postgraduate engineering and technology students across India, subject to official event eligibility rules |
+| **Finalist Capacity** | 75 finalist teams (225–375 expected finalist builders) |
+| **Registration Fees** | **Online Round:** ₹400 per team · **Offline Grand Finale:** ₹400 per person |
+| **Total Prize Value** | ₹14,00,000 (₹14 lakh) combined value of cash prizes, technology credits, and sponsor rewards. Exact cash component is confidential and announced during the event. |
+| **Confirmed Official Sponsor** | [ElevenLabs](https://elevenlabs.io) (AI Voice & Audio Platform) |
+| **Official Registration Partner** | [KonfHub](https://konfhub.com/kairos-2027) (registration partner, not an event sponsor) |
+| **AWS Policy** | AWS integration is strongly encouraged, but **NOT** mandatory |
+| **Intellectual Property** | Participants retain 100% ownership of their code, blueprints, and IP |
+
+> **Source of Truth:** All public metadata, JSON-LD, FAQs, schedules, and AI assistant knowledge derive from [`src/lib/config.ts`](./src/lib/config.ts).
 
 ---
 
-## 2. Tech Stack & Engineering Architecture
+## 2. Official Public Links & Resources
 
-- **Framework:** Next.js 14 App Router with React 18.3.1 and TypeScript 5.6.3.
-- **Styling & Tokens:** Tailwind CSS with custom obsidian/violet/cyan cosmic design tokens and glassmorphism.
-- **Hero Signature:** Hybrid High-Fidelity 3D: Bespoke Three.js canvas featuring an interactive glass hourglass with falling cosmic sand particles, an orbital planetary ring, and celestial starfield responding to pointer movement, paired with an animated SVG fallback for mobile and reduced-motion users.
-- **Data Persistence:** Supabase PostgreSQL production driver with Supabase Cloud Storage offloading and a guarded local JSON fallback for development and migration verification.
-- **Security & RBAC:** Cryptographically signed HMAC session cookies for the 8 official committee leads. Zero public exposure of private student numbers, phone numbers, or secrets.
-- **Transactional Email:** AWS SES integration with truthful local development simulation fallback.
-- **Downloads:** Dynamic RFC 5545 `.ics` calendar generation, customized sponsorship prospectus scope generator, and official PDF downloads.
+- **Website:** [https://www.kairos2027.in/](https://www.kairos2027.in/)
+- **About & Two-Stage Guide:** [https://www.kairos2027.in/about](https://www.kairos2027.in/about)
+- **Registration (KonfHub):** [https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)
+- **Tracks & Competition Format:** [https://www.kairos2027.in/tracks](https://www.kairos2027.in/tracks)
+- **Schedule & `.ics` Calendar:** [https://www.kairos2027.in/schedule](https://www.kairos2027.in/schedule)
+- **Venue & Travel Guide:** [https://www.kairos2027.in/venue](https://www.kairos2027.in/venue)
+- **Rules, Fees, IP & 24-Question FAQ:** [https://www.kairos2027.in/rules](https://www.kairos2027.in/rules)
+- **Sponsors & Partnerships:** [https://www.kairos2027.in/sponsors](https://www.kairos2027.in/sponsors)
+- **Updates & Announcements:** [https://www.kairos2027.in/updates](https://www.kairos2027.in/updates)
+- **Press Kit & Fact Sheet:** [https://www.kairos2027.in/press](https://www.kairos2027.in/press)
+- **Permanent Edition Archive:** [https://www.kairos2027.in/archive/2027](https://www.kairos2027.in/archive/2027)
+- **Machine-Readable Summary (`llms.txt`):** [https://www.kairos2027.in/llms.txt](https://www.kairos2027.in/llms.txt)
+- **Social Channels:** [Instagram (@aws_sbg_sist)](https://www.instagram.com/aws_sbg_sist) · [LinkedIn](https://www.linkedin.com/company/107990279) · [Meetup](https://www.meetup.com/aws-sbg-at-sathyabama-inst-science-and-tech-chennai-campus/)
 
 ---
 
-## 3. Quick Start & Local Development
+## 3. Technology Architecture
+
+- **Framework:** Next.js 15 App Router, React 18, TypeScript 5
+- **Styling & Visual System:** Tailwind CSS with custom dark/violet/cyan design tokens and Framer Motion
+- **Hero Emblem:** Interactive 2.5D hourglass animation (`Logo25DAnimation`) with canvas sand physics (`HourglassLiveSand`) and reduced-motion fallbacks
+- **Data Persistence:** Supabase PostgreSQL / Amazon DynamoDB with guarded local JSON fallback for development
+- **Email & Notifications:** AWS SES integration (with webhook/Resend options and local dev simulation)
+- **AI Assistant:** Grounded RAG knowledge base (`src/lib/kairos-rag.ts`) with strict closed-domain guardrails (`src/lib/ai-guardrails.ts`)
+- **Downloads & Feeds:** Dynamic RFC 5545 `.ics` calendar (`/api/calendar`), Sponsorship Prospectus PDF (`/api/prospectus`), dynamic `sitemap.xml`, `robots.txt`, and IndexNow utility
+
+---
+
+## 4. Local Development & Verification
 
 ### Prerequisites
-- Node.js 18+ (tested on Node.js v24.13.0)
-- npm or pnpm
+- Node.js `>=20.0.0 <25`
+- npm
 
-### Installation
+### Commands
 
 ```bash
-# Clone or navigate to the workspace
-cd e:/Kairos
-
 # Install dependencies
 npm install
 
-# Run backend test suite
-node src/tests/validate_backend.js
+# Copy environment template and fill values locally (never commit real secrets)
+cp .env.example .env.local
 
-# Launch development server
+# Run development server
 npm run dev
+
+# Lint and production build
+npm run lint
+npm run build
+
+# Validation suites
+npm run test:cto
+npm run test:seo
+node src/tests/validate_rag_system.js
+node src/tests/validate_fixes_and_chatbot.js
+node src/tests/test_rag_master_suite.js
+node src/tests/test_live_site_smoke.js
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the KAIROS 2027 landing page.
+> **Security Notice:** Never commit real credentials, API keys, or admin secrets in documentation or source control. Configure `ADMIN_MASTER_SECRET`, `SESSION_SECRET`, and other runtime variables strictly via `.env.local` or your deployment secret manager (see `.env.example`).
 
 ---
 
-## 4. Key Routes & User Flows
+## 5. Key Documentation
 
-| Route | Purpose & Description | Access Level |
-| :--- | :--- | :--- |
-| `/` | **Master Single-Page Marketing Experience:** All 13 sections (Hero, Facts, Mission, Tracks, Schedule, Judging, Awards, Roadmap, Sponsorship, Committee, FAQs, Footer). | Public |
-| `/portal` | **Participant Dashboard (Gated):** Team roster creation (3–5 members), join codes, project abstract readiness, and bay allocation. | Gated / Demo Preview |
-| `/portal/pass` | **Stadium Security Pass:** Digital badge with live QR code generation (via `qrcode`) for arena check-in. | Public / Participant |
-| `/api/calendar` | **Dynamic Calendar File:** RFC 5545 `.ics` file download calibrated in `Asia/Kolkata` (IST). | Public |
-
----
-
-## 5. Organizing Committee & Admin Access
-
-### Default Development Passkey
-```env
-ADMIN_MASTER_SECRET=kairos2027-sist-admin
-```
-
-To sign in as an organizer:
-1. Navigate to `/admin/login`.
-2. Select your authorized identity from the official proposal roster:
-   - **Thenappan T** (President & Student Builder Group Leader)
-   - **Nangaiyar M** (Head of Sponsorship & Finance)
-   - **Shanmugapriyan** (Head of Technical & Infrastructure)
-   - **Viswanathan Ashok** (Head of Operations & Logistics)
-   - **Rikish B** (Head of Design & Branding)
-   - **Caroline Mary McPherson** (Head of Media & Public Relations)
-   - **Hemavarshine S** (Head of Safety, Hospitality & Governance)
-3. Enter the passkey and click **Sign In as Organizer**.
-4. Every administrative action, flag update, and data export is signed and logged in the audit trail.
+- [Digital PR & External Listings Kit](./docs/DIGITAL_PR_AND_EXTERNAL_KIT.md)
+- [Search Analytics & Measurement Spec](./docs/SEARCH_ANALYTICS_SPEC.md)
+- [India Hackathon Directory Proposal](./docs/INDIA_HACKATHON_DIRECTORY_PROPOSAL.md)
+- [Arena Network Topology](./docs/ARENA_NETWORK_TOPOLOGY.md)
+- [GitHub Telemetry Runbook](./docs/GITHUB_TELEMETRY_RUNBOOK.md)
 
 ---
 
-## 6. Official Publication Compliance Rules
+## 6. Official AWS Independence Disclaimer
 
-1. **Awards & Cash Prize Pool:**  
-   The proposed ₹1,75,000 cash pool is kept in draft status by default. The public Awards section displays a compliant *"Prize details will be announced soon"* notice alongside the prestigious award categories. Once institutional approval is executed, the administrator can toggle **Publish Confirmed Prize Amounts** in `/admin` to reveal the exact prize amounts instantly without rebuilding the site.
-2. **Sponsorship Tiers:**  
-   All packages (Title ₹2L, Co-Sponsor ₹1L, Gold ₹50k, Track ₹25k) are clearly labelled **Proposed / Subject to Written Agreement**.
-3. **Judges & Mentors:**  
-   No unconfirmed names or stock photos are used. The section displays an elegant announcement state for the upcoming jury reveal.
-
----
-
-## 7. AWS Deployment & $100 Credit Budget
-
-For full instructions on deploying to **AWS Amplify Hosting**, setting up **Amazon DynamoDB**, configuring **Amazon SES**, and enabling automated **AWS Budget Alerts** to stay safely within the $100 credit limit, see [AWS_DEPLOYMENT_GUIDE.md](file:///e:/Kairos/AWS_DEPLOYMENT_GUIDE.md).
-
----
-
-## 8. CTO Infrastructure Documentation
-
-- [Arena Network Topology](./docs/ARENA_NETWORK_TOPOLOGY.md) — Proposed network segmentation, capacity, monitoring and acceptance plan.
-- [GitHub Telemetry Runbook](./docs/GITHUB_TELEMETRY_RUNBOOK.md) — Signed push-webhook setup and operations.
-- [CTO Implementation Report](./docs/SHANMUGAPRIYAN_CTO_IMPLEMENTATION_REPORT.md) — Completed work, verification and production dependencies.
-
----
-
-## 9. Official Attribution & Disclaimers
-
-> **AWS SBG Disclaimer:** KAIROS 2027 is organized by the AWS Student Builder Group at Sathyabama Institute of Science and Technology (SIST). References to the student builder group do not imply that Amazon Web Services, Inc. is a corporate financial sponsor or underwriter of this event.
+> KAIROS 2027 is an independent student-organized event run by the AWS Student Builder Group at Sathyabama Institute of Science and Technology, associated with the AWS Student Builder Groups program. Amazon Web Services, Inc. is **not** a corporate sponsor, financial underwriter, owner, or prize guarantor of this event. Amazon Web Services, AWS, and the AWS logo are trademarks of Amazon.com, Inc. or its affiliates.
