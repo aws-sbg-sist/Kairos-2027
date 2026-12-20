@@ -229,7 +229,7 @@ I cannot answer general knowledge, coding help, technical trivia, or questions u
   }
 
   // Only genuine hackathon/kairos context qualifies when evaluating ambiguous dev/academic prompts
-  const hasExplicitKairosWord = /\b(kairos|kairos2027|konfhub|48[-\s]?(hour|hr|h)\s+hackathon|hackathon|aws\s*sbg|sathyabama\s+indoor|open\s+innovation|eleven\s*labs?|elevenagents|elevenapi|elevencreative)\b/i.test(normalized);
+  const hasExplicitKairosWord = /\b(kairos|kairos2027|konfhub|proxc|ecosystem\s+partner|48[-\s]?(hour|hr|h)\s+hackathon|hackathon|aws\s*sbg|sathyabama\s+indoor|open\s+innovation|eleven\s*labs?|elevenagents|elevenapi|elevencreative)\b/i.test(normalized);
 
   // 1. Explicit Non-Hackathon Domains (always denied immediately)
   const outOfScopePatterns: RegExp[] = [
@@ -248,7 +248,7 @@ I cannot answer general knowledge, coding help, technical trivia, or questions u
     /\b(solve\s+(my\s+)?(homework|assignment|math|equation|calculus|derivative|integral|physics|chemistry|algebra|geometry|trigonometry))\b/i,
     /\b(what\s+is\s+\d+\s*[\+\-\*\/\^]\s*\d+|calculate\s+\d+|factorial\s+of|square\s+root\s+of)\b/i,
     /\b(write\s+(an?\s+)?essay\s+(on|about))\b/i,
-    /\b(capital\s+of|prime\s+minister\s+of|president\s+of|ceo\s+of|founder\s+of|population\s+of|gdp\s+of|currency\s+of|who\s+invented|who\s+discovered|when\s+was\s+world\s+war|who\s+is\s+(?!heading\s+the\s+student\s+organizing|organizing|hosting)[a-z]+)\b/i,
+    /\b(capital\s+of|prime\s+minister\s+of|president\s+of|ceo\s+of|founder\s+of|population\s+of|gdp\s+of|currency\s+of|who\s+invented|who\s+discovered|when\s+was\s+world\s+war|who\s+is\s+(?!heading\s+the\s+student\s+organizing|organizing|hosting|proxc\b|konfhub\b|eleven\s*labs?\b|the\s+(?:official\s+|confirmed\s+)?(?:ecosystem|registration|sponsor|partner|organizer|host))[a-z]+)\b/i,
     /\b(photosynthesis|mitosis|relativity|quantum\s+mechanics|thermodynamics|gravity|evolution|black\s+hole|periodic\s+table|newton's\s+law)\b/i,
     // Sports scores, movies, music & celebrity gossip
     /\b(cricket|ipl|fifa|nba|football|match\s+prediction|world\s+cup|oscar|grammy|oppenheimer|avengers|netflix|spotify)\b/i,

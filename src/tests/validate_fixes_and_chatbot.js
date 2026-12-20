@@ -29,7 +29,7 @@ console.log('✓ TEST 1 PASSED: Rate limiting properly throttles repeated reques
 
 // 2. Test RAG Knowledge Base Retrieval & Local Answer Synthesis
 const { retrieveKairosKnowledge, synthesizeLocalAnswer, KAIROS_KNOWLEDGE_BASE } = require('../lib/kairos-rag.ts');
-const { evaluateUnpostedAndConfidentialGuardrail } = require('../lib/ai-guardrails.ts');
+const { evaluateUnpostedAndConfidentialGuardrail, evaluateScopeGuardrail } = require('../lib/ai-guardrails.ts');
 
 assert(Array.isArray(KAIROS_KNOWLEDGE_BASE) && KAIROS_KNOWLEDGE_BASE.length >= 8, 'Knowledge base should contain at least 8 rich topic chunks');
 
@@ -91,6 +91,8 @@ assert(
 console.log('✓ TEST 4B PASSED: RAG retrieval & confidentiality guard for ElevenLabs sponsorship verified.');
 
 // Test PROXC Ecosystem Partner Query
+const proxcScope = evaluateScopeGuardrail('Who is the ecosystem partner PROXC and what internships do they offer?');
+assert(proxcScope.isOutOfScope === false, 'PROXC ecosystem partner query must stay in KAIROS scope');
 const proxcChunks = retrieveKairosKnowledge('What does PROXC ecosystem partner offer for internships and jobs?');
 const proxcAnswer = synthesizeLocalAnswer('What does PROXC ecosystem partner offer for internships and jobs?', proxcChunks);
 assert(
