@@ -10,6 +10,7 @@ import {
   ELEVENLABS_SPONSOR,
   EVENT_CONFIG,
   KONFHUB_PARTNER,
+  PROXC_PARTNER,
   VERIFIED_METRICS_REGISTRY,
 } from '@/lib/config';
 import { getSiteUrl } from '@/lib/site';
@@ -89,8 +90,8 @@ export default function Archive2027Page() {
                   <p>{AUTHORITATIVE_PRIZE_DESCRIPTION} Exact cash component confidential until the event.</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-1">
-                  <div className="text-xs font-mono text-emerald-300">SPONSOR &amp; REGISTRATION PARTNER</div>
-                  <p>Confirmed official sponsor: {ELEVENLABS_SPONSOR.name}. Official registration partner (not a sponsor): {KONFHUB_PARTNER.name}.</p>
+                  <div className="text-xs font-mono text-emerald-300">SPONSOR &amp; OFFICIAL PARTNERS</div>
+                  <p>Confirmed official sponsor: {ELEVENLABS_SPONSOR.name}. Official registration partner (not a sponsor): {KONFHUB_PARTNER.name}. Official ecosystem partner (not a sponsor): {PROXC_PARTNER.name} ({PROXC_PARTNER.websiteUrl}).</p>
                 </div>
               </div>
             </section>

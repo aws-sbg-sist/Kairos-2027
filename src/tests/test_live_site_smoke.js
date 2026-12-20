@@ -222,6 +222,7 @@ async function run() {
     assert.ok(!sponsors.body.includes('nwdpzcaxmfvcobnfwdwa.supabase.co'), '/sponsors must never link to dead Supabase storage domain');
     assert.ok(sponsors.body.includes('ElevenLabs') && sponsors.body.includes('elevenlabs-logo-white.svg'), '/sponsors must display ElevenLabs official brand asset');
     assert.ok(sponsors.body.includes('KonfHub') && sponsors.body.includes('konfhub-logo-white.svg') && sponsors.body.includes('https://konfhub.com/kairos-2027'), '/sponsors must display KonfHub Registration Partner brand asset and link');
+    assert.ok(sponsors.body.includes('PROXC') && sponsors.body.includes('proxc-wordmark-dark.png') && sponsors.body.includes('https://proxc.in/'), '/sponsors must display PROXC Ecosystem Partner brand asset and link');
     assert.ok(!/Creator Tier|Pro Tier|Scale Tier|\$22|\$297|\$897|131k credits|600k credits|1\.8M credits/i.test(sponsors.body), '/sponsors must not display specific participant prize tier breakdowns');
     assert.ok(
       !sponsors.body.includes('discord.com/invite') &&
@@ -238,8 +239,10 @@ async function run() {
     const khLogoRes = await httpReq(`${BASE_URL}/assets/partners/konfhub-logo-white.svg`);
     assert.strictEqual(khLogoRes.statusCode, 200, 'Official KonfHub white SVG must return 200');
     assert.ok(khLogoRes.body.includes('<svg'), 'KonfHub white logo asset must be valid SVG');
+    const pxLogoRes = await httpReq(`${BASE_URL}/assets/partners/proxc-wordmark-dark.png`);
+    assert.strictEqual(pxLogoRes.statusCode, 200, 'Official PROXC dark-ground wordmark PNG must return 200');
     passed++;
-    console.log('[PASS] /sponsors exposes ElevenLabs + KonfHub brand showcases without leaks, 6/6 label associations, and same-origin prospectus link');
+    console.log('[PASS] /sponsors exposes ElevenLabs + KonfHub + PROXC brand showcases without leaks, 6/6 label associations, and same-origin prospectus link');
 
     // 3a. /register serves KonfHub-only single-option page and retired 3-step APIs return 410 MOVED_TO_KONFHUB
     total++;

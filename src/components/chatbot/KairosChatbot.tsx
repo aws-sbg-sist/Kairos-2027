@@ -23,6 +23,7 @@ I am the official AWS Student Builder Group AI Assistant. Ask me anything about:
 • **ElevenLabs:** Confirmed Official Sponsor
 • **Two-Stage Format:** Online Open Innovation (₹400/team) → Offline Multiple Tracks Revealed In Person (₹400/person)
 • **Official Registration Partner:** [KonfHub](https://konfhub.com/kairos-2027)
+• **Official Ecosystem Partner:** [PROXC](https://proxc.in/) (internships, jobs & startup connections)
 • **75 Finalist Teams** · 225–375 expected builders
 • **Venue:** Sathyabama Indoor Stadium, Chennai
 

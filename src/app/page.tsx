@@ -214,6 +214,7 @@ export default function HomePage() {
               { tag: 'REGISTRATION', val: 'Official Portal Live on KonfHub · Dec 5 – Jan 4 (6:00 PM IST)', dot: 'bg-sky-400' },
               { tag: 'PRIZE VALUE', val: '₹14 Lakh Combined Value (Cash, Credits & Rewards)', dot: 'bg-amber-400' },
               { tag: 'OFFICIAL SPONSOR', val: 'ElevenLabs · AI Voice & Audio Platform', dot: 'bg-emerald-400' },
+              { tag: 'ECOSYSTEM PARTNER', val: 'PROXC · Internships, Jobs & Startup Connections', dot: 'bg-[#FF9100]' },
               { tag: 'ONLINE ROUND', val: 'Open Innovation · ₹400 / team', dot: 'bg-emerald-400' },
               { tag: 'OFFLINE FINALE', val: 'Multiple Tracks Revealed In Person · ₹400 / person', dot: 'bg-cyber-magenta' },
               { tag: 'BUILD CLOCK', val: '48 Hours · Jan 22 (12:15 PM) – Jan 24 (12:15 PM IST)', dot: 'bg-sky-400' },

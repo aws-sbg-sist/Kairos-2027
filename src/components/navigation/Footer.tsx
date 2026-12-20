@@ -4,10 +4,11 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Mail, MapPin, Download, ExternalLink, Award, Users } from 'lucide-react';
-import { EVENT_CONFIG, ELEVENLABS_SPONSOR, KONFHUB_PARTNER } from '@/lib/config';
+import { EVENT_CONFIG, ELEVENLABS_SPONSOR, KONFHUB_PARTNER, PROXC_PARTNER } from '@/lib/config';
 import { TermsModal } from '@/components/modals/TermsModal';
 import { ElevenLabsBrandMark } from '@/components/sponsors/ElevenLabsBrandMark';
 import { KonfHubBrandMark } from '@/components/partners/KonfHubBrandMark';
+import { ProXCBrandMark } from '@/components/partners/ProXCBrandMark';
 
 interface FooterProps {
   onOpenTerms?: () => void;
@@ -178,6 +179,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li><Link href="/sponsors#konfhub" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Registration Partner: KonfHub</Link></li>
+              <li><Link href="/sponsors#proxc" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Ecosystem Partner: PROXC</Link></li>
               <li><Link href="/sponsors#elevenlabs" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Confirmed Sponsor: ElevenLabs</Link></li>
               <li><Link href="/sponsors" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Sponsorship Prospectus</Link></li>
               <li><Link href="/press" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Press &amp; Event Fact Sheet</Link></li>
@@ -249,15 +251,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
           </div>
         </div>
 
-        {/* Confirmed Official Sponsor & Registration Partner Strip */}
-        <div className="py-6 border-b border-white/10 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+        {/* Confirmed Official Sponsor & Official Partners Strip */}
+        <div className="py-6 border-b border-white/10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/10">
             <div className="space-y-1">
               <span className="text-[11px] font-mono uppercase tracking-widest text-sky-300 font-bold block">
-                Official Registration Partner
+                Registration Partner
               </span>
               <p className="text-xs text-slate-300">
-                All team registrations handled exclusively on <strong className="text-white">KonfHub</strong>.
+                Exclusive registrations on <strong className="text-white">KonfHub</strong>.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
@@ -275,29 +277,42 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/10">
             <div className="space-y-1">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-300 font-bold block">
-                Official Sponsor · AI Voice &amp; Audio Platform
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#FFB34D] font-bold block">
+                Ecosystem Partner
               </span>
               <p className="text-xs text-slate-300">
-                <strong className="text-white">ElevenLabs</strong> is a confirmed official sponsor of KAIROS 2027.
+                Internships, jobs &amp; startup links via <strong className="text-white">PROXC</strong>.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
               <a
-                href={ELEVENLABS_SPONSOR.websiteUrl}
+                href={PROXC_PARTNER.websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="ElevenLabs official website"
+                aria-label="PROXC official website"
+                className="transition-transform hover:scale-[1.02] rounded-2xl"
+              >
+                <ProXCBrandMark size="xs" variant="dark" />
+              </a>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/10 md:col-span-2 lg:col-span-1">
+            <div className="space-y-1">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-300 font-bold block whitespace-nowrap">
+                Official Sponsor
+              </span>
+              <p className="text-xs text-slate-300">
+                <strong className="text-white">ElevenLabs</strong> AI Voice &amp; Audio.
+              </p>
+            </div>
+            <div className="flex items-center gap-3 shrink-0">
+              <Link
+                href="/sponsors#elevenlabs"
+                aria-label="ElevenLabs official sponsor details"
                 className="transition-transform hover:scale-[1.02] rounded-2xl"
               >
                 <ElevenLabsBrandMark size="xs" variant="dark" />
-              </a>
-              <Link
-                href="/sponsors#elevenlabs"
-                className="min-h-[40px] px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-purple-400/50 text-xs font-mono text-slate-200 hover:text-white inline-flex items-center gap-1 transition"
-              >
-                <span>Details</span>
-                <ExternalLink className="w-3 h-3 text-purple-400" />
               </Link>
             </div>
           </div>

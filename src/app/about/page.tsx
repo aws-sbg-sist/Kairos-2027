@@ -22,6 +22,7 @@ import {
   ELEVENLABS_SPONSOR,
   EVENT_CONFIG,
   KONFHUB_PARTNER,
+  PROXC_PARTNER,
   VERIFIED_METRICS_REGISTRY,
 } from '@/lib/config';
 import { getSiteUrl } from '@/lib/site';
@@ -276,7 +277,12 @@ export default function AboutPage() {
                     <strong className="text-white">{ELEVENLABS_SPONSOR.name}</strong> is the confirmed official sponsor (AI Voice &amp; Audio Platform). <strong className="text-white">{KONFHUB_PARTNER.name}</strong> is the Official Registration Partner (not an event sponsor), hosting all registrations exclusively at{' '}
                     <a href={KONFHUB_PARTNER.registrationUrl} target="_blank" rel="noopener noreferrer" className="text-sky-300 underline">
                       konfhub.com/kairos-2027
-                    </a>.
+                    </a>
+                    . <strong className="text-white">{PROXC_PARTNER.name}</strong> (
+                    <a href={PROXC_PARTNER.websiteUrl} target="_blank" rel="noopener noreferrer" className="text-[#FFB34D] underline">
+                      proxc.in
+                    </a>
+                    ) is the Official Ecosystem Partner (not an event sponsor), providing performance-based internship and job opportunities for all participants and connecting builders with startups.
                   </p>
                 </div>
               </div>

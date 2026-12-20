@@ -10,6 +10,7 @@ import { KineticText } from '@/components/animation/KineticText';
 import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { ElevenLabsSponsorShowcase } from '@/components/sponsors/ElevenLabsSponsorShowcase';
 import { KonfHubPartnerShowcase } from '@/components/partners/KonfHubPartnerShowcase';
+import { ProXCPartnerShowcase } from '@/components/partners/ProXCPartnerShowcase';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
 
@@ -109,7 +110,7 @@ export const MentorsAndPartnersSection: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 font-bold uppercase tracking-wider">
               <Award className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Confirmed Sponsors &amp; Official Registration Partner</span>
+              <span>Confirmed Sponsor &amp; Official Partners</span>
             </div>
             <Link
               href="/sponsors#confirmed-sponsors"
@@ -124,7 +125,11 @@ export const MentorsAndPartnersSection: React.FC = () => {
             <KonfHubPartnerShowcase variant="compact" />
           </ScrollReveal>
 
-          <ScrollReveal direction="up" distance={16} delay={0.12}>
+          <ScrollReveal direction="up" distance={16} delay={0.1}>
+            <ProXCPartnerShowcase variant="compact" />
+          </ScrollReveal>
+
+          <ScrollReveal direction="up" distance={16} delay={0.14}>
             <ElevenLabsSponsorShowcase variant="compact" />
           </ScrollReveal>
         </div>

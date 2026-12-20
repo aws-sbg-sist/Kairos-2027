@@ -752,6 +752,63 @@ export const KONFHUB_PARTNER: RegistrationPartner = {
   ],
 };
 
+export interface EcosystemPartner {
+  id: string;
+  name: string;
+  role: string;
+  badge: string;
+  headline: string;
+  summary: string;
+  websiteUrl: string;
+  assets: {
+    wordmarkDarkPng: string;
+    wordmarkLightPng: string;
+    monogramPng: string;
+  };
+  highlights: Array<{
+    id: string;
+    label: string;
+    title: string;
+    description: string;
+  }>;
+}
+
+export const PROXC_PARTNER: EcosystemPartner = {
+  id: 'proxc',
+  name: 'PROXC',
+  role: 'Official Ecosystem Partner',
+  badge: 'Ecosystem Partner',
+  headline: 'Internship, Job & Startup Opportunities for Builders',
+  summary:
+    'PROXC is partnering with KAIROS 2027 as our Official Ecosystem Partner — providing internship and job opportunities for all participants based on their performance and connecting builders directly with startups.',
+  websiteUrl: 'https://proxc.in/',
+  assets: {
+    wordmarkDarkPng: '/assets/partners/proxc-wordmark-dark.png',
+    wordmarkLightPng: '/assets/partners/proxc-wordmark-light.png',
+    monogramPng: '/assets/partners/proxc-monogram.png',
+  },
+  highlights: [
+    {
+      id: 'internships',
+      label: '01 // INTERNSHIPS',
+      title: 'Internship Opportunities',
+      description: 'Internship opportunities open to all KAIROS 2027 participants, evaluated according to their hackathon performance.',
+    },
+    {
+      id: 'jobs',
+      label: '02 // CAREERS',
+      title: 'Job Opportunities',
+      description: 'Performance-based job pathways for participants showcasing verified proof of work and engineering execution.',
+    },
+    {
+      id: 'startups',
+      label: '03 // STARTUPS',
+      title: 'Direct Startup Connections',
+      description: 'Connecting KAIROS 2027 builders directly with startups across the PROXC ecosystem hiring from real builds.',
+    },
+  ],
+};
+
 export const AWS_RESOURCE_LIBRARY = [
   {
     id: 'cloud-quest',

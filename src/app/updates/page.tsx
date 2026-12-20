@@ -39,6 +39,17 @@ interface MilestoneUpdate {
 
 const MILESTONE_UPDATES: MilestoneUpdate[] = [
   {
+    dateIso: '2026-12-20',
+    dateLabel: 'December 20, 2026',
+    status: 'PARTNER CONFIRMED',
+    published: true,
+    title: 'PROXC Joins KAIROS 2027 as Official Ecosystem Partner',
+    summary:
+      'PROXC (proxc.in) is partnering with KAIROS 2027 as our Official Ecosystem Partner — offering internship and job opportunities for all participants based on their performance and connecting builders directly with startups.',
+    ctaHref: '/sponsors#proxc',
+    ctaLabel: 'View Ecosystem Partner',
+  },
+  {
     dateIso: '2026-12-19',
     dateLabel: 'December 19, 2026',
     status: 'FACT UPDATE',

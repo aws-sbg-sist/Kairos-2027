@@ -348,7 +348,7 @@ async function runLiveChecks() {
       if (route === '/updates') {
         const listNode = jsonLd.find((n) => n['@type'] === 'ItemList');
         assert.ok(listNode, '/updates missing ItemList JSON-LD');
-        const todayMs = new Date('2026-12-19T23:59:59+05:30').getTime();
+        const todayMs = new Date('2026-12-20T23:59:59+05:30').getTime();
         for (const el of listNode.itemListElement) {
           assert.ok(!/kairos2027\.inhttps:/i.test(el.item.url), `Malformed concatenated URL in /updates schema: ${el.item.url}`);
           if (el.item['@type'] === 'Article') {

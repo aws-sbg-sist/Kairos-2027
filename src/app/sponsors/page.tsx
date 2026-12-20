@@ -28,6 +28,7 @@ import { EVENT_CONFIG, SPONSOR_TIERS } from '@/lib/config';
 import { CLOUD_ASSETS } from '@/lib/media';
 import { ElevenLabsSponsorShowcase } from '@/components/sponsors/ElevenLabsSponsorShowcase';
 import { KonfHubPartnerShowcase } from '@/components/partners/KonfHubPartnerShowcase';
+import { ProXCPartnerShowcase } from '@/components/partners/ProXCPartnerShowcase';
 
 export default function SponsorsPage() {
   const [selectedTier, setSelectedTier] = useState<string>('powered_by');
@@ -186,7 +187,7 @@ export default function SponsorsPage() {
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-400 max-w-md">
-                  Exclusive event registration via KonfHub and confirmed official sponsorship from ElevenLabs.
+                  Exclusive registration via KonfHub, ecosystem opportunities via PROXC, and confirmed official sponsorship from ElevenLabs.
                 </p>
               </div>
             </ScrollReveal>
@@ -201,6 +202,12 @@ export default function SponsorsPage() {
               <div id="konfhub" className="scroll-mt-[calc(6rem+env(safe-area-inset-top,0px))]">
                 <ScrollReveal direction="up" distance={18} immediate={true}>
                   <KonfHubPartnerShowcase variant="full" />
+                </ScrollReveal>
+              </div>
+
+              <div id="proxc" className="scroll-mt-[calc(6rem+env(safe-area-inset-top,0px))]">
+                <ScrollReveal direction="up" distance={18} immediate={true}>
+                  <ProXCPartnerShowcase variant="full" />
                 </ScrollReveal>
               </div>
             </div>

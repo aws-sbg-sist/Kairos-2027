@@ -9,6 +9,7 @@ import {
   EVENT_CONFIG,
   ELEVENLABS_SPONSOR,
   KONFHUB_PARTNER,
+  PROXC_PARTNER,
   KONFHUB_REGISTRATION_URL,
   AUTHORITATIVE_PRIZE_DESCRIPTION,
 } from './config.ts';
@@ -47,6 +48,7 @@ Registration Fees: Online Round: ₹400 per team · Offline Grand Finale: ₹400
 Prize Value: ${AUTHORITATIVE_PRIZE_DESCRIPTION} Exact cash component is confidential and will be revealed during the event.
 Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform).
 Official Registration Partner: KonfHub (not an event sponsor; register exclusively at ${KONFHUB_REGISTRATION_URL}).
+Official Ecosystem Partner: PROXC (not an event sponsor; ${PROXC_PARTNER.websiteUrl} — internship and job opportunities for all participants based on performance, and startup connections).
 Dates (Asia/Kolkata): Registration opened December 5, 2026; Online Round cutoff January 4, 2027 at 6:00 PM IST; Offline check-in January 22, 2027 at 9:30 AM IST; 48-hour competition clock January 22 (12:15 PM IST) – January 24 (12:15 PM IST); valedictory and concluding activities follow after the clock finishes.
 Venue: ${EVENT_CONFIG.venue.name}, ${EVENT_CONFIG.venue.address}.`
   },
@@ -211,9 +213,10 @@ For all official queries, permissions, team updates, and event questions, please
     id: 'sponsorships-and-partnerships',
     category: 'Sponsors',
     title: 'Official Registration Partner, Confirmed Sponsors & Enterprise Partnerships',
-    keywords: ['sponsor', 'sponsors', 'sponsorship', 'partner', 'partnership', 'corporate', 'prospectus', 'tier', 'title partner', 'gold partner', 'bounty', 'in-kind', 'elevenlabs', 'konfhub', 'registration partner'],
+    keywords: ['sponsor', 'sponsors', 'sponsorship', 'partner', 'partnership', 'corporate', 'prospectus', 'tier', 'title partner', 'gold partner', 'bounty', 'in-kind', 'elevenlabs', 'konfhub', 'proxc', 'registration partner', 'ecosystem partner', 'internship', 'internships', 'jobs', 'startups'],
     content: `Official Partners & Sponsors (/sponsors):
 - Official Registration Partner — KonfHub (${KONFHUB_REGISTRATION_URL}): KonfHub powers KAIROS 2027 event registration exclusively at ${KONFHUB_PARTNER.registrationUrl} (/sponsors#konfhub). KonfHub is a registration partner, NOT an event sponsor.
+- Official Ecosystem Partner — PROXC (${PROXC_PARTNER.websiteUrl}): PROXC provides internship and job opportunities for all participants based on their performance and connects builders directly with startups (/sponsors#proxc). PROXC is an ecosystem partner, NOT an event sponsor.
 - Confirmed Official Sponsor — ElevenLabs: AI Voice & Audio Platform sponsor supporting KAIROS 2027. ${AUTHORITATIVE_PRIZE_DESCRIPTION} (/sponsors#elevenlabs).
 - AWS Independence Note: Amazon Web Services, Inc. is NOT a corporate sponsor, financial underwriter, owner, or prize guarantor of KAIROS 2027.
 - Corporate Reach: Connect directly with 75 selected finalist teams (225–375 expected builders) from eligible undergraduate and postgraduate engineering and technology students across India.
@@ -229,6 +232,17 @@ For all official queries, permissions, team updates, and event questions, please
     content: `KonfHub is the Official Registration Partner for KAIROS 2027:
 - Exclusive Registration Link: ${KONFHUB_REGISTRATION_URL}
 - How Registration Works: Visit https://konfhub.com/kairos-2027 (also linked cleanly on /register and /sponsors#konfhub). Registering through KonfHub is the sole registration option for teams of 3 to 5 builders.`
+  },
+  {
+    id: 'proxc-ecosystem-partner',
+    category: 'Sponsors',
+    title: 'PROXC — Official Ecosystem Partner',
+    keywords: ['proxc', 'ecosystem partner', 'internship', 'internships', 'job', 'jobs', 'hiring', 'career', 'careers', 'startup', 'startups', 'placement', 'opportunities'],
+    content: `PROXC is the Official Ecosystem Partner for KAIROS 2027 (not an event sponsor):
+- Website: ${PROXC_PARTNER.websiteUrl}
+- Opportunities: Internship and job opportunities for all KAIROS 2027 participants according to their performance.
+- Startup Network: Connects participants directly with startups across the PROXC ecosystem based on real proof of work.
+- Partner Details: /sponsors#proxc`
   },
   {
     id: 'elevenlabs-sponsorship-perks',
@@ -282,7 +296,7 @@ const SYNONYM_MAP: Record<string, string[]> = {
   venue: ['auditorium', 'stadium', 'location', 'sathyabama', 'indoor', 'hall', 'chennai', 'maps', 'address', 'campus', 'college'],
   radar: ['teammate', 'teammates', 'matchmaking', 'duo', 'beacon', 'squad'],
   resource: ['bedrock', 'cloud quest', 'kiro', 'starter', 'kit', 'tutorial', 'workshop', 'prep', 'prepare', 'learn', 'claude'],
-  sponsor: ['partner', 'partners', 'partnership', 'corporate', 'prospectus', 'tier', 'bounty', 'elevenlabs', 'perks', 'creator', 'pro', 'scale', 'konfhub'],
+  sponsor: ['partner', 'partners', 'partnership', 'corporate', 'prospectus', 'tier', 'bounty', 'elevenlabs', 'perks', 'creator', 'pro', 'scale', 'konfhub', 'proxc', 'ecosystem', 'internship', 'jobs', 'startups'],
   portal: ['dashboard', 'login', 'password', 'reset', 'register', 'registration', 'konfhub', 'apply', 'invite', 'code', 'stage', 'webhook', 'csat', 'feedback'],
   hardware: ['hybrid', 'sensor', 'esp32', 'raspberry', 'iot', 'energy', 'environment', 'microgrid']
 };
@@ -350,6 +364,9 @@ export function expandQueryWithHistory(currentQuery: string, history?: ChatMessa
   }
   if (recentTexts.includes('konfhub') || recentTexts.includes('register')) {
     contextTopics.push('konfhub registration partner portal');
+  }
+  if (recentTexts.includes('proxc') || recentTexts.includes('ecosystem') || recentTexts.includes('internship')) {
+    contextTopics.push('proxc ecosystem partner internships jobs startups');
   }
 
   if (contextTopics.length > 0) {
@@ -824,6 +841,16 @@ Inside **Open Innovation — Software Systems** ([/tracks#software-track](/track
 **KonfHub** is the Official Registration Partner and the **only platform** for KAIROS 2027 registration:
 • **Register Exclusively on KonfHub:** [https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027) (also linked from [/register](/register) and [/sponsors#konfhub](/sponsors#konfhub))
 • **Team Format:** Teams of **3 to 5 engineering builders** enter Phase 1 Online Round screening toward the **Jan 22–24, 2027** 48-hour Chennai finale.`;
+  }
+
+  // 0.1c Official Ecosystem Partner: PROXC
+  if (/\bproxc\b|\becosystem\s+partner\b|\binternships?\b|\bjob\s+opportunities\b|\bhiring\b|\bstartups?\b/i.test(q)) {
+    return `### Official Ecosystem Partner: PROXC
+
+**PROXC** ([proxc.in](${PROXC_PARTNER.websiteUrl})) is the **Official Ecosystem Partner** for KAIROS 2027 (not an event sponsor):
+• **Internships & Jobs:** Providing **internship and job opportunities for all participants**, evaluated according to their hackathon performance.
+• **Startup Connections:** Connecting builders directly with **startups** across the PROXC ecosystem.
+• **Partner Details:** Visit [/sponsors#proxc](/sponsors#proxc) or explore [proxc.in](${PROXC_PARTNER.websiteUrl}).`;
   }
 
   // 0.1 Confirmed Sponsor: ElevenLabs Rewards & Corporate Sponsorship Info

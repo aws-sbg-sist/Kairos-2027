@@ -21,7 +21,8 @@ import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { MagneticButton } from '@/components/animation/MagneticButton';
 import { KonfHubBrandMark } from '@/components/partners/KonfHubBrandMark';
 import { ElevenLabsBrandMark } from '@/components/sponsors/ElevenLabsBrandMark';
-import { AUTHORITATIVE_PRIZE_DESCRIPTION, ELEVENLABS_SPONSOR, EVENT_CONFIG, KONFHUB_PARTNER } from '@/lib/config';
+import { ProXCBrandMark } from '@/components/partners/ProXCBrandMark';
+import { AUTHORITATIVE_PRIZE_DESCRIPTION, ELEVENLABS_SPONSOR, EVENT_CONFIG, KONFHUB_PARTNER, PROXC_PARTNER } from '@/lib/config';
 import { trackKairosEvent } from '@/lib/analytics';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
@@ -170,39 +171,65 @@ export default function RegisterPage() {
             </SpotlightCard>
           </ScrollReveal>
 
-          {/* ElevenLabs Perks & Quick Links */}
+          {/* Official Ecosystem Partner (PROXC) & Official Sponsor (ElevenLabs) */}
           <ScrollReveal direction="up" distance={16} delay={0.1}>
-            <div className="rounded-2xl border border-white/12 bg-[#0d0d13]/90 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <ElevenLabsBrandMark size="xs" variant="dark" />
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-300">
-                    <Gift className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>{ELEVENLABS_SPONSOR.badge} · ElevenLabs</span>
+            <div className="space-y-4">
+              <div className="rounded-2xl border border-[#FF9100]/25 bg-[#0d0d13]/90 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <ProXCBrandMark size="xs" variant="dark" />
+                  <div className="space-y-1">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#FFB34D]">
+                      <span>{PROXC_PARTNER.role} · {PROXC_PARTNER.name}</span>
+                    </div>
+                    <p className="text-xs text-slate-300">
+                      Internship and job opportunities for all participants (based on performance) and direct startup connections via PROXC.
+                    </p>
                   </div>
-                  <p className="text-xs text-slate-300">
-                    {ELEVENLABS_SPONSOR.name} is the confirmed official sponsor of KAIROS 2027. {AUTHORITATIVE_PRIZE_DESCRIPTION}
-                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <Link
+                    href="/sponsors#proxc"
+                    onClick={() => sound?.playClick()}
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-xs font-mono font-semibold text-slate-200 hover:text-white transition"
+                  >
+                    <span>Partner Details</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#FF9100]" />
+                  </Link>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                <Link
-                  href="/sponsors#elevenlabs"
-                  onClick={() => sound?.playClick()}
-                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-xs font-mono font-semibold text-slate-200 hover:text-white transition"
-                >
-                  <span>Sponsor Details</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-purple-400" />
-                </Link>
-                <Link
-                  href="/rules"
-                  onClick={() => sound?.playClick()}
-                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-xs font-mono font-semibold text-slate-200 hover:text-white transition"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Rules</span>
-                </Link>
+              <div className="rounded-2xl border border-white/12 bg-[#0d0d13]/90 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <ElevenLabsBrandMark size="xs" variant="dark" />
+                  <div className="space-y-1">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-300">
+                      <Gift className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>{ELEVENLABS_SPONSOR.badge} · ElevenLabs</span>
+                    </div>
+                    <p className="text-xs text-slate-300">
+                      {ELEVENLABS_SPONSOR.name} is the confirmed official sponsor of KAIROS 2027. {AUTHORITATIVE_PRIZE_DESCRIPTION}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <Link
+                    href="/sponsors#elevenlabs"
+                    onClick={() => sound?.playClick()}
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-xs font-mono font-semibold text-slate-200 hover:text-white transition"
+                  >
+                    <span>Sponsor Details</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-purple-400" />
+                  </Link>
+                  <Link
+                    href="/rules"
+                    onClick={() => sound?.playClick()}
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-xs font-mono font-semibold text-slate-200 hover:text-white transition"
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Rules</span>
+                  </Link>
+                </div>
               </div>
             </div>
           </ScrollReveal>

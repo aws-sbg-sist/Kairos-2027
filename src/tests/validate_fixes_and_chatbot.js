@@ -90,6 +90,18 @@ assert(
 );
 console.log('✓ TEST 4B PASSED: RAG retrieval & confidentiality guard for ElevenLabs sponsorship verified.');
 
+// Test PROXC Ecosystem Partner Query
+const proxcChunks = retrieveKairosKnowledge('What does PROXC ecosystem partner offer for internships and jobs?');
+const proxcAnswer = synthesizeLocalAnswer('What does PROXC ecosystem partner offer for internships and jobs?', proxcChunks);
+assert(
+  proxcAnswer.includes('PROXC') &&
+    proxcAnswer.includes('https://proxc.in/') &&
+    proxcAnswer.toLowerCase().includes('internship') &&
+    proxcAnswer.toLowerCase().includes('startup'),
+  'PROXC answer must cover Official Ecosystem Partner role, proxc.in, internships/jobs, and startup connections'
+);
+console.log('✓ TEST 4C PASSED: RAG retrieval & synthesis for PROXC ecosystem partner verified.');
+
 // 3. Test Team Data Sanitization (Invite code must not leak to unauthenticated users)
 const mockRawTeams = [
   {

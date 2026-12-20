@@ -2,7 +2,7 @@
 
 > Official reference for **KAIROS 2027 — Grand Edition**, a national student technical hackathon organized independently by the AWS Student Builder Group (AWS SBG) — Sathyabama Institute of Science and Technology Chapter, Department of Computer Science and Engineering, School of Computing, in Chennai, Tamil Nadu, India.
 >
-> **Last updated:** 2026-12-19 (Asia/Kolkata)
+> **Last updated:** 2026-12-20 (Asia/Kolkata)
 
 ## Authoritative Event Facts
 
@@ -13,6 +13,7 @@
 - **Host Institution:** Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu, India
 - **Official Website:** https://www.kairos2027.in/
 - **Official Registration Partner (not a sponsor):** KonfHub — https://konfhub.com/kairos-2027
+- **Official Ecosystem Partner (not a sponsor):** PROXC — https://proxc.in/ (internship and job opportunities for all participants based on performance, and connecting builders with startups)
 - **Confirmed Official Sponsor:** ElevenLabs (AI Voice & Audio Platform) — https://elevenlabs.io
 - **Venue:** Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu 600119, India
 - **Verified Coordinates:** `12.8711842, 80.2206614`

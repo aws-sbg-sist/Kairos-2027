@@ -11,6 +11,7 @@ import {
   ELEVENLABS_SPONSOR,
   EVENT_CONFIG,
   KONFHUB_PARTNER,
+  PROXC_PARTNER,
 } from '@/lib/config';
 import { getSiteUrl } from '@/lib/site';
 import { buildShareMetadata } from '@/lib/og';
@@ -52,6 +53,7 @@ const FACT_SHEET_ROWS = [
   ['Combined Prize Value', `${AUTHORITATIVE_PRIZE_DESCRIPTION} Exact cash component is confidential.`],
   ['Confirmed Official Sponsor', `${ELEVENLABS_SPONSOR.name} (AI Voice & Audio Platform)`],
   ['Official Registration Partner', `${KONFHUB_PARTNER.name} (not an event sponsor) — ${KONFHUB_PARTNER.registrationUrl}`],
+  ['Official Ecosystem Partner', `${PROXC_PARTNER.name} (not an event sponsor) — ${PROXC_PARTNER.websiteUrl} (performance-based internship & job opportunities and startup connections)`],
   ['AWS Policy', EVENT_CONFIG.awsPolicy],
   ['Official Website', `${siteUrl}/`],
   ['Media & Official Contact', `${EVENT_CONFIG.organizer.contactEmail} · ${EVENT_CONFIG.organizer.contactPhone}`],
@@ -85,6 +87,7 @@ const BRAND_ASSETS = [
 ];
 
 const PUBLISHED_ANNOUNCEMENTS = [
+  { date: '2026-12-20', title: 'PROXC Confirmed as Official Ecosystem Partner', href: '/sponsors#proxc' },
   { date: '2026-12-19', title: 'Verified Event Facts & Stage-Specific Fee Summary Published', href: '/about' },
   { date: '2026-12-18', title: 'KonfHub Confirmed as Official Registration Partner', href: '/sponsors#konfhub' },
   { date: '2026-12-17', title: 'ElevenLabs Confirmed as Official Sponsor', href: '/sponsors#elevenlabs' },
