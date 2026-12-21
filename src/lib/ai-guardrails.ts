@@ -365,7 +365,7 @@ export function evaluateUnpostedAndConfidentialGuardrail(text: string): Unposted
         isBlocked: true,
         category: 'OPEN_INNOVATION_SCOPE',
         response: `KAIROS 2027 has **two competition stages** and does not disclose Offline Grand Finale tracks ahead of kickoff:
-• **Phase 1 — Online Round (Open Innovation):** Open to original Software, Hardware, and Hybrid ideas (cutoff Jan 4, 2027 at 6:00 PM IST; ₹400 per team).
+• **Phase 1 — Online Round (Open Innovation):** Open to original Software, Hardware, and Hybrid ideas (cutoff Jan 5, 2027 at 11:59 PM IST; ₹400 per team).
 • **Phase 2 — Offline Grand Finale (Multiple Tracks):** The offline round has **multiple tracks and problem statements that are revealed in person when the event starts** on January 22, 2027 (₹400 per person for selected finalists). Check **/tracks** for details.`
       };
     }

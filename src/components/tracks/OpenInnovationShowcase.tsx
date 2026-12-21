@@ -450,7 +450,7 @@ export function OpenInnovationShowcase({ variant = 'home' }: OpenInnovationShowc
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-purple-300">
                 <Rocket className="w-4 h-4 text-fuchsia-400" aria-hidden="true" />
-                <span>Phase 1 Cutoff: Jan 4, 2027 (6:00 PM IST · ₹400/team) → Phase 2 Offline Finale: Jan 22–24, 2027 (₹400/person)</span>
+                <span>Phase 1 Cutoff: Jan 5, 2027 (11:59 PM IST · ₹400/team) → Phase 2 Offline Finale: Jan 22–24, 2027 (₹400/person)</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-300">
                 Phase 2 has multiple tracks and problem statements revealed in person at event start. Review full deliverables and the 200-point rubric.

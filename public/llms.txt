@@ -2,7 +2,7 @@
 
 > Official reference for **KAIROS 2027 — Grand Edition**, a national student technical hackathon organized independently by the AWS Student Builder Group (AWS SBG) — Sathyabama Institute of Science and Technology Chapter, Department of Computer Science and Engineering, School of Computing, in Chennai, Tamil Nadu, India.
 >
-> **Last updated:** 2026-12-20 (Asia/Kolkata)
+> **Last updated:** 2026-12-21 (Asia/Kolkata)
 
 ## Authoritative Event Facts
 
@@ -22,7 +22,7 @@
 ## Dates & Schedule (Timezone: Asia/Kolkata / IST)
 
 - **Registration Opened:** December 5, 2026
-- **Phase 1 — Online Round Cutoff:** January 4, 2027 at 6:00 PM IST
+- **Phase 1 — Online Round Cutoff:** January 5, 2027 at 11:59 PM IST
 - **Phase 2 — Offline Venue Check-In:** January 22, 2027 at 9:30 AM IST
 - **48-Hour Competition Clock Start:** January 22, 2027 at 12:15 PM IST
 - **48-Hour Competition Clock End (Hard Code Freeze):** January 24, 2027 at 12:15 PM IST
@@ -36,7 +36,7 @@ Note: The coding competition clock is exactly 48 hours; check-in and valedictory
    - Open Innovation challenge welcoming original software, hardware, and hybrid solutions.
    - Teams propose original solutions and submit their work for qualification.
    - **Registration Fee (Online Round):** ₹400 per team
-   - **Cutoff:** January 4, 2027 at 6:00 PM IST
+   - **Cutoff:** January 5, 2027 at 11:59 PM IST
 2. **Phase 2 — Offline Grand Finale (Multiple Tracks Revealed In Person):**
    - 75 selected finalist teams meet physically at Sathyabama Indoor Stadium, Chennai.
    - The offline round has **multiple tracks and problem statements**, revealed in person when the event starts (undisclosed beforehand).

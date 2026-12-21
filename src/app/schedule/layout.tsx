@@ -7,7 +7,7 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   title: 'Schedule & 48-Hour Clock (Jan 22–24, 2027) | KAIROS 2027',
   description:
-    'Full KAIROS 2027 schedule in Asia/Kolkata (IST): registration opened Dec 5, 2026; Online Round cutoff Jan 4, 2027 (6:00 PM IST); check-in Jan 22 (9:30 AM IST); 48-hour competition clock; and valedictory.',
+    'Full KAIROS 2027 schedule in Asia/Kolkata (IST): registration opened Dec 5, 2026; Online Round cutoff Jan 5, 2027 (11:59 PM IST); check-in Jan 22 (9:30 AM IST); 48-hour competition clock; and valedictory.',
   alternates: { canonical: `${siteUrl}/schedule` },
   ...buildShareMetadata({
     path: '/schedule',

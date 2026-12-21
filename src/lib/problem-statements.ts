@@ -217,9 +217,9 @@ export const OPEN_INNOVATION_MODES: OpenInnovationMode[] = [
 export const OPEN_INNOVATION_PHASES: PhaseDeliverable[] = [
   {
     phase: 'Phase 01',
-    badge: 'Online Round · ₹400/team · Cutoff Jan 4, 2027 (6:00 PM IST)',
+    badge: 'Online Round · ₹400/team · Cutoff Jan 5, 2027 (11:59 PM IST)',
     title: 'Open Innovation Qualification (Software, Hardware & Hybrid)',
-    window: 'Dec 5, 2026 – Jan 4, 2027 (6:00 PM IST)',
+    window: 'Dec 5, 2026 – Jan 5, 2027 (11:59 PM IST)',
     summary:
       'Form a team of 3–5 eligible engineering and technology students across India, register exclusively on KonfHub (₹400 per team), and submit an original Open Innovation proposal (software, hardware, or hybrid) to qualify among the 75 finalist teams.',
     checklist: [

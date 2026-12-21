@@ -15,7 +15,7 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   title: 'Updates & Official Milestones | KAIROS 2027 National Hackathon',
   description:
-    'Official published announcements and upcoming schedule milestones for KAIROS 2027, including KonfHub registration (₹400/team online, ₹400/person offline), ElevenLabs sponsorship, Jan 4 cutoff, and Jan 22–24 Chennai finale.',
+    'Official published announcements and upcoming schedule milestones for KAIROS 2027, including KonfHub registration (₹400/team online, ₹400/person offline), ElevenLabs sponsorship, Jan 5 cutoff, and Jan 22–24 Chennai finale.',
   alternates: { canonical: `${siteUrl}/updates` },
   ...buildShareMetadata({
     path: '/updates',
@@ -94,13 +94,13 @@ const MILESTONE_UPDATES: MilestoneUpdate[] = [
     ctaLabel: 'Register on KonfHub',
   },
   {
-    dateIso: '2027-01-04',
-    dateLabel: 'January 4, 2027 · 6:00 PM IST',
+    dateIso: '2027-01-05',
+    dateLabel: 'January 5, 2027 · 11:59 PM IST',
     status: 'UPCOMING DEADLINE',
     published: false,
     title: 'Online Round Qualification Cutoff (3–5 Member Teams)',
     summary:
-      'Phase 1 Open Innovation proposals (software, hardware, or hybrid ideas) close at 6:00 PM IST on January 4, 2027 to select the 75 finalist teams.',
+      'Phase 1 Open Innovation proposals (software, hardware, or hybrid ideas) close at 11:59 PM IST on January 5, 2027 to select the 75 finalist teams.',
     ctaHref: '/tracks',
     ctaLabel: 'Review Competition Format',
   },

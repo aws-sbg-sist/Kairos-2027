@@ -8,12 +8,12 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   title: 'Register on KonfHub | KAIROS 2027 National Student Hackathon',
   description:
-    'Register for KAIROS 2027 on KonfHub. Online Round (Open Innovation): ₹400 per team, cutoff Jan 4, 2027 at 6:00 PM IST. Offline Grand Finale: ₹400 per person at Sathyabama IST, Chennai.',
+    'Register for KAIROS 2027 on KonfHub. Online Round (Open Innovation): ₹400 per team, cutoff Jan 5, 2027 at 11:59 PM IST. Offline Grand Finale: ₹400 per person at Sathyabama IST, Chennai.',
   alternates: { canonical: `${siteUrl}/register` },
   ...buildShareMetadata({
     path: '/register',
     title: 'Register on KonfHub — KAIROS 2027 National Hackathon',
-    description: 'Online Round: ₹400/team (cutoff Jan 4, 2027 6:00 PM IST) · Offline Finale: ₹400/person · Chennai.',
+    description: 'Online Round: ₹400/team (cutoff Jan 5, 2027 11:59 PM IST) · Offline Finale: ₹400/person · Chennai.',
     alt: 'Register via KonfHub - KAIROS 2027 National Student Hackathon in Chennai',
   }),
 };
@@ -36,7 +36,7 @@ export default function RegisterLayout({ children }: { children: React.ReactNode
         '@type': 'HowToStep',
         position: 2,
         name: 'Register for the Online Round on KonfHub (₹400 per team)',
-        text: 'Complete Online Round team registration exclusively at https://konfhub.com/kairos-2027 before January 4, 2027 at 6:00 PM IST.',
+        text: 'Complete Online Round team registration exclusively at https://konfhub.com/kairos-2027 before January 5, 2027 at 11:59 PM IST.',
         url: KONFHUB_REGISTRATION_URL,
       },
       {

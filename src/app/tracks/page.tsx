@@ -54,7 +54,7 @@ export default function TracksPage() {
               />
             </h1>
             <p className="mt-5 text-slate-300 text-lg max-w-3xl leading-relaxed">
-              Phase 1 (Online Round, ₹400/team, cutoff Jan 4, 2027 at 6:00 PM IST) is an Open Innovation challenge open to software, hardware, and hybrid ideas. Phase 2 (Offline Grand Finale, ₹400/person) brings 75 finalist teams to Chennai for multiple tracks and problem statements revealed in person at event start.
+              Phase 1 (Online Round, ₹400/team, cutoff Jan 5, 2027 at 11:59 PM IST) is an Open Innovation challenge open to software, hardware, and hybrid ideas. Phase 2 (Offline Grand Finale, ₹400/person) brings 75 finalist teams to Chennai for multiple tracks and problem statements revealed in person at event start.
             </p>
             <div className="mt-7 flex flex-wrap gap-2 text-xs font-mono text-slate-200">
               {[

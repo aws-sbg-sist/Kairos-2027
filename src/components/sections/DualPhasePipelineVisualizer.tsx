@@ -37,7 +37,7 @@ export const DualPhasePipelineVisualizer: React.FC = () => {
                 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight"
               />
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Two-stage national competition: Phase 1 Online Round (Open Innovation, ₹400 per team, cutoff Jan 4, 2027 at 6:00 PM IST) followed by Phase 2 Offline Grand Finale (75 finalist teams, multiple tracks revealed in person, ₹400 per person).
+                Two-stage national competition: Phase 1 Online Round (Open Innovation, ₹400 per team, cutoff Jan 5, 2027 at 11:59 PM IST) followed by Phase 2 Offline Grand Finale (75 finalist teams, multiple tracks revealed in person, ₹400 per person).
               </p>
             </div>
 

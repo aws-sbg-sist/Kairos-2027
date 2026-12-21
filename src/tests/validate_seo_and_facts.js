@@ -89,7 +89,7 @@ function runStaticChecks() {
   // Authoritative dates (Asia/Kolkata +05:30)
   assert.strictEqual(EVENT_CONFIG.dates.timezone, 'Asia/Kolkata');
   assert.ok(EVENT_CONFIG.dates.qualifierStartDate.startsWith('2026-12-05') && EVENT_CONFIG.dates.qualifierStartDate.endsWith('+05:30'));
-  assert.strictEqual(EVENT_CONFIG.dates.onlineRoundDeadline, '2027-01-04T18:00:00+05:30');
+  assert.strictEqual(EVENT_CONFIG.dates.onlineRoundDeadline, '2027-01-05T23:59:00+05:30');
   assert.strictEqual(EVENT_CONFIG.dates.checkInDate, '2027-01-22T09:30:00+05:30');
   assert.strictEqual(EVENT_CONFIG.dates.startDate, '2027-01-22T12:15:00+05:30');
   assert.strictEqual(EVENT_CONFIG.dates.codeFreezeDate, '2027-01-24T12:15:00+05:30');
@@ -188,8 +188,8 @@ function runStaticChecks() {
     for (const token of [
       'KAIROS 2027',
       'Sathyabama Indoor Stadium',
-      'January 4, 2027',
-      '6:00 PM IST',
+      'January 5, 2027',
+      '11:59 PM IST',
       '9:30 AM IST',
       '12:15 PM IST',
       '₹400 per team',

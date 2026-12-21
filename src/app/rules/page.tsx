@@ -183,7 +183,7 @@ export default function RulesPage() {
                   <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
                     <div className="text-xs text-slate-400 font-mono">Online Round Fee</div>
                     <div className="text-lg font-bold text-sky-400">{EVENT_CONFIG.fees.onlineRound.display}</div>
-                    <div className="text-[11px] text-slate-400 mt-1">Open Innovation · Cutoff Jan 4, 6:00 PM IST</div>
+                    <div className="text-[11px] text-slate-400 mt-1">Open Innovation · Cutoff Jan 5, 11:59 PM IST</div>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
                     <div className="text-xs text-slate-400 font-mono">Offline Finale Fee</div>

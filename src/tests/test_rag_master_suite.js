@@ -50,7 +50,7 @@ const testCases = [
     id: 2,
     category: '1. Direct Factual',
     query: 'When does Online Round registration close?',
-    expectedTerms: ['January 4, 2027', '6:00 PM'],
+    expectedTerms: ['January 5, 2027', '11:59 PM'],
     expectedTopic: 'Key Dates, Deadlines and Event Schedule'
   },
   {

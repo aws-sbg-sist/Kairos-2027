@@ -61,7 +61,7 @@ export default function Archive2027Page() {
             <header className="space-y-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold">
                 <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Edition Status: Pre-Event · Registration Open (Closes Jan 4, 2027)</span>
+                <span>Edition Status: Pre-Event · Registration Open (Closes Jan 5, 2027)</span>
               </div>
               <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-tight">
                 <KineticText as="span" immediate={true} text="KAIROS 2027 — Permanent Record" highlightWords={['Permanent', 'Record']} />

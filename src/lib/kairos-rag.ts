@@ -49,7 +49,7 @@ Prize Value: ${AUTHORITATIVE_PRIZE_DESCRIPTION} Exact cash component is confiden
 Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform).
 Official Registration Partner: KonfHub (not an event sponsor; register exclusively at ${KONFHUB_REGISTRATION_URL}).
 Official Ecosystem Partner: PROXC (not an event sponsor; ${PROXC_PARTNER.websiteUrl} — internship and job opportunities for all participants based on performance, and startup connections).
-Dates (Asia/Kolkata): Registration opened December 5, 2026; Online Round cutoff January 4, 2027 at 6:00 PM IST; Offline check-in January 22, 2027 at 9:30 AM IST; 48-hour competition clock January 22 (12:15 PM IST) – January 24 (12:15 PM IST); valedictory and concluding activities follow after the clock finishes.
+Dates (Asia/Kolkata): Registration opened December 5, 2026; Online Round cutoff January 5, 2027 at 11:59 PM IST; Offline check-in January 22, 2027 at 9:30 AM IST; 48-hour competition clock January 22 (12:15 PM IST) – January 24 (12:15 PM IST); valedictory and concluding activities follow after the clock finishes.
 Venue: ${EVENT_CONFIG.venue.name}, ${EVENT_CONFIG.venue.address}.`
   },
   {
@@ -59,7 +59,7 @@ Venue: ${EVENT_CONFIG.venue.name}, ${EVENT_CONFIG.venue.address}.`
     keywords: ['dates', 'deadline', 'when', 'schedule', 'timeline', 'registration close', 'freeze', 'january', 'hours', 'starts', 'ends', 'timetable'],
     content: `Key Timelines for KAIROS 2027 (Asia/Kolkata):
 - Registration Opened: December 5, 2026.
-- Online Round Submission Closes: January 4, 2027 at 6:00 PM IST (Open Innovation — Software, Hardware & Hybrid ideas; ₹400 per team).
+- Online Round Submission Closes: January 5, 2027 at 11:59 PM IST (Open Innovation — Software, Hardware & Hybrid ideas; ₹400 per team).
 - Finalist Announcement (75 Finalist Teams): January 8–10, 2027 (tentative).
 - Grand Finale Check-In: Friday, January 22, 2027 at 9:30 AM IST (kit distribution, NFC badge, onboarding; ₹400 per person for selected finalists).
 - Inauguration & Plenary: Jan 22, 2027 at 10:45 AM – 12:00 PM IST (Offline tracks and problem statements revealed in person when the event starts).
@@ -90,7 +90,7 @@ Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform; see /sponsors
     title: 'Two-Stage Competition Format: Online Open Innovation & Offline Multiple Tracks',
     keywords: ['track', 'tracks', 'theme', 'themes', 'problem', 'problem statement', 'problem statements', 'open innovation', 'challenge', 'software', 'hardware', 'hybrid', 'agentic ai', 'cloud native', 'iot', 'robotics', 'embedded', 'fintech', 'ai', 'stacks', 'technologies', 'bedrock', 'ecs', 'idea', 'ideas', 'original', 'unique', 'aws'],
     content: `KAIROS 2027 has TWO distinct competition stages:
-- Phase 1 — Online Round (Open Innovation): Open to original Software, Hardware, and Hybrid (Hardware + Software) ideas solving real-world problems. Teams propose solutions and submit for qualification (cutoff Jan 4, 2027 at 6:00 PM IST; ₹400 per team).
+- Phase 1 — Online Round (Open Innovation): Open to original Software, Hardware, and Hybrid (Hardware + Software) ideas solving real-world problems. Teams propose solutions and submit for qualification (cutoff Jan 5, 2027 at 11:59 PM IST; ₹400 per team).
 - Phase 2 — Offline Grand Finale (Multiple Tracks Revealed In Person): The 75 selected finalist teams meet physically at Sathyabama Indoor Stadium, Chennai (₹400 per person). The Offline Round has MULTIPLE tracks and problem statements that are revealed in person when the event starts — they are undisclosed prior to kickoff.
 - AWS Cloud Policy: AWS integration (Amazon Bedrock, AWS Lambda, ECS, DynamoDB, S3, or AWS IoT Core) is strongly encouraged, though NOT mandatory.
 - Full Format & Phase Guide: /tracks and /about`
@@ -103,7 +103,7 @@ Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform; see /sponsors
     content: `The KAIROS 2027 registration & selection pipeline:
 - Official Registration Partner — KonfHub (${KONFHUB_REGISTRATION_URL}): KonfHub is the Official Registration Partner (not an event sponsor) and exclusive portal for KAIROS 2027 registration.
 - Stage-Specific Fees: Online Round is ₹400 per team (3–5 members) · Offline Grand Finale is ₹400 per person (for selected finalists).
-- Phase 1 (Online Round, Dec 5, 2026 – Jan 4, 2027 at 6:00 PM IST): Teams of 3–5 enter the Open Innovation challenge (software, hardware, or hybrid ideas) and submit proposals for qualification.
+- Phase 1 (Online Round, Dec 5, 2026 – Jan 5, 2027 at 11:59 PM IST): Teams of 3–5 enter the Open Innovation challenge (software, hardware, or hybrid ideas) and submit proposals for qualification.
 - Phase 2 (Offline Grand Finale, Jan 22–24, 2027): The 75 selected finalist teams (225–375 expected builders) meet at Sathyabama Indoor Stadium, Chennai. Offline tracks and problem statements are revealed in person at event start. Check-in Jan 22 at 9:30 AM IST; 48-hour competition clock Jan 22 (12:15 PM) – Jan 24 (12:15 PM IST); valedictory follows.`
   },
   {
@@ -115,7 +115,7 @@ Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform; see /sponsors
 - Eligibility & Branches: ${EVENT_CONFIG.eligibility} Open to all engineering and technology branches (including CSE, IT, ECE, EEE, Mechanical, etc.).
 - Team Size: Strictly 3 to 5 members per team. Inter-college and cross-department teams are permitted.
 - Registration Fees: Online Round: ₹400 per team · Offline Grand Finale: ₹400 per person (for members of the 75 selected finalist teams). Register exclusively via KonfHub (${KONFHUB_REGISTRATION_URL}).
-- Solo / Duo Builders: Individual builders or 2-person squads must form a 3 to 5 member team before registering on KonfHub, or email sistawscc@gmail.com to connect with other builders ahead of the Jan 4, 2027 cutoff.
+- Solo / Duo Builders: Individual builders or 2-person squads must form a 3 to 5 member team before registering on KonfHub, or email sistawscc@gmail.com to connect with other builders ahead of the Jan 5, 2027 cutoff.
 - Selection Policy: Merit-based review of Phase 1 Open Innovation proposals, architecture blueprints, and working prototype evidence.
 - AI Tools & Code Authenticity: All Offline Grand Finale project code must be authored during the 48-hour competition clock (Jan 22, 12:15 PM – Jan 24, 12:15 PM IST). Pre-existing complete apps are strictly disqualified. Open-source libraries, foundation models, and public APIs are permitted.
 - AWS Policy & Disclaimer: ${EVENT_CONFIG.awsPolicy} ${EVENT_CONFIG.disclaimer.aws}
@@ -175,7 +175,7 @@ For all official queries, permissions, team updates, and event questions, please
 - What deliverables are required in the Online Round? Teams submit a working GitHub repository with clear commit history, cloud architecture blueprints, and a brief video demonstration.
 - Can members be from different colleges? YES. Cross-college and cross-department teams are fully welcome!
 - Can I participate alone / solo? The competition requires teams of 3 to 5 builders. Register exclusively on KonfHub (${KONFHUB_REGISTRATION_URL}) with a 3–5 builder squad, or contact sistawscc@gmail.com to connect with other builders ahead of the Online Round cutoff.
-- Can team members be changed later? Any modifications to team rosters must be officially requested via email to sistawscc@gmail.com before the Online Round submission cutoff (Jan 04, 2027), subject to organizer approval.
+- Can team members be changed later? Any modifications to team rosters must be officially requested via email to sistawscc@gmail.com before the Online Round submission cutoff (Jan 05, 2027), subject to organizer approval.
 - What should we bring? Every participant must bring their own laptop, charger, extension surge board, valid college ID card, government photo ID, printed On-Duty letter if required, and warm outerwear (jacket/sweater) for air-conditioned halls.
 - Are On-Duty (OD) attendance letters provided? YES. Email sistawscc@gmail.com with your interest details and college/department info for OD verification letters.
 - Is the official pitch template downloadable? YES. Download KAIROS_2027_Pitch_Template.pptx directly from /rules or the homepage Mission section.
@@ -703,7 +703,7 @@ I don't have confirmed information on that beyond KAIROS 2027 guidelines. For of
     return `### Two-Stage Format: Online Open Innovation & Offline Tracks
 
 KAIROS 2027 does not publish a numbered PS01–PS15 list:
-• **Phase 1 — Online Round (Open Innovation):** Open to original Software, Hardware, and Hybrid ideas (cutoff Jan 4, 2027 at 6:00 PM IST; **₹400 per team**).
+• **Phase 1 — Online Round (Open Innovation):** Open to original Software, Hardware, and Hybrid ideas (cutoff Jan 5, 2027 at 11:59 PM IST; **₹400 per team**).
 • **Phase 2 — Offline Grand Finale (Multiple Tracks):** The specific offline tracks and problem statements are undisclosed and will be **revealed in person when the event starts** on January 22, 2027 (**₹400 per person** for selected finalists).
 • **AWS Policy:** ${OPEN_INNOVATION_BRIEF.awsPolicy}
 • **Full Guide:** [/tracks](/tracks) and [/about](/about).`;
@@ -732,7 +732,7 @@ KAIROS 2027 welcomes **physical Hardware and Hybrid (Hardware + Software) builds
       (hasWholeTerm(q, 'member') || hasWholeTerm(q, 'members') || hasWholeTerm(q, 'teammate') || hasWholeTerm(q, 'teammates') || hasWholeTerm(q, 'friend') || hasWholeTerm(q, 'team') || hasWholeTerm(q, 'roster')))
   ) {
     return `**What I can confirm:**
-Team sizes must remain strictly between 3 and 5 members, and Online Round team submissions close on January 04, 2027 (cross-college teammates are allowed).
+Team sizes must remain strictly between 3 and 5 members, and Online Round team submissions close on January 05, 2027 (cross-college teammates are allowed).
 
 **What needs confirmation:**
 Adding a friend or modifying team rosters after initial team submission is not automatically approved via the portal and must be vetted by the organizing committee.
@@ -754,7 +754,7 @@ Please email **sistawscc@gmail.com** with your Team Code and details to request 
   ) {
     return `### KAIROS 2027 Registration Fees & Selection Process
 
-• **Online Round (Phase 1 — Open Innovation):** **₹400 per team** (teams of 3–5 members; cutoff Jan 4, 2027 at 6:00 PM IST).
+• **Online Round (Phase 1 — Open Innovation):** **₹400 per team** (teams of 3–5 members; cutoff Jan 5, 2027 at 11:59 PM IST).
 • **Offline Grand Finale (Phase 2 — Selected Finalists):** **₹400 per person** (for members of the 75 selected finalist teams).
 • **Selection Policy:** Merit-based evaluation of Phase 1 Open Innovation proposals, architecture diagrams, and prototype evidence.
 • **Official Registration Partner:** Register exclusively via **KonfHub** ([https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)). KonfHub is our registration partner, not an event sponsor.`;
@@ -821,7 +821,7 @@ Inside **Open Innovation — Software Systems** ([/tracks#software-track](/track
 • **Register via KonfHub ([konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)):** Official and exclusive event registration hosted by KonfHub ([/register](/register)).
 • **Rules & Evaluation Rubric ([/rules](/rules)):** Full eligibility policy, 100% IP charter, and 200-point Z-score evaluation breakdown.
 • **48-Hour Schedule ([/schedule](/schedule)):** Full Jan 22–24 timetable and calendar (.ics) export.
-• **Updates & Milestones ([/updates](/updates)):** Latest milestones including KonfHub registration partner, ElevenLabs sponsorship, Jan 4 cutoff, and Top 75 timeline.
+• **Updates & Milestones ([/updates](/updates)):** Latest milestones including KonfHub registration partner, ElevenLabs sponsorship, Jan 5 cutoff, and Top 75 timeline.
 • **Venue Guide ([/venue](/venue)):** Sathyabama Indoor Stadium Google Maps pin, own-transport arrival policy, and campus care.`;
   }
 
@@ -918,7 +918,7 @@ Please contact the club at **sistawscc@gmail.com** for confirmation on animal ac
     return `### Two-Stage Format: Online Open Innovation & Offline Multiple Tracks
 
 KAIROS 2027 has **two competition stages**:
-• **Phase 1 — Online Round (Open Innovation):** Software, Hardware, and Hybrid ideas (cutoff Jan 4, 2027 at 6:00 PM IST; ₹400 per team).
+• **Phase 1 — Online Round (Open Innovation):** Software, Hardware, and Hybrid ideas (cutoff Jan 5, 2027 at 11:59 PM IST; ₹400 per team).
 • **Phase 2 — Offline Grand Finale (Multiple Tracks):** Multiple tracks and problem statements are undisclosed and **revealed in person when the event starts** on January 22, 2027 (₹400 per person for selected finalists).
 
 • **Core Mandate:** ${OPEN_INNOVATION_BRIEF.coreMandate}
@@ -1023,7 +1023,7 @@ The on-campus 48-hour finale is hosted at:
   ) {
     return `### KAIROS 2027 Two-Stage Competition Format
 
-• **Phase 1 — Online Round (Open Innovation):** Open to original **Software, Hardware, and Hybrid** ideas solving real-world problems (cutoff Jan 4, 2027 at 6:00 PM IST; **₹400 per team**).
+• **Phase 1 — Online Round (Open Innovation):** Open to original **Software, Hardware, and Hybrid** ideas solving real-world problems (cutoff Jan 5, 2027 at 11:59 PM IST; **₹400 per team**).
 • **Phase 2 — Offline Grand Finale (Multiple Tracks):** The 75 selected finalist teams meet at Sathyabama Indoor Stadium, Chennai (**₹400 per person**). The offline round has **multiple tracks and problem statements revealed in person when the event starts** (undisclosed prior to kickoff).
 • **AWS Integration Policy:** ${OPEN_INNOVATION_BRIEF.awsPolicy}
 • **Guide:** Explore Phase 1 Open Innovation & Phase 2 disclosure at [/tracks](/tracks).`;
@@ -1042,7 +1042,7 @@ The on-campus 48-hour finale is hosted at:
     return `### KAIROS 2027 Key Dates & Schedule (Asia/Kolkata)
 
 • **Registration Opened:** December 5, 2026
-• **Online Round Cutoff:** January 4, 2027 at 6:00 PM IST (**₹400 per team**)
+• **Online Round Cutoff:** January 5, 2027 at 11:59 PM IST (**₹400 per team**)
 • **Finalist Announcement (75 Teams):** January 8–10, 2027 (tentative)
 • **Offline Venue Check-In:** Friday, January 22, 2027 at 9:30 AM IST (**₹400 per person** for selected finalists)
 • **48-Hour Competition Clock:** January 22, 2027 (12:15 PM IST) – January 24, 2027 (12:15 PM IST)

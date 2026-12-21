@@ -51,7 +51,7 @@ export default function HomePage() {
     url: `${siteUrl}/`,
     inLanguage: 'en-IN',
     description:
-      `KAIROS 2027 — Grand Edition is a national student technical hackathon organized independently by the AWS Student Builder Group at Sathyabama Institute of Science and Technology, Chennai. Phase 1 (Online Round, Dec 5, 2026 – Jan 4, 2027, 6:00 PM IST; ₹400 per team) is an Open Innovation challenge for software, hardware, and hybrid ideas. Phase 2 (Offline Grand Finale, Jan 22–24, 2027; ₹400 per person) brings 75 finalist teams (225–375 expected builders) to Sathyabama Indoor Stadium for multiple tracks revealed in person, a 48-hour competition clock (Jan 22, 12:15 PM – Jan 24, 12:15 PM IST), and valedictory activities afterward. ${AUTHORITATIVE_PRIZE_DESCRIPTION}`,
+      `KAIROS 2027 — Grand Edition is a national student technical hackathon organized independently by the AWS Student Builder Group at Sathyabama Institute of Science and Technology, Chennai. Phase 1 (Online Round, Dec 5, 2026 – Jan 5, 2027, 11:59 PM IST; ₹400 per team) is an Open Innovation challenge for software, hardware, and hybrid ideas. Phase 2 (Offline Grand Finale, Jan 22–24, 2027; ₹400 per person) brings 75 finalist teams (225–375 expected builders) to Sathyabama Indoor Stadium for multiple tracks revealed in person, a 48-hour competition clock (Jan 22, 12:15 PM – Jan 24, 12:15 PM IST), and valedictory activities afterward. ${AUTHORITATIVE_PRIZE_DESCRIPTION}`,
     startDate: EVENT_CONFIG.dates.checkInDate,
     endDate: EVENT_CONFIG.dates.endDate,
     eventStatus: 'https://schema.org/EventScheduled',
@@ -211,7 +211,7 @@ export default function HomePage() {
           />
           <Marquee speed={30} pauseOnHover={true}>
             {[
-              { tag: 'REGISTRATION', val: 'Official Portal Live on KonfHub · Dec 5 – Jan 4 (6:00 PM IST)', dot: 'bg-sky-400' },
+              { tag: 'REGISTRATION', val: 'Official Portal Live on KonfHub · Dec 5 – Jan 5 (11:59 PM IST)', dot: 'bg-sky-400' },
               { tag: 'PRIZE VALUE', val: '₹14 Lakh Combined Value (Cash, Credits & Rewards)', dot: 'bg-amber-400' },
               { tag: 'OFFICIAL SPONSOR', val: 'ElevenLabs · AI Voice & Audio Platform', dot: 'bg-emerald-400' },
               { tag: 'ECOSYSTEM PARTNER', val: 'PROXC · Internships, Jobs & Startup Connections', dot: 'bg-[#FF9100]' },

@@ -17,7 +17,7 @@
 | **Host Institution** | Sathyabama Institute of Science and Technology, Chennai, Tamil Nadu, India |
 | **Venue** | Sathyabama Indoor Stadium, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu 600119, India (`12.8711842, 80.2206614`) |
 | **Registration Opened** | December 5, 2026 (`Asia/Kolkata`) |
-| **Online Round Cutoff** | January 4, 2027 at 6:00 PM IST |
+| **Online Round Cutoff** | January 5, 2027 at 11:59 PM IST |
 | **Offline Venue Check-In** | January 22, 2027 at 9:30 AM IST |
 | **48-Hour Competition Clock** | January 22, 2027 (12:15 PM IST) – January 24, 2027 (12:15 PM IST) |
 | **Concluding Ceremony** | Valedictory & concluding activities occur after the 48-hour competition clock finishes (tentative through 5:00 PM IST) |

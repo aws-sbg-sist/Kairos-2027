@@ -136,8 +136,8 @@ export default function RegisterPage() {
                       <Calendar className="w-3.5 h-3.5" />
                       <span>ONLINE &amp; FINALE</span>
                     </div>
-                    <div className="text-sm font-bold text-white">Cutoff Jan 4 · Finale Jan 22–24</div>
-                    <div className="text-[11px] text-slate-400">6:00 PM IST · 48h clock Jan 22–24</div>
+                    <div className="text-sm font-bold text-white">Cutoff Jan 5 · Finale Jan 22–24</div>
+                    <div className="text-[11px] text-slate-400">11:59 PM IST · 48h clock Jan 22–24</div>
                   </div>
 
                   <div className="p-3.5 rounded-2xl bg-slate-950/85 border border-white/10 space-y-1">

@@ -126,7 +126,7 @@ export const HeroSection: React.FC = () => {
 
             <ScrollReveal direction="up" distance={16} delay={0.18} immediate={true}>
               <p id="hero-description" className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto lg:mx-0 leading-relaxed speakable-answer">
-                Hosted at Sathyabama Indoor Stadium, Chennai (Jan 22–24, 2027; check-in Jan 22 at 9:30 AM IST, 48-hour competition clock 12:15 PM–12:15 PM IST, valedictory follows) for undergraduate &amp; postgraduate engineering and technology students across India. Two-stage format: Online Round Open Innovation ({EVENT_CONFIG.fees.onlineRound.display}, cutoff Jan 4, 2027 at 6:00 PM IST) → Offline Grand Finale with multiple tracks revealed in person ({EVENT_CONFIG.fees.offlineRound.display}). 75 finalist teams (225–375 expected builders) · ₹14 lakh combined prize value (cash prizes, technology credits &amp; sponsor rewards) · Official Sponsor: {ELEVENLABS_SPONSOR.name}.
+                Hosted at Sathyabama Indoor Stadium, Chennai (Jan 22–24, 2027; check-in Jan 22 at 9:30 AM IST, 48-hour competition clock 12:15 PM–12:15 PM IST, valedictory follows) for undergraduate &amp; postgraduate engineering and technology students across India. Two-stage format: Online Round Open Innovation ({EVENT_CONFIG.fees.onlineRound.display}, cutoff Jan 5, 2027 at 11:59 PM IST) → Offline Grand Finale with multiple tracks revealed in person ({EVENT_CONFIG.fees.offlineRound.display}). 75 finalist teams (225–375 expected builders) · ₹14 lakh combined prize value (cash prizes, technology credits &amp; sponsor rewards) · Official Sponsor: {ELEVENLABS_SPONSOR.name}.
               </p>
             </ScrollReveal>
 

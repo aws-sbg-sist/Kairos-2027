@@ -44,7 +44,7 @@ export const FinalCTASection: React.FC = () => {
 
           <ScrollReveal direction="up" distance={14} delay={0.12}>
             <p className="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
-              Online Round: ₹400 per team (cutoff Jan 4, 2027 at 6:00 PM IST) · Offline Grand Finale: ₹400 per person for selected finalists. Register exclusively through KonfHub.
+              Online Round: ₹400 per team (cutoff Jan 5, 2027 at 11:59 PM IST) · Offline Grand Finale: ₹400 per person for selected finalists. Register exclusively through KonfHub.
             </p>
           </ScrollReveal>
         </div>

@@ -70,11 +70,11 @@ export const EVENT_CONFIG = {
       '2026-12-05T00:00:00+05:30',
     registrationOpenedDisplay: 'December 5, 2026',
     // Phase 1: Online Round (Open Innovation qualification)
-    onlineRoundDeadline: '2027-01-04T18:00:00+05:30',
-    onlineRoundDeadlineDisplay: 'January 4, 2027 at 6:00 PM IST',
+    onlineRoundDeadline: '2027-01-05T23:59:00+05:30',
+    onlineRoundDeadlineDisplay: 'January 5, 2027 at 11:59 PM IST',
     qualifierStartDate: '2026-12-05T00:00:00+05:30',
-    qualifierEndDate: '2027-01-04T18:00:00+05:30',
-    qualifierDisplay: 'December 5, 2026 – January 4, 2027, 6:00 PM IST (Online Round)',
+    qualifierEndDate: '2027-01-05T23:59:00+05:30',
+    qualifierDisplay: 'December 5, 2026 – January 5, 2027, 11:59 PM IST (Online Round)',
     finalistRevealDisplay: 'January 8–10, 2027 (tentative)',
     // Phase 2: Offline Grand Finale (check-in, 48-hour competition clock, concluding activities)
     checkInDate: '2027-01-22T09:30:00+05:30',
@@ -359,7 +359,7 @@ export const DUAL_PHASE_PIPELINE = [
   {
     step: 'Phase 1',
     title: 'Online Round · Open Innovation',
-    dates: 'Dec 5, 2026 – Jan 4, 2027 (6:00 PM IST)',
+    dates: 'Dec 5, 2026 – Jan 5, 2027 (11:59 PM IST)',
     scale: '₹400 per team · 3–5 members',
     description: 'Register exclusively on KonfHub (₹400 per team) and submit an original Software, Hardware, or Hybrid Open Innovation proposal to qualify for the on-campus finale.',
     badge: 'Open Innovation',
@@ -741,7 +741,7 @@ export const KONFHUB_PARTNER: RegistrationPartner = {
       id: 'teams',
       label: '02 // SQUADS',
       title: 'Teams of 3–5 Members',
-      description: 'Online Round: ₹400 per team (Open Innovation qualifier, cutoff Jan 4, 2027 at 6:00 PM IST).',
+      description: 'Online Round: ₹400 per team (Open Innovation qualifier, cutoff Jan 5, 2027 at 11:59 PM IST).',
     },
     {
       id: 'finale',
@@ -868,7 +868,7 @@ export const FAQS = [
   },
   {
     q: 'What are the event dates for KAIROS 2027?',
-    a: 'Registration opened on December 5, 2026. The Online Round cutoff is January 4, 2027 at 6:00 PM IST. For selected finalists, offline venue check-in opens January 22, 2027 at 9:30 AM IST, the 48-hour competition clock runs from January 22 at 12:15 PM IST to January 24 at 12:15 PM IST, and the valedictory and concluding activities take place after the clock finishes (Asia/Kolkata).',
+    a: 'Registration opened on December 5, 2026. The Online Round cutoff is January 5, 2027 at 11:59 PM IST. For selected finalists, offline venue check-in opens January 22, 2027 at 9:30 AM IST, the 48-hour competition clock runs from January 22 at 12:15 PM IST to January 24 at 12:15 PM IST, and the valedictory and concluding activities take place after the clock finishes (Asia/Kolkata).',
   },
   {
     q: 'What is the registration fee?',
@@ -908,7 +908,7 @@ export const FAQS = [
   },
   {
     q: 'What happens in the online round?',
-    a: 'The Online Round is an Open Innovation qualification challenge (registration opened Dec 5, 2026; cutoff Jan 4, 2027 at 6:00 PM IST; ₹400 per team). Teams of 3–5 propose original software, hardware, or hybrid ideas and submit their work for evaluation to qualify for the Offline Grand Finale.',
+    a: 'The Online Round is an Open Innovation qualification challenge (registration opened Dec 5, 2026; cutoff Jan 5, 2027 at 11:59 PM IST; ₹400 per team). Teams of 3–5 propose original software, hardware, or hybrid ideas and submit their work for evaluation to qualify for the Offline Grand Finale.',
   },
   {
     q: 'What happens in the offline round?',
