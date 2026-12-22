@@ -10,6 +10,7 @@ import {
   ELEVENLABS_SPONSOR,
   KONFHUB_PARTNER,
   PROXC_PARTNER,
+  EVENTOPIA_PARTNER,
   KONFHUB_REGISTRATION_URL,
   AUTHORITATIVE_PRIZE_DESCRIPTION,
 } from './config.ts';
@@ -213,10 +214,11 @@ For all official queries, permissions, team updates, and event questions, please
     id: 'sponsorships-and-partnerships',
     category: 'Sponsors',
     title: 'Official Registration Partner, Confirmed Sponsors & Enterprise Partnerships',
-    keywords: ['sponsor', 'sponsors', 'sponsorship', 'partner', 'partnership', 'corporate', 'prospectus', 'tier', 'title partner', 'gold partner', 'bounty', 'in-kind', 'elevenlabs', 'konfhub', 'proxc', 'registration partner', 'ecosystem partner', 'internship', 'internships', 'jobs', 'startups'],
+    keywords: ['sponsor', 'sponsors', 'sponsorship', 'partner', 'partnership', 'corporate', 'prospectus', 'tier', 'title partner', 'gold partner', 'bounty', 'in-kind', 'elevenlabs', 'konfhub', 'proxc', 'eventopia', 'eventopia.in', 'registration partner', 'ecosystem partner', 'media partner', 'internship', 'internships', 'jobs', 'startups'],
     content: `Official Partners & Sponsors (/sponsors):
 - Official Registration Partner — KonfHub (${KONFHUB_REGISTRATION_URL}): KonfHub powers KAIROS 2027 event registration exclusively at ${KONFHUB_PARTNER.registrationUrl} (/sponsors#konfhub). KonfHub is a registration partner, NOT an event sponsor.
 - Official Ecosystem Partner — PROXC (${PROXC_PARTNER.websiteUrl}): PROXC provides internship and job opportunities for all participants based on their performance and connects builders directly with startups (/sponsors#proxc). PROXC is an ecosystem partner, NOT an event sponsor.
+- Official Media Partner — Eventopia.in (${EVENTOPIA_PARTNER.websiteUrl}): Eventopia.in is a student event discovery platform connecting college students across India with hackathons, fests, tech events, and workshops (/sponsors#eventopia). Eventopia.in is a media partner, NOT an event sponsor.
 - Confirmed Official Sponsor — ElevenLabs: AI Voice & Audio Platform sponsor supporting KAIROS 2027. ${AUTHORITATIVE_PRIZE_DESCRIPTION} (/sponsors#elevenlabs).
 - AWS Independence Note: Amazon Web Services, Inc. is NOT a corporate sponsor, financial underwriter, owner, or prize guarantor of KAIROS 2027.
 - Corporate Reach: Connect directly with 75 selected finalist teams (225–375 expected builders) from eligible undergraduate and postgraduate engineering and technology students across India.
@@ -243,6 +245,18 @@ For all official queries, permissions, team updates, and event questions, please
 - Opportunities: Internship and job opportunities for all KAIROS 2027 participants according to their performance.
 - Startup Network: Connects participants directly with startups across the PROXC ecosystem based on real proof of work.
 - Partner Details: /sponsors#proxc`
+  },
+  {
+    id: 'eventopia-media-partner',
+    category: 'Sponsors',
+    title: 'Eventopia.in — Official Media Partner',
+    keywords: ['eventopia', 'eventopia.in', 'media partner', 'press partner', 'event discovery', 'campus events', 'branding'],
+    content: `Eventopia.in is the Official Media Partner for KAIROS 2027 (not an event sponsor):
+- Website: ${EVENTOPIA_PARTNER.websiteUrl}
+- Role: Student event discovery platform connecting college students across India with hackathons, college fests, tech events, and workshops.
+- Reach: 75K+ students reached across 170+ campuses, 600+ events listed, and 18+ states & UTs (always free for students and student organizers).
+- Brand Guidelines: ${EVENTOPIA_PARTNER.brandGuidelinesUrl}
+- Partner Details: /sponsors#eventopia`
   },
   {
     id: 'elevenlabs-sponsorship-perks',
@@ -296,7 +310,7 @@ const SYNONYM_MAP: Record<string, string[]> = {
   venue: ['auditorium', 'stadium', 'location', 'sathyabama', 'indoor', 'hall', 'chennai', 'maps', 'address', 'campus', 'college'],
   radar: ['teammate', 'teammates', 'matchmaking', 'duo', 'beacon', 'squad'],
   resource: ['bedrock', 'cloud quest', 'kiro', 'starter', 'kit', 'tutorial', 'workshop', 'prep', 'prepare', 'learn', 'claude'],
-  sponsor: ['partner', 'partners', 'partnership', 'corporate', 'prospectus', 'tier', 'bounty', 'elevenlabs', 'perks', 'creator', 'pro', 'scale', 'konfhub', 'proxc', 'ecosystem', 'internship', 'jobs', 'startups'],
+  sponsor: ['partner', 'partners', 'partnership', 'corporate', 'prospectus', 'tier', 'bounty', 'elevenlabs', 'perks', 'creator', 'pro', 'scale', 'konfhub', 'proxc', 'ecosystem', 'eventopia', 'media', 'internship', 'jobs', 'startups'],
   portal: ['dashboard', 'login', 'password', 'reset', 'register', 'registration', 'konfhub', 'apply', 'invite', 'code', 'stage', 'webhook', 'csat', 'feedback'],
   hardware: ['hybrid', 'sensor', 'esp32', 'raspberry', 'iot', 'energy', 'environment', 'microgrid']
 };
@@ -367,6 +381,9 @@ export function expandQueryWithHistory(currentQuery: string, history?: ChatMessa
   }
   if (recentTexts.includes('proxc') || recentTexts.includes('ecosystem') || recentTexts.includes('internship')) {
     contextTopics.push('proxc ecosystem partner internships jobs startups');
+  }
+  if (recentTexts.includes('eventopia') || recentTexts.includes('media partner')) {
+    contextTopics.push('eventopia media partner event discovery campus events');
   }
 
   if (contextTopics.length > 0) {
@@ -851,6 +868,16 @@ Inside **Open Innovation — Software Systems** ([/tracks#software-track](/track
 • **Internships & Jobs:** Providing **internship and job opportunities for all participants**, evaluated according to their hackathon performance.
 • **Startup Connections:** Connecting builders directly with **startups** across the PROXC ecosystem.
 • **Partner Details:** Visit [/sponsors#proxc](/sponsors#proxc) or explore [proxc.in](${PROXC_PARTNER.websiteUrl}).`;
+  }
+
+  // 0.1d Official Media Partner: Eventopia.in
+  if (/\beventopia(?:\.in)?\b|\bmedia\s+partner\b/i.test(q)) {
+    return `### Official Media Partner: Eventopia.in
+
+**Eventopia.in** ([eventopia.in](${EVENTOPIA_PARTNER.websiteUrl})) is the **Official Media Partner** for KAIROS 2027 (not an event sponsor):
+• **Event Discovery:** Connects college students across India with hackathons, fests, tech events, and workshops in one free platform.
+• **Campus Reach:** 75K+ students reached across 170+ campuses, 600+ listed events, and 18+ states & UTs.
+• **Partner Details:** Visit [/sponsors#eventopia](/sponsors#eventopia) or explore [eventopia.in](${EVENTOPIA_PARTNER.websiteUrl}).`;
   }
 
   // 0.1 Confirmed Sponsor: ElevenLabs Rewards & Corporate Sponsorship Info

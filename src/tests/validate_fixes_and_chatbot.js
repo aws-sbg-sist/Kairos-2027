@@ -104,6 +104,19 @@ assert(
 );
 console.log('✓ TEST 4C PASSED: RAG retrieval & synthesis for PROXC ecosystem partner verified.');
 
+// Test Eventopia.in Official Media Partner Query
+const eventopiaScope = evaluateScopeGuardrail('Who is the official media partner Eventopia.in?');
+assert(eventopiaScope.isOutOfScope === false, 'Eventopia.in media partner query must stay in KAIROS scope');
+const eventopiaChunks = retrieveKairosKnowledge('What does Eventopia.in media partner do?');
+const eventopiaAnswer = synthesizeLocalAnswer('What does Eventopia.in media partner do?', eventopiaChunks);
+assert(
+  eventopiaAnswer.includes('Eventopia.in') &&
+    eventopiaAnswer.includes('https://eventopia.in/') &&
+    eventopiaAnswer.toLowerCase().includes('media partner'),
+  'Eventopia answer must cover Official Media Partner role and https://eventopia.in/'
+);
+console.log('✓ TEST 4D PASSED: RAG retrieval & synthesis for Eventopia.in official media partner verified.');
+
 // 3. Test Team Data Sanitization (Invite code must not leak to unauthenticated users)
 const mockRawTeams = [
   {

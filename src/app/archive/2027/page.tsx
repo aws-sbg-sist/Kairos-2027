@@ -8,6 +8,7 @@ import { KineticText } from '@/components/animation/KineticText';
 import {
   AUTHORITATIVE_PRIZE_DESCRIPTION,
   ELEVENLABS_SPONSOR,
+  EVENTOPIA_PARTNER,
   EVENT_CONFIG,
   KONFHUB_PARTNER,
   PROXC_PARTNER,
@@ -91,7 +92,7 @@ export default function Archive2027Page() {
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-1">
                   <div className="text-xs font-mono text-emerald-300">SPONSOR &amp; OFFICIAL PARTNERS</div>
-                  <p>Confirmed official sponsor: {ELEVENLABS_SPONSOR.name}. Official registration partner (not a sponsor): {KONFHUB_PARTNER.name}. Official ecosystem partner (not a sponsor): {PROXC_PARTNER.name} ({PROXC_PARTNER.websiteUrl}).</p>
+                  <p>Confirmed official sponsor: {ELEVENLABS_SPONSOR.name}. Official registration partner (not a sponsor): {KONFHUB_PARTNER.name}. Official ecosystem partner (not a sponsor): {PROXC_PARTNER.name} ({PROXC_PARTNER.websiteUrl}). Official media partner (not a sponsor): {EVENTOPIA_PARTNER.name} ({EVENTOPIA_PARTNER.websiteUrl}).</p>
                 </div>
               </div>
             </section>

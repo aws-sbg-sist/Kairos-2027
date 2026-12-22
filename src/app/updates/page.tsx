@@ -39,6 +39,17 @@ interface MilestoneUpdate {
 
 const MILESTONE_UPDATES: MilestoneUpdate[] = [
   {
+    dateIso: '2026-12-22',
+    dateLabel: 'December 22, 2026',
+    status: 'PARTNER CONFIRMED',
+    published: true,
+    title: 'Eventopia.in Joins KAIROS 2027 as Official Media Partner',
+    summary:
+      'Eventopia.in (https://eventopia.in/) has teamed up with KAIROS 2027 as our Official Media Partner, connecting engineering students across India with hackathons, college fests, and tech events.',
+    ctaHref: '/sponsors#eventopia',
+    ctaLabel: 'View Official Media Partner',
+  },
+  {
     dateIso: '2026-12-20',
     dateLabel: 'December 20, 2026',
     status: 'PARTNER CONFIRMED',

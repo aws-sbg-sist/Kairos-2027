@@ -809,6 +809,69 @@ export const PROXC_PARTNER: EcosystemPartner = {
   ],
 };
 
+export interface MediaPartner {
+  id: string;
+  name: string;
+  role: string;
+  badge: string;
+  headline: string;
+  summary: string;
+  websiteUrl: string;
+  brandGuidelinesUrl: string;
+  assets: {
+    wordmarkWhitePng: string;
+    wordmarkBrandPng: string;
+    wordmarkDarkPng: string;
+    iconWhitePng: string;
+    iconRoundedPng: string;
+  };
+  highlights: Array<{
+    id: string;
+    label: string;
+    title: string;
+    description: string;
+  }>;
+}
+
+export const EVENTOPIA_PARTNER: MediaPartner = {
+  id: 'eventopia',
+  name: 'Eventopia.in',
+  role: 'Official Media Partner',
+  badge: 'Media Partner',
+  headline: 'Connecting Students Across India With Campus Events',
+  summary:
+    'Eventopia.in has teamed up with KAIROS 2027 as our Official Media Partner — helping engineering students across India discover college fests, hackathons, tech events, and workshops in one place.',
+  websiteUrl: 'https://eventopia.in/',
+  brandGuidelinesUrl: 'https://eventopia.in/branding',
+  assets: {
+    wordmarkWhitePng: '/assets/partners/eventopia-wordmark-white.png',
+    wordmarkBrandPng: '/assets/partners/eventopia-wordmark-brand.png',
+    wordmarkDarkPng: '/assets/partners/eventopia-wordmark-dark.png',
+    iconWhitePng: '/assets/partners/eventopia-icon-white.png',
+    iconRoundedPng: '/assets/partners/eventopia-icon-rounded.png',
+  },
+  highlights: [
+    {
+      id: 'discovery',
+      label: '01 // DISCOVERY',
+      title: 'Nationwide Event Discovery',
+      description: 'Brings hackathons, college fests, workshops, and tech competitions into one searchable index so students never miss an opening.',
+    },
+    {
+      id: 'reach',
+      label: '02 // CAMPUS REACH',
+      title: '75K+ Students & 170+ Campuses',
+      description: 'Connects student organizers and builders across 600+ listed events and 18+ states & UTs across India.',
+    },
+    {
+      id: 'community',
+      label: '03 // COMMUNITY',
+      title: 'Always Free for Students',
+      description: 'Free for students to explore campus opportunities and free for student organizers to list events.',
+    },
+  ],
+};
+
 export const AWS_RESOURCE_LIBRARY = [
   {
     id: 'cloud-quest',

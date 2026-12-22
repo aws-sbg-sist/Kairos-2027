@@ -11,6 +11,7 @@ import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import { ElevenLabsSponsorShowcase } from '@/components/sponsors/ElevenLabsSponsorShowcase';
 import { KonfHubPartnerShowcase } from '@/components/partners/KonfHubPartnerShowcase';
 import { ProXCPartnerShowcase } from '@/components/partners/ProXCPartnerShowcase';
+import { EventopiaPartnerShowcase } from '@/components/partners/EventopiaPartnerShowcase';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
 
@@ -127,6 +128,10 @@ export const MentorsAndPartnersSection: React.FC = () => {
 
           <ScrollReveal direction="up" distance={16} delay={0.1}>
             <ProXCPartnerShowcase variant="compact" />
+          </ScrollReveal>
+
+          <ScrollReveal direction="up" distance={16} delay={0.12}>
+            <EventopiaPartnerShowcase variant="compact" />
           </ScrollReveal>
 
           <ScrollReveal direction="up" distance={16} delay={0.14}>

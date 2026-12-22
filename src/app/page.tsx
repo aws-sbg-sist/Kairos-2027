@@ -215,6 +215,7 @@ export default function HomePage() {
               { tag: 'PRIZE VALUE', val: '₹14 Lakh Combined Value (Cash, Credits & Rewards)', dot: 'bg-amber-400' },
               { tag: 'OFFICIAL SPONSOR', val: 'ElevenLabs · AI Voice & Audio Platform', dot: 'bg-emerald-400' },
               { tag: 'ECOSYSTEM PARTNER', val: 'PROXC · Internships, Jobs & Startup Connections', dot: 'bg-[#FF9100]' },
+              { tag: 'MEDIA PARTNER', val: 'Eventopia.in · Official Media Partner', dot: 'bg-[#C79FF0]' },
               { tag: 'ONLINE ROUND', val: 'Open Innovation · ₹400 / team', dot: 'bg-emerald-400' },
               { tag: 'OFFLINE FINALE', val: 'Multiple Tracks Revealed In Person · ₹400 / person', dot: 'bg-cyber-magenta' },
               { tag: 'BUILD CLOCK', val: '48 Hours · Jan 22 (12:15 PM) – Jan 24 (12:15 PM IST)', dot: 'bg-sky-400' },

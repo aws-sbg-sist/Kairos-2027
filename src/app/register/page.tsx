@@ -22,7 +22,8 @@ import { MagneticButton } from '@/components/animation/MagneticButton';
 import { KonfHubBrandMark } from '@/components/partners/KonfHubBrandMark';
 import { ElevenLabsBrandMark } from '@/components/sponsors/ElevenLabsBrandMark';
 import { ProXCBrandMark } from '@/components/partners/ProXCBrandMark';
-import { AUTHORITATIVE_PRIZE_DESCRIPTION, ELEVENLABS_SPONSOR, EVENT_CONFIG, KONFHUB_PARTNER, PROXC_PARTNER } from '@/lib/config';
+import { EventopiaBrandMark } from '@/components/partners/EventopiaBrandMark';
+import { AUTHORITATIVE_PRIZE_DESCRIPTION, ELEVENLABS_SPONSOR, EVENTOPIA_PARTNER, EVENT_CONFIG, KONFHUB_PARTNER, PROXC_PARTNER } from '@/lib/config';
 import { trackKairosEvent } from '@/lib/analytics';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
@@ -194,6 +195,47 @@ export default function RegisterPage() {
                   >
                     <span>Partner Details</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#FF9100]" />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#E7CDFF]/25 bg-[#0d0d13]/90 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <a
+                    href={EVENTOPIA_PARTNER.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit Eventopia.in — Official Media Partner"
+                    className="self-start shrink-0 rounded-2xl transition-transform hover:scale-[1.02]"
+                  >
+                    <EventopiaBrandMark size="xs" variant="dark" />
+                  </a>
+                  <div className="space-y-1">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#E7CDFF]">
+                      <span>{EVENTOPIA_PARTNER.role} · {EVENTOPIA_PARTNER.name}</span>
+                    </div>
+                    <p className="text-xs text-slate-300">
+                      Official Media Partner recognition featuring{' '}
+                      <a
+                        href={EVENTOPIA_PARTNER.websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#E7CDFF] hover:text-white underline underline-offset-2 font-semibold"
+                      >
+                        {EVENTOPIA_PARTNER.name}
+                      </a>{' '}
+                      — connecting students across India with hackathons, fests, and tech events.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <Link
+                    href="/sponsors#eventopia"
+                    onClick={() => sound?.playClick()}
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-xs font-mono font-semibold text-slate-200 hover:text-white transition"
+                  >
+                    <span>Partner Details</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#E7CDFF]" />
                   </Link>
                 </div>
               </div>

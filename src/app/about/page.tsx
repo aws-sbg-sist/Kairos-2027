@@ -20,6 +20,7 @@ import { SpotlightCard } from '@/components/animation/SpotlightCard';
 import {
   AUTHORITATIVE_PRIZE_DESCRIPTION,
   ELEVENLABS_SPONSOR,
+  EVENTOPIA_PARTNER,
   EVENT_CONFIG,
   KONFHUB_PARTNER,
   PROXC_PARTNER,
@@ -282,7 +283,12 @@ export default function AboutPage() {
                     <a href={PROXC_PARTNER.websiteUrl} target="_blank" rel="noopener noreferrer" className="text-[#FFB34D] underline">
                       proxc.in
                     </a>
-                    ) is the Official Ecosystem Partner (not an event sponsor), providing performance-based internship and job opportunities for all participants and connecting builders with startups.
+                    ) is the Official Ecosystem Partner (not an event sponsor), providing performance-based internship and job opportunities for all participants and connecting builders with startups.{' '}
+                    <strong className="text-white">{EVENTOPIA_PARTNER.name}</strong> (
+                    <a href={EVENTOPIA_PARTNER.websiteUrl} target="_blank" rel="noopener noreferrer" className="text-[#E7CDFF] underline">
+                      eventopia.in
+                    </a>
+                    ) is the Official Media Partner (not an event sponsor), helping college students across India discover hackathons, fests, and tech events.
                   </p>
                 </div>
               </div>

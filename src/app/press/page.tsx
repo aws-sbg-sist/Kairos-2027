@@ -9,6 +9,7 @@ import { KineticText } from '@/components/animation/KineticText';
 import {
   AUTHORITATIVE_PRIZE_DESCRIPTION,
   ELEVENLABS_SPONSOR,
+  EVENTOPIA_PARTNER,
   EVENT_CONFIG,
   KONFHUB_PARTNER,
   PROXC_PARTNER,
@@ -54,6 +55,7 @@ const FACT_SHEET_ROWS = [
   ['Confirmed Official Sponsor', `${ELEVENLABS_SPONSOR.name} (AI Voice & Audio Platform)`],
   ['Official Registration Partner', `${KONFHUB_PARTNER.name} (not an event sponsor) — ${KONFHUB_PARTNER.registrationUrl}`],
   ['Official Ecosystem Partner', `${PROXC_PARTNER.name} (not an event sponsor) — ${PROXC_PARTNER.websiteUrl} (performance-based internship & job opportunities and startup connections)`],
+  ['Official Media Partner', `${EVENTOPIA_PARTNER.name} (not an event sponsor) — ${EVENTOPIA_PARTNER.websiteUrl} (student event discovery platform; branding: ${EVENTOPIA_PARTNER.brandGuidelinesUrl})`],
   ['AWS Policy', EVENT_CONFIG.awsPolicy],
   ['Official Website', `${siteUrl}/`],
   ['Media & Official Contact', `${EVENT_CONFIG.organizer.contactEmail} · ${EVENT_CONFIG.organizer.contactPhone}`],
@@ -87,6 +89,7 @@ const BRAND_ASSETS = [
 ];
 
 const PUBLISHED_ANNOUNCEMENTS = [
+  { date: '2026-12-22', title: 'Eventopia.in Confirmed as Official Media Partner', href: '/sponsors#eventopia' },
   { date: '2026-12-20', title: 'PROXC Confirmed as Official Ecosystem Partner', href: '/sponsors#proxc' },
   { date: '2026-12-19', title: 'Verified Event Facts & Stage-Specific Fee Summary Published', href: '/about' },
   { date: '2026-12-18', title: 'KonfHub Confirmed as Official Registration Partner', href: '/sponsors#konfhub' },
