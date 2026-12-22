@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getSiteUrl } from './site';
 
-export const OG_IMAGE_VERSION = '202704';
+export const OG_IMAGE_VERSION = '202705';
 
 export function compactShareText(text: string, maxLength = 115): string {
   const clean = text.trim().replace(/\s+/g, ' ');
