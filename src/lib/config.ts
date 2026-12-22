@@ -825,12 +825,6 @@ export interface MediaPartner {
     iconWhitePng: string;
     iconRoundedPng: string;
   };
-  highlights: Array<{
-    id: string;
-    label: string;
-    title: string;
-    description: string;
-  }>;
 }
 
 export const EVENTOPIA_PARTNER: MediaPartner = {
@@ -850,26 +844,6 @@ export const EVENTOPIA_PARTNER: MediaPartner = {
     iconWhitePng: '/assets/partners/eventopia-icon-white.png',
     iconRoundedPng: '/assets/partners/eventopia-icon-rounded.png',
   },
-  highlights: [
-    {
-      id: 'discovery',
-      label: '01 // DISCOVERY',
-      title: 'Nationwide Event Discovery',
-      description: 'Brings hackathons, college fests, workshops, and tech competitions into one searchable index so students never miss an opening.',
-    },
-    {
-      id: 'reach',
-      label: '02 // CAMPUS REACH',
-      title: '75K+ Students & 170+ Campuses',
-      description: 'Connects student organizers and builders across 600+ listed events and 18+ states & UTs across India.',
-    },
-    {
-      id: 'community',
-      label: '03 // COMMUNITY',
-      title: 'Always Free for Students',
-      description: 'Free for students to explore campus opportunities and free for student organizers to list events.',
-    },
-  ],
 };
 
 export const AWS_RESOURCE_LIBRARY = [
