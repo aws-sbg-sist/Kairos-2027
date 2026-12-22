@@ -946,6 +946,44 @@ runTest('Amazon CloudFront Origin Secret & Viewer IP Extraction', () => {
   }
 });
 
+// -------------------------------------------------------------
+// TEST 41: Real Participant Question Coverage & Domain Scrubber
+// -------------------------------------------------------------
+runTest('Real Participant Question Coverage & Domain Scrubber', () => {
+  const { retrieveKairosKnowledgeWithScore, synthesizeLocalAnswer } = require('../lib/kairos-rag.ts');
+
+  const realCases = [
+    { q: 'Do I need to bring my college ID card?', expect: /valid physical college ID card/i },
+    { q: 'Do we need college ID for entry?', expect: /valid physical college ID card/i },
+    { q: 'Where should we submit our project after paying on KonfHub?', expect: /konfhub\.com\/kairos-2027/i },
+    { q: 'I paid on KonfHub, how do I submit my project?', expect: /sistawscc@gmail\.com/i },
+    { q: 'What documents should I bring to the venue?', expect: /physical college ID card.*government photo ID/is },
+    { q: 'Is there a refund if our team is not selected?', expect: /not published.*sistawscc@gmail\.com/is },
+    { q: 'Do participants get certificates?', expect: /What needs confirmation/i },
+    { q: 'What happens after we register and pay?', expect: /75 finalist teams/i },
+    { q: 'Can first year students participate?', expect: /undergraduate and postgraduate/i },
+    { q: 'What should our online round submission include?', expect: /pitch deck|GitHub repo/i },
+    { q: 'Can we submit a PPT or do we need a working prototype?', expect: /early prototype evidence|working PoC/i },
+    { q: 'Who are all the sponsors and partners?', expect: /ElevenLabs.*KonfHub.*PROXC.*GeeksforGeeks.*Eventopia/is },
+    { q: 'Are GeeksforGeeks and Eventopia sponsoring the event?', expect: /No.*not event sponsors.*GeeksforGeeks.*Eventopia/is },
+    { q: 'What is the meaning of KAIROS?', expect: /KAIROS/i },
+  ];
+
+  for (const tc of realCases) {
+    const scope = evaluateScopeGuardrail(tc.q);
+    assert.strictEqual(scope.isOutOfScope, false, `Valid participant query "${tc.q}" MUST NOT be rejected as out-of-scope`);
+    const r = retrieveKairosKnowledgeWithScore(tc.q, 5);
+    assert.notStrictEqual(r.confidence, 'LOW', `Valid query "${tc.q}" should not be LOW confidence (got score=${r.score})`);
+    const reply = synthesizeLocalAnswer(tc.q, r.chunks, r.confidence === 'PARTIAL' ? 'HIGH' : r.confidence);
+    assert.match(reply, tc.expect, `Reply for "${tc.q}" missed expected fact. Got: ${reply}`);
+  }
+
+  const fixedDomain = inspectAndSanitizeModelOutput('Visit https://kairos2027.com/sponsors and https://www.kairos2027.com/rules');
+  assert.ok(!fixedDomain.includes('kairos2027.com'), `Scrubber must rewrite kairos2027.com to .in: ${fixedDomain}`);
+  assert.ok(fixedDomain.includes('https://www.kairos2027.in/sponsors'));
+  assert.ok(fixedDomain.includes('https://www.kairos2027.in/rules'));
+});
+
 console.log('\n================================================================');
 console.log(`   SECURITY SUITE RESULTS: ${passedTests}/${totalTests} TESTS PASSED (${Math.round((passedTests / totalTests) * 100)}%)`);
 console.log('================================================================');

@@ -48,9 +48,8 @@ Competition Format (Two Stages): Phase 1 Online Round (Open Innovation — softw
 Scale: 75 finalist teams (225–375 expected finalist builders), selected from eligible undergraduate and postgraduate engineering and technology students across India.
 Registration Fees: Online Round: ₹400 per team · Offline Grand Finale: ₹400 per person.
 Prize Value: ${AUTHORITATIVE_PRIZE_DESCRIPTION} Exact cash component is confidential and will be revealed during the event.
-Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform).
-Official Registration Partner: KonfHub (not an event sponsor; register exclusively at ${KONFHUB_REGISTRATION_URL}).
-Official Ecosystem Partner: PROXC (not an event sponsor; ${PROXC_PARTNER.websiteUrl} — internship and job opportunities for all participants based on performance, and startup connections).
+Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform — the only confirmed official event sponsor).
+Official Partners (NOT event sponsors): KonfHub (Registration Partner; register exclusively at ${KONFHUB_REGISTRATION_URL}), PROXC (Ecosystem Partner; ${PROXC_PARTNER.websiteUrl} — internship & job opportunities based on performance and startup connections), GeeksforGeeks (Platform Partner; ${GEEKSFORGEEKS_PARTNER.websiteUrl} — conducting a coding contest alongside the event), and Eventopia.in (Media Partner; ${EVENTOPIA_PARTNER.websiteUrl} — student event discovery platform).
 Dates (Asia/Kolkata): Registration opened December 5, 2026; Online Round cutoff January 5, 2027 at 11:59 PM IST; Offline check-in January 22, 2027 at 9:30 AM IST; 48-hour competition clock January 22 (12:15 PM IST) – January 24 (12:15 PM IST); valedictory and concluding activities follow after the clock finishes.
 Venue: ${EVENT_CONFIG.venue.name}, ${EVENT_CONFIG.venue.address}.`
   },
@@ -101,22 +100,27 @@ Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform; see /sponsors
     id: 'qualification-pipeline',
     category: 'Process',
     title: 'Dual-Phase Merit Qualification Pipeline & KonfHub Registration',
-    keywords: ['qualifier', 'online round', 'grand finale', 'selection', 'how to join', 'steps', 'pipeline', 'github', 'submission', 'apply', 'procedure', 'defense', 'register', 'registration', 'konfhub', 'whatsapp'],
-    content: `The KAIROS 2027 registration & selection pipeline:
-- Official Registration Partner — KonfHub (${KONFHUB_REGISTRATION_URL}): KonfHub is the Official Registration Partner (not an event sponsor) and exclusive portal for KAIROS 2027 registration.
+    keywords: ['qualifier', 'online round', 'grand finale', 'selection', 'how to join', 'steps', 'pipeline', 'github', 'submission', 'submit', 'upload', 'after paying', 'paid', 'payment', 'ppt', 'pptx', 'pitch deck', 'prototype', 'poc', 'video', 'apply', 'procedure', 'defense', 'register', 'registration', 'konfhub', 'whatsapp'],
+    content: `The KAIROS 2027 registration, payment & Phase 1 submission pipeline:
+- Official Registration Partner — KonfHub (${KONFHUB_REGISTRATION_URL}): KonfHub is the Official Registration Partner (not an event sponsor) and exclusive portal for KAIROS 2027 registration and fee payment.
 - Stage-Specific Fees: Online Round is ₹400 per team (3–5 members) · Offline Grand Finale is ₹400 per person (for selected finalists).
 - Phase 1 (Online Round, Dec 5, 2026 – Jan 5, 2027 at 11:59 PM IST): Teams of 3–5 enter the Open Innovation challenge (software, hardware, or hybrid ideas) and submit proposals for qualification.
-- Phase 2 (Offline Grand Finale, Jan 22–24, 2027): The 75 selected finalist teams (225–375 expected builders) meet at Sathyabama Indoor Stadium, Chennai. Offline tracks and problem statements are revealed in person at event start. Check-in Jan 22 at 9:30 AM IST; 48-hour competition clock Jan 22 (12:15 PM) – Jan 24 (12:15 PM IST); valedictory follows.`
+- Phase 1 Deliverables (PPT vs. Prototype): Teams prepare clear problem framing, target users, system architecture blueprint (or hardware BOM + software flow), the official 10-slide pitch deck template (KAIROS_2027_Pitch_Template.pptx on /rules), AND early prototype evidence (GitHub repository with commit history, working PoC, or schematic/video walkthrough). A PPT alone without prototype/PoC evidence is weaker during merit evaluation; submit the strongest working evidence you have.
+- Where to Submit After Paying on KonfHub: No separate public project-upload portal URL is listed on the website. Exact Phase 1 submission upload instructions after completing payment on KonfHub are shared directly with registered teams via KonfHub/official organizer email announcements. If you have paid and haven't received submission instructions, email sistawscc@gmail.com with your KonfHub registration details.
+- Selection & Results: Merit-based evaluation selects 75 finalist teams (225–375 expected builders). Finalist announcement window: January 8–10, 2027 (tentative).
+- Phase 2 (Offline Grand Finale, Jan 22–24, 2027): The 75 selected finalist teams meet at Sathyabama Indoor Stadium, Chennai. Offline tracks and problem statements are revealed in person at event start. Check-in Jan 22 at 9:30 AM IST; 48-hour competition clock Jan 22 (12:15 PM) – Jan 24 (12:15 PM IST); valedictory follows.`
   },
   {
     id: 'rules-and-eligibility',
     category: 'Rules',
     title: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property',
-    keywords: ['rules', 'eligibility', 'team size', 'who can apply', 'college', 'students', 'guidelines', 'members', 'solo', 'individual', 'code', 'ip', 'intellectual property', 'pre-existing', 'pre-built', 'originality', 'code authenticity', 'disqualified', 'authored during', 'teammate', 'teammates', 'find teammates', 'participate', 'participation', 'registration', 'selection', 'cost', 'pay', 'admission', 'age limit', 'branch', 'branches', 'department', 'departments', 'ece', 'eee', 'mechanical', 'open source', 'libraries', 'ai tools', 'chatgpt', 'copilot', 'pre-trained'],
-    content: `Rules, Eligibility & Stage-Specific Fees for KAIROS 2027:
-- Eligibility & Branches: ${EVENT_CONFIG.eligibility} Open to all engineering and technology branches (including CSE, IT, ECE, EEE, Mechanical, etc.).
+    keywords: ['rules', 'eligibility', 'team size', 'who can apply', 'college', 'students', 'guidelines', 'members', 'solo', 'individual', 'code', 'github', 'repo', 'ip', 'intellectual property', 'pre-existing', 'pre-built', 'existing', 'originality', 'code authenticity', 'disqualified', 'authored during', 'teammate', 'teammates', 'find teammates', 'participate', 'participation', 'registration', 'selection', 'cost', 'pay', 'admission', 'age limit', 'first year', '1st year', 'fresher', 'freshers', 'refund', 'refunds', 'cancel', 'cancellation', 'branch', 'branches', 'department', 'departments', 'ece', 'eee', 'mechanical', 'open source', 'libraries', 'ai tools', 'chatgpt', 'copilot', 'pre-trained'],
+    content: `Rules, Eligibility, Fees, Refund Policy & Stage Requirements for KAIROS 2027:
+- Eligibility, Branches & Year of Study: ${EVENT_CONFIG.eligibility} Open to all engineering and technology branches (including CSE, IT, ECE, EEE, Mechanical, etc.). No separate year-of-study restriction or numeric age cap is published — first-year and final-year UG/PG engineering and technology students can email sistawscc@gmail.com to confirm any special enrollment case.
 - Team Size: Strictly 3 to 5 members per team. Inter-college and cross-department teams are permitted.
 - Registration Fees: Online Round: ₹400 per team · Offline Grand Finale: ₹400 per person (for members of the 75 selected finalist teams). Register exclusively via KonfHub (${KONFHUB_REGISTRATION_URL}).
+- Refund & Cancellation Policy: Specific refund or cancellation terms (including if a team is not selected for the finale) are NOT published on the KAIROS 2027 website. Please review your KonfHub ticket terms at ${KONFHUB_REGISTRATION_URL} or email sistawscc@gmail.com for official confirmation.
+- College ID & Entry Documents: Every team member MUST present a valid physical college ID card issued by their accredited institution during check-in on Friday, January 22, 2027, and should also carry a government photo ID for smooth campus gate entry.
 - Solo / Duo Builders: Individual builders or 2-person squads must form a 3 to 5 member team before registering on KonfHub, or email sistawscc@gmail.com to connect with other builders ahead of the Jan 5, 2027 cutoff.
 - Selection Policy: Merit-based review of Phase 1 Open Innovation proposals, architecture blueprints, and working prototype evidence.
 - AI Tools & Code Authenticity: All Offline Grand Finale project code must be authored during the 48-hour competition clock (Jan 22, 12:15 PM – Jan 24, 12:15 PM IST). Pre-existing complete apps are strictly disqualified. Open-source libraries, foundation models, and public APIs are permitted.
@@ -169,16 +173,20 @@ For all official queries, permissions, team updates, and event questions, please
     id: 'faqs-and-special-policies',
     category: 'FAQ',
     title: 'Frequently Asked Questions, Team Modifications & Edge Case Policies',
-    keywords: ['faq', 'faqs', 'frequently asked', 'team change', 'replace member', 'inter college', 'different college', 'alone', 'hardware', 'what to bring', 'bring your own laptop', 'items to bring', 'charger', 'chargers', 'extension', 'extension board', 'surge board', 'sweater', 'jacket', 'id card', 'od letter', 'on-duty', 'certificate', 'attendance', 'venue'],
+    keywords: ['faq', 'faqs', 'frequently asked', 'team change', 'replace member', 'inter college', 'different college', 'alone', 'hardware', 'what to bring', 'bring your own laptop', 'items to bring', 'documents', 'document', 'charger', 'chargers', 'extension', 'extension board', 'surge board', 'sweater', 'jacket', 'id card', 'college id', 'student id', 'government id', 'govt id', 'aadhaar', 'aadhar', 'id proof', 'entry', 'od letter', 'on-duty', 'certificate', 'certificates', 'swag', 'goodies', 'attendance', 'venue', 'parking', 'veg', 'non-veg', 'dress code'],
     content: `Frequently Asked Questions & Special Policies:
 - Where is the venue? Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai.
-- What are the dates and venue for the Offline 48hr Hackathon? Friday, January 22 to Sunday, January 24, 2027 (48 continuous non-stop hours) at Sathyabama Institute of Science and Technology, Chennai.
+- What are the dates and venue for the Offline Grand Finale? Check-in opens Friday, January 22, 2027 at 9:30 AM IST; the 48-hour competition clock runs Jan 22 (12:15 PM IST) – Jan 24 (12:15 PM IST); valedictory and concluding activities follow after the clock ends at Sathyabama Indoor Stadium, Chennai.
 - How do I register and participate? Register exclusively on KonfHub, our Official Registration Partner, at ${KONFHUB_REGISTRATION_URL}. All multi-step on-site registration steps were replaced by KonfHub as the sole registration portal.
-- What deliverables are required in the Online Round? Teams submit a working GitHub repository with clear commit history, cloud architecture blueprints, and a brief video demonstration.
+- What deliverables are required in the Online Round? Teams submit problem framing, system architecture blueprints, official pitch deck (KAIROS_2027_Pitch_Template.pptx on /rules), and early prototype evidence (working GitHub repository with clear commit history, PoC, or schematic/video walkthrough).
+- Where do we submit our project after paying on KonfHub? No separate public upload portal URL is published on the site — exact post-payment submission instructions are sent directly to registered teams via KonfHub/official email announcements. If you have paid and haven't received instructions, email sistawscc@gmail.com with your KonfHub registration details.
+- Is college ID mandatory / what documents should we bring? YES — every team member MUST present a valid physical college ID card issued by their accredited institution during check-in on January 22, 2027, and should also carry a government photo ID for smooth campus gate entry, plus a printed On-Duty (OD) letter if required.
+- What else should we bring? Every participant must bring their own laptop, charger, extension surge board, valid physical college ID card, government photo ID, printed On-Duty letter if required, and warm outerwear (jacket/sweater) for air-conditioned halls (travel pillows or light blankets optional for shared rest spaces).
+- Do participants get certificates or swags? Finalists receive check-in kits and NFC badges during Friday check-in, and KAIROS 2027 features a confirmed ₹14 lakh combined total prize value (cash prizes, technology credits & sponsor rewards). Specific participation-certificate criteria (e.g., online-only vs finalists) and swag-kit contents are not separately published on the website — email sistawscc@gmail.com for official confirmation.
+- Are dietary preferences (veg/non-veg), parking, or dress code published? No specific veg/non-veg menu breakdown, parking allocation, or dress code policy is published on the website (7 complimentary meals and midnight snacks are confirmed). Email sistawscc@gmail.com for confirmation.
 - Can members be from different colleges? YES. Cross-college and cross-department teams are fully welcome!
 - Can I participate alone / solo? The competition requires teams of 3 to 5 builders. Register exclusively on KonfHub (${KONFHUB_REGISTRATION_URL}) with a 3–5 builder squad, or contact sistawscc@gmail.com to connect with other builders ahead of the Online Round cutoff.
 - Can team members be changed later? Any modifications to team rosters must be officially requested via email to sistawscc@gmail.com before the Online Round submission cutoff (Jan 05, 2027), subject to organizer approval.
-- What should we bring? Every participant must bring their own laptop, charger, extension surge board, valid college ID card, government photo ID, printed On-Duty letter if required, and warm outerwear (jacket/sweater) for air-conditioned halls.
 - Are On-Duty (OD) attendance letters provided? YES. Email sistawscc@gmail.com with your interest details and college/department info for OD verification letters.
 - Is the official pitch template downloadable? YES. Download KAIROS_2027_Pitch_Template.pptx directly from /rules or the homepage Mission section.
 - Who owns the intellectual property (IP)? You own 100% of your code, blueprints, and intellectual property. Zero equity or IP claims are made by the organizers, university, or sponsors.
@@ -312,11 +320,11 @@ const SYNONYM_MAP: Record<string, string[]> = {
   food: ['meal', 'meals', 'eat', 'dinner', 'lunch', 'breakfast', 'refreshment', 'coffee', 'tea', 'snacks', 'drink'],
   stay: ['accommodation', 'hotel', 'hostel', 'rest', 'sleep', 'night', 'dorm', 'bay', 'safety', 'security', 'female', 'women', 'girls'],
   travel: ['bus', 'buses', 'transit', 'shuttle', 'shuttles', 'reach', 'transport', 'flight', 'train', 'railway', 'station', 'pickup', 'airport', 'central', 'tambaram', 'cmbt', 'koyambedu', 'egmore', 'commute', 'ticket', 'reimbursement', 'directions', 'vehicle', 'car'],
-  rule: ['eligibility', 'eligible', 'team', 'size', 'limit', 'minimum', 'maximum', 'solo', 'alone', 'students', 'college', 'ip', 'intellectual', 'code', 'participation', 'participate', 'selection', 'merit', 'cost', 'pay', 'admission', 'libraries', 'chatgpt', 'copilot', 'open source', 'pretrained', 'pre-trained'],
-  device: ['charger', 'chargers', 'extension', 'surge', 'plug', 'socket', 'sockets', 'power', 'wifi', 'wi-fi', 'adapter', 'laptop'],
-  eligible: ['department', 'departments', 'branch', 'branches', 'ece', 'eee', 'mechanical', 'cse', 'age', 'btech', 'mtech', 'mca'],
+  rule: ['eligibility', 'eligible', 'team', 'size', 'limit', 'minimum', 'maximum', 'solo', 'alone', 'students', 'college', 'ip', 'intellectual', 'code', 'participation', 'participate', 'selection', 'merit', 'cost', 'pay', 'admission', 'libraries', 'chatgpt', 'copilot', 'open source', 'pretrained', 'pre-trained', 'first year', 'fresher', 'freshers', 'refund', 'cancel', 'cancellation'],
+  device: ['charger', 'chargers', 'extension', 'surge', 'plug', 'socket', 'sockets', 'power', 'wifi', 'wi-fi', 'adapter', 'laptop', 'document', 'documents', 'id', 'card', 'aadhaar', 'aadhar', 'proof'],
+  eligible: ['department', 'departments', 'branch', 'branches', 'ece', 'eee', 'mechanical', 'cse', 'age', 'btech', 'mtech', 'mca', 'first year', '1st year', 'fresher', 'freshers', 'undergraduate', 'postgraduate', 'ug', 'pg'],
   track: ['theme', 'themes', 'problem', 'statement', 'statements', 'open', 'innovation', 'challenge', 'software', 'hardware', 'hybrid', 'agentic', 'ai', 'cloud', 'iot', 'robotics', 'embedded', 'fintech', 'stack', 'bedrock', 'tech', 'idea', 'ideas'],
-  qualifier: ['round', 'pipeline', 'github', 'poc', 'submission', 'apply', 'procedure', 'defense', 'submit', 'upload'],
+  qualifier: ['round', 'pipeline', 'poc', 'submission', 'submit', 'upload', 'after paying', 'paid', 'payment', 'ppt', 'pptx', 'prototype', 'deck', 'slides', 'apply', 'procedure', 'defense', 'deliverable', 'deliverables'],
   judge: ['judging', 'rubric', 'criteria', 'evaluation', 'score', 'points', 'z-score', 'jury', 'pitch', 'checkpoint', 'leaderboard', 'demo', 'minutes', 'duration', 'q&a'],
   contact: ['organizers', 'organizer', 'organizing', 'heading', 'leadership', 'email', 'helpdesk', 'reach', 'social', 'instagram', 'linkedin', 'meetup', 'mail', 'support'],
   venue: ['auditorium', 'stadium', 'location', 'sathyabama', 'indoor', 'hall', 'chennai', 'maps', 'address', 'campus', 'college'],
@@ -597,7 +605,7 @@ const GENERIC_QUERY_WORDS = new Set([
   'provide', 'provided', 'allowed', 'bring', 'join', 'using', 'used', 'work', 'need'
 ]);
 
-const SPECIFIC_DETAIL_REGEX = /\b(charger|chargers|extension|surge|socket|sockets|plug|wifi|wi-fi|jacket|sweater|id card|age|branch|branches|ece|eee|mechanical|cse|department|libraries|library|copilot|chatgpt|open[- ]source|pre[- ]trained|certificate|certificates|swag|swags|nfc|minutes|minute|how long|duration|4-min|3-min|q&a|female|women|girls|safety|security|overnight|first aid|hospital|medical|submit|submission|upload|abstract|blueprint|attend|minimum|maximum|max|min|laptop|components|hardware provided|microcontroller provided|peripheral)\b/i;
+const SPECIFIC_DETAIL_REGEX = /\b(charger|chargers|extension|surge|socket|sockets|plug|wifi|wi-fi|jacket|sweater|id\s+card|college\s+id|student\s+id|gov(?:t|ernment)?\s+(?:photo\s+)?id|aadha?r|id\s+proof|documents?|refund|refunds|cancel|cancellation|first[-\s]?year|1st\s+year|freshers?|age|branch|branches|ece|eee|mechanical|cse|department|libraries|library|copilot|chatgpt|open[- ]source|pre[- ]trained|certificate|certificates|swag|swags|nfc|minutes|minute|how long|duration|4-min|3-min|q&a|female|women|girls|safety|security|overnight|first aid|hospital|medical|submit|submission|submitting|upload|after\s+(?:we\s+|i\s+)?pay(?:ing|ment)?|paid|ppt|pptx|prototype|poc|abstract|blueprint|attend|minimum|maximum|max|min|laptop|components|hardware provided|microcontroller provided|peripheral|parking|veg|non[- ]?veg|dress\s+code)\b/i;
 
 function extractFocusedFacts(query: string, retrieved: KnowledgeChunk[]): string | null {
   if (!retrieved || retrieved.length === 0) return null;
@@ -773,6 +781,72 @@ Adding a friend or modifying team rosters after initial team submission is not a
 Please email **sistawscc@gmail.com** with your Team Code and details to request organizer approval.`;
   }
 
+  // 0.14 College ID & Required Entry Documents / What to Bring (MUST run BEFORE fee/venue short-circuits!)
+  if (
+    /\b(college\s+id|student\s+id|gov(?:t|ernment)?\s+(?:photo\s+)?id|id\s+card|id\s+proof|aadha?r|documents?|what\s+(?:else\s+)?(?:should|do|must)\s+(?:i|we)\s+(?:bring|carry|pack)|things\s+to\s+bring|items\s+to\s+bring)\b/i.test(q) &&
+    !/\b(pet|dog|animal|pre[-\s]?existing|pre[-\s]?built)\b/i.test(q)
+  ) {
+    return `### College ID, Entry Documents & Things to Bring
+
+• **Mandatory College ID:** YES — every team member **must present a valid physical college ID card** issued by their accredited institution during check-in on Friday, January 22, 2027 (9:30 AM IST).
+• **Government Photo ID:** Carry a valid government photo ID for smooth entry at campus gates.
+• **On-Duty (OD) Letter:** Bring a printed OD letter if your college requires one (email **sistawscc@gmail.com** to request verification).
+• **Essential Gear:** Laptop, charger, extension surge board, warm outerwear (jacket/sweater) for air-conditioned halls, and optional travel pillow/light blanket for the shared rest spaces.`;
+  }
+
+  // 0.15 Post-Payment Project Submission & Phase 1 Deliverables (PPT vs Prototype)
+  if (
+    /\b(where\s+(?:do|should|to|can)\s+(?:we|i)\s+submit|how\s+(?:do|should|to|can)\s+(?:we|i)\s+submit|after\s+(?:we\s+|i\s+)?(?:pay|paying|payment|register|registering)|project\s+submission|submission\s+(?:portal|link|form|include|requirements?|guidelines?|format)|what\s+should\s+(?:our|my|the)\s+(?:online\s+round\s+)?submission\s+include|submit\s+a\s+ppt|ppt\s+or\s+(?:a\s+)?(?:working\s+)?prototype|need\s+a\s+working\s+prototype|what\s+happens\s+after\s+(?:we\s+|i\s+)?(?:register|pay|paying))\b/i.test(q)
+  ) {
+    return `**What I can confirm:**
+• **Registration & Fee Payment:** Completed exclusively via **KonfHub** ([https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)) — Online Round is **₹400 per team** (cutoff **January 5, 2027 at 11:59 PM IST**).
+• **Phase 1 Deliverables (PPT vs. Prototype):** Submit clear problem framing, system architecture blueprint, the official 10-slide pitch deck (**KAIROS_2027_Pitch_Template.pptx** on [/rules](/rules)), **and** early prototype evidence (GitHub repo with commit history, working PoC, or schematic/video walkthrough). A PPT alone without prototype/PoC evidence is weaker in merit selection.
+• **Selection Timeline:** 75 finalist teams advance (tentative reveal **January 8–10, 2027**). Offline Grand Finale check-in opens **January 22, 2027 at 9:30 AM IST** (**₹400 per person**).
+
+**What needs confirmation:**
+No separate public project-upload portal URL is posted on the website — exact post-payment upload instructions are sent directly to registered teams via KonfHub/official email announcements.
+
+**Next step:**
+If you have already paid on KonfHub and haven't received submission instructions, email **sistawscc@gmail.com** with your KonfHub registration details.`;
+  }
+
+  // 0.16 Refund / Cancellation Policy
+  if (/\b(refund|refunds|cancel|cancellation|non[-\s]?refundable|money\s+back)\b/i.test(q)) {
+    return `**What I can confirm:**
+KAIROS 2027 registration runs exclusively on **KonfHub** ([https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)) with stage-specific fees: **₹400 per team** (Online Round) and **₹400 per person** (Offline Grand Finale for selected finalists).
+
+**What needs confirmation:**
+Specific refund or cancellation terms (including if a team is not selected for the Offline Grand Finale) are not published on the KAIROS 2027 website.
+
+**Next step:**
+Check your ticket terms directly on **KonfHub** ([https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)) or email **sistawscc@gmail.com** for official confirmation.`;
+  }
+
+  // 0.17 Participation Certificates & Swags
+  if (/\b(certificate|certificates|swag|swags|goodies|t[-\s]?shirt|t[-\s]?shirts)\b/i.test(q) && !/\b(prize|lakh|pool|award)\b/i.test(q)) {
+    return `**What I can confirm:**
+• **Finalist Kits & Badges:** Selected finalists receive check-in kits and NFC badges during Friday check-in on January 22, 2027.
+• **Total Prize Value:** **₹14 lakh (₹14,00,000)** combined value of cash prizes, technology credits, and sponsor rewards (component-wise distribution announced during the event).
+
+**What needs confirmation:**
+Specific participation-certificate eligibility (online-only vs. finalists) and individual swag-kit contents are not separately listed in published guidelines.
+
+**Next step:**
+Email **sistawscc@gmail.com** for official confirmation on certificates and swag.`;
+  }
+
+  // 0.18 First-Year / Year-of-Study Eligibility
+  if (/\b(first[-\s]?year|1st\s+year|2nd\s+year|3rd\s+year|4th\s+year|freshers?|year\s+of\s+study)\b/i.test(q)) {
+    return `**What I can confirm:**
+KAIROS 2027 is open to **undergraduate and postgraduate engineering and technology students across India** across all branches (CSE, IT, ECE, EEE, Mechanical, etc.), in teams of **3 to 5 members**.
+
+**What needs confirmation:**
+No separate year-of-study restriction or numeric age cap is published on the website.
+
+**Next step:**
+If you are a first-year student or have an unusual enrollment case, email **sistawscc@gmail.com** to confirm eligibility before registering on KonfHub.`;
+  }
+
   // 0.26 Stage-Specific Registration Fees & Merit Selection Process
   if (
     hasWholeTerm(q, 'fee') ||
@@ -864,6 +938,46 @@ Inside **Open Innovation — Software Systems** ([/tracks#software-track](/track
 • **Sponsorship Inquiries:** KAIROS 2027 collaborates directly with industry leaders across Title Presenting, Co-Powered, Associate/Gold, and Innovation Category partnerships.
 • **Referral Commissions:** KAIROS 2027 does not offer referral commissions or finder percentages for sponsorships. All corporate partnerships are coordinated directly through our official institutional desk.
 • **Partnership Dossier:** Visit **/sponsors** or contact **sistawscc@gmail.com** to connect with our sponsorship team.`;
+  }
+
+  // 0.1a Combined Sponsors vs. Partners Question (handles multi-partner queries without dropping any!)
+  const mentionedEntities = [
+    /\bkonfhub\b/i.test(q) ? 'konfhub' : null,
+    /\bproxc\b|\becosystem\s+partner\b/i.test(q) ? 'proxc' : null,
+    /\bgeeksforgeeks\b|\bgfg\b|\bplatform\s+partner\b/i.test(q) ? 'geeksforgeeks' : null,
+    /\beventopia(?:\.in)?\b|\bmedia\s+partner\b/i.test(q) ? 'eventopia' : null,
+    /\beleven\s*labs?\b/i.test(q) ? 'elevenlabs' : null,
+  ].filter(Boolean) as string[];
+
+  const askingAllSponsorsPartners =
+    (q.includes('all') && (q.includes('sponsor') || q.includes('partner'))) ||
+    (q.includes('sponsor') && q.includes('partner') && mentionedEntities.length === 0) ||
+    mentionedEntities.length >= 2 ||
+    (mentionedEntities.some(e => e !== 'elevenlabs') && /\bsponsor(?:ing|s)?\b/i.test(q));
+
+  if (askingAllSponsorsPartners) {
+    const lines: string[] = [];
+    const showAll = mentionedEntities.length === 0 || (q.includes('all') && (q.includes('sponsor') || q.includes('partner')));
+    if (showAll || mentionedEntities.includes('elevenlabs')) {
+      lines.push(`• **ElevenLabs — Confirmed Official Sponsor** (AI Voice & Audio Platform; the **only** confirmed official event sponsor; [/sponsors#elevenlabs](/sponsors#elevenlabs))`);
+    }
+    if (showAll || mentionedEntities.includes('konfhub')) {
+      lines.push(`• **KonfHub — Official Registration Partner** (NOT an event sponsor; exclusive portal at [konfhub.com/kairos-2027](${KONFHUB_REGISTRATION_URL}); [/sponsors#konfhub](/sponsors#konfhub))`);
+    }
+    if (showAll || mentionedEntities.includes('proxc')) {
+      lines.push(`• **PROXC — Official Ecosystem Partner** (NOT an event sponsor; [proxc.in](${PROXC_PARTNER.websiteUrl}) — internships, jobs & startup connections based on performance; [/sponsors#proxc](/sponsors#proxc))`);
+    }
+    if (showAll || mentionedEntities.includes('geeksforgeeks')) {
+      lines.push(`• **GeeksforGeeks — Official Platform Partner** (NOT an event sponsor; [geeksforgeeks.org](${GEEKSFORGEEKS_PARTNER.websiteUrl}) — coding contest alongside the event; [/sponsors#geeksforgeeks](/sponsors#geeksforgeeks))`);
+    }
+    if (showAll || mentionedEntities.includes('eventopia')) {
+      lines.push(`• **Eventopia.in — Official Media Partner** (NOT an event sponsor; [eventopia.in](${EVENTOPIA_PARTNER.websiteUrl}) — student event discovery platform; [/sponsors#eventopia](/sponsors#eventopia))`);
+    }
+    const nonSponsorClarification =
+      mentionedEntities.some(e => e !== 'elevenlabs') && /\bsponsor(?:ing|s)?\b/i.test(q) && !mentionedEntities.includes('elevenlabs')
+        ? '**No** — they are official **partners, not event sponsors**. **ElevenLabs** is the confirmed official event sponsor.\n\n'
+        : '';
+    return `### Official Sponsor & Partners\n\n${nonSponsorClarification}${lines.join('\n')}\n\n*(Note: Amazon Web Services, Inc. is not a corporate sponsor, financial underwriter, owner, or prize guarantor of KAIROS 2027.)*`;
   }
 
   // 0.1b Official Registration Partner: KonfHub

@@ -107,8 +107,8 @@ export function getRateLimitConfig(): RateLimitConfig {
     perHour: parseInt(process.env.CHAT_RATE_LIMIT_PER_HOUR || '40', 10),
     perDay: parseInt(process.env.CHAT_RATE_LIMIT_PER_DAY || '100', 10),
     maxMessageLength: parseInt(process.env.CHAT_MAX_MESSAGE_LENGTH || '1500', 10),
-    maxOutputTokens: parseInt(process.env.CHAT_MAX_OUTPUT_TOKENS || '850', 10),
-    dailyTokenBudget: parseInt(process.env.CHAT_DAILY_TOKEN_BUDGET || '500000', 10),
+    maxOutputTokens: parseInt(process.env.CHAT_MAX_OUTPUT_TOKENS || '1200', 10),
+    dailyTokenBudget: parseInt(process.env.CHAT_DAILY_TOKEN_BUDGET || '2500000', 10),
   };
 }
 
