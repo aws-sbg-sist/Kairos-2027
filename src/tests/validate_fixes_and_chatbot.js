@@ -117,6 +117,21 @@ assert(
 );
 console.log('✓ TEST 4D PASSED: RAG retrieval & synthesis for Eventopia.in official media partner verified.');
 
+// Test GeeksforGeeks Official Platform Partner Query
+const gfgScope = evaluateScopeGuardrail('Who is the official platform partner GeeksforGeeks?');
+assert(gfgScope.isOutOfScope === false, 'GeeksforGeeks platform partner query must stay in KAIROS scope');
+const gfgChunks = retrieveKairosKnowledge('What is GeeksforGeeks doing as official platform partner?');
+const gfgAnswer = synthesizeLocalAnswer('What is GeeksforGeeks doing as official platform partner?', gfgChunks);
+assert(
+  gfgAnswer.includes('GeeksforGeeks') &&
+    gfgAnswer.includes('https://www.geeksforgeeks.org/') &&
+    gfgAnswer.toLowerCase().includes('official platform partner') &&
+    gfgAnswer.toLowerCase().includes('coding contest') &&
+    !/400\s+unique|course\s+coupons?|co-branded/i.test(gfgAnswer),
+  'GeeksforGeeks answer must cover Official Platform Partner role and coding contest without leaking internal terms'
+);
+console.log('✓ TEST 4E PASSED: RAG retrieval & synthesis for GeeksforGeeks official platform partner verified.');
+
 // 3. Test Team Data Sanitization (Invite code must not leak to unauthenticated users)
 const mockRawTeams = [
   {

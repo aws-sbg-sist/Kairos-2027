@@ -22,6 +22,7 @@ import {
   ELEVENLABS_SPONSOR,
   EVENTOPIA_PARTNER,
   EVENT_CONFIG,
+  GEEKSFORGEEKS_PARTNER,
   KONFHUB_PARTNER,
   PROXC_PARTNER,
   VERIFIED_METRICS_REGISTRY,
@@ -288,7 +289,12 @@ export default function AboutPage() {
                     <a href={EVENTOPIA_PARTNER.websiteUrl} target="_blank" rel="noopener noreferrer" className="text-[#E7CDFF] underline">
                       eventopia.in
                     </a>
-                    ) is the Official Media Partner (not an event sponsor), helping college students across India discover hackathons, fests, and tech events.
+                    ) is the Official Media Partner (not an event sponsor), helping college students across India discover hackathons, fests, and tech events.{' '}
+                    <strong className="text-white">{GEEKSFORGEEKS_PARTNER.name}</strong> (
+                    <a href={GEEKSFORGEEKS_PARTNER.websiteUrl} target="_blank" rel="noopener noreferrer" className="text-[#6ee7b7] underline">
+                      geeksforgeeks.org
+                    </a>
+                    ) is the Official Platform Partner (not an event sponsor) and will be conducting a coding contest alongside the event.
                   </p>
                 </div>
               </div>

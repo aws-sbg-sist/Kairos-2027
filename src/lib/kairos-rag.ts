@@ -11,6 +11,7 @@ import {
   KONFHUB_PARTNER,
   PROXC_PARTNER,
   EVENTOPIA_PARTNER,
+  GEEKSFORGEEKS_PARTNER,
   KONFHUB_REGISTRATION_URL,
   AUTHORITATIVE_PRIZE_DESCRIPTION,
 } from './config.ts';
@@ -214,10 +215,11 @@ For all official queries, permissions, team updates, and event questions, please
     id: 'sponsorships-and-partnerships',
     category: 'Sponsors',
     title: 'Official Registration Partner, Confirmed Sponsors & Enterprise Partnerships',
-    keywords: ['sponsor', 'sponsors', 'sponsorship', 'partner', 'partnership', 'corporate', 'prospectus', 'tier', 'title partner', 'gold partner', 'bounty', 'in-kind', 'elevenlabs', 'konfhub', 'proxc', 'eventopia', 'eventopia.in', 'registration partner', 'ecosystem partner', 'media partner', 'internship', 'internships', 'jobs', 'startups'],
+    keywords: ['sponsor', 'sponsors', 'sponsorship', 'partner', 'partnership', 'corporate', 'prospectus', 'tier', 'title partner', 'gold partner', 'bounty', 'in-kind', 'elevenlabs', 'konfhub', 'proxc', 'geeksforgeeks', 'gfg', 'eventopia', 'eventopia.in', 'registration partner', 'ecosystem partner', 'platform partner', 'media partner', 'coding contest', 'internship', 'internships', 'jobs', 'startups'],
     content: `Official Partners & Sponsors (/sponsors):
 - Official Registration Partner — KonfHub (${KONFHUB_REGISTRATION_URL}): KonfHub powers KAIROS 2027 event registration exclusively at ${KONFHUB_PARTNER.registrationUrl} (/sponsors#konfhub). KonfHub is a registration partner, NOT an event sponsor.
 - Official Ecosystem Partner — PROXC (${PROXC_PARTNER.websiteUrl}): PROXC provides internship and job opportunities for all participants based on their performance and connects builders directly with startups (/sponsors#proxc). PROXC is an ecosystem partner, NOT an event sponsor.
+- Official Platform Partner — GeeksforGeeks (${GEEKSFORGEEKS_PARTNER.websiteUrl}): GeeksforGeeks is conducting a coding contest alongside the event (/sponsors#geeksforgeeks). GeeksforGeeks is a platform partner, NOT an event sponsor.
 - Official Media Partner — Eventopia.in (${EVENTOPIA_PARTNER.websiteUrl}): Eventopia.in is a student event discovery platform connecting college students across India with hackathons, fests, tech events, and workshops (/sponsors#eventopia). Eventopia.in is a media partner, NOT an event sponsor.
 - Confirmed Official Sponsor — ElevenLabs: AI Voice & Audio Platform sponsor supporting KAIROS 2027. ${AUTHORITATIVE_PRIZE_DESCRIPTION} (/sponsors#elevenlabs).
 - AWS Independence Note: Amazon Web Services, Inc. is NOT a corporate sponsor, financial underwriter, owner, or prize guarantor of KAIROS 2027.
@@ -257,6 +259,16 @@ For all official queries, permissions, team updates, and event questions, please
 - Reach: 75K+ students reached across 170+ campuses, 600+ events listed, and 18+ states & UTs (always free for students and student organizers).
 - Brand Guidelines: ${EVENTOPIA_PARTNER.brandGuidelinesUrl}
 - Partner Details: /sponsors#eventopia`
+  },
+  {
+    id: 'geeksforgeeks-platform-partner',
+    category: 'Sponsors',
+    title: 'GeeksforGeeks — Official Platform Partner',
+    keywords: ['geeksforgeeks', 'gfg', 'platform partner', 'coding contest', 'contest'],
+    content: `GeeksforGeeks is the Official Platform Partner for KAIROS 2027 (not an event sponsor):
+- Website: ${GEEKSFORGEEKS_PARTNER.websiteUrl}
+- Role: Conducting a coding contest alongside the event.
+- Partner Details: /sponsors#geeksforgeeks`
   },
   {
     id: 'elevenlabs-sponsorship-perks',
@@ -310,7 +322,7 @@ const SYNONYM_MAP: Record<string, string[]> = {
   venue: ['auditorium', 'stadium', 'location', 'sathyabama', 'indoor', 'hall', 'chennai', 'maps', 'address', 'campus', 'college'],
   radar: ['teammate', 'teammates', 'matchmaking', 'duo', 'beacon', 'squad'],
   resource: ['bedrock', 'cloud quest', 'kiro', 'starter', 'kit', 'tutorial', 'workshop', 'prep', 'prepare', 'learn', 'claude'],
-  sponsor: ['partner', 'partners', 'partnership', 'corporate', 'prospectus', 'tier', 'bounty', 'elevenlabs', 'perks', 'creator', 'pro', 'scale', 'konfhub', 'proxc', 'ecosystem', 'eventopia', 'media', 'internship', 'jobs', 'startups'],
+  sponsor: ['partner', 'partners', 'partnership', 'corporate', 'prospectus', 'tier', 'bounty', 'elevenlabs', 'perks', 'creator', 'pro', 'scale', 'konfhub', 'proxc', 'ecosystem', 'geeksforgeeks', 'gfg', 'platform', 'eventopia', 'media', 'internship', 'jobs', 'startups'],
   portal: ['dashboard', 'login', 'password', 'reset', 'register', 'registration', 'konfhub', 'apply', 'invite', 'code', 'stage', 'webhook', 'csat', 'feedback'],
   hardware: ['hybrid', 'sensor', 'esp32', 'raspberry', 'iot', 'energy', 'environment', 'microgrid']
 };
@@ -384,6 +396,9 @@ export function expandQueryWithHistory(currentQuery: string, history?: ChatMessa
   }
   if (recentTexts.includes('eventopia') || recentTexts.includes('media partner')) {
     contextTopics.push('eventopia media partner event discovery campus events');
+  }
+  if (recentTexts.includes('geeksforgeeks') || recentTexts.includes('gfg') || recentTexts.includes('platform partner') || recentTexts.includes('coding contest')) {
+    contextTopics.push('geeksforgeeks platform partner coding contest');
   }
 
   if (contextTopics.length > 0) {
@@ -878,6 +893,14 @@ Inside **Open Innovation — Software Systems** ([/tracks#software-track](/track
 • **Event Discovery:** Connects college students across India with hackathons, fests, tech events, and workshops in one free platform.
 • **Campus Reach:** 75K+ students reached across 170+ campuses, 600+ listed events, and 18+ states & UTs.
 • **Partner Details:** Visit [/sponsors#eventopia](/sponsors#eventopia) or explore [eventopia.in](${EVENTOPIA_PARTNER.websiteUrl}).`;
+  }
+
+  // 0.1e Official Platform Partner: GeeksforGeeks
+  if (/\bgeeksforgeeks\b|\bgfg\b|\bplatform\s+partner\b|\bcoding\s+contest\b/i.test(q)) {
+    return `### Official Platform Partner: GeeksforGeeks
+
+**GeeksforGeeks** ([geeksforgeeks.org](${GEEKSFORGEEKS_PARTNER.websiteUrl})) is the **Official Platform Partner** for KAIROS 2027 (not an event sponsor), conducting a coding contest alongside the event.
+• **Partner Details:** Visit [/sponsors#geeksforgeeks](/sponsors#geeksforgeeks) or explore [geeksforgeeks.org](${GEEKSFORGEEKS_PARTNER.websiteUrl}).`;
   }
 
   // 0.1 Confirmed Sponsor: ElevenLabs Rewards & Corporate Sponsorship Info

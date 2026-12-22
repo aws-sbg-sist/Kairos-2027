@@ -11,6 +11,7 @@ import {
   ELEVENLABS_SPONSOR,
   EVENTOPIA_PARTNER,
   EVENT_CONFIG,
+  GEEKSFORGEEKS_PARTNER,
   KONFHUB_PARTNER,
   PROXC_PARTNER,
 } from '@/lib/config';
@@ -56,6 +57,7 @@ const FACT_SHEET_ROWS = [
   ['Official Registration Partner', `${KONFHUB_PARTNER.name} (not an event sponsor) — ${KONFHUB_PARTNER.registrationUrl}`],
   ['Official Ecosystem Partner', `${PROXC_PARTNER.name} (not an event sponsor) — ${PROXC_PARTNER.websiteUrl} (performance-based internship & job opportunities and startup connections)`],
   ['Official Media Partner', `${EVENTOPIA_PARTNER.name} (not an event sponsor) — ${EVENTOPIA_PARTNER.websiteUrl} (student event discovery platform; branding: ${EVENTOPIA_PARTNER.brandGuidelinesUrl})`],
+  ['Official Platform Partner', `${GEEKSFORGEEKS_PARTNER.name} (not an event sponsor) — ${GEEKSFORGEEKS_PARTNER.websiteUrl} (conducting a coding contest alongside the event)`],
   ['AWS Policy', EVENT_CONFIG.awsPolicy],
   ['Official Website', `${siteUrl}/`],
   ['Media & Official Contact', `${EVENT_CONFIG.organizer.contactEmail} · ${EVENT_CONFIG.organizer.contactPhone}`],
@@ -89,6 +91,7 @@ const BRAND_ASSETS = [
 ];
 
 const PUBLISHED_ANNOUNCEMENTS = [
+  { date: '2026-12-22', title: 'GeeksforGeeks Confirmed as Official Platform Partner', href: '/sponsors#geeksforgeeks' },
   { date: '2026-12-22', title: 'Eventopia.in Confirmed as Official Media Partner', href: '/sponsors#eventopia' },
   { date: '2026-12-20', title: 'PROXC Confirmed as Official Ecosystem Partner', href: '/sponsors#proxc' },
   { date: '2026-12-19', title: 'Verified Event Facts & Stage-Specific Fee Summary Published', href: '/about' },

@@ -15,6 +15,7 @@
 - **Official Registration Partner (not a sponsor):** KonfHub — https://konfhub.com/kairos-2027
 - **Official Ecosystem Partner (not a sponsor):** PROXC — https://proxc.in/ (internship and job opportunities for all participants based on performance, and connecting builders with startups)
 - **Official Media Partner (not a sponsor):** Eventopia.in — https://eventopia.in/ (student event discovery platform connecting college students across India with hackathons, fests, and workshops; branding: https://eventopia.in/branding)
+- **Official Platform Partner (not a sponsor):** GeeksforGeeks — https://www.geeksforgeeks.org/ (conducting a coding contest alongside the event)
 - **Confirmed Official Sponsor:** ElevenLabs (AI Voice & Audio Platform) — https://elevenlabs.io
 - **Venue:** Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Jeppiaar Nagar, Rajiv Gandhi Salai (OMR), Chennai, Tamil Nadu 600119, India
 - **Verified Coordinates:** `12.8711842, 80.2206614`

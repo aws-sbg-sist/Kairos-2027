@@ -30,6 +30,7 @@ import { ElevenLabsSponsorShowcase } from '@/components/sponsors/ElevenLabsSpons
 import { KonfHubPartnerShowcase } from '@/components/partners/KonfHubPartnerShowcase';
 import { ProXCPartnerShowcase } from '@/components/partners/ProXCPartnerShowcase';
 import { EventopiaPartnerShowcase } from '@/components/partners/EventopiaPartnerShowcase';
+import { GeeksforGeeksPartnerShowcase } from '@/components/partners/GeeksforGeeksPartnerShowcase';
 
 export default function SponsorsPage() {
   const [selectedTier, setSelectedTier] = useState<string>('powered_by');
@@ -188,7 +189,7 @@ export default function SponsorsPage() {
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-400 max-w-md">
-                  Exclusive registration via KonfHub, ecosystem opportunities via PROXC, official media partnership via Eventopia.in, and confirmed official sponsorship from ElevenLabs.
+                  Exclusive registration via KonfHub, ecosystem opportunities via PROXC, official platform partnership via GeeksforGeeks, official media partnership via Eventopia.in, and confirmed official sponsorship from ElevenLabs.
                 </p>
               </div>
             </ScrollReveal>
@@ -209,6 +210,12 @@ export default function SponsorsPage() {
               <div id="proxc" className="scroll-mt-[calc(6rem+env(safe-area-inset-top,0px))]">
                 <ScrollReveal direction="up" distance={18} immediate={true}>
                   <ProXCPartnerShowcase variant="full" />
+                </ScrollReveal>
+              </div>
+
+              <div id="geeksforgeeks" className="scroll-mt-[calc(6rem+env(safe-area-inset-top,0px))]">
+                <ScrollReveal direction="up" distance={18} immediate={true}>
+                  <GeeksforGeeksPartnerShowcase variant="full" />
                 </ScrollReveal>
               </div>
 

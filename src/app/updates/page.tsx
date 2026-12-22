@@ -43,6 +43,17 @@ const MILESTONE_UPDATES: MilestoneUpdate[] = [
     dateLabel: 'December 22, 2026',
     status: 'PARTNER CONFIRMED',
     published: true,
+    title: 'GeeksforGeeks Joins KAIROS 2027 as Official Platform Partner',
+    summary:
+      'GeeksforGeeks has teamed up with KAIROS 2027 as our Official Platform Partner and will be conducting a coding contest alongside the event.',
+    ctaHref: '/sponsors#geeksforgeeks',
+    ctaLabel: 'View Official Platform Partner',
+  },
+  {
+    dateIso: '2026-12-22',
+    dateLabel: 'December 22, 2026',
+    status: 'PARTNER CONFIRMED',
+    published: true,
     title: 'Eventopia.in Joins KAIROS 2027 as Official Media Partner',
     summary:
       'Eventopia.in (https://eventopia.in/) has teamed up with KAIROS 2027 as our Official Media Partner, connecting engineering students across India with hackathons, college fests, and tech events.',

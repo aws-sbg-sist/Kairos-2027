@@ -846,6 +846,33 @@ export const EVENTOPIA_PARTNER: MediaPartner = {
   },
 };
 
+export interface PlatformPartner {
+  id: string;
+  name: string;
+  role: string;
+  badge: string;
+  headline: string;
+  summary: string;
+  websiteUrl: string;
+  assets: {
+    logoJpg: string;
+  };
+}
+
+export const GEEKSFORGEEKS_PARTNER: PlatformPartner = {
+  id: 'geeksforgeeks',
+  name: 'GeeksforGeeks',
+  role: 'Official Platform Partner',
+  badge: 'Platform Partner',
+  headline: 'Official Platform Partner for KAIROS 2027',
+  summary:
+    'GeeksforGeeks has teamed up with KAIROS 2027 as our Official Platform Partner and will be conducting a coding contest alongside the event.',
+  websiteUrl: 'https://www.geeksforgeeks.org/',
+  assets: {
+    logoJpg: '/assets/partners/geeksforgeeks-classroom-program.jpg',
+  },
+};
+
 export const AWS_RESOURCE_LIBRARY = [
   {
     id: 'cloud-quest',

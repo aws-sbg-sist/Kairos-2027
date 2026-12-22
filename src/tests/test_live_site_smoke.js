@@ -224,6 +224,8 @@ async function run() {
     assert.ok(sponsors.body.includes('KonfHub') && sponsors.body.includes('konfhub-logo-white.svg') && sponsors.body.includes('https://konfhub.com/kairos-2027'), '/sponsors must display KonfHub Registration Partner brand asset and link');
     assert.ok(sponsors.body.includes('PROXC') && sponsors.body.includes('proxc-wordmark-dark.png') && sponsors.body.includes('https://proxc.in/'), '/sponsors must display PROXC Ecosystem Partner brand asset and link');
     assert.ok(sponsors.body.includes('Eventopia.in') && sponsors.body.includes('eventopia-wordmark-white.png') && sponsors.body.includes('https://eventopia.in/'), '/sponsors must display Eventopia.in Official Media Partner brand asset and link');
+    assert.ok(sponsors.body.includes('GeeksforGeeks') && sponsors.body.includes('geeksforgeeks-classroom-program.jpg') && sponsors.body.includes('https://www.geeksforgeeks.org/'), '/sponsors must display GeeksforGeeks Official Platform Partner brand asset and link');
+    assert.ok(!/400 unique registrations|course coupons|co-branded participation certificates/i.test(sponsors.body), '/sponsors must NOT disclose internal GeeksforGeeks partnership terms or deliverables');
     const eventopiaAnchorMatches = sponsors.body.match(/<a\b[^>]*href="https:\/\/eventopia\.in\/"[^>]*>/gi) || [];
     assert.ok(eventopiaAnchorMatches.length > 0, '/sponsors must include an anchor linking to https://eventopia.in/');
     for (const tag of eventopiaAnchorMatches) {
@@ -249,8 +251,10 @@ async function run() {
     assert.strictEqual(pxLogoRes.statusCode, 200, 'Official PROXC dark-ground wordmark PNG must return 200');
     const evLogoRes = await httpReq(`${BASE_URL}/assets/partners/eventopia-wordmark-white.png`);
     assert.strictEqual(evLogoRes.statusCode, 200, 'Official Eventopia white wordmark PNG must return 200');
+    const gfgLogoRes = await httpReq(`${BASE_URL}/assets/partners/geeksforgeeks-classroom-program.jpg`);
+    assert.strictEqual(gfgLogoRes.statusCode, 200, 'Official GeeksforGeeks Classroom Program JPG must return 200');
     passed++;
-    console.log('[PASS] /sponsors exposes ElevenLabs + KonfHub + PROXC + Eventopia.in brand showcases (do-follow) without leaks, 6/6 label associations, and same-origin prospectus link');
+    console.log('[PASS] /sponsors exposes ElevenLabs + KonfHub + PROXC + GeeksforGeeks + Eventopia.in brand showcases (do-follow) without leaks, 6/6 label associations, and same-origin prospectus link');
 
     // 3a. /register serves KonfHub-only single-option page and retired 3-step APIs return 410 MOVED_TO_KONFHUB
     total++;

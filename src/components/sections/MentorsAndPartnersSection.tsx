@@ -12,6 +12,7 @@ import { ElevenLabsSponsorShowcase } from '@/components/sponsors/ElevenLabsSpons
 import { KonfHubPartnerShowcase } from '@/components/partners/KonfHubPartnerShowcase';
 import { ProXCPartnerShowcase } from '@/components/partners/ProXCPartnerShowcase';
 import { EventopiaPartnerShowcase } from '@/components/partners/EventopiaPartnerShowcase';
+import { GeeksforGeeksPartnerShowcase } from '@/components/partners/GeeksforGeeksPartnerShowcase';
 import { sound } from '@/lib/audio';
 import { haptics } from '@/lib/haptics';
 
@@ -128,6 +129,10 @@ export const MentorsAndPartnersSection: React.FC = () => {
 
           <ScrollReveal direction="up" distance={16} delay={0.1}>
             <ProXCPartnerShowcase variant="compact" />
+          </ScrollReveal>
+
+          <ScrollReveal direction="up" distance={16} delay={0.11}>
+            <GeeksforGeeksPartnerShowcase variant="compact" />
           </ScrollReveal>
 
           <ScrollReveal direction="up" distance={16} delay={0.12}>

@@ -4,12 +4,13 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Mail, MapPin, Download, ExternalLink, Award, Users } from 'lucide-react';
-import { EVENT_CONFIG, ELEVENLABS_SPONSOR, KONFHUB_PARTNER, PROXC_PARTNER, EVENTOPIA_PARTNER } from '@/lib/config';
+import { EVENT_CONFIG, ELEVENLABS_SPONSOR, KONFHUB_PARTNER, PROXC_PARTNER, EVENTOPIA_PARTNER, GEEKSFORGEEKS_PARTNER } from '@/lib/config';
 import { TermsModal } from '@/components/modals/TermsModal';
 import { ElevenLabsBrandMark } from '@/components/sponsors/ElevenLabsBrandMark';
 import { KonfHubBrandMark } from '@/components/partners/KonfHubBrandMark';
 import { ProXCBrandMark } from '@/components/partners/ProXCBrandMark';
 import { EventopiaBrandMark } from '@/components/partners/EventopiaBrandMark';
+import { GeeksforGeeksBrandMark } from '@/components/partners/GeeksforGeeksBrandMark';
 
 interface FooterProps {
   onOpenTerms?: () => void;
@@ -181,6 +182,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li><Link href="/sponsors#konfhub" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Registration Partner: KonfHub</Link></li>
               <li><Link href="/sponsors#proxc" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Ecosystem Partner: PROXC</Link></li>
+              <li><Link href="/sponsors#geeksforgeeks" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Platform Partner: GeeksforGeeks</Link></li>
               <li><Link href="/sponsors#eventopia" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Media Partner: Eventopia.in</Link></li>
               <li><Link href="/sponsors#elevenlabs" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Confirmed Sponsor: ElevenLabs</Link></li>
               <li><Link href="/sponsors" className="min-h-[36px] hover:text-white transition-colors link-underline-sweep inline-flex items-center">Sponsorship Prospectus</Link></li>
@@ -331,6 +333,28 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms }) => {
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/10">
+            <div className="space-y-1">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#6ee7b7] font-bold block">
+                Official Platform Partner
+              </span>
+              <p className="text-xs text-slate-300">
+                Coding contest alongside the event by <strong className="text-white">GeeksforGeeks</strong>.
+              </p>
+            </div>
+            <div className="flex items-center gap-3 shrink-0">
+              <a
+                href={GEEKSFORGEEKS_PARTNER.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GeeksforGeeks — Official Platform Partner"
+                className="transition-transform hover:scale-[1.02] rounded-2xl"
+              >
+                <GeeksforGeeksBrandMark size="xs" />
+              </a>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/10 md:col-span-2">
             <div className="space-y-1">
               <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-300 font-bold block whitespace-nowrap">
                 Official Sponsor

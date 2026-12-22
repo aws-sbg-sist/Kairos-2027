@@ -337,7 +337,7 @@ async function runLiveChecks() {
         assert.ok(eventNode, 'Homepage missing Event JSON-LD');
         assert.strictEqual(eventNode.organizer['@id'], 'https://www.kairos2027.in/#organization');
         assert.ok(eventNode.sponsor.some((s) => s.name === 'ElevenLabs'), 'Event.sponsor must include ElevenLabs');
-        assert.ok(!eventNode.sponsor.some((s) => /konfhub|proxc|eventopia/i.test(s.name)), 'Event.sponsor must NOT include non-sponsor partners');
+        assert.ok(!eventNode.sponsor.some((s) => /konfhub|proxc|eventopia|geeksforgeeks|gfg/i.test(s.name)), 'Event.sponsor must NOT include non-sponsor partners');
         assert.ok(Array.isArray(eventNode.offers) && eventNode.offers.length === 2, 'Event.offers must list both stage-specific fee offers');
         assert.ok(eventNode.location[0].geo.latitude === 12.8711842 && eventNode.location[0].geo.longitude === 80.2206614, 'Event coordinates mismatch');
         assert.ok(html.includes('KAIROS 2027 — National 48-Hour Student Hackathon in India'), 'Homepage H1 missing required crawlable text');
