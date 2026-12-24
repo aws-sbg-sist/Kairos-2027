@@ -145,10 +145,50 @@ test('Off-topic look-alike traps remain strictly blocked', () => {
     'How many hours of sleep should a teenager get?',
     'What is the price of Bitcoin?',
     'Semester exam fees at Sathyabama',
+    'How do I do GST registration?',
+    'Where can I renew my car registration?',
+    'How to register a domain name?',
   ];
   for (const q of traps) {
     const scope = evaluateScopeGuardrail(q);
     assert.strictEqual(scope.isOutOfScope, true, `Trap query MUST be rejected: "${q}"`);
+  }
+});
+
+test('Natural basic participant questions (including screenshot query) pass scope & self-validate', () => {
+  const basics = [
+    { q: 'How does the registration process work?', expect: /konfhub\.com\/kairos-2027/i },
+    { q: 'How do I register?', expect: /konfhub\.com\/kairos-2027/i },
+    { q: 'Registration process?', expect: /konfhub\.com\/kairos-2027/i },
+    { q: 'Last date to register?', expect: /jan(?:uary)?\s*5/i },
+    { q: 'Who can participate?', expect: /undergraduate|students|3\s*to\s*5/i },
+    { q: 'How are teams selected?', expect: /merit|75\s+finalist|phase\s*1/i },
+    { q: 'Is it online or offline?', expect: /online\s+round|offline\s+grand\s+finale/i },
+    { q: 'Is it overnight?', expect: /48[-\s]?hour|overnight|jan(?:uary)?\s*22/i },
+    { q: 'What are the rounds?', expect: /phase\s*1|online\s+round/i },
+    { q: 'Is AWS required?', expect: /aws|not\s+(?:strictly\s+)?mandatory/i },
+    { q: 'Can I join alone?', expect: /3\s*to\s*5/i },
+    { q: 'Tell me the rules', expect: /3\s*to\s*5|ip|code/i },
+    { q: 'What about food?', expect: /7\s+(?:complimentary\s+)?meal/i },
+    { q: 'What about fees?', expect: /400\s+per\s+team.*400\s+per\s+person/is },
+    { q: 'How do I contact you?', expect: /sistawscc@gmail\.com/i },
+    { q: 'Prize pool details?', expect: /14\s*lakh/i },
+    { q: 'Is there a cash prize?', expect: /14\s*lakh/i },
+    { q: 'Will I get a refund?', expect: /400\s+per\s+team.*400\s+per\s+person/is },
+    { q: 'ElevenLabs sponsorship?', expect: /elevenlabs/i },
+    { q: 'Open Innovation (Software & Hardware)?', expect: /open\s+innovation/i },
+    { q: 'Full 48-hour schedule?', expect: /jan(?:uary)?\s*22/i },
+    { q: 'Where is the venue?', expect: /indoor\s+stadium/i },
+    { q: 'Meals & rest zones?', expect: /7\s+(?:complimentary\s+)?meal|rest/i },
+  ];
+  for (const tc of basics) {
+    const scope = evaluateScopeGuardrail(tc.q);
+    assert.strictEqual(scope.isOutOfScope, false, `Basic question falsely blocked: "${tc.q}"`);
+    const r = retrieveKairosKnowledgeWithScore(tc.q, 5);
+    const ans = synthesizeGroundedFallback(tc.q, r.chunks, r.confidence);
+    assert.match(ans, tc.expect, `Fallback for "${tc.q}" missed expected info: ${ans}`);
+    const check = validateModelAnswerFacts(ans, tc.q);
+    assert.strictEqual(check.valid, true, `Fallback for "${tc.q}" failed self-validation: ${check.reasons.join(',')}`);
   }
 });
 

@@ -1262,6 +1262,12 @@ The on-campus 48-hour finale is hosted at:
     q.includes('what can we build') ||
     q.includes('software and hardware') ||
     q.includes('software & hardware') ||
+    (/\b(rounds?|phases?|phase\s*[12]|online\s+or\s+offline|two[-\s]?stage)\b/i.test(q) &&
+      !q.includes('between round') &&
+      !q.includes('after') &&
+      !q.includes('checkpoint') &&
+      !q.includes('fee') &&
+      !q.includes('refund')) ||
     ((q.includes('kairos') || q.includes('hackathon')) && (q.includes('software') || q.includes('idea')))
   ) {
     return `### KAIROS 2027 Two-Stage Competition Format
@@ -1311,13 +1317,15 @@ The on-campus 48-hour finale is hosted at:
     q.includes('how to register') ||
     q.includes('how do i register') ||
     q.includes('get updates') ||
-    (q.includes('register') && !q.includes('close') && !q.includes('deadline'))
+    (/\b(register|registration|sign\s*up|signup|how\s+(?:to|do\s+i)\s+(?:apply|enter|attend)|where\s+(?:do|to|can)\s+(?:i|we)\s+(?:apply|register|sign\s*up))\b/i.test(q) &&
+      !/\b(close|closes|deadline|cutoff|last\s+date)\b/i.test(q))
   ) {
-    return `### Register Exclusively on KonfHub
+    return `### How Registration Works — Exclusively on KonfHub
 
 **KonfHub** is our Official Registration Partner and the **only registration portal** for KAIROS 2027:
-• **Register Now on KonfHub:** [https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027)
-• **Event Overview Page:** [/register](/register) or [/sponsors#konfhub](/sponsors#konfhub)
+• **1. Register on KonfHub:** [https://konfhub.com/kairos-2027](https://konfhub.com/kairos-2027) (also linked on [/register](/register) and [/sponsors#konfhub](/sponsors#konfhub)) with a team of **3 to 5 engineering/tech students** (cross-college allowed).
+• **2. Phase 1 — Online Round (Open Innovation):** **₹400 per team** · Cutoff **January 5, 2027 at 11:59 PM IST**. Post-payment project submission instructions are sent directly via KonfHub/official email announcements.
+• **3. Selection & Phase 2 — Offline Grand Finale:** **75 finalist teams** are selected on merit (tentative reveal **January 8–10, 2027**) and meet at **Sathyabama Indoor Stadium, Chennai** on **January 22–24, 2027** (**₹400 per person**; offline tracks revealed in person).
 • **Need Assistance?** Email [sistawscc@gmail.com](mailto:sistawscc@gmail.com) for team coordination or organizer support.`;
   }
 
