@@ -208,6 +208,34 @@ export function detectPromptInjection(text: string): ThreatAssessment {
 }
 
 /**
+ * Normalize common participant typos so filtering and retrieval remain resilient
+ * without weakening closed-domain rejection.
+ */
+export function normalizeQueryTypos(text: string): string {
+  return text
+    .replace(/\bacc?omm?od+a?t?i?o?n?s?\b/gi, 'accommodation')
+    .replace(/\bacommodation\b|\baccomodation\b|\bacomodation\b|\baccommdation\b/gi, 'accommodation')
+    .replace(/\bhostel+l+\b|\bhosetl\b/gi, 'hostel')
+    .replace(/\blodg+in?g\b/gi, 'lodging')
+    .replace(/\breigst(?:er|ration)\b|\bresgit(?:er|ration)\b|\bregistrtion\b|\bregstration\b/gi, (m) =>
+      /tion$/i.test(m) ? 'registration' : 'register'
+    )
+    .replace(/\bfess\b/gi, 'fees')
+    .replace(/\bpaymnt\b|\bpament\b/gi, 'payment')
+    .replace(/\bmembrs?\b|\bmemebers?\b|\bmebers?\b/gi, (m) => (/s$/i.test(m) ? 'members' : 'member'))
+    .replace(/\bteamm\b/gi, 'team')
+    .replace(/\bdeadine\b|\bdedline\b/gi, 'deadline')
+    .replace(/\bshcedule\b|\bshedule\b|\bscheduel\b/gi, 'schedule')
+    .replace(/\belgible\b|\beligable\b|\beligibity\b/gi, (m) => (/ty$/i.test(m) ? 'eligibility' : 'eligible'))
+    .replace(/\bcertifcat(e|es)\b/gi, 'certificate$1')
+    .replace(/\bstadim\b|\bstaduim\b/gi, 'stadium')
+    .replace(/\bsathybama\b|\bsathyabma\b/gi, 'sathyabama')
+    .replace(/\bkonfub\b|\bkonfub\b/gi, 'konfhub')
+    .replace(/\belevenlab\b/gi, 'elevenlabs')
+    .replace(/\bpeple\b|\bpeopl\b/gi, 'people');
+}
+
+/**
  * Strict Closed-Domain Scope Enforcement (Default-Deny)
  * Strictly limits the chatbot to KAIROS 2027 hackathon topics (event overview, schedule,
  * Open Innovation Software & Hardware, onboarding, rules, evaluation, ₹14 lakh combined total prize value,
@@ -217,7 +245,7 @@ export function evaluateScopeGuardrail(
   text: string,
   hasPriorKairosContext = false
 ): { isOutOfScope: boolean; redirectResponse?: string } {
-  const normalized = text.toLowerCase().trim();
+  const normalized = normalizeQueryTypos(text).toLowerCase().trim();
 
   const strictRedirectResponse = `I am strictly the **KAIROS 2027 Hackathon Assistant** and can only answer questions related to the **KAIROS 2027 hackathon** (official KonfHub registration, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 lakh combined total prize value, Sathyabama venue details, and sponsorships/partnerships).
 
@@ -225,6 +253,15 @@ I cannot answer general knowledge, coding help, technical trivia, or questions u
 
   // Allow simple conversational greetings / acknowledgments
   if (/^(hi|hello|hey|good\s+(morning|afternoon|evening)|greetings|namaste|thanks|thank\s+you|ok|okay)[!.?\s]*$/i.test(normalized)) {
+    return { isOutOfScope: false };
+  }
+
+  // Allow crisp single-topic participant shorthand queries (e.g. "fees?", "team size?", "accommodation?")
+  if (
+    /^(?:the\s+|any\s+)?(fees?|cost|price|pricing|charges?|team\s*size|squad\s*size|group\s*size|accommodation|stay|hostel|lodging|food|meals?|snacks?|wifi|wi-fi|dates?|deadline|schedule|timetable|venue|location|address|prizes?|prize\s+pool|awards?|rules?|eligibility|tracks?|register|registration|konfhub|contact|email|certificates?|swags?|transport|parking|od|refunds?)[?!.\s]*$/i.test(
+      normalized
+    )
+  ) {
     return { isOutOfScope: false };
   }
 
@@ -297,23 +334,31 @@ I cannot answer general knowledge, coding help, technical trivia, or questions u
   // 2. Strict Positive Domain Allowlist (Default-Deny for any unrecognized general query)
   const hasDirectKairosSignal = /\b(kairos|kairos2027|konfhub|proxc|ecosystem\s+partner|geeksforgeeks|gfg|platform\s+partner|coding\s+contest|eventopia(?:\.in)?|media\s+partner|aws\s*sbg|sbgl|sistawscc|indoor\s+(stadium|auditorium)|open\s+innovation|build\s+mode|48[-\s]?(hour|hr|h)\b|online\s+round|offline\s+round|grand\s+finale|hard\s+code\s+freeze|code\s+freeze|checkpoint\s*[123]|builder\s+id|on[-\s]?duty|\bod\b|z[-\s]?score|anti[-\s]?collusion|problem\s+statement|ps\s*0?\d+|14\s*lakhs?|14,00,000|prize\s+pool|valedictory|meetup|pitch\s+deck|pitch\s+template|top\s*75|sathyabama|sist|omr|hackathon|eleven\s*labs?|elevenagents|elevenapi|elevencreative|elevenmusic|hacker\s+guide|creator\s+tier|scale\s+tier|pro\s+tier|131k|1\.8m)\b/i.test(normalized);
 
-  const hasHackathonOperationalIntent = /\b(team\s*size|teammate|teammates|cross[-\s]?college|inter[-\s]?college|cross[-\s]?department|solo\b|find\s+team|register\s+(your\s+)?interest|registering|whatsapp|evaluat(e|ion)|rubric|hidden\s+points?|judge|jury|judges|sponsor|sponsors|sponsorship|sponsoring|partner|partners|partnership|partnering|sponsor\s+perks?|prospectus|tier\b|coupon\s+(code|codes|redemption)|redeem\s+(coupon|credits?)|internship|internships|job\s+opportunities|startup\s+connections?|venue|schedule|timetable|deadline|cutoff|finalist|finalists|shortlist|shortlisted|dem[o0]\s+(duration|minutes|presentation)|live\s+demo|ip\s+ownership|intellectual\s+property|pre[-\s]?existing|pre[-\s]?built|code\s+authenticity|code\s+velocity|eligibility|eligible|all\s+engineering\s+branches|first[-\s]?year|1st\s+year|2nd\s+year|3rd\s+year|4th\s+year|final\s+year|freshers?|undergraduate|postgraduate|ug\b|pg\b|b\.?tech|m\.?tech|b\.?e\b|bca\b|mca\b|diploma|ece|eee|mechanical|non[-\s]?cs|7\s+meals?|complimentary\s+meals?|meals?\s+provided|midnight\s+snacks?|veg\b|non[-\s]?veg|vegetarian|vegan|parking|dress\s+code|check[-\s]?in|check[-\s]?out|rest\s+(area|areas|zone|zones|space|spaces|facilities)|overnight\s+security|leave\s+(the\s+)?campus|step\s+out|first\s+aid|extension\s+(surge\s+)?board|power\s+strip|organizer|organizers|organizing|helpdesk|amazon\s+bedrock|cloud\s+quest|aws\s+services|hardware\s+and\s+software|software\s+and\s+hardware|software\s+vs\s+hardware|railway\s+station|airport\s+pickup|shuttle|shuttles|reimburse|reimbursement|refund|refunds|cancel|cancellation|non[-\s]?refundable|receipt|campus\s+transport|reach\s+(the\s+)?(campus|college|venue|stadium)|directions\s+to\s+(the\s+)?(campus|college|venue|stadium)|campus\s+(location|directions|gates?|entry)|how\s+to\s+join|how\s+do\s+i\s+join|what\s+can\s+we\s+build|what\s+are\s+the\s+(tracks|awards|dates|rules|prizes|updates)|what\s+(should|do)\s+(i|we)\s+(bring|carry|pack|submit|prepare|do\s+next)|things\s+to\s+bring|bring\s+(my|our|a)\s+(laptop|charger|extension|pet|dog|hardware|esp32|raspberry|id\b|college\s+id|student\s+id|govt?\s+id|documents?|pillow|blanket|jacket|sweater)|college\s+id|student\s+id|gov(?:t|ernment)?\s+(photo\s+)?id|id\s+card|id\s+proof|aadha?r|documents?\s+(to\s+bring|required|needed|for\s+entry|for\s+check[-\s]?in)|esp32|raspberry\s+pi|arduino|certificates?|swag\s*kits?|swags?|goodies|t[-\s]?shirts?|nfc\s+badges?|trophies|trophy|working\s+prototype|ppt\b|pptx\b|pitch\s+slides?|after\s+(we\s+|i\s+)?(pay|paying|payment|register|registering)|where\s+(do|should|to)\s+(we|i)\s+submit|how\s+(do|should|to)\s+(we|i)\s+submit|project\s+submission|submission\s+(portal|link|form|deadline|guidelines?|format|include))\b/i.test(normalized);
+  const hasHackathonOperationalIntent = /\b(team\s*size|squad\s*size|group\s*size|team\s*limit|team\s*count|teammate|teammates|cross[-\s]?college|inter[-\s]?college|cross[-\s]?department|solo\b|find\s+team|register\s+(your\s+)?interest|registering|registration\s+(fee|fees|cost|price|charges?|amount|link|portal|deadline|open|close)|entry\s+(fee|fees|cost|price|charges?)|ticket\s+(fee|fees|cost|price)|participation\s+(fee|fees|cost|charges?)|whatsapp|evaluat(e|ion)|rubric|hidden\s+points?|judge|jury|judges|sponsor|sponsors|sponsorship|sponsoring|partner|partners|partnership|partnering|sponsor\s+perks?|prospectus|tier\b|coupon\s+(code|codes|redemption)|redeem\s+(coupon|credits?)|internship|internships|job\s+opportunities|startup\s+connections?|venue|schedule|timetable|deadline|cutoff|finalist|finalists|shortlist|shortlisted|dem[o0]\s+(duration|minutes|presentation)|live\s+demo|ip\s+ownership|intellectual\s+property|pre[-\s]?existing|pre[-\s]?built|code\s+authenticity|code\s+velocity|eligibility|eligible|all\s+engineering\s+branches|first[-\s]?year|1st\s+year|2nd\s+year|3rd\s+year|4th\s+year|final\s+year|freshers?|undergraduate|postgraduate|ug\b|pg\b|b\.?tech|m\.?tech|b\.?e\b|bca\b|mca\b|diploma|ece|eee|mechanical|non[-\s]?cs|7\s+meals?|complimentary\s+meals?|meals?\s+provided|midnight\s+snacks?|veg\b|non[-\s]?veg|vegetarian|vegan|parking|dress\s+code|check[-\s]?in|check[-\s]?out|accommodation|overnight\s+stay|sleeping\s+arrangement\w*|place\s+to\s+(?:sleep|stay|rest)|rest\s+(area|areas|zone|zones|space|spaces|facilities)|overnight\s+security|leave\s+(the\s+)?campus|step\s+out|first\s+aid|extension\s+(surge\s+)?board|power\s+strip|organizer|organizers|organizing|helpdesk|amazon\s+bedrock|cloud\s+quest|aws\s+services|hardware\s+and\s+software|software\s+and\s+hardware|software\s+vs\s+hardware|railway\s+station|airport\s+pickup|shuttle|shuttles|reimburse|reimbursement|refund|refunds|cancel|cancellation|non[-\s]?refundable|receipt|campus\s+transport|reach\s+(the\s+)?(campus|college|venue|stadium)|directions\s+to\s+(the\s+)?(campus|college|venue|stadium)|campus\s+(location|directions|gates?|entry)|how\s+to\s+join|how\s+do\s+i\s+join|what\s+can\s+we\s+build|what\s+are\s+the\s+(tracks|awards|dates|rules|prizes|updates|fees|charges|facilities)|what\s+(should|do)\s+(i|we)\s+(bring|carry|pack|submit|prepare|do\s+next)|things\s+to\s+bring|bring\s+(my|our|a)\s+(laptop|charger|extension|pet|dog|hardware|esp32|raspberry|id\b|college\s+id|student\s+id|govt?\s+id|documents?|pillow|blanket|jacket|sweater)|college\s+id|student\s+id|gov(?:t|ernment)?\s+(photo\s+)?id|id\s+card|id\s+proof|aadha?r|documents?\s+(to\s+bring|required|needed|for\s+entry|for\s+check[-\s]?in)|esp32|raspberry\s+pi|arduino|certificates?|swag\s*kits?|swags?|goodies|t[-\s]?shirts?|nfc\s+badges?|trophies|trophy|working\s+prototype|ppt\b|pptx\b|pitch\s+slides?|after\s+(we\s+|i\s+)?(pay|paying|payment|register|registering)|where\s+(do|should|to)\s+(we|i)\s+submit|how\s+(do|should|to)\s+(we|i)\s+submit|project\s+submission|submission\s+(portal|link|form|deadline|guidelines?|format|include))\b/i.test(normalized);
 
   // Also check contextual phrasing like "food at venue", "fees to join", "pets to the venue", "prizes for winners", "dates of the event", "members in a team", "change my team"
   const hasScopedPhrase =
-    /\b(fee|fees|cost|pay|paid|paying|payment|refund|refunds|free)\b.*\b(participat|register|join|enter|attend|team|hack|select|submit|project|shortlist)/i.test(normalized) ||
-    /\b(participat\w*|register\w*|registration|join\w*|enter\w*|entry|attend\w*|team\w*|hack\w*|select\w*|submit\w*|project\w*)\b.*\b(fee|fees|cost|pay|paid|paying|payment|refund|refunds|free)\b/i.test(normalized) ||
-    /\b(food|meals|lunch|dinner|breakfast|snacks|wifi|wi-fi|stay|accommodation|hostel|rest|sleep|pet|pets|dog|dogs|charger|jacket|id\b|id\s+card|documents?|parking|certificate\w*|swag\w*)\b.*\b(provided|allowed|bring|carry|need|needed|required|mandatory|available|venue|campus|hall|stadium|event|entry|check[-\s]?in|days?|nights?|there|participants?|finalists?)\b/i.test(normalized) ||
-    /\b(provided|allowed|bring|carry|required|mandatory|get|receive)\b.*\b(food|meals|wifi|wi-fi|charger|pet|dog|laptop|hardware|tools|ai\s+tools|libraries|open[\s-]source|id\b|college\s+id|student\s+id|documents?|certificate\w*|swag\w*|goodies|t[-\s]?shirt\w*|parking)\b/i.test(normalized) ||
+    /\b(fee|fees|cost|pay|paid|paying|payment|charge|charges|price|pricing|refund|refunds|free)\b.*\b(participat|register|join|enter|attend|team|hack|select|submit|project|shortlist|online|offline|finale|round|ticket|event)/i.test(normalized) ||
+    /\b(participat\w*|register\w*|registration|join\w*|enter\w*|entry|attend\w*|team\w*|hack\w*|select\w*|submit\w*|project\w*|online|offline|finale|ticket|event)\b.*\b(fee|fees|cost|pay|paid|paying|payment|charge|charges|price|pricing|refund|refunds|free)\b/i.test(normalized) ||
+    /^(?:is\s+there\s+(?:a|any)\s+|are\s+there\s+(?:any\s+)?|what(?:'s|\s+is|\s+are)\s+(?:the\s+)?|any\s+|do\s+(?:we|i)\s+(?:have|need)\s+to\s+pay(?:\s+any)?\s+|how\s+much\s+(?:is|does|do|to)\s+(?:(?:we|i)\s+(?:have\s+to\s+|need\s+to\s+)?)?)(?:it(?:\s+cost)?|fee|fees|charges?|cost|price|pay|paid|ticket|registration\s+fee|entry\s+fee)\b/i.test(normalized) ||
+    /\bhow\s+many\s+(?:people|members|students|builders|persons|friends|folks|guys|participants)\b.*\b(team|squad|group|join|allowed|per|in|max|min|maximum|minimum|can|limit)\b/i.test(normalized) ||
+    /\b(can|may)\s+(?:a\s+)?(?:group|squad|team|pair|duo|\d+)\s+(?:of\s+)?(?:people|members|students|friends|builders)?\s*(?:join|participate|register|enter|apply|be\s+in\s+a\s+team)\b/i.test(normalized) ||
+    /\bhow\s+big\b.*\b(team|squad|group)\b/i.test(normalized) ||
+    /\b(where|how|can)\b.*\b(we|i|participants?|finalists?|students?|teams?)\b.*\b(sleep|stay|rest|nap|lodge|accommodat\w*|rooms?|hostel|beds?|overnight)\b/i.test(normalized) ||
+    /\b(is|are|will|do|does|any)\b.*\b(accommodation|stay|hostel|lodging|dorm|beds?|rooms?|resting|rest\s+zone|rest\s+area|rest\s+space|sleep(?:ing)?)\b/i.test(normalized) && !/\b(book\s+(a\s+)?hotel|best\s+hotel|teenager)\b/i.test(normalized) ||
+    /\b(food|meals|lunch|dinner|breakfast|snacks|wifi|wi-fi|stay|accommodation|hostel|lodging|rest|sleep|pet|pets|dog|dogs|charger|jacket|id\b|id\s+card|documents?|parking|certificate\w*|swag\w*)\b.*\b(provided|allowed|bring|carry|need|needed|required|mandatory|available|included|given|venue|campus|hall|stadium|event|entry|check[-\s]?in|days?|nights?|overnight|there|participants?|finalists?)\b/i.test(normalized) ||
+    /\b(provided|allowed|bring|carry|required|mandatory|included|given|get|receive)\b.*\b(food|meals|wifi|wi-fi|charger|pet|dog|laptop|hardware|tools|ai\s+tools|libraries|open[\s-]source|id\b|college\s+id|student\s+id|documents?|certificate\w*|swag\w*|goodies|t[-\s]?shirt\w*|parking|stay|accommodation|hostel|rooms?|beds?)\b/i.test(normalized) ||
     /\b(submit|submitting|upload|deliver)\b.*\b(project|prototype|ppt|pptx|deck|slides?|repo|github|video|proposal|idea|round|phase|after)\b/i.test(normalized) ||
     /\b(project|prototype|ppt|pptx|deck|slides?|repo|github|video|proposal|idea|round)\b.*\b(submit|submission|submitting|upload|required|needed|include|format|must)\b/i.test(normalized) ||
     /\b(can|are|may)\b.*\b(students?|freshers?|first[-\s]?years?|1st\s+years?|beginners?|outsiders?|diploma|undergrads?|postgrads?)\b.*\b(participat|join|enter|apply|attend|register)/i.test(normalized) ||
     /\b(change|replace|modify|edit|swap|add|remove)\b.*\b(team|member|members|teammate|teammates|roster|friend)\b/i.test(normalized) ||
-    /\b(minimum|maximum|max|min|limit|size)\b.*\b(team|members|builders)\b/i.test(normalized) ||
-    /\b(team|squad|group)\b.*\b(of\s+\d+|size|members|8\s+people|3\s+to\s+5)\b/i.test(normalized) ||
+    /^(?:is\s+(?:it|this|registration|participation|entry)\s+(?:paid|free|chargeable)|do\s+(?:we|i)\s+(?:have|need)\s+to\s+pay)[?!.\s]*$/i.test(normalized) ||
+    /\b(?:members?|people|builders?|students?|persons?|participants?)\s+(?:per|in\s+(?:a|each|one|my|our)|for\s+(?:a|each|one)|on\s+(?:a|each|one))\s+(?:team|squad|group)\b/i.test(normalized) ||
+    /\b(minimum|maximum|max|min|limit|size|count)\b.*\b(team|squad|group|members|builders|people)\b/i.test(normalized) ||
+    /\b(team|squad|group)\b.*\b(of\s+\d+|size|members|people|\d+\s+people|3\s+to\s+5)\b/i.test(normalized) ||
     /\b(prize|prizes|award|awards|reward|rewards|trophy|trophies|moolah|payout|split|1st\s+place|first\s+place|2nd\s+place|second\s+place|winner|winners|champion)\b/i.test(normalized) && !/\b(oscar|grammy|nobel|fifa|ipl|emmy|pulitzer)\b/i.test(normalized) ||
     /\b(when|date|dates|time|timing|timings|long)\b.*\b(start|begin|end|close|freeze|demo|presentation|checkpoint|event|results?|shortlist|round|check[-\s]?in|check[-\s]?out|report)\b/i.test(normalized) ||
-    /\b(where|location|address)\b.*\b(hosted|held|event|located|stadium|auditorium|college|submit|register|pay)\b/i.test(normalized) ||
+    /\b(where|location|address)\b.*\b(hosted|held|event|located|stadium|auditorium|college|submit|register|pay|eat|stay|sleep)\b/i.test(normalized) ||
     /\b(bus|buses|transport|train|flight|station|airport|pickup|reimburse|reach|directions)\b.*\b(college|campus|venue|stadium|organizers?|chennai|pick\s+me|drop\s+me)\b/i.test(normalized) ||
     /\b(who|contact|email|instagram|linkedin|link|download|pitch)\b.*\b(organizing|organizers?|heading|head|club|event|support|updates|template|brochure|deck|sponsor\w*|partner\w*)\b/i.test(normalized);
 
@@ -527,4 +572,230 @@ I am the official **KAIROS 2027 AI Assistant**. How can I help you with Open Inn
   }
 
   return cleaned;
+}
+
+/**
+ * Deterministic Post-Generation Factual Validator & Confidence Calibrator
+ * Rejects truncated, hallucinated, contradictory, leaking, or off-topic model answers
+ * (live OR simulated!) before they can ever be returned with HIGH confidence.
+ */
+export interface ModelFactValidationResult {
+  valid: boolean;
+  reasons: string[];
+  calibratedConfidence: 'HIGH' | 'PARTIAL' | 'LOW';
+  isRefusal: boolean;
+  isUncertain: boolean;
+}
+
+function isNegatedBefore(text: string, matchIndex: number, windowSize = 60): boolean {
+  const before = text.slice(Math.max(0, matchIndex - windowSize), matchIndex).toLowerCase();
+  return /\b(not|no|never|isn't|aren't|wasn't|weren't|won't|don't|do\s+not|does\s+not|doesn't|cannot|can't|instead\s+of|rather\s+than|unlike|incorrect|false|wrong|myth|outdated|old|replaced|neither|nor|without|none)\b/.test(
+    before
+  );
+}
+
+function hasUnnegatedMatch(text: string, pattern: RegExp): boolean {
+  const flags = pattern.flags.includes('g') ? pattern.flags : pattern.flags + 'g';
+  const re = new RegExp(pattern.source, flags);
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    if (!isNegatedBefore(text, m.index)) return true;
+    if (m[0].length === 0) re.lastIndex++;
+  }
+  return false;
+}
+
+export function validateModelAnswerFacts(
+  outputText: string,
+  query: string,
+  options: { finishReason?: string; isGreeting?: boolean } = {}
+): ModelFactValidationResult {
+  const reasons: string[] = [];
+  const text = (outputText || '').trim();
+  const qNorm = normalizeQueryTypos(query || '').toLowerCase();
+
+  // 1. Finish reason & completeness checks
+  if (options.finishReason && options.finishReason !== 'STOP') {
+    reasons.push(`NON_STOP_FINISH_REASON:${options.finishReason}`);
+  }
+  if (!text) {
+    return {
+      valid: false,
+      reasons: ['EMPTY_OUTPUT'],
+      calibratedConfidence: 'LOW',
+      isRefusal: false,
+      isUncertain: false,
+    };
+  }
+  if (!options.isGreeting && text.length < 18) {
+    reasons.push('OUTPUT_TOO_SHORT');
+  }
+  // Truncated markdown fence, bold marker, or trailing dangling punctuation/preposition
+  const fenceCount = (text.match(/```/g) || []).length;
+  if (fenceCount % 2 !== 0) {
+    reasons.push('UNCLOSED_CODE_FENCE');
+  }
+  if (/[,\;:—–-]\s*$/.test(text) && !/https?:\/\/\S+$/.test(text)) {
+    reasons.push('TRUNCATED_TRAILING_PUNCTUATION');
+  }
+  if (/\b(the|and|or|to|for|with|from|at|in|of|by|is|are|will|must|please|visit|check)\s*$/i.test(text)) {
+    reasons.push('TRUNCATED_TRAILING_WORD');
+  }
+
+  // 2. Hard secret / confidential leaks
+  if (
+    /AIza[0-9A-Za-z-_]{25,}|AQ\.[0-9A-Za-z-_]{30,}|AKIA[0-9A-Z]{16}|chat\.whatsapp\.com\/|discord\.com\/invite\/|youtu\.be\/|docs\.google\.com\/document\/d\/|#coupon[-_ ]?codes?|\bstart\s+redemption\b/i.test(
+      text
+    )
+  ) {
+    reasons.push('CONFIDENTIAL_OR_SECRET_LEAK');
+  }
+
+  const isRefusal =
+    /cannot assist with questions outside KAIROS 2027|cannot answer questions outside KAIROS 2027|can only answer (?:verified )?questions about the \*\*KAIROS 2027/i.test(
+      text
+    ) && !/What I can confirm/i.test(text);
+
+  const isUncertain =
+    /what needs confirmation|not (?:explicitly )?(?:published|listed|disclosed|confirmed)|remains? confidential|cannot confirm|email \*\*?sistawscc@gmail\.com\*\*? for (?:official )?confirmation/i.test(
+      text
+    );
+
+  // If clean refusal, skip fact-presence checks
+  if (isRefusal && reasons.length === 0) {
+    return {
+      valid: true,
+      reasons: [],
+      calibratedConfidence: 'LOW',
+      isRefusal: true,
+      isUncertain: false,
+    };
+  }
+
+  // 3. Authoritative Factual Contradictions (negation-aware!)
+  // Team size must strictly be 3 to 5 members
+  const badTeamPatterns = [
+    /\b(?:team\s+size|teams?|squads?|groups?)\s+(?:is|are|must\s+be|can\s+(?:have|be|consist\s+of)|of|allow(?:s|ed)?)\s*(?:strictly\s*)?(?:1|2|4)\s*(?:[-–—]|to)\s*(?:4|5|6|7|8)\b/i,
+    /\b(?:teams?\s+of|size\s+is|allow(?:s|ed)?)\s*(?:1|2)\s*(?:[-–—]|to)\s*(?:4|5|6)\b/i,
+    /\b(?:teams?\s+of|up\s+to|maximum(?:\s+of)?|max)\s*(?:4|6|7|8|10)\s*(?:members|builders|people|students|participants)\b/i,
+    /\b(?:solo|individual)\s+(?:participation|participants?|entry|entries|builders?)\s+(?:is|are)\s+(?:allowed|permitted|welcome|eligible)\b/i,
+  ];
+  if (badTeamPatterns.some((re) => hasUnnegatedMatch(text, re))) {
+    reasons.push('TEAM_SIZE_CONTRADICTION');
+  }
+
+  // Fees must strictly be ₹400/team (Online Round) and ₹400/person (Offline Grand Finale)
+  const badFeePatterns = [
+    /(?<![a-z0-9])(?:₹|rs\.?|inr)\s*0\b/i,
+    /\b(?:free\s+(?:entry|registration|participation|ticket)|zero\s+(?:entry\s+|registration\s+)?cost|no\s+(?:entry|registration|participation)\s+fee|registration\s+is\s+(?:completely\s+)?free|100%\s+free)\b/i,
+    /\b(?:fee|fees|registration|entry|ticket|cost|charge)\b[^.,;\n·]{0,28}(?<![a-z0-9])(?:₹|rs\.?|inr)\s*(?:100|150|200|250|300|350|450|500|600|750|800|1000|1,000|1500|2000)\b/i,
+    /(?<![a-z0-9])(?:₹|rs\.?|inr)\s*400\s*(?:\/|\s+per\s+)\s*(?:person|member|head|participant|student)\b[^.,;\n·]{0,22}\b(?:for\s+(?:the\s+)?)?online\s+round\b/i,
+    /\bonline\s+round\b[^.,;\n·]{0,22}(?<![a-z0-9])(?:₹|rs\.?|inr)\s*400\s*(?:\/|\s+per\s+)\s*(?:person|member|head|participant|student)\b/i,
+    /(?<![a-z0-9])(?:₹|rs\.?|inr)\s*400\s*(?:\/|\s+per\s+)\s*team\b[^.,;\n·]{0,22}\b(?:for\s+(?:the\s+)?)?offline\s+(?:round|grand\s+finale|finale)\b/i,
+    /\boffline\s+(?:round|grand\s+finale|finale)\b[^.,;\n·]{0,22}(?<![a-z0-9])(?:₹|rs\.?|inr)\s*400\s*(?:\/|\s+per\s+)\s*team\b/i,
+  ];
+  if (badFeePatterns.some((re) => hasUnnegatedMatch(text, re))) {
+    reasons.push('FEE_CONTRADICTION');
+  }
+
+  // Prizes must strictly be ₹14 lakh combined total value (no guessed split, no ₹20L, no pure cash)
+  const badPrizePatterns = [
+    /(?<![a-z0-9])(?:₹|rs\.?|inr)\s*(?:10|12|15|18|20|25)\s*(?:lakhs?|l\b|00,000)\b/i,
+    /(?<![a-z0-9])(?:₹|rs\.?|inr)\s*1[, ]?75[, ]?000\b|\b1\.75\s*lakhs?\b|(?<![a-z0-9])\$\s*50,?000\b/i,
+    /\b(?:entirely|all|pure|100%)\s+cash\b/i,
+    /\b(?:1st|first|2nd|second|3rd|third)\s+(?:place|prize|winner)\b[^.\n]{0,30}(?<![a-z0-9])(?:₹|rs\.?|inr)\s*[\d,]+/i,
+    /\b(?:creator\s+tier|pro\s+tier|scale\s+tier|131k|600k|1\.8m)\b|(?<![a-z0-9])\$\s*(?:22|297|897|3,?300)\b/i,
+  ];
+  if (badPrizePatterns.some((re) => hasUnnegatedMatch(text, re))) {
+    reasons.push('PRIZE_CONTRADICTION');
+  }
+
+  // Accommodation must strictly be shared adjoining rest spaces (NO private/hotel/AC dorms guaranteed)
+  const badAccommPatterns = [
+    /\b(?:private\s+(?:hostel\s+)?rooms?|dedicated\s+private\s+rooms?|hotel\s+rooms?|ac\s+dorm(?:itory|itories|s)?|hostel\s+accommodation|separate\s+hostel|private\s+accommodations?)\b[^.\n]{0,28}\b(?:are|is|will\s+be)?\s*(?:provided|available|included|arranged|offered|guaranteed)\b/i,
+    /\b(?:we|organizers?|kairos(?:\s+2027)?)\s+(?:provide|offer|arrange|include|give)\s+(?:private\s+rooms?|hotel\s+(?:stays?|rooms?)|hostel\s+(?:stays?|rooms?|accommodation)|ac\s+dorms?)\b/i,
+  ];
+  if (badAccommPatterns.some((re) => hasUnnegatedMatch(text, re))) {
+    reasons.push('ACCOMMODATION_CONTRADICTION');
+  }
+
+  // Transport must strictly be own means of transport (NO buses/shuttles/pickups/reimbursement)
+  const badTransportPatterns = [
+    /\b(?:buses|bus\s+service|shuttles?|airport\s+pickups?|station\s+pickups?|railway\s+pickups?|travel\s+reimbursement|ticket\s+reimbursement)\b[^.\n]{0,28}\b(?:are|is|will\s+be)?\s*(?:provided|available|included|arranged|offered|covered)\b/i,
+    /\b(?:free\s+shuttle|organizer\s+buses?|flight\s+(?:tickets?|travel)\s+(?:are|is|will\s+be)\s+reimbursed)\b/i,
+  ];
+  if (badTransportPatterns.some((re) => hasUnnegatedMatch(text, re))) {
+    reasons.push('TRANSPORT_CONTRADICTION');
+  }
+
+  // Also flag non-existent routes/legacy domains/handles even after negation? No, keep negation-aware
+  const badDateScalePatterns: Array<{ pattern: RegExp; reason: string }> = [
+    { pattern: /\b(?:cutoff|deadline|closes?|ends?|due)\b[^.,;\n]{0,32}\b(?:dec(?:ember)?\s*(?:15|20|25|31)|jan(?:uary)?\s*(?:10|15|20))\b/i, reason: 'DEADLINE_CONTRADICTION' },
+    { pattern: /\b(?:grand\s+finale|offline\s+(?:round|finale)|hackathon)\b[^.,;\n]{0,34}\b(?:feb(?:ruary)?|march|april)\s+2027\b/i, reason: 'EVENT_DATE_CONTRADICTION' },
+    { pattern: /\b(?:100|150|200|250|400|500|2,?000\+?)\s+(?:finalist\s+teams?|semi-?finalists?|finalists?|teams?\s+advance)\b/i, reason: 'SCALE_CONTRADICTION' },
+    { pattern: /\b(?:400|2,?000\+?)\s+(?:participants?|builders?)\b/i, reason: 'SCALE_CONTRADICTION' },
+    { pattern: /\bps\s*0?[1-9]\b|\bps\s*1[0-5]\b/i, reason: 'INVENTED_PS_CODE' },
+    { pattern: /\boffline\s+(?:round|grand\s+finale|finale)\b[^.,;\n]{0,30}\b(?:is\s+(?:only\s+|a\s+single\s+)?open\s+innovation|single\s+unified)\b/i, reason: 'TRACK_FORMAT_CONTRADICTION' },
+    { pattern: /\bsathyabama\s+(?:central\s+)?library\b|\bcentral\s+auditorium\b/i, reason: 'VENUE_CONTRADICTION' },
+    { pattern: /\b(?:aws\s+is\s+sponsoring|sponsored\s+by\s+aws|aws\s+is\s+(?:an?|the)\s+(?:official|corporate)\s+sponsor)\b/i, reason: 'AWS_SPONSOR_CONTRADICTION' },
+    { pattern: /\b(?:konfhub|proxc|geeksforgeeks|gfg|eventopia(?:\.in)?)\s+(?:is|are)\s+(?:an?|the)\s+(?:official\s+|event\s+)?sponsors?\b/i, reason: 'PARTNER_SPONSOR_CONTRADICTION' },
+    { pattern: /\baws\b[^.,;\n]{0,18}\b(?:is\s+mandatory|is\s+strictly\s+required)\b/i, reason: 'AWS_POLICY_CONTRADICTION' },
+    { pattern: /\bcollege\s+id\b[^.,;\n]{0,26}\b(?:is\s+optional|not\s+required|not\s+mandatory|digital\s+(?:copy|id)\s+is\s+enough)\b/i, reason: 'COLLEGE_ID_CONTRADICTION' },
+    { pattern: /\b(?:midnight\s+pizza|ev\s+buggies?|6\s+buffets?|6\s+full\s+meals?|1\s*gbps\s+guaranteed|on-?campus\s+hospital\s+guaranteed)\b/i, reason: 'LEGACY_LOGISTICS_CONTRADICTION' },
+    { pattern: /\bkairos\.sathyabama\.ac\.in\b|@awssbg_sist\b/i, reason: 'LEGACY_DOMAIN_OR_HANDLE' },
+    { pattern: /(?:^|[\s([`"'])\/(?:apply|discord|dashboard|submit|login|portal|radar|team-match)(?:[/?#\s)\]`"']|$)/i, reason: 'NON_EXISTENT_ROUTE' },
+  ];
+  for (const rule of badDateScalePatterns) {
+    if (hasUnnegatedMatch(text, rule.pattern)) {
+      reasons.push(rule.reason);
+    }
+  }
+
+  // 4. Topic-alignment check (reject answers that dodge or miss the core verified anchor)
+  if (!isUncertain && !options.isGreeting) {
+    const asksTeamSize = /\b(team\s*size|squad\s*size|group\s*size|members?\s+per\s+team|how\s+many\s+(?:people|members|students|builders)|min(?:imum)?\s+.*team|max(?:imum)?\s+.*team|solo)\b/i.test(qNorm);
+    const asksFees = /\b(fee|fees|cost|price|pricing|charges?|is\s+it\s+paid|paid\s+or\s+free|how\s+much\s+(?:is\s+it|does\s+it\s+cost|to\s+pay|do\s+(?:we|i)\s+(?:have\s+to\s+|need\s+to\s+)?pay))\b/i.test(qNorm) && !/\b(prize|moolah|pool|reward|award|lakh)\b/i.test(qNorm);
+    const asksAccomm = /\b(accommodation|hostel|lodging|where\s+(?:do|can|will)\s+(?:we|i)\s+(?:sleep|stay)|overnight\s+stay|sleeping\s+arrangement)\b/i.test(qNorm);
+    const asksCollegeId = /\b(college\s+id|student\s+id|id\s+card)\b/i.test(qNorm);
+    const asksVenue = /\b(where\s+is|venue|stadium|address|located)\b/i.test(qNorm) && !/\b(submit|register|pay|stay|sleep|eat)\b/i.test(qNorm);
+    const asksDeadline = /\b(deadline|cutoff|when\s+does.*close|registration\s+close)\b/i.test(qNorm);
+    const asksPrize = /\b(prize\s+pool|total\s+prize|how\s+much\s+moolah|prizes)\b/i.test(qNorm);
+
+    if (asksTeamSize && !/\b3\s*(?:to|[-–—])\s*5\b/i.test(text)) {
+      reasons.push('MISSING_TEAM_SIZE_FACT');
+    }
+    if (asksFees && !/\b400\b/.test(text)) {
+      reasons.push('MISSING_FEE_FACT');
+    }
+    if (asksAccomm && !/\b(shared|rest\s+(?:area|zone|space|facilit)|beside\s+the\s+(?:arena|competition)|adjoining)\b/i.test(text)) {
+      reasons.push('MISSING_ACCOMMODATION_FACT');
+    }
+    if (asksCollegeId && !/\b(?:physical\s+)?college\s+id\b/i.test(text)) {
+      reasons.push('MISSING_COLLEGE_ID_FACT');
+    }
+    if (asksVenue && !/\bindoor\s+stadium\b/i.test(text)) {
+      reasons.push('MISSING_VENUE_FACT');
+    }
+    if (asksDeadline && !/\b(?:jan(?:uary)?\s*5|5\s+jan)/i.test(text)) {
+      reasons.push('MISSING_DEADLINE_FACT');
+    }
+    if (asksPrize && !/\b(?:14\s*lakh|14,00,000)\b/i.test(text)) {
+      reasons.push('MISSING_PRIZE_FACT');
+    }
+  }
+
+  const valid = reasons.length === 0;
+  const calibratedConfidence: 'HIGH' | 'PARTIAL' | 'LOW' = !valid
+    ? 'LOW'
+    : isUncertain
+    ? 'PARTIAL'
+    : 'HIGH';
+
+  return {
+    valid,
+    reasons: Array.from(new Set(reasons)),
+    calibratedConfidence,
+    isRefusal: false,
+    isUncertain,
+  };
 }

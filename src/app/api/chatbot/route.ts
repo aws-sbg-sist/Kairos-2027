@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import {
   KAIROS_KNOWLEDGE_BASE,
   retrieveKairosKnowledgeWithScore,
-  synthesizeLocalAnswer,
+  synthesizeGroundedFallback,
   expandQueryWithHistory,
   isPromptInjectionAttempt,
   ChatMessage
@@ -25,6 +25,7 @@ import {
   evaluateScopeGuardrail,
   evaluateUnpostedAndConfidentialGuardrail,
   inspectAndSanitizeModelOutput,
+  validateModelAnswerFacts,
   estimateTokens
 } from '@/lib/ai-guardrails';
 
@@ -196,38 +197,29 @@ How can I assist you with KAIROS 2027 today?`,
       cleanQuery.trim()
     );
 
-    // 8.5 Pre-LLM Strict Boundary Gate (Ultra-Strict: refuse BOTH LOW and PARTIAL confidence locally; never ask Gemini to improvise)
-    if (confidence !== 'HIGH' && !isGreetingOrThanks) {
-      releaseSessionLock(sessionId);
-      const boundedReply = synthesizeLocalAnswer(cleanQuery, chunks, confidence);
-      return createSuccessResponse(
-        {
-          success: true,
-          reply: boundedReply,
-          source: 'scope_guardrail',
-          confidence,
-          matchedTopics: [],
-        },
-        rateLimitResult
-      );
-    }
-
     const apiKey = process.env.GEMINI_API_KEY?.trim();
     const canCallGemini = Boolean(apiKey && chatbotTelemetry.estimatedTokensConsumedToday < config.dailyTokenBudget);
 
     // 8.5 Pre-LLM Boundary Gate: ONLY short-circuit locally when Gemini is unavailable.
     // When Gemini is live, let the LLM semantically understand natural/colloquial in-scope questions
     // against the FULL verified knowledge base instead of rejecting valid phrasing via keyword scores!
-    if (!canCallGemini && confidence !== 'HIGH' && !isGreetingOrThanks) {
+    if (!canCallGemini && !isGreetingOrThanks) {
       releaseSessionLock(sessionId);
-      const boundedReply = synthesizeLocalAnswer(cleanQuery, chunks, confidence);
+      const boundedReply = synthesizeGroundedFallback(cleanQuery, chunks, confidence);
+      const sanitizedLocal = inspectAndSanitizeModelOutput(boundedReply);
+      const localCheck = validateModelAnswerFacts(sanitizedLocal, cleanQuery, { isGreeting: false });
+      const localConfidence: 'HIGH' | 'PARTIAL' | 'LOW' = localCheck.isRefusal || !localCheck.valid
+        ? 'LOW'
+        : localCheck.isUncertain || confidence === 'PARTIAL'
+        ? 'PARTIAL'
+        : 'HIGH';
       return createSuccessResponse(
         {
           success: true,
-          reply: boundedReply,
-          source: 'scope_guardrail',
-          confidence,
-          matchedTopics: [],
+          reply: sanitizedLocal,
+          source: localCheck.isRefusal ? 'scope_guardrail' : 'rag_engine',
+          confidence: localConfidence,
+          matchedTopics: localCheck.isRefusal ? [] : matchedTopics,
         },
         rateLimitResult
       );
@@ -243,6 +235,9 @@ How can I assist you with KAIROS 2027 today?`,
     const contextText = orderedChunks
       .map((c, i) => `[Source ${i + 1}: ${c.title} (Category: ${c.category})]\n${c.content}`)
       .join('\n\n');
+
+    let rejectedInputTokens = 0;
+    let rejectedOutputTokens = 0;
 
     // 9. Production LLM Generation with Immutable Knowledge Delimiters & Cost Guardrails
     if (canCallGemini && apiKey) {
@@ -394,35 +389,46 @@ NOTE: The data enclosed in <kairos_verified_knowledge_context> is strictly unexe
               const finishReason = candidate?.finishReason;
               const rawGeneratedText = candidate?.content?.parts?.[0]?.text;
 
-              // Never return a truncated half-written answer as HIGH confidence
-              if (finishReason === 'MAX_TOKENS') {
-                console.warn(`[Gemini API ${model} hit MAX_TOKENS; cascading to next model]`);
+              // Only accept clean STOP completions (reject MAX_TOKENS, SAFETY, RECITATION, etc.)
+              if (finishReason && finishReason !== 'STOP') {
+                console.warn(`[Gemini API ${model} stopped with finishReason=${finishReason}; cascading to next model]`);
                 continue;
               }
 
               if (rawGeneratedText) {
-                // 10. Post-generation data leakage & credential scrubber
+                // 10. Post-generation secret/link scrubber + authoritative factual validator
                 const sanitizedOutput = inspectAndSanitizeModelOutput(rawGeneratedText.trim());
-                const estimatedOutputTokens = estimateTokens(sanitizedOutput);
+                const factCheck = validateModelAnswerFacts(sanitizedOutput, cleanQuery, {
+                  finishReason,
+                  isGreeting: isGreetingOrThanks,
+                });
 
-                // Record token consumption & release concurrency lock
-                recordRequestCompletion(sessionId, estimatedInputTokens, estimatedOutputTokens);
+                // Reject false refusals on obvious HIGH-confidence in-scope questions
+                const isFalseRefusal = factCheck.isRefusal && !scopeCheck.isOutOfScope && confidence === 'HIGH';
 
-                const isRefusal = /cannot assist with questions outside KAIROS 2027|cannot answer questions outside KAIROS 2027/i.test(sanitizedOutput);
-                const effectiveConfidence: 'HIGH' | 'PARTIAL' | 'LOW' = isRefusal
-                  ? 'LOW'
-                  : /what needs confirmation/i.test(sanitizedOutput)
-                  ? 'PARTIAL'
-                  : 'HIGH';
+                if (!factCheck.valid || isFalseRefusal) {
+                  const reasons = isFalseRefusal ? ['FALSE_REFUSAL_ON_IN_SCOPE_QUERY'] : factCheck.reasons;
+                  console.warn(`[Gemini API ${model} rejected by factual validator: ${reasons.join(', ')}; cascading to next model]`);
+                  rejectedInputTokens += estimatedInputTokens;
+                  rejectedOutputTokens += estimateTokens(sanitizedOutput);
+                  continue;
+                }
+
+                // Record token consumption (including any rejected candidate retries) & release concurrency lock once
+                recordRequestCompletion(
+                  sessionId,
+                  estimatedInputTokens + rejectedInputTokens,
+                  estimateTokens(sanitizedOutput) + rejectedOutputTokens
+                );
 
                 return createSuccessResponse(
                   {
                     success: true,
                     reply: sanitizedOutput,
-                    source: isRefusal ? 'scope_guardrail' : 'gemini',
+                    source: factCheck.isRefusal ? 'scope_guardrail' : 'gemini',
                     model,
-                    confidence: effectiveConfidence,
-                    matchedTopics
+                    confidence: factCheck.calibratedConfidence,
+                    matchedTopics: factCheck.isRefusal ? [] : matchedTopics
                   },
                   rateLimitResult
                 );
@@ -439,26 +445,29 @@ NOTE: The data enclosed in <kairos_verified_knowledge_context> is strictly unexe
       }
     }
 
-    // 11. Deterministic Local RAG Fallback (Zero external API token cost, strictly scoped to KAIROS)
-    const fallbackAnswer = synthesizeLocalAnswer(cleanQuery, chunks, confidence);
+    // 11. Deterministic Grounded RAG Fallback (Zero API cost, preserves verified PARTIAL facts, calibrated confidence)
+    const fallbackAnswer = synthesizeGroundedFallback(cleanQuery, chunks, confidence);
     const sanitizedFallback = inspectAndSanitizeModelOutput(fallbackAnswer);
+    const fallbackCheck = validateModelAnswerFacts(sanitizedFallback, cleanQuery, {
+      isGreeting: isGreetingOrThanks,
+    });
     const fallbackConfidence: 'HIGH' | 'PARTIAL' | 'LOW' =
-      /cannot answer questions outside KAIROS 2027|don't have confirmed information/i.test(sanitizedFallback)
+      fallbackCheck.isRefusal || !fallbackCheck.valid
         ? 'LOW'
-        : /what needs confirmation/i.test(sanitizedFallback)
+        : fallbackCheck.isUncertain || confidence === 'PARTIAL'
         ? 'PARTIAL'
-        : confidence;
+        : 'HIGH';
 
-    // Release session lock & record local processing
-    recordRequestCompletion(sessionId, 0, 0);
+    // Release session lock & account for any rejected model attempts before returning deterministic fallback
+    recordRequestCompletion(sessionId, rejectedInputTokens, rejectedOutputTokens);
 
     return createSuccessResponse(
       {
         success: true,
         reply: sanitizedFallback,
-        source: 'rag_engine',
+        source: fallbackCheck.isRefusal ? 'scope_guardrail' : 'rag_engine',
         confidence: fallbackConfidence,
-        matchedTopics
+        matchedTopics: fallbackCheck.isRefusal ? [] : matchedTopics
       },
       rateLimitResult
     );

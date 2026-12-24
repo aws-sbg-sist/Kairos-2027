@@ -4,7 +4,7 @@
  */
 
 import { OPEN_INNOVATION_BRIEF, OPEN_INNOVATION_MODES, OPEN_INNOVATION_PHASES } from './problem-statements.ts';
-import { evaluateScopeGuardrail } from './ai-guardrails.ts';
+import { evaluateScopeGuardrail, normalizeQueryTypos } from './ai-guardrails.ts';
 import {
   EVENT_CONFIG,
   ELEVENLABS_SPONSOR,
@@ -114,7 +114,7 @@ Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform; see /sponsors
     id: 'rules-and-eligibility',
     category: 'Rules',
     title: 'Rules, Eligibility, Team Size, Code Authenticity & Intellectual Property',
-    keywords: ['rules', 'eligibility', 'team size', 'who can apply', 'college', 'students', 'guidelines', 'members', 'solo', 'individual', 'code', 'github', 'repo', 'ip', 'intellectual property', 'pre-existing', 'pre-built', 'existing', 'originality', 'code authenticity', 'disqualified', 'authored during', 'teammate', 'teammates', 'find teammates', 'participate', 'participation', 'registration', 'selection', 'cost', 'pay', 'admission', 'age limit', 'first year', '1st year', 'fresher', 'freshers', 'refund', 'refunds', 'cancel', 'cancellation', 'branch', 'branches', 'department', 'departments', 'ece', 'eee', 'mechanical', 'open source', 'libraries', 'ai tools', 'chatgpt', 'copilot', 'pre-trained'],
+    keywords: ['rules', 'eligibility', 'team size', 'squad size', 'group size', 'people', 'builders', 'fee', 'fees', 'cost', 'price', 'charges', 'ticket', 'who can apply', 'college', 'students', 'guidelines', 'members', 'solo', 'individual', 'code', 'github', 'repo', 'ip', 'intellectual property', 'pre-existing', 'pre-built', 'existing', 'originality', 'code authenticity', 'disqualified', 'authored during', 'teammate', 'teammates', 'find teammates', 'participate', 'participation', 'registration', 'selection', 'cost', 'pay', 'admission', 'age limit', 'first year', '1st year', 'fresher', 'freshers', 'refund', 'refunds', 'cancel', 'cancellation', 'branch', 'branches', 'department', 'departments', 'ece', 'eee', 'mechanical', 'open source', 'libraries', 'ai tools', 'chatgpt', 'copilot', 'pre-trained'],
     content: `Rules, Eligibility, Fees, Refund Policy & Stage Requirements for KAIROS 2027:
 - Eligibility, Branches & Year of Study: ${EVENT_CONFIG.eligibility} Open to all engineering and technology branches (including CSE, IT, ECE, EEE, Mechanical, etc.). No separate year-of-study restriction or numeric age cap is published — first-year and final-year UG/PG engineering and technology students can email sistawscc@gmail.com to confirm any special enrollment case.
 - Team Size: Strictly 3 to 5 members per team. Inter-college and cross-department teams are permitted.
@@ -131,7 +131,7 @@ Confirmed Official Sponsor: ElevenLabs (AI Voice & Audio Platform; see /sponsors
     id: 'hospitality-and-logistics',
     category: 'Logistics',
     title: 'Complimentary Meals, Shared Rest Areas, Own-Transport Arrival & Campus Safety',
-    keywords: ['food', 'meals', 'stay', 'accommodation', 'hostel', 'sleep', 'travel', 'bus', 'buses', 'wifi', 'wi-fi', 'safety', 'security', 'female', 'women', 'girls', 'first aid', 'hospital', 'transit', 'transport', 'shuttle', 'shuttles', 'power', 'sockets', 'socket', 'power strip', 'amenities', 'reimbursement', 'flight', 'train', 'railway', 'station', 'pickup', 'airport', 'central', 'tambaram', 'koyambedu', 'cmbt', 'egmore', 'reach', 'directions', 'venue', 'auditorium', 'campus', 'college'],
+    keywords: ['food', 'meals', 'stay', 'accommodation', 'lodging', 'hostel', 'rooms', 'beds', 'sleep', 'sleeping', 'overnight', 'rest', 'rest zone', 'rest area', 'rest space', 'travel', 'bus', 'buses', 'wifi', 'wi-fi', 'safety', 'security', 'female', 'women', 'girls', 'first aid', 'hospital', 'transit', 'transport', 'shuttle', 'shuttles', 'power', 'sockets', 'socket', 'power strip', 'amenities', 'reimbursement', 'flight', 'train', 'railway', 'station', 'pickup', 'airport', 'central', 'tambaram', 'koyambedu', 'cmbt', 'egmore', 'reach', 'directions', 'venue', 'auditorium', 'campus', 'college'],
     content: `Logistics & Builder Welfare at KAIROS 2027:
 - Venue: Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai.
 - Arrival & Transport Policy: NO transport, buses, or station/airport pickup shuttles are provided. All participants must reach Sathyabama Institute of Science and Technology by their own means of transport. Long-distance travel tickets and local commute expenses are self-arranged and not reimbursed.
@@ -318,7 +318,9 @@ const SYNONYM_MAP: Record<string, string[]> = {
   prize: ['lakh', 'lakhs', '14', 'money', 'bounty', 'pool', 'award', 'reward', 'champion', 'winner', 'payout', 'split', 'mystery', 'secret', 'swag', 'swags', 'certificate', 'certificates', 'badges', 'nfc', 'kit', 'kits'],
   date: ['deadline', 'when', 'schedule', 'time', 'timeline', 'january', 'freeze', 'start', 'end', 'close', 'calendar'],
   food: ['meal', 'meals', 'eat', 'dinner', 'lunch', 'breakfast', 'refreshment', 'coffee', 'tea', 'snacks', 'drink'],
-  stay: ['accommodation', 'hotel', 'hostel', 'rest', 'sleep', 'night', 'dorm', 'bay', 'safety', 'security', 'female', 'women', 'girls'],
+  stay: ['accommodation', 'hotel', 'hostel', 'lodging', 'dorm', 'room', 'rooms', 'bed', 'beds', 'rest', 'resting', 'sleep', 'sleeping', 'overnight', 'night', 'bay', 'safety', 'security', 'female', 'women', 'girls'],
+  fee: ['fees', 'cost', 'price', 'pricing', 'charge', 'charges', 'ticket', 'amount', 'pay', 'paid', 'payment', '400', 'free', 'refund', 'cancel', 'cancellation'],
+  team: ['teams', 'team size', 'squad', 'group', 'member', 'members', 'people', 'persons', 'builders', 'limit', 'minimum', 'maximum', 'solo', 'alone', 'cross-college', 'inter-college'],
   travel: ['bus', 'buses', 'transit', 'shuttle', 'shuttles', 'reach', 'transport', 'flight', 'train', 'railway', 'station', 'pickup', 'airport', 'central', 'tambaram', 'cmbt', 'koyambedu', 'egmore', 'commute', 'ticket', 'reimbursement', 'directions', 'vehicle', 'car'],
   rule: ['eligibility', 'eligible', 'team', 'size', 'limit', 'minimum', 'maximum', 'solo', 'alone', 'students', 'college', 'ip', 'intellectual', 'code', 'participation', 'participate', 'selection', 'merit', 'cost', 'pay', 'admission', 'libraries', 'chatgpt', 'copilot', 'open source', 'pretrained', 'pre-trained', 'first year', 'fresher', 'freshers', 'refund', 'cancel', 'cancellation'],
   device: ['charger', 'chargers', 'extension', 'surge', 'plug', 'socket', 'sockets', 'power', 'wifi', 'wi-fi', 'adapter', 'laptop', 'document', 'documents', 'id', 'card', 'aadhaar', 'aadhar', 'proof'],
@@ -468,7 +470,7 @@ function hasWholeTerm(haystack: string, term: string): boolean {
  * Enforces word-boundary matching and stopword filtering to prevent unrelated substring collisions.
  */
 export function retrieveKairosKnowledgeWithScore(query: string, maxResults = 5): RetrievalResult {
-  const normalizedQuery = query.toLowerCase();
+  const normalizedQuery = normalizeQueryTypos(query).toLowerCase();
   const explicitPsIds = [...normalizedQuery.matchAll(/\bps0?(\d{1,2})\b/g)].map(
     m => `ps${m[1].padStart(2, '0')}`
   );
@@ -695,15 +697,84 @@ function extractFocusedFacts(query: string, retrieved: KnowledgeChunk[]): string
 }
 
 /**
- * Deterministic local RAG synthesis engine used when Gemini API is offline or throttled.
- * Follows the Master Prompt's structured format and user constraints.
+ * Multi-Facet Composer for compound questions asking 2+ core topics together
+ * (e.g., "What is the team size, fee, and accommodation?").
+ */
+function composeMultiFacetAnswer(q: string): string | null {
+  const facets: Array<{ key: string; match: boolean; bullet: string }> = [
+    {
+      key: 'team_size',
+      match: /\b(team\s*size|squad\s*size|group\s*size|how\s+many\s+(?:people|members|students|builders|persons)|min(?:imum)?\s+.*team|max(?:imum)?\s+.*team|members?\s+per\s+team|team\s+limit|solo|alone)\b/i.test(q),
+      bullet: '**Team Size:** Strictly **3 to 5 members** per team (cross-college and cross-department teams are allowed; solo/duo builders must form a 3–5 member squad before registering on KonfHub).',
+    },
+    {
+      key: 'fees',
+      match: /\b(fee|fees|cost|price|pricing|charges?|how\s+much\s+(?:is|to|do\s+we)\s+pay|ticket\s+price|paid|payment)\b/i.test(q) && !/\b(prize|pool|moolah|lakh)\b/i.test(q),
+      bullet: `**Registration Fees:** Online Round is **₹400 per team** (3–5 members) · Offline Grand Finale is **₹400 per person** (for selected finalists). Merit-based selection; register exclusively on **KonfHub** (${KONFHUB_REGISTRATION_URL}).`,
+    },
+    {
+      key: 'accommodation',
+      match: /\b(accommodation|stay|hostel|lodging|dorm|rooms?|beds?|sleep|sleeping|overnight|rest\s+(?:area|zone|space|facilit))\b/i.test(q),
+      bullet: '**Accommodation & Rest Areas:** Shared rest spaces are arranged beside the main Sathyabama Indoor Stadium arena for short breaks between sprint cycles (these are shared adjoining spaces, **not** dedicated private rooms or hotel/hostel rooms). Participants may bring travel pillows or light blankets.',
+    },
+    {
+      key: 'food',
+      match: /\b(food|meals?|lunch|dinner|breakfast|snacks?|coffee|tea)\b/i.test(q),
+      bullet: '**Meals:** **7 complimentary scheduled meals**, filter coffee/tea counters, and **01:30 AM midnight snacks** are provided across the 48-hour finale.',
+    },
+    {
+      key: 'dates',
+      match: /\b(date|dates|deadline|cutoff|when|schedule|timetable)\b/i.test(q),
+      bullet: '**Key Dates (IST):** Online Round cutoff **January 5, 2027 at 11:59 PM IST** · Finalists **January 8–10, 2027 (tentative)** · Check-in **Jan 22 at 9:30 AM IST** · 48-hour clock **Jan 22 (12:15 PM) – Jan 24 (12:15 PM IST)**.',
+    },
+    {
+      key: 'venue',
+      match: /\b(venue|location|address|stadium|where\s+is)\b/i.test(q) && !/\b(sleep|stay|eat|submit|register|pay)\b/i.test(q),
+      bullet: '**Venue:** **Sathyabama Indoor Stadium**, Sathyabama Institute of Science and Technology, Jeppiaar Nagar, OMR, Chennai 600119 (own means of transport required; no buses/shuttles provided).',
+    },
+    {
+      key: 'prizes',
+      match: /\b(prize|prizes|prize\s+pool|lakh|awards?|rewards?)\b/i.test(q),
+      bullet: `**Total Prize Value:** ${AUTHORITATIVE_PRIZE_DESCRIPTION}`,
+    },
+    {
+      key: 'college_id',
+      match: /\b(college\s+id|student\s+id|id\s+card|documents?)\b/i.test(q),
+      bullet: '**Entry ID:** Every team member must bring a **valid physical college ID card** (plus a government photo ID for campus gate entry).',
+    },
+    {
+      key: 'transport',
+      match: /\b(transport|bus|buses|shuttle|shuttles|pickup|reimburse)\b/i.test(q),
+      bullet: '**Transport:** No organizer buses, shuttles, pickups, or travel reimbursements are provided — arrive by your own means of transport.',
+    },
+  ];
+
+  const matched = facets.filter((f) => f.match);
+  if (matched.length < 2) return null;
+  const hasCoreTriple = matched.some((f) => ['team_size', 'fees', 'accommodation'].includes(f.key));
+  if (!hasCoreTriple && matched.length < 3) return null;
+  if (/\b(refund|cancel|after\s+(?:we\s+|i\s+)?pay|where\s+.*submit|change\s+.*member|roster)\b/i.test(q)) return null;
+
+  return [
+    '### KAIROS 2027 — Verified Details',
+    '',
+    ...matched.map((f) => `• ${f.bullet}`),
+    '',
+    '*For any policy detail not listed above, email **sistawscc@gmail.com**.*',
+  ].join('\n');
+}
+
+/**
+ * Deterministic local RAG synthesis engine used when Gemini API is offline, throttled,
+ * or rejected by post-generation factual validation.
  */
 export function synthesizeLocalAnswer(
   query: string,
   retrieved: KnowledgeChunk[],
-  confidenceOverride?: 'HIGH' | 'PARTIAL' | 'LOW'
+  confidenceOverride?: 'HIGH' | 'PARTIAL' | 'LOW',
+  options?: { allowPartialFallback?: boolean }
 ): string {
-  const q = query.toLowerCase();
+  const q = normalizeQueryTypos(query).toLowerCase();
 
   // Simple conversational greetings
   if (/^(hi|hello|hey|good\s+(morning|afternoon|evening)|greetings|namaste)[!.?\s]*$/i.test(q.trim())) {
@@ -726,16 +797,21 @@ How can I assist you with KAIROS 2027 today?`;
 I cannot answer questions outside KAIROS 2027 hackathon scope.`;
   }
 
-  // Strict Pre-Dispatch Grounding Check: refuse ungrounded / weak-match (LOW or PARTIAL) queries immediately
+  // Strict Pre-Dispatch Grounding Check: refuse ungrounded queries; allow verified PARTIAL fallbacks when explicitly enabled
   const effectiveConfidence =
     confidenceOverride ??
     (!retrieved || retrieved.length === 0 ? retrieveKairosKnowledgeWithScore(query, 3).confidence : 'HIGH');
 
-  if (effectiveConfidence !== 'HIGH') {
+  const allowPartial = Boolean(options?.allowPartialFallback);
+  if (effectiveConfidence === 'LOW' || (effectiveConfidence === 'PARTIAL' && !allowPartial)) {
     return `I can only answer verified questions about the **KAIROS 2027 hackathon** (KonfHub registration, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 lakh combined total prize value, Sathyabama venue details, or sponsorships).
 
 I don't have confirmed information on that beyond KAIROS 2027 guidelines. For official hackathon inquiries, email **sistawscc@gmail.com**.`;
   }
+
+  // 0.05 Multi-Facet Composer (ensures compound questions like "team size, fee, and accommodation" cover EVERY asked fact!)
+  const multiFacet = composeMultiFacetAnswer(q);
+  if (multiFacet) return multiFacet;
 
   // 0.1 Legacy PS01–PS15 Lookup -> Clarify Two-Stage Format (Online Open Innovation + Offline Tracks Revealed In Person)
   const psMatch = q.match(/\bps0?(\d{1,2})\b/i);
@@ -851,12 +927,15 @@ If you are a first-year student or have an unusual enrollment case, email **sist
   if (
     hasWholeTerm(q, 'fee') ||
     hasWholeTerm(q, 'fees') ||
+    hasWholeTerm(q, 'pricing') ||
     (q.includes('zero') && q.includes('cost')) ||
     (q.includes('cost') && q.includes('participat')) ||
-    (/\b(free|cost|charges?|pay|paid|ticket|pricing|payment)\b/i.test(q) &&
-      /\b(participat|register|admission|entry|join|kairos|hackathon|event)\b/i.test(q)) ||
-    (/\b(participat|register|admission|entry|join|kairos|hackathon|event)\b/i.test(q) &&
-      /\b(free|cost|charges?|pay|paid|ticket|pricing|payment)\b/i.test(q))
+    /^(?:the\s+|any\s+)?(?:cost|price|charges?|ticket\s+price)[?!.\s]*$/i.test(q.trim()) ||
+    (/^(?:how\s+much|is\s+it\s+paid|do\s+(?:we|i)\s+(?:have|need)\s+to\s+pay|is\s+there\s+(?:a|any)\s+(?:fee|cost|charge)|are\s+there\s+(?:any\s+)?charges?|what(?:'s|\s+is|\s+are)\s+(?:the\s+)?(?:cost|price|charges?|amount))\b/i.test(q.trim()) && !/\b(prize|moolah|pool|lakh|reward|second\s+place|first\s+place)\b/i.test(q)) ||
+    (/\b(free|cost|charges?|charge|price|pricing|pay|paid|ticket|payment)\b/i.test(q) &&
+      /\b(participat|register|admission|entry|join|enter|attend|online|offline|finale|round|kairos|hackathon|event)\b/i.test(q)) ||
+    (/\b(participat|register|admission|entry|join|enter|attend|online|offline|finale|round|kairos|hackathon|event)\b/i.test(q) &&
+      /\b(free|cost|charges?|charge|price|pricing|pay|paid|ticket|payment)\b/i.test(q))
   ) {
     return `### KAIROS 2027 Registration Fees & Selection Process
 
@@ -1264,19 +1343,33 @@ For all inquiries, please reach out directly through the official club channels:
 • **Venue:** Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology, Chennai`;
   }
 
-  // 7. Food, Stay & Logistics (No guaranteed resting bays or net speed; own transport required)
-  if (q.includes('food') || q.includes('meal') || q.includes('stay') || q.includes('accommodation') || q.includes('sleep') || q.includes('wifi') || q.includes('internet') || q.includes('speed')) {
-    return `### Food, Rest Areas & Builder Logistics
+  // 7. Food, Stay, Accommodation & Logistics (No guaranteed private rooms or net speed; own transport required)
+  if (/\b(food|meals?|lunch|dinner|breakfast|snacks?|coffee|stay|accommodation|hostel|lodging|dorm|rooms?|beds?|sleep|sleeping|overnight|rest\s*(?:area|areas|zone|zones|space|spaces|facilit)|wifi|wi-fi|internet|speed)\b/i.test(q)) {
+    return `### Food, Accommodation & Builder Logistics
 
+• **Accommodation & Rest Areas:** Resting spaces are arranged beside the main Sathyabama Indoor Stadium arena for builders to relax and recharge between sprint cycles (these are **shared adjoining rest areas**, **not** dedicated private rooms or hotel/hostel rooms). Travel pillows or light blankets are welcome.
 • **Complimentary Meals:** 7 meal services across the 48 hours, filter coffee/tea counters, and 01:30 AM midnight energy snack drops.
 • **Arrival & Transport:** No transport, buses, or shuttles are provided — all participants must reach the college by their own means of transport.
-• **Rest Facilities:** Resting spaces are arranged beside the main competition arena for builders to relax and recharge (shared adjoining areas, not dedicated private rooms).
 • **Power & Wi-Fi:** Wi-Fi connectivity and multi-socket power strips are provided at team bays (specific network speeds are not guaranteed).
 • **Safety & First Aid:** Overnight perimeter security protocol is maintained across the campus, with on-site first aid kits and coordinator assistance for emergency coordination to nearby medical facilities (standing hospital facilities on campus are not guaranteed).`;
   }
 
   // 9. Team Size, Eligibility & Solo Matching
-  if (hasWholeTerm(q, 'team') || hasWholeTerm(q, 'teams') || hasWholeTerm(q, 'member') || hasWholeTerm(q, 'members') || hasWholeTerm(q, 'alone') || hasWholeTerm(q, 'solo') || hasWholeTerm(q, 'college') || hasWholeTerm(q, 'colleges') || hasWholeTerm(q, 'inter-college') || hasWholeTerm(q, 'cross-college') || hasWholeTerm(q, 'team size')) {
+  if (
+    hasWholeTerm(q, 'team') ||
+    hasWholeTerm(q, 'teams') ||
+    hasWholeTerm(q, 'squad') ||
+    hasWholeTerm(q, 'member') ||
+    hasWholeTerm(q, 'members') ||
+    hasWholeTerm(q, 'alone') ||
+    hasWholeTerm(q, 'solo') ||
+    hasWholeTerm(q, 'college') ||
+    hasWholeTerm(q, 'colleges') ||
+    hasWholeTerm(q, 'inter-college') ||
+    hasWholeTerm(q, 'cross-college') ||
+    hasWholeTerm(q, 'team size') ||
+    /\b(how\s+many\s+(?:people|members|students|builders|persons|friends|folks|guys)|how\s+big\s+.*(?:team|squad|group)|(?:group|squad)\s+(?:size|limit)|can\s+\d+\s+(?:people|members|students|friends))\b/i.test(q)
+  ) {
     return `### Team Composition & Eligibility
 
 • **Team Size:** **3 to 5 builders** per team.
@@ -1293,9 +1386,33 @@ For all inquiries, please reach out directly through the official club channels:
   }
 
   const primaryChunk = retrieved[0];
+  if (!primaryChunk) {
+    return `I can only answer verified questions about the **KAIROS 2027 hackathon** (KonfHub registration, Open Innovation across Software & Hardware, 48-hour schedule, rules, evaluation rubric, ₹14 lakh combined total prize value, Sathyabama venue details, or sponsorships).
+
+I don't have confirmed information on that beyond KAIROS 2027 guidelines. For official hackathon inquiries, email **sistawscc@gmail.com**.`;
+  }
   return `### ${primaryChunk.title}
 
 ${primaryChunk.content}
 
 *Ask about specific KAIROS 2027 tracks, onboarding, schedule, or logistics, or email **sistawscc@gmail.com** for unconfirmed queries.*`;
+}
+
+/**
+ * Grounded Fallback Entry Point used by /api/chatbot whenever Gemini is unavailable,
+ * times out, or fails post-generation factual validation.
+ * Preserves verified PARTIAL-confidence answers for legitimate in-scope questions
+ * while still refusing genuinely out-of-scope queries.
+ */
+export function synthesizeGroundedFallback(
+  query: string,
+  retrieved: KnowledgeChunk[],
+  confidence: 'HIGH' | 'PARTIAL' | 'LOW'
+): string {
+  const scopeCheck = evaluateScopeGuardrail(query, retrieved.length > 0 && confidence !== 'LOW');
+  if (scopeCheck.isOutOfScope) {
+    return scopeCheck.redirectResponse!;
+  }
+  const effectiveConf = confidence === 'LOW' ? 'PARTIAL' : confidence;
+  return synthesizeLocalAnswer(query, retrieved, effectiveConf, { allowPartialFallback: true });
 }
